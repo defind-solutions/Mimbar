@@ -1,15 +1,25 @@
 {
   "id": "./",
-  "name": "MIMBAR \u2014 Listen, Learn & Explore",
+  "name": "MIMBAR \u2014 Share, Learn, Explore",
   "short_name": "MIMBAR",
-  "description": "An independent Islamic knowledge companion.",
+  "description": "A shared space to discover and learn about Islam through knowledge and traceable sources.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#e8f0e5",
+  "background_color": "#f5f4ed",
   "theme_color": "#e8f0e5",
   "icons": [
+    {
+      "src": "favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
     {
       "src": "icon-192.png",
       "sizes": "192x192",

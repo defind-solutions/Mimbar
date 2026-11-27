@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MIMBAR">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -18,7 +19,7 @@
 button,input,textarea{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9bbda5;outline-offset:2px}
 .app{max-width:1500px;margin:auto;min-height:100vh;display:grid;grid-template-columns:260px 1fr}
 .sidebar{height:100vh;position:sticky;top:0;padding:26px 18px;background:#fffefaed;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20;backdrop-filter:blur(18px)}
-.brand{display:flex;align-items:center;gap:12px;padding:3px 10px 30px}.brandmark{width:44px;height:44px;border-radius:16px;background:linear-gradient(145deg,#527b63,#244d3c);display:grid;place-items:center;color:#fff;font:26px Georgia;box-shadow:0 8px 20px #315a4333}.brand b{font-size:21px;letter-spacing:2.5px}.brand small{display:block;color:#87938a;font-size:10px;letter-spacing:1px}
+.brand{display:flex;align-items:center;gap:12px;padding:3px 10px 30px}.brandmark-img{width:54px;height:54px;object-fit:contain;border-radius:15px;flex:0 0 auto;filter:drop-shadow(0 5px 9px #315a4320)}.brand b{font-size:21px;letter-spacing:2.5px}.brand small{display:block;color:#87938a;font-size:10px;letter-spacing:1px}
 .navlabel{font-size:10px;font-weight:850;letter-spacing:1.8px;color:#a0aaa1;padding:12px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#718078;padding:13px 14px;border-radius:15px;text-align:left;display:flex;align-items:center;gap:13px;font-weight:650;transition:.22s}.nav button .ico{font-size:19px;width:24px;text-align:center}.nav button:hover{background:#f0f5ef;color:var(--deep);transform:translateX(2px)}.nav button.active{background:#e4eee3;color:var(--deep);box-shadow:inset 3px 0 #527b63}.sidefoot{margin-top:auto}.independent{padding:15px;background:#eff4ed;border:1px solid #e0e9de;border-radius:18px;color:#64766a;font-size:11px}.independent b{display:block;color:var(--green);font-size:12px;margin-bottom:4px}
 main{position:relative;min-width:0;overflow:hidden;padding:25px clamp(18px,4vw,58px) 100px}
 .mimbar-watermark{position:fixed;right:1%;top:23%;width:min(350px,39vw);height:560px;opacity:.055;pointer-events:none;z-index:0;filter:drop-shadow(0 12px 10px #315b400c)}
@@ -115,7 +116,7 @@ img,svg{max-width:100%}
 </svg>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><div class="brandmark">م</div><div><b>MIMBAR</b><small>LISTEN · UNDERSTAND · VERIFY</small></div></div>
+ <div class="brand"><img class="brandmark-img" src="icon-192.png" alt="MIMBAR emblem"><div><b>MIMBAR</b><small>SHARE · LEARN · EXPLORE</small></div></div>
  <div class="navlabel">YOUR SPACE</div><nav class="nav">
   <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
   <button data-page="live"><span class="ico">◉</span>MIMBAR Live</button>
