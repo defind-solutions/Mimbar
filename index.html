@@ -1,9 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@700;800;900;1000&display=swap" rel="stylesheet">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
@@ -11,18 +8,20 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MIMBAR">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>MIMBAR — Share, Learn, Explore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>MIMBAR — Share · Learn · Explore</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 button,input,textarea{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9bbda5;outline-offset:2px}
 .app{max-width:1500px;margin:auto;min-height:100vh;display:grid;grid-template-columns:260px 1fr}
 .sidebar{height:100vh;position:sticky;top:0;padding:26px 18px;background:#fffefaed;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20;backdrop-filter:blur(18px)}
-.brand{display:flex;align-items:center;gap:12px;padding:3px 10px 30px}.brandmark-img{width:60px;height:60px;object-fit:contain;border-radius:16px;flex:0 0 auto;filter:drop-shadow(0 5px 9px #315a4320)}.brand b{font-family:"Nunito Sans","Arial Rounded MT Bold","Avenir Next","Trebuchet MS",system-ui,sans-serif;font-size:23px;font-weight:1000;letter-spacing:.35px;line-height:1;color:#203f34}.brand small{display:block;color:#87938a;font-size:10px;letter-spacing:1px}
+.brand{display:flex;align-items:center;gap:12px;padding:3px 10px 30px}.brandmark{width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,#e7f1e5,#cbdcc9);display:grid;place-items:center;color:#416c57;box-shadow:0 8px 20px #315a4318;border:1px solid #d8e5d5}.brandmark svg{width:31px;height:31px}.brand b{font-family:"Outfit",sans-serif;font-size:25px;font-weight:900;letter-spacing:-.045em;line-height:1}.brand small{display:block;color:#87938a;font-size:10px;letter-spacing:1px}
 .navlabel{font-size:10px;font-weight:850;letter-spacing:1.8px;color:#a0aaa1;padding:12px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#718078;padding:13px 14px;border-radius:15px;text-align:left;display:flex;align-items:center;gap:13px;font-weight:650;transition:.22s}.nav button .ico{font-size:19px;width:24px;text-align:center}.nav button:hover{background:#f0f5ef;color:var(--deep);transform:translateX(2px)}.nav button.active{background:#e4eee3;color:var(--deep);box-shadow:inset 3px 0 #527b63}.sidefoot{margin-top:auto}.independent{padding:15px;background:#eff4ed;border:1px solid #e0e9de;border-radius:18px;color:#64766a;font-size:11px}.independent b{display:block;color:var(--green);font-size:12px;margin-bottom:4px}
 main{position:relative;min-width:0;overflow:hidden;padding:25px clamp(18px,4vw,58px) 100px}
 .mimbar-watermark{position:fixed;right:1%;top:23%;width:min(350px,39vw);height:560px;opacity:.055;pointer-events:none;z-index:0;filter:drop-shadow(0 12px 10px #315b400c)}
@@ -31,12 +30,12 @@ main{position:relative;min-width:0;overflow:hidden;padding:25px clamp(18px,4vw,5
 .eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:900}.muted{color:var(--muted)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(29px,4vw,44px);letter-spacing:-1.7px;line-height:1.1;margin:9px 0 12px}h2{font-size:22px;letter-spacing:-.5px;margin-bottom:5px}h3{font-size:15px;margin-bottom:5px}.lead{color:#718078;max-width:680px;font-size:16px;line-height:1.7}
 .hero{position:relative;overflow:hidden;min-height:320px;padding:clamp(25px,4vw,45px);border-radius:32px;background:linear-gradient(115deg,#e2eee2 0%,#edf2e8 48%,#e4edf0 100%);box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:15px}
 .hero:after{content:"";position:absolute;width:370px;height:370px;right:-95px;top:-130px;border:1px solid #79978135;border-radius:50%;box-shadow:0 0 0 25px #7997810c,0 0 0 55px #79978109,0 0 0 90px #79978108}
-.hero h1{max-width:590px}.hero h1 span{color:#416c57}.hero p{max-width:560px;color:#65766a;line-height:1.75}.heroart{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:230px}.heroart .halo{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffffffd9 0 33%,#ffffff77 34% 58%,#ffffff20 59%);display:grid;place-items:center;animation:float 7s ease-in-out infinite}.heroart svg{width:175px;filter:drop-shadow(0 14px 12px #345c3d20)}@keyframes float{50%{transform:translateY(-9px)}}
+.hero h1{max-width:590px}.hero h1 span{color:#416c57}.hero p{max-width:560px;color:#65766a;line-height:1.75}.heroart{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:250px;overflow:hidden;border-radius:24px}.heroart img{display:block;width:100%;height:265px;object-fit:cover;object-position:center;border-radius:24px;filter:drop-shadow(0 12px 16px #345c3d12)}}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px 17px;background:var(--green);color:white;font-size:13px;font-weight:800;box-shadow:0 8px 18px #416c5726;transition:.2s}.btn:hover{background:var(--deep);transform:translateY(-2px)}.btn.light{background:#fffefa;color:var(--green);border:1px solid #dce6dc;box-shadow:none}.btn.ghost{background:#e9f1e8;color:var(--deep);box-shadow:none}
 .sectionhead{display:flex;align-items:end;justify-content:space-between;margin:31px 0 14px;gap:10px}.sectionhead p{font-size:12px;color:var(--muted);margin:3px 0 0}.linkbtn{background:none;color:var(--green);font-size:12px;font-weight:850;padding:8px}
 .quickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.quick{background:#fffefa;border:1px solid var(--line);border-radius:21px;padding:17px;text-align:left;min-height:145px;box-shadow:0 5px 18px #304c3a0a;transition:.24s;position:relative;overflow:hidden}.quick:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-38px;bottom:-42px;background:var(--wash);opacity:.65}.quick:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cbdccc}.qicon{width:42px;height:42px;border-radius:14px;background:var(--wash);display:grid;place-items:center;font-size:20px;margin-bottom:14px}.quick b{display:block;font-size:14px}.quick small{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:4px}
 .contentgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.panel{background:#fffefa;border:1px solid var(--line);border-radius:23px;padding:20px;box-shadow:0 7px 22px #304c3a08}.carousel{display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 2px 13px;scrollbar-width:thin}.feature{scroll-snap-align:start;flex:0 0 260px;min-height:180px;border-radius:21px;padding:19px;display:flex;flex-direction:column;justify-content:space-between;background:var(--sand);position:relative;overflow:hidden}.feature:nth-child(2){background:var(--blue)}.feature:nth-child(3){background:var(--lilac)}.feature:nth-child(4){background:#e5efe4}.feature .ficon{font-size:27px}.feature p{font-size:12px;color:#66756c;margin:7px 0}.feature button{align-self:flex-start;border-radius:11px;padding:8px 12px;background:#ffffffcf;color:var(--deep);font-size:11px;font-weight:850}
-.daily{background:linear-gradient(145deg,#f1e8d9,#f7f1e8);border:1px solid #eee4d5;border-radius:23px;padding:21px;height:100%;position:relative;overflow:hidden}.daily:after{content:"";position:absolute;right:18px;bottom:-48px;width:138px;height:138px;border:1px solid #987f5b24;border-radius:34px;transform:rotate(45deg);box-shadow:0 0 0 12px #987f5b08,0 0 0 25px #987f5b06;pointer-events:none}.daily blockquote{font:19px/1.7 Georgia,serif;margin:16px 0;color:#435d4b}.daily small{color:#7a8178}
+.daily{background:linear-gradient(145deg,#f1e8d9,#f7f1e8);border:1px solid #eee4d5;border-radius:23px;padding:21px;height:100%;position:relative;overflow:hidden}.daily:after{content:"";position:absolute;right:18px;bottom:18px;width:74px;height:74px;border:1px solid #987f5b;border-radius:22px;transform:rotate(45deg);opacity:.08}.daily blockquote{font:19px/1.7 Georgia,serif;margin:16px 0;color:#435d4b}.daily small{color:#7a8178}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:17px 0}.search{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-width:220px;flex:1}.search input{border:0;outline:0;background:transparent;width:100%;color:var(--ink)}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.chip{border:1px solid var(--line);border-radius:99px;background:#fff;padding:8px 13px;color:#68776e;font-size:11px}.chip.active{background:#e3eee2;border-color:#d0e0d0;color:var(--deep);font-weight:850}
 .livehero{background:linear-gradient(120deg,#dcebdd,#eaf1e8 58%,#e1edf0);border-radius:27px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;overflow:hidden}.livehero:after{content:"";position:absolute;right:85px;bottom:-115px;width:230px;height:230px;border:1px solid #62856c33;border-radius:50%;box-shadow:0 0 0 22px #62856c0b,0 0 0 48px #62856c09}.pulse{position:relative;z-index:1;width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--green);font-size:26px;box-shadow:0 0 0 10px #ffffff50;animation:pulse 2.5s infinite}@keyframes pulse{50%{box-shadow:0 0 0 19px #ffffff17}}
 .controlrow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.transcript{background:#fff;border:1px solid var(--line);border-radius:23px;padding:22px;margin-top:16px;box-shadow:0 8px 22px #304c3a08}.transcript p{line-height:2;color:#596a60;font-size:16px}.transcript .hl{padding:3px 6px;border-radius:7px;font-weight:750;cursor:pointer}.quran{background:#e0edf3;color:#426b7d}.sahih{background:#dff0e2;color:#28613c}.hasan{background:#fff0d6;color:#805817}.weak{background:#fbe3e3;color:#913c3c}.unknown{background:#e9ebef;color:#50596b}
@@ -46,8 +45,46 @@ main{position:relative;min-width:0;overflow:hidden;padding:25px clamp(18px,4vw,5
 .bottomnav{display:none}.pip{position:fixed;z-index:50;right:24px;bottom:25px;width:min(390px,calc(100vw - 28px));background:#fffefa;border:1px solid #dce5dc;border-radius:23px;box-shadow:0 25px 75px #203b3150;padding:17px;display:none;animation:enter .2s}.pip.show{display:block}.piphead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.piphead button{background:#edf2ec;color:var(--deep);border-radius:50%;width:30px;height:30px}.arabic{text-align:center;font-size:27px;line-height:1.9;background:#edf3eb;border-radius:15px;padding:15px;color:#315342}.pipfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .toast{position:fixed;z-index:90;bottom:95px;left:50%;transform:translate(-50%,20px);opacity:0;background:#244d3c;color:white;border-radius:99px;padding:11px 17px;font-size:12px;box-shadow:var(--shadow);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1000px){.app{grid-template-columns:220px 1fr}.quickgrid{grid-template-columns:repeat(2,1fr)}.contentgrid{grid-template-columns:1fr}.daily{min-height:210px}}
-@media(max-width:700px){.langopt{padding:6px 8px}.topright{gap:7px}.app{display:block}.sidebar{display:none}main{padding:18px 16px 110px}.topbar{margin-bottom:22px}.hero{grid-template-columns:1fr;min-height:0;padding:25px 23px}.heroart{position:absolute;right:-30px;bottom:-22px;opacity:.42;min-height:0}.heroart .halo{width:175px;height:175px}.heroart svg{width:140px}.hero h1{font-size:32px;max-width:330px}.hero p{font-size:14px;max-width:390px}.quickgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick{min-height:136px;padding:15px}.sectionhead{margin-top:26px}.split{grid-template-columns:1fr}.livehero{padding:22px}.pulse{width:58px;height:58px;flex:none}.bottomnav{position:fixed;display:flex;z-index:30;left:0;right:0;bottom:0;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:#fffefaed;border-top:1px solid var(--line);backdrop-filter:blur(18px)}.bottomnav button{background:transparent;color:#89938c;display:grid;justify-items:center;gap:3px;font-size:10px;min-width:54px}.bottomnav button span{font-size:20px}.bottomnav button.active{color:var(--green);font-weight:850}.pip{right:14px;bottom:85px}.mimbar-watermark{right:-5%;top:24%;width:56vw;height:470px;opacity:.055}.lead{font-size:14px}}
+@media(max-width:700px){.langopt{padding:6px 8px}.topright{gap:7px}.app{display:block}.sidebar{display:none}main{padding:18px 16px 110px}.topbar{margin-bottom:22px}.hero{grid-template-columns:1fr;min-height:0;padding:25px 23px}.heroart{position:relative;right:auto;bottom:auto;opacity:1;min-height:0;height:150px;margin:8px -5px -8px auto;width:min(100%,300px);border-radius:18px}.heroart img{height:150px;object-fit:cover;object-position:center}.hero h1{font-size:32px;max-width:330px}.hero p{font-size:14px;max-width:390px}.quickgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick{min-height:136px;padding:15px}.sectionhead{margin-top:26px}.split{grid-template-columns:1fr}.livehero{padding:22px}.pulse{width:58px;height:58px;flex:none}.bottomnav{position:fixed;display:flex;z-index:30;left:0;right:0;bottom:0;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:#fffefaed;border-top:1px solid var(--line);backdrop-filter:blur(18px)}.bottomnav button{background:transparent;color:#89938c;display:grid;justify-items:center;gap:3px;font-size:10px;min-width:54px}.bottomnav button span{font-size:20px}.bottomnav button.active{color:var(--green);font-weight:850}.pip{right:14px;bottom:85px}.mimbar-watermark{right:-5%;top:24%;width:56vw;height:470px;opacity:.055}.lead{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Defind.Solution typography signature */
+body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.brand b{font-family:"Outfit",sans-serif;font-weight:900;letter-spacing:-.045em}
+.help-trigger{font-weight:800;color:var(--deep);background:#fffefa}
+.help-overlay{position:fixed;inset:0;z-index:90;background:#182d2470;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px}
+.help-overlay.show{display:flex}
+.help-modal{width:min(620px,100%);max-height:min(82vh,760px);overflow:hidden;background:#fffefa;border:1px solid var(--line);border-radius:25px;box-shadow:0 28px 90px #14291e45;display:flex;flex-direction:column}
+.help-modal-head{padding:21px 23px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.help-modal-head h2{font-family:"Plus Jakarta Sans",sans-serif;margin:5px 0 0;font-size:23px}
+.modal-close{width:34px;height:34px;border-radius:50%;background:#edf3eb;color:var(--deep);font-size:23px}
+.help-modal-body{padding:20px 23px;overflow:auto;color:#52645a;font-size:13px;line-height:1.75}
+.help-modal-body h3{color:var(--ink);font-size:15px;margin:17px 0 5px}
+.help-modal-body h3:first-child{margin-top:0}
+.help-modal-body p{margin:0 0 11px}
+.help-modal-body details{padding:12px 0;border-bottom:1px solid var(--line)}
+.help-modal-body summary{cursor:pointer;color:var(--ink);font-weight:800}
+.help-modal-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.help-pip{position:fixed;z-index:85;right:24px;bottom:24px;width:min(370px,calc(100vw - 28px));max-height:min(72vh,580px);overflow:hidden;background:#fffefa;border:1px solid #dce5dc;border-radius:22px;box-shadow:0 25px 75px #203b3150;display:none}
+.help-pip.show{display:flex;flex-direction:column}
+.help-pip-head{padding:13px 15px;background:#edf3eb;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:move;touch-action:none;color:var(--deep)}
+.help-pip-head button{background:#fff;border-radius:50%;width:29px;height:29px;color:var(--deep);font-size:18px;margin-left:4px}
+.help-pip-body{padding:16px;overflow:auto;color:#52645a;font-size:12px;line-height:1.7}
+.help-pip-body h3{font-size:14px;color:var(--ink);margin:0 0 5px}
+.help-pip-body p{margin:0 0 10px}
+.help-pip-actions{padding:0 15px 14px}
+.help-pip-bubble{position:fixed;z-index:86;right:18px;bottom:22px;border-radius:99px;padding:12px 17px;background:var(--deep);color:#fff;box-shadow:0 10px 30px #203b3140;font-weight:800}
+@media(max-width:700px){
+ .help-trigger{font-size:10px;padding:7px 9px}
+ .help-overlay{padding:10px}
+ .help-modal{max-height:88vh;border-radius:21px}
+ .help-modal-head{padding:17px}
+ .help-modal-body{padding:16px 17px}
+ .help-modal-foot{padding:12px 15px}
+ .help-pip{right:12px;bottom:84px;width:calc(100vw - 24px);max-height:66vh}
+ .help-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 <style id="mimbar-pwa-enhancements">
 :root{--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px)}
@@ -66,7 +103,7 @@ img,svg{max-width:100%}
  main{padding:calc(16px + var(--safe-top)) 16px calc(88px + var(--safe-bottom))}
  .topbar{margin-bottom:20px}
  .hero{grid-template-columns:1fr;min-height:unset}
- .heroart{min-height:160px}
+ .heroart{height:150px;min-height:0;width:100%;margin:8px 0 0}.heroart img{height:150px}
  .heroart .halo{width:160px;height:160px}
  .heroart svg{width:130px}
  .mobile-bottom-nav{display:flex;position:fixed;z-index:50;left:10px;right:10px;bottom:calc(8px + var(--safe-bottom));background:#fffefaf2;backdrop-filter:blur(18px);border:1px solid #dfe7dd;border-radius:20px;box-shadow:0 10px 35px #294c3820;padding:7px;justify-content:space-around}
@@ -89,7 +126,7 @@ img,svg{max-width:100%}
  main{padding:12px 18px 76px}
  .topbar{margin-bottom:12px}
  .hero{grid-template-columns:1.2fr .8fr;min-height:220px;padding:20px}
- .heroart{min-height:130px}
+ .heroart{height:125px;min-height:0;width:100%;margin:8px 0 0}.heroart img{height:125px}
  .heroart .halo{width:130px;height:130px}
  .heroart svg{width:105px}
  .mobile-bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));bottom:calc(5px + var(--safe-bottom))}
@@ -101,13 +138,46 @@ img,svg{max-width:100%}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Defind.Solution typography signature */
+body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.brand b{font-family:"Outfit",sans-serif;font-weight:900;letter-spacing:-.045em}
+.help-trigger{font-weight:800;color:var(--deep);background:#fffefa}
+.help-overlay{position:fixed;inset:0;z-index:90;background:#182d2470;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px}
+.help-overlay.show{display:flex}
+.help-modal{width:min(620px,100%);max-height:min(82vh,760px);overflow:hidden;background:#fffefa;border:1px solid var(--line);border-radius:25px;box-shadow:0 28px 90px #14291e45;display:flex;flex-direction:column}
+.help-modal-head{padding:21px 23px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.help-modal-head h2{font-family:"Plus Jakarta Sans",sans-serif;margin:5px 0 0;font-size:23px}
+.modal-close{width:34px;height:34px;border-radius:50%;background:#edf3eb;color:var(--deep);font-size:23px}
+.help-modal-body{padding:20px 23px;overflow:auto;color:#52645a;font-size:13px;line-height:1.75}
+.help-modal-body h3{color:var(--ink);font-size:15px;margin:17px 0 5px}
+.help-modal-body h3:first-child{margin-top:0}
+.help-modal-body p{margin:0 0 11px}
+.help-modal-body details{padding:12px 0;border-bottom:1px solid var(--line)}
+.help-modal-body summary{cursor:pointer;color:var(--ink);font-weight:800}
+.help-modal-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.help-pip{position:fixed;z-index:85;right:24px;bottom:24px;width:min(370px,calc(100vw - 28px));max-height:min(72vh,580px);overflow:hidden;background:#fffefa;border:1px solid #dce5dc;border-radius:22px;box-shadow:0 25px 75px #203b3150;display:none}
+.help-pip.show{display:flex;flex-direction:column}
+.help-pip-head{padding:13px 15px;background:#edf3eb;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:move;touch-action:none;color:var(--deep)}
+.help-pip-head button{background:#fff;border-radius:50%;width:29px;height:29px;color:var(--deep);font-size:18px;margin-left:4px}
+.help-pip-body{padding:16px;overflow:auto;color:#52645a;font-size:12px;line-height:1.7}
+.help-pip-body h3{font-size:14px;color:var(--ink);margin:0 0 5px}
+.help-pip-body p{margin:0 0 10px}
+.help-pip-actions{padding:0 15px 14px}
+.help-pip-bubble{position:fixed;z-index:86;right:18px;bottom:22px;border-radius:99px;padding:12px 17px;background:var(--deep);color:#fff;box-shadow:0 10px 30px #203b3140;font-weight:800}
+@media(max-width:700px){
+ .help-trigger{font-size:10px;padding:7px 9px}
+ .help-overlay{padding:10px}
+ .help-modal{max-height:88vh;border-radius:21px}
+ .help-modal-head{padding:17px}
+ .help-modal-body{padding:16px 17px}
+ .help-modal-foot{padding:12px 15px}
+ .help-pip{right:12px;bottom:84px;width:calc(100vw - 24px);max-height:66vh}
+ .help-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
-<style id="mimbar-brand-refinement">
-.heroart{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:260px;padding:6px}
-.hero-illustration{display:block;width:min(100%,390px);height:auto;max-height:370px;object-fit:contain;border-radius:24px;mix-blend-mode:multiply;filter:drop-shadow(0 16px 18px #345c3d18);animation:float 7s ease-in-out infinite}
-@media(max-width:900px){.heroart{min-height:180px}.hero-illustration{width:min(100%,300px);max-height:260px}}
-@media(max-width:560px){.brand{padding-bottom:22px}.brandmark-img{width:48px;height:48px}.brand b{font-size:20px}.hero-illustration{width:min(100%,260px);max-height:230px}}
-</style></head>
+</head>
 <body>
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
  <g fill="#456c53" stroke="#456c53" stroke-linejoin="round">
@@ -124,7 +194,7 @@ img,svg{max-width:100%}
 </svg>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><img class="brandmark-img" src="icon-192.png" alt="MIMBAR emblem"><div><b>MIMBAR</b><small>SHARE · LEARN · EXPLORE</small></div></div>
+ <div class="brand"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 40V21.5C8 12.4 15.2 5 24 5s16 7.4 16 16.5V40" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M15 40V22c0-5.1 4-9.2 9-9.2s9 4.1 9 9.2v18" stroke="currentColor" stroke-width="2.4"/><path d="M5 40h38M19 40V28c0-2.8 2.2-5 5-5s5 2.2 5 5v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div><div><b>MIMBAR</b><small>SHARE · LEARN · EXPLORE</small></div></div>
  <div class="navlabel">YOUR SPACE</div><nav class="nav">
   <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
   <button data-page="live"><span class="ico">◉</span>MIMBAR Live</button>
@@ -133,15 +203,16 @@ img,svg{max-width:100%}
   <button data-page="library"><span class="ico">▤</span>Islamic Library</button>
   <button data-page="explore"><span class="ico">✺</span>Explore Islam</button>
   <button data-page="saved"><span class="ico">♡</span>My Library</button>
+  <button data-page="help"><span class="ico">ⓘ</span>Help & Information</button>
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
 </aside>
 <main><div style="margin:0 0 18px;padding:10px 13px;border:1px solid #eadfbd;background:#fbf5e7;border-radius:14px;color:#76633d;font-size:11px"><b>Preview build:</b> UI interactions and local saving work on this device. Live translation, verified source matching, mosque data and cloud sync require backend connections.</div>
- <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
+ <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
  <div class="hero">
   <div><div class="eyebrow">A little knowledge, every day</div><h1>Assalamu’alaikum.<br><span>Welcome to MIMBAR.</span></h1><p>Your space to listen, learn and explore Islamic knowledge — with references you can trace and a calmer way to understand.</p><div class="actions"><button class="btn" onclick="go('live')">◉ &nbsp; Open MIMBAR Live</button><button class="btn light" onclick="go('local')">⌖ &nbsp; Find a mosque</button></div></div>
-  <div class="heroart"><img class="hero-illustration" src="mimbar-hero.jpg" alt="Open Quran on a wooden rehal with a mosque arch and crescent moon"></div>
+  <div class="heroart"><img src="mimbar-hero-learning.png" alt="An open book on a carved wooden reading stand, with a stack of books, a soft lantern and a leafy plant"></div>
  </div>
  <div class="sectionhead"><div><div class="eyebrow">Start exploring</div><h2>Your MIMBAR space</h2><p>Everything important, one calm place.</p></div><button class="linkbtn" onclick="go('explore')">Explore all →</button></div>
  <div class="quickgrid">
@@ -215,12 +286,42 @@ img,svg{max-width:100%}
  <div class="panel" style="margin-top:20px"><h2>Personal notes</h2><p class="muted" style="font-size:13px">Notes are stored locally on this device in this prototype.</p><textarea id="noteInput" class="notearea" placeholder="Write a reflection or learning note…"></textarea><div class="actions"><button class="btn" onclick="saveNote()">＋ Save note</button></div><div id="noteList" style="margin-top:15px"></div></div>
  <div class="sectionhead"><div><h2>Saved references</h2><p>Your bookmarked source passages will appear here.</p></div></div><div class="panel" id="savedItems"><p class="muted" style="font-size:13px">No saved references yet. Reference bookmarking will be connected in a later build.</p></div>
 </section>
+
+<section class="page" id="help">
+ <div class="eyebrow">A little help, whenever you need it</div><h1>Help & Information</h1>
+ <p class="lead">Simple answers about MIMBAR, how information is presented and how your data is handled.</p>
+ <div class="quickgrid help-grid" style="margin-top:22px">
+  <button class="quick" style="--wash:#deebdf" onclick="openHelpModal('about')"><div class="qicon">ⓘ</div><b>About MIMBAR</b><small>Our purpose and independent approach.</small></button>
+  <button class="quick" style="--wash:#dcebf0" onclick="openHelpModal('faq')"><div class="qicon">?</div><b>FAQ</b><small>Short answers to common questions.</small></button>
+  <button class="quick" style="--wash:#eee7f2" onclick="openHelpModal('terms')"><div class="qicon">▤</div><b>Terms & Conditions</b><small>Simple guidelines for using MIMBAR.</small></button>
+  <button class="quick" style="--wash:#f3e8d8" onclick="openHelpModal('privacy')"><div class="qicon">♡</div><b>Privacy</b><small>What this preview stores and accesses.</small></button>
+  <button class="quick" style="--wash:#e3eee2" onclick="openHelpModal('sources')"><div class="qicon">⌕</div><b>Sources & References</b><small>How source information is identified.</small></button>
+  <button class="quick" style="--wash:#dcebf0" onclick="openHelpModal('feedback')"><div class="qicon">✉</div><b>Contact & Feedback</b><small>Share an idea or report a problem.</small></button>
+ </div>
+ <div class="panel" style="margin-top:18px"><b>Independent platform</b><p class="muted" style="font-size:13px;line-height:1.7;margin:8px 0 0">MIMBAR is independently developed. Official institutions and publications may be referenced as information sources; this does not imply affiliation, partnership or endorsement.</p></div>
+</section>
+
 </main></div>
-<nav class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="live"><span>◉</span>Live</button><button data-page="local"><span>⌖</span>Local</button><button data-page="library"><span>▤</span>Library</button><button data-page="saved"><span>♡</span>My</button></nav>
+<nav class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="live"><span>◉</span>Live</button><button data-page="local"><span>⌖</span>Local</button><button data-page="library"><span>▤</span>Library</button><button data-page="saved"><span>♡</span>My</button><button data-page="help"><span>ⓘ</span>Help</button></nav>
 <div class="pip" id="pip"><div class="piphead"><b id="pipTitle">Reference details</b><div><button onclick="minimisePip()">−</button> <button onclick="closePip()">×</button></div></div><div id="pipBody"></div><div class="pipfoot"><button class="chip" onclick="toast('Previous reference is not available in this demo.')">← Previous</button><button class="chip" onclick="toast('Next reference is not available in this demo.')">Next →</button><button class="chip" onclick="toast('Saved references will be connected to your library.')">♡ Save</button></div></div>
+
+<div class="help-overlay" id="helpOverlay" onclick="if(event.target===this)closeHelpModal()">
+ <section class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+  <div class="help-modal-head"><div><div class="eyebrow">MIMBAR Help Centre</div><h2 id="helpModalTitle">Help & Information</h2></div><button class="modal-close" onclick="closeHelpModal()" aria-label="Close">×</button></div>
+  <div class="help-modal-body" id="helpModalBody"></div>
+  <div class="help-modal-foot"><button class="btn light" onclick="openHelpPip(currentHelpSection)">Open as floating window</button><button class="btn" onclick="closeHelpModal()">Done</button></div>
+ </section>
+</div>
+<aside class="help-pip" id="helpPip" aria-label="Floating Help and Information window">
+ <div class="help-pip-head" id="helpPipDrag"><b id="helpPipTitle">MIMBAR Help</b><div><button onclick="minimiseHelpPip()" aria-label="Minimise">−</button><button onclick="closeHelpPip()" aria-label="Close">×</button></div></div>
+ <div class="help-pip-body" id="helpPipBody"></div>
+ <div class="help-pip-actions"><button class="chip" onclick="openHelpModal(currentHelpSection)">Open full view</button></div>
+</aside>
+<button class="help-pip-bubble" id="helpPipBubble" onclick="restoreHelpPip()" hidden>ⓘ Help</button>
+
 <div class="toast" id="toast"></div>
 <script>
-const labels={home:'Your Islamic knowledge companion',live:'MIMBAR Live',local:'MIMBAR Local',verify:'Quran & Hadith',library:'Islamic Library',explore:'Explore Islam',saved:'My Library'};
+const labels={home:'Your Islamic knowledge companion',live:'MIMBAR Live',local:'MIMBAR Local',verify:'Quran & Hadith',library:'Islamic Library',explore:'Explore Islam',saved:'My Library',help:'Help & Information'};
 function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumb').textContent=labels[page]||'MIMBAR';window.scrollTo({top:0,behavior:'smooth'});if(page==='saved')renderNotes()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -390,6 +491,33 @@ renderNotes();
  }
  // Mark demo-only data clearly.
  document.querySelectorAll('[data-demo]').forEach(el=>el.setAttribute('aria-label','Demonstration content'));
+})();
+
+
+// Help Centre: standard modal + draggable floating PiP.
+const helpContent={
+ about:{title:"About MIMBAR",html:"<h3>A space to share and learn</h3><p>MIMBAR is an independent knowledge companion designed to make Islamic learning easier to explore, with references users can trace.</p><p>It is not a religious authority and does not issue fatwas or religious rulings.</p><p>Official publications and institutions may be identified as information sources. MIMBAR is not affiliated with or endorsed by them.</p>"},
+ faq:{title:"Frequently Asked Questions",html:"<details open><summary>Is MIMBAR a religious authority?</summary><p>No. MIMBAR is a knowledge-sharing platform. It does not issue fatwas or replace qualified religious guidance.</p></details><details><summary>How are Quran and Hadith references shown?</summary><p>References should identify the source, edition or collection and relevant details. Candidate matches must be labelled as candidates until checked.</p></details><details><summary>Does MIMBAR provide live translation?</summary><p>The current preview can demonstrate microphone access and sample content. Full live transcription and translation require connected speech and translation services.</p></details><details><summary>Are mosque listings live?</summary><p>The directory is a preview until a verified and maintained mosque dataset is connected.</p></details>"},
+ terms:{title:"Terms & Conditions",html:"<h3>Using MIMBAR</h3><p>Use MIMBAR for personal learning and knowledge sharing. Do not treat its content as a substitute for professional, legal or qualified religious advice.</p><p>Check important quotations against the original publication and cited edition. Report errors or unclear references through the feedback area.</p><p>Content availability, features and source coverage may change as the service develops. Do not misuse the app, interfere with its operation or redistribute material without permission.</p><p><b>Preview status:</b> These are concise preview terms, not a final legal agreement. They should be reviewed before public production release.</p>"},
+ privacy:{title:"Privacy",html:"<h3>What this preview does</h3><p>Some preferences, notes and saved references may be stored locally in your browser on this device.</p><p>Microphone access is requested only when you choose a listening feature. Your browser controls that permission. In this preview, microphone access does not mean audio is being sent to a MIMBAR server.</p><p>Cloud accounts, server-side storage, analytics and feedback delivery are not connected in this build.</p><p><b>Before production:</b> a complete privacy notice must describe any connected providers, retention periods, data transfers and user controls.</p>"},
+ sources:{title:"Sources & References",html:"<h3>Traceable information</h3><p>MIMBAR aims to show where a quotation or learning resource comes from, including publication or collection details and links where available.</p><p>Exact matches, candidate matches, translations and paraphrases should be clearly distinguished. A result not found in an indexed source does not prove that it is fabricated.</p><p>Hadith grading should be attributed to an identifiable recognised reference. If sources differ, the difference should be shown rather than hidden.</p><p>Institutions named as sources are not necessarily reviewers, partners or endorsers of MIMBAR.</p>"},
+ feedback:{title:"Contact & Feedback",html:"<h3>Share feedback</h3><p>Tell us what worked, what was unclear or what you would like to see improved.</p><label for='feedbackText' style='display:block;font-weight:800;color:var(--ink);margin:10px 0 6px'>Your message</label><textarea id='feedbackText' class='notearea' placeholder='Write your feedback…' style='width:100%;min-height:90px'></textarea><button class='btn' style='margin-top:10px' onclick='saveFeedback()'>Save feedback on this device</button><p class='muted' style='font-size:11px;margin-top:8px'>This preview saves feedback locally only; it does not send an email or submit to a server.</p>"}
+};
+let currentHelpSection='about';
+function helpMarkup(key){const c=helpContent[key]||helpContent.about;return c.html}
+function openHelpModal(key='about'){currentHelpSection=key;const c=helpContent[key]||helpContent.about;document.getElementById('helpModalTitle').textContent=c.title;document.getElementById('helpModalBody').innerHTML=c.html;document.getElementById('helpOverlay').classList.add('show');}
+function closeHelpModal(){document.getElementById('helpOverlay').classList.remove('show')}
+function openHelpPip(key='about'){currentHelpSection=key;const c=helpContent[key]||helpContent.about;document.getElementById('helpPipTitle').textContent=c.title;document.getElementById('helpPipBody').innerHTML=c.html;document.getElementById('helpPip').classList.add('show');document.getElementById('helpPipBubble').hidden=true;closeHelpModal()}
+function closeHelpPip(){document.getElementById('helpPip').classList.remove('show');document.getElementById('helpPipBubble').hidden=true}
+function minimiseHelpPip(){document.getElementById('helpPip').classList.remove('show');document.getElementById('helpPipBubble').hidden=false}
+function restoreHelpPip(){document.getElementById('helpPipBubble').hidden=true;document.getElementById('helpPip').classList.add('show')}
+function saveFeedback(){const v=document.getElementById('feedbackText')?.value.trim();if(!v){toast('Please write a message first.');return;}let a=JSON.parse(localStorage.getItem('mimbarFeedback')||'[]');a.unshift({message:v,date:new Date().toLocaleString()});localStorage.setItem('mimbarFeedback',JSON.stringify(a));toast('Feedback saved on this device. It has not been sent.');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeHelpModal();closeHelpPip()}});
+(function(){
+ const pip=document.getElementById('helpPip'), handle=document.getElementById('helpPipDrag');let drag=null;
+ handle.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=pip.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};handle.setPointerCapture(e.pointerId)});
+ handle.addEventListener('pointermove',e=>{if(!drag)return;pip.style.left=Math.max(8,Math.min(innerWidth-pip.offsetWidth-8,e.clientX-drag.x))+'px';pip.style.top=Math.max(8,Math.min(innerHeight-pip.offsetHeight-8,e.clientY-drag.y))+'px';pip.style.right='auto';pip.style.bottom='auto'});
+ handle.addEventListener('pointerup',()=>drag=null);handle.addEventListener('pointercancel',()=>drag=null);
 })();
 
 </script></body></html>
