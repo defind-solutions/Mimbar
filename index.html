@@ -85,6 +85,326 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  .help-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+
+/* MIMBAR v8 — live-first home, prayer companion and footer */
+.live-spotlight{position:relative;overflow:hidden;margin:0 0 24px;padding:25px 28px 27px;border-radius:26px;background:linear-gradient(115deg,#dcebdd 0%,#e8f0e8 48%,#e3edf0 100%);border:1px solid #dce8dc;box-shadow:0 14px 35px #294c3810}
+.live-spotlight:after{content:"";position:absolute;width:330px;height:330px;right:-110px;top:-180px;border:1px solid #78978030;border-radius:50%;box-shadow:0 0 0 24px #7897800b,0 0 0 52px #78978008;pointer-events:none}
+.live-spotlight-top{display:flex;align-items:center;gap:9px;color:#416c57;font-size:10px;font-weight:900;letter-spacing:1.5px;position:relative;z-index:1}
+.live-pulse{width:9px;height:9px;border-radius:50%;background:#5e9270;box-shadow:0 0 0 5px #5e927018;animation:pulseLive 1.8s infinite}
+@keyframes pulseLive{50%{box-shadow:0 0 0 9px #5e927000}}
+.live-spotlight-note{margin-left:auto;color:#73867a;letter-spacing:.2px;font-weight:700}
+.live-spotlight-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:25px;align-items:center;position:relative;z-index:1;margin-top:18px}
+.live-kicker{font-size:10px;letter-spacing:1.7px;font-weight:900;color:#668b72}
+.live-spotlight-copy h2{font-size:clamp(23px,3vw,34px);line-height:1.14;letter-spacing:-1px;margin:8px 0 10px;color:#203b31}
+.live-spotlight-copy h2 span{color:#416c57}
+.live-spotlight-copy p{font-size:13px;line-height:1.7;color:#68796f;max-width:540px;margin-bottom:15px}
+.live-spotlight-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.live-preview-label{font-size:10px;color:#718078}
+.live-preview{background:#fffefaed;border:1px solid #dce6dc;border-radius:18px;padding:15px 17px;box-shadow:0 8px 22px #294c380c}
+.live-preview-head,.live-preview-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:9px;letter-spacing:1px;color:#74847a;font-weight:900}
+.live-dot{color:#a47d4e;letter-spacing:.5px}
+.transcript-line{padding:11px 12px;margin-top:10px;background:#edf3eb;border-radius:12px}
+.transcript-line.translation{background:#edf2f5}
+.transcript-line small{font-size:9px;letter-spacing:1px;color:#66816e;font-weight:900}
+.transcript-line p{font-size:12px;line-height:1.5;margin:5px 0 0;color:#334b3e}
+.live-preview-foot{margin-top:11px;letter-spacing:0;font-weight:700}
+.daily-tools{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin:25px 0 10px}
+.prayer-panel,.qibla-panel{background:#fffefa;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 7px 22px #304c3a08;min-width:0}
+.daily-tool-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.daily-tool-head h2{font-size:19px;margin:4px 0}.daily-tool-head p{font-size:11px;color:var(--muted);margin:0}
+.tool-symbol{width:39px;height:39px;border-radius:13px;background:#edf3eb;color:#416c57;display:grid;place-items:center;font-size:21px;flex:none}
+.prayer-status{display:flex;align-items:center;gap:8px;margin:15px 0 10px;color:#8a7147;font-size:10px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#c6a36a}
+.prayer-slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.prayer-slots>div{padding:10px 5px;background:#f5f6f0;border-radius:11px;text-align:center}
+.prayer-slots small{display:block;color:#77847b;font-size:9px}.prayer-slots b{font-size:13px;color:#385b47}
+.tool-disclaimer{font-size:9px;line-height:1.5;color:#89938b;margin:12px 0 0}
+.qibla-content{display:flex;align-items:center;gap:18px;margin-top:12px}
+.compass{width:116px;height:116px;flex:none;border-radius:50%;position:relative;border:7px solid #e5eee4;background:radial-gradient(circle,#fffefa 55%,#edf3eb 56%);box-shadow:inset 0 0 0 1px #d7e3d7,0 5px 14px #294c3810}
+.compass-tick{position:absolute;font-size:9px;font-weight:900;color:#718078}.compass-tick.north{top:5px;left:50%;transform:translateX(-50%)}.compass-tick.east{right:7px;top:50%;transform:translateY(-50%)}.compass-tick.south{bottom:5px;left:50%;transform:translateX(-50%)}.compass-tick.west{left:7px;top:50%;transform:translateY(-50%)}
+.compass-needle{position:absolute;inset:0;display:grid;place-items:center;color:#4f8763;font-size:43px;transform:rotate(292deg);transition:transform .25s}.compass-needle span{transform:translateY(-13px);text-shadow:0 2px 4px #416c5730}.compass-centre{position:absolute;width:10px;height:10px;background:#416c57;border:2px solid white;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.qibla-copy{display:flex;flex-direction:column;gap:5px;min-width:0}.qibla-copy>b{font-size:22px;color:#345b45}.qibla-copy small{font-size:10px;color:#7b887f;line-height:1.4}.qibla-copy .btn{font-size:10px;padding:8px 10px;margin-top:4px;align-self:flex-start}
+.site-footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:35px;padding:22px 2px 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#77847b}
+.footer-brand{display:flex;flex-direction:column;margin-right:auto}.footer-brand b{font-family:"Outfit",sans-serif;font-size:17px;letter-spacing:-.5px;color:#244d3c}.footer-brand span,.site-footer small{font-size:9px;color:#89938b}
+.footer-links{display:flex;gap:8px;flex-wrap:wrap}.footer-links button{background:transparent;color:#416c57;font-size:11px;font-weight:800;padding:7px 9px;border-radius:9px}.footer-links button:hover{background:#eaf1e8}.site-footer>p{width:100%;font-size:9px;margin:0;color:#89938b}
+@media(max-width:900px){.daily-tools{grid-template-columns:1fr}.live-spotlight-grid{grid-template-columns:1fr}.live-preview{max-width:none}}
+@media(max-width:700px){.live-spotlight{padding:20px 17px;margin-bottom:18px}.live-spotlight-note{font-size:8px}.live-spotlight-grid{gap:14px;margin-top:14px}.live-spotlight-copy h2{font-size:25px}.live-spotlight-copy p{font-size:12px}.live-preview{padding:12px}.daily-tools{gap:10px;margin-top:18px}.prayer-panel,.qibla-panel{padding:16px}.prayer-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.qibla-content{gap:14px}.compass{width:104px;height:104px}.site-footer{margin-top:25px;padding-bottom:18px;gap:10px}.footer-brand{width:100%}.footer-links{gap:3px}.footer-links button{padding:7px 6px}.site-footer>p{line-height:1.5}}
+
+
+/* MIMBAR v9 — minimal, live-first home */
+.live-first{background:linear-gradient(125deg,#e4efe3 0%,#edf2e9 52%,#e5eff0 100%);border:1px solid #dce8dc;border-radius:25px;padding:27px;margin:4px 0 18px;box-shadow:0 12px 32px #294c3809;position:relative;overflow:hidden}
+.live-first:after{content:"";position:absolute;width:280px;height:280px;right:-150px;top:-170px;border:1px solid #78978028;border-radius:50%;box-shadow:0 0 0 25px #78978009,0 0 0 52px #78978007;pointer-events:none}
+.live-first-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;position:relative;z-index:1}
+.live-first-head h1{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(27px,3.2vw,42px);line-height:1.12;letter-spacing:-1.6px;color:#203b31;margin:8px 0 10px}
+.live-first-head h1 span{color:#416c57}
+.live-first-head p{font-size:13px;line-height:1.7;color:#68796f;max-width:730px;margin:0}
+.live-status-pill{display:flex;align-items:center;gap:8px;background:#fffefaad;border:1px solid #d8e5d8;border-radius:99px;padding:9px 12px;color:#416c57;font-size:9px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.live-pulse{width:8px;height:8px;border-radius:50%;background:#5e9270;box-shadow:0 0 0 5px #5e927018}
+.live-first-body{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:20px;position:relative;z-index:1}
+.live-demo-panel,.reference-detection{background:#fffefaed;border:1px solid #dce6dc;border-radius:19px;padding:17px;min-width:0}
+.live-demo-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;letter-spacing:.8px;color:#456c55}
+.demo-tag{background:#f4ecdd;color:#94764b;padding:5px 8px;border-radius:99px;font-size:8px;letter-spacing:.5px;font-weight:900}
+.live-demo-audio{display:flex;align-items:center;gap:12px;background:#f2f5ef;border-radius:12px;padding:11px 13px;margin:13px 0;color:#6d7d72;font-size:10px}
+.audio-wave{height:20px;display:flex;align-items:center;gap:3px}
+.audio-wave i{width:3px;height:8px;border-radius:4px;background:#6b9578;opacity:.8}
+.audio-wave i:nth-child(2n){height:14px}.audio-wave i:nth-child(3n){height:18px}
+.live-language-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.live-language{background:#edf3eb;border-radius:12px;padding:12px;min-height:92px}
+.live-language.translated{background:#edf2f5}
+.live-language small{font-size:8px;letter-spacing:.8px;font-weight:900;color:#688271}
+.live-language p{font-size:11px;line-height:1.55;color:#40594a;margin:7px 0 0}
+.live-open{margin-top:13px}
+.live-demo-note{display:block;font-size:9px;color:#89938b;margin-top:9px;line-height:1.45}
+.reference-detection{display:flex;flex-direction:column}
+.detect-heading{display:flex;justify-content:space-between;align-items:center}
+.detect-heading h2{font-size:18px;margin:5px 0 0;color:#254336}
+.sparkle{width:34px;height:34px;border-radius:11px;background:#eee8f2;color:#78688a;display:grid;place-items:center;font-size:19px}
+.detect-intro{font-size:11px;line-height:1.55;color:#78867c;margin:8px 0 12px}
+.detect-item{display:flex;gap:10px;align-items:center;border-radius:12px;padding:11px;margin-bottom:8px}
+.quran-detect{background:#edf4ef}.hadith-detect{background:#f2eef5}
+.detect-icon{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-family:"Outfit",sans-serif;font-weight:900;color:#416c57;background:#dceadd}
+.hadith-detect .detect-icon{background:#e7dff0;color:#756487}
+.detect-item b,.detect-item small,.detect-state{display:block}
+.detect-item b{font-size:11px;color:#304c3d}.detect-item small{font-size:9px;color:#7a887e;margin-top:2px}
+.detect-state{font-size:8px;color:#66816e;margin-top:4px}
+.text-action{align-self:flex-start;background:transparent;color:#416c57;font-size:10px;font-weight:900;padding:8px 0 0}
+.home-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 29px}
+.home-tool{display:flex;align-items:center;gap:11px;padding:13px 15px;border:1px solid var(--line);background:#fffefa;border-radius:15px;min-width:0}
+.home-tool-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#edf3eb;color:#416c57;font-size:18px;flex:none}
+.home-tool-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+.home-tool-copy b{font-size:11px;color:#345341}.home-tool-copy small{font-size:9px;color:#89938b;line-height:1.4}
+.tool-pending{margin-left:auto;font-size:8px;color:#987a4e;background:#f6f0e4;padding:5px 7px;border-radius:99px;white-space:nowrap}
+.mini-action{margin-left:auto;background:#edf3eb;color:#416c57;padding:7px 10px;border-radius:9px;font-size:9px;font-weight:900}
+.home-secondary{border-top:1px solid var(--line);padding-top:21px;margin:0 0 25px}
+.home-secondary h2{font-size:19px;margin:5px 0 14px;color:#294638}
+.home-secondary-links{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.home-secondary-links button{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;background:#fffefa;border:1px solid var(--line);border-radius:13px;padding:11px}
+.home-secondary-links button>span{grid-row:1/3;width:29px;height:29px;border-radius:9px;background:#edf3eb;color:#416c57;display:grid;place-items:center}
+.home-secondary-links b{font-size:10px;color:#385844}.home-secondary-links small{font-size:9px;color:#89938b;margin-top:2px}
+@media(max-width:900px){.live-first-body{grid-template-columns:1fr}.live-first-head{flex-direction:column}.live-status-pill{order:-1}.reference-detection{display:grid;grid-template-columns:1fr 1fr;column-gap:9px}.detect-heading,.detect-intro,.text-action{grid-column:1/-1}.detect-item{margin-bottom:0}}
+@media(max-width:700px){.live-first{padding:18px 15px;border-radius:19px}.live-first-head h1{font-size:27px;letter-spacing:-1px}.live-first-head p{font-size:11px}.live-first-body{gap:9px;margin-top:15px}.live-demo-panel,.reference-detection{padding:13px}.live-language-grid{grid-template-columns:1fr}.live-language{min-height:0}.reference-detection{display:flex}.detect-item{width:100%}.home-tools{grid-template-columns:1fr;gap:8px;margin:12px 0 23px}.home-secondary-links{grid-template-columns:1fr}.home-secondary-links button{padding:10px}.home-secondary h2{font-size:17px}}
+
+
+/* v9.1 tidy pass */
+#home .live-first{margin-top:4px}
+#home .home-secondary{margin-bottom:8px}
+#home .home-secondary-links button:hover{border-color:#cbdccf;transform:translateY(-1px)}
+#home .live-open{min-height:42px}
+#home .live-demo-note{max-width:420px}
+@media(min-width:1100px){#home .live-first{padding:30px 32px}#home .live-first-body{gap:18px}#home .live-demo-panel,#home .reference-detection{padding:19px}}
+
+
+/* MIMBAR v10 — one-screen home, focused on Live */
+body.home-lock{overflow:hidden}
+body.home-lock .app{height:100svh;min-height:0;overflow:hidden}
+body.home-lock main{height:100svh;min-height:0;overflow:hidden;padding-top:15px;padding-bottom:12px;display:flex;flex-direction:column}
+body.home-lock main>div[style*="#eadfbd"]{display:none!important}
+body.home-lock .topbar{margin-bottom:14px;flex:none}
+body.home-lock #home{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+body.home-lock .live-first{margin:0;padding:clamp(18px,2.2vw,30px);max-height:calc(100svh - 125px);display:flex;flex-direction:column;justify-content:center}
+body.home-lock .live-first-head h1{font-size:clamp(28px,3vw,40px);margin:6px 0 8px}
+body.home-lock .live-first-head p{font-size:12px;line-height:1.5;max-width:670px}
+body.home-lock .live-first-body{margin-top:16px;gap:14px}
+body.home-lock .live-demo-panel,body.home-lock .reference-detection{padding:15px}
+body.home-lock .live-language{min-height:76px;padding:10px}
+body.home-lock .live-language p{font-size:10px;line-height:1.4}
+body.home-lock .detect-intro{margin:6px 0 9px;font-size:10px}
+body.home-lock .detect-item{padding:9px;margin-bottom:6px}
+body.home-lock .home-shortcuts{display:flex;justify-content:center;gap:9px;margin-top:13px;flex:none}
+.home-shortcuts button{display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--line);background:#fffefa;border-radius:11px;color:#416c57;font-size:10px;font-weight:800}
+.home-shortcuts button span{font-size:14px}
+body.home-lock .site-footer{display:none!important}
+body.home-lock main>footer{display:none!important}
+@media(max-width:700px){
+ body.home-lock .app{height:100svh;min-height:0}
+ body.home-lock main{height:100svh;padding:10px 12px calc(72px + env(safe-area-inset-bottom));}
+ body.home-lock .topbar{margin-bottom:9px;min-height:38px}
+ body.home-lock .crumb{font-size:10px}
+ body.home-lock .topright{gap:5px}
+ body.home-lock .topright .help-trigger,body.home-lock .topright .roundbtn{display:none}
+ body.home-lock .avatar{width:34px;height:34px}
+ body.home-lock .langopt{padding:5px 7px}
+ body.home-lock #home{justify-content:center}
+ body.home-lock .live-first{padding:14px 12px;border-radius:17px;max-height:100%;overflow:hidden}
+ body.home-lock .live-first-head{display:block}
+ body.home-lock .live-status-pill{display:inline-flex;margin-bottom:7px;padding:6px 9px;font-size:8px}
+ body.home-lock .live-first-head h1{font-size:clamp(22px,6vw,27px);letter-spacing:-.8px;margin:4px 0 6px}
+ body.home-lock .live-first-head p{font-size:10px;line-height:1.4;margin:0;max-width:none}
+ body.home-lock .live-first-body{grid-template-columns:1fr;margin-top:10px;gap:8px}
+ body.home-lock .live-demo-panel{padding:10px}
+ body.home-lock .live-demo-top{font-size:9px}
+ body.home-lock .live-demo-audio{padding:7px 9px;margin:8px 0;font-size:9px}
+ body.home-lock .live-language-grid{grid-template-columns:1fr 1fr;gap:6px}
+ body.home-lock .live-language{padding:8px;min-height:70px}
+ body.home-lock .live-language small{font-size:7px;letter-spacing:.35px}
+ body.home-lock .live-language p{font-size:9px;line-height:1.35;margin-top:4px}
+ body.home-lock .live-open{margin-top:8px;min-height:34px;padding:8px 11px;font-size:10px}
+ body.home-lock .live-demo-note{font-size:8px;margin-top:5px}
+ body.home-lock .reference-detection{padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ body.home-lock .detect-heading,body.home-lock .detect-intro,body.home-lock .text-action{grid-column:1/-1}
+ body.home-lock .detect-heading h2{font-size:14px}
+ body.home-lock .sparkle{width:27px;height:27px}
+ body.home-lock .detect-intro{font-size:9px;margin:0;line-height:1.35}
+ body.home-lock .detect-item{padding:8px;gap:6px;margin:0;align-items:flex-start}
+ body.home-lock .detect-icon{width:24px;height:24px;font-size:10px}
+ body.home-lock .detect-item b{font-size:9px}
+ body.home-lock .detect-item small{font-size:8px;line-height:1.3}
+ body.home-lock .detect-state{font-size:7px}
+ body.home-lock .text-action{font-size:9px;padding-top:2px}
+ body.home-lock .home-shortcuts{gap:5px;margin-top:8px}
+ body.home-lock .home-shortcuts button{padding:7px 8px;font-size:8px;gap:4px}
+ body.home-lock .home-shortcuts button span{font-size:11px}
+}
+@media(max-height:720px) and (max-width:700px){
+ body.home-lock .live-first-head p{display:none}
+ body.home-lock .live-first{padding:10px}
+ body.home-lock .live-first-body{margin-top:7px}
+ body.home-lock .live-language{min-height:58px}
+ body.home-lock .home-shortcuts{display:none}
+}
+
+
+/* MIMBAR v11 — visible mimbar shadow + subtle Islamic architectural detailing */
+.live-first{isolation:isolate;background:
+ radial-gradient(circle at 93% 14%,#ffffff8a 0 2px,transparent 3px) 0 0/27px 27px,
+ linear-gradient(125deg,#e4efe3 0%,#edf2e9 49%,#e4eef0 100%)}
+.live-first:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.28;
+ background:
+  repeating-linear-gradient(45deg,transparent 0 28px,#ffffff20 29px 30px,transparent 31px 58px),
+  repeating-linear-gradient(-45deg,transparent 0 28px,#ffffff20 29px 30px,transparent 31px 58px);
+ mask-image:linear-gradient(90deg,transparent 35%,#000 100%)}
+.live-first:after{content:"";position:absolute;width:340px;height:340px;right:-165px;top:-190px;border:1px solid #62816a30;border-radius:50%;box-shadow:0 0 0 24px #62816a0d,0 0 0 49px #62816a0a,0 0 0 76px #62816a08;pointer-events:none;z-index:0}
+.hero-mimbar-shadow{position:absolute;z-index:0;right:4.5%;top:50%;transform:translateY(-48%);width:clamp(165px,21vw,285px);height:auto;opacity:.13;filter:drop-shadow(0 15px 12px #355c3d20);pointer-events:none}
+.live-first-head,.live-first-body{position:relative;z-index:1}
+.live-first-head{padding-right:90px}
+.live-demo-panel,.reference-detection{box-shadow:0 10px 24px #355c3d0a}
+.live-demo-top{padding-bottom:8px;border-bottom:1px solid #e8eee6}
+.detect-heading{padding-bottom:3px}
+.detect-item{border:1px solid #e1e9df}
+.quran-detect{border-color:#dce9dd}
+.hadith-detect{border-color:#e8e0ed}
+.home-shortcuts button{box-shadow:0 4px 12px #315a4308;transition:transform .18s,border-color .18s}
+.home-shortcuts button:hover{transform:translateY(-2px);border-color:#c5d9c8}
+@media(max-width:700px){
+ .hero-mimbar-shadow{right:-2%;top:33%;width:145px;opacity:.105}
+ .live-first-head{padding-right:0}
+ .live-first:before{opacity:.16}
+}
+
+
+/* v12 visual refinement — recognisable mimbar silhouette and restrained star geometry */
+.live-first{
+ background-color:#e9f1e8;
+ background-image:
+  linear-gradient(125deg,#e4efe3 0%,#edf2e9 49%,#e4eef0 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%237a9a80' stroke-opacity='.13' stroke-width='1.1'%3E%3Cpath d='M48 8 57 25 76 20 71 39 88 48 71 57 76 76 57 71 48 88 39 71 20 76 25 57 8 48 25 39 20 20 39 25Z'/%3E%3Cpath d='M48 25 54 42 71 48 54 54 48 71 42 54 25 48 42 42Z'/%3E%3Ccircle cx='48' cy='48' r='12'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:cover,96px 96px;
+ background-position:center,right top;
+}
+.live-first:before{opacity:.16;mask-image:linear-gradient(90deg,transparent 25%,#000 100%)}
+.live-first:after{width:390px;height:390px;right:-190px;top:-210px}
+.hero-mimbar-shadow{
+ right:4%;
+ top:7%;
+ transform:none;
+ width:clamp(175px,19vw,255px);
+ opacity:.18;
+ filter:drop-shadow(0 16px 16px #355c3d28);
+}
+.live-first-head{min-height:170px;padding-right:clamp(170px,21vw,270px);align-items:flex-start}
+.live-first-head>div:first-child{max-width:760px}
+.live-first-head h1{max-width:690px}
+.live-status-pill{position:relative;z-index:2}
+@media(max-width:1100px) and (min-width:701px){
+ .hero-mimbar-shadow{width:185px;right:2%;top:12%;opacity:.15}
+ .live-first-head{padding-right:155px;min-height:150px}
+}
+@media(max-width:700px){
+ .live-first{background-size:cover,72px 72px;background-position:center,right top}
+ .hero-mimbar-shadow{right:-3%;top:12%;width:112px;opacity:.11}
+ .live-first-head{padding-right:0;min-height:0}
+ .live-first-head h1{max-width:300px}
+ .live-first-head p{max-width:290px}
+}
+
+
+/* MIMBAR v13 — welcoming original-style home, fewer homepage elements */
+#home .home-welcome{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:20px;padding:clamp(20px,2.4vw,34px);border-radius:26px;background:linear-gradient(120deg,#e5efe3 0%,#edf2e9 54%,#e3eef0 100%);border:1px solid #dce8dc;box-shadow:0 12px 30px #355b3e0a;position:relative;overflow:hidden;margin:0 0 14px}
+#home .home-welcome:before{content:"";position:absolute;right:-130px;top:-180px;width:360px;height:360px;border-radius:50%;border:1px solid #6f907a22;box-shadow:0 0 0 25px #6f907a08,0 0 0 52px #6f907a06;pointer-events:none}
+#home .home-welcome-copy{position:relative;z-index:1}
+#home .home-welcome h1{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(28px,3.25vw,43px);line-height:1.12;letter-spacing:-1.5px;color:#203b31;margin:9px 0 12px}
+#home .home-welcome h1 span{color:#416c57}
+#home .home-welcome p{font-size:13px;line-height:1.7;color:#68796f;max-width:530px;margin:0 0 17px}
+#home .home-welcome .actions{display:flex;gap:9px;flex-wrap:wrap}
+#home .home-quran-art{position:relative;z-index:1;height:clamp(190px,24vw,280px);border-radius:22px;overflow:hidden;box-shadow:0 12px 28px #334f3218}
+#home .home-quran-art img{width:100%;height:100%;object-fit:cover;display:block}
+#home .home-live-strip{position:relative;background:#fffefa;border:1px solid #e1e9df;border-radius:20px;padding:17px 19px;margin-bottom:12px;box-shadow:0 8px 22px #355b3e08}
+#home .home-live-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+#home .home-live-heading>div{position:relative;padding-left:17px}
+#home .home-live-heading .live-pulse{position:absolute;left:0;top:4px}
+#home .home-live-heading h2{font-size:19px;color:#294638;margin:4px 0 2px}
+#home .home-live-heading p{font-size:11px;color:#7c897f;margin:0}
+#home .home-live-heading .btn{white-space:nowrap}
+#home .home-live-preview{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+#home .home-transcript{padding:10px 12px;border-radius:12px;background:#edf3eb;min-width:0}
+#home .home-transcript.translated{background:#edf2f5}
+#home .home-transcript small{font-size:8px;letter-spacing:.8px;font-weight:900;color:#688271}
+#home .home-transcript p{font-size:11px;line-height:1.5;color:#40594a;margin:5px 0 0}
+#home .home-detection{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+#home .detection-title{font-size:9px;color:#7b887f;margin-right:3px}
+#home .home-detection button{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:10px;background:#f3f6f1;border:1px solid #e3ebe1;text-align:left}
+#home .home-detection button b{font-size:9px;color:#416c57}
+#home .home-detection button small{font-size:8px;color:#89938b}
+#home .home-bottom-links{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+#home .home-bottom-links button{display:flex;align-items:center;gap:7px;padding:9px 13px;background:#fffefa;border:1px solid var(--line);border-radius:12px;color:#5c7565;font-size:10px}
+#home .home-bottom-links button span{font-size:14px;color:#416c57}
+#home .home-bottom-links button b{font-size:10px;font-weight:800}
+body.home-lock #home{justify-content:center}
+body.home-lock #home .home-welcome{flex:none}
+body.home-lock #home .home-live-strip{flex:none}
+body.home-lock #home .home-bottom-links{flex:none}
+@media(max-width:900px) and (min-width:701px){
+ #home .home-welcome{grid-template-columns:1fr .85fr}
+ #home .home-welcome h1{font-size:31px}
+ #home .home-quran-art{height:200px}
+}
+@media(max-width:700px){
+ body.home-lock main{padding-top:8px}
+ body.home-lock .topbar{margin-bottom:8px}
+ #home .home-welcome{grid-template-columns:1fr;gap:12px;padding:14px;border-radius:18px;margin-bottom:9px}
+ #home .home-welcome h1{font-size:clamp(22px,6vw,27px);letter-spacing:-.8px;margin:5px 0 6px}
+ #home .home-welcome p{font-size:10px;line-height:1.45;margin-bottom:9px}
+ #home .home-welcome .actions{gap:6px}
+ #home .home-welcome .actions .btn{font-size:9px;padding:8px 10px;min-height:32px}
+ #home .home-quran-art{height:clamp(105px,22vh,155px);border-radius:13px}
+ #home .home-live-strip{padding:11px;border-radius:15px;margin-bottom:8px}
+ #home .home-live-heading h2{font-size:15px}
+ #home .home-live-heading p{font-size:9px}
+ #home .home-live-heading .btn{font-size:9px;padding:8px 10px;min-height:31px}
+ #home .home-live-preview{gap:6px;margin-top:8px}
+ #home .home-transcript{padding:8px;border-radius:9px}
+ #home .home-transcript small{font-size:7px;letter-spacing:.3px}
+ #home .home-transcript p{font-size:9px;line-height:1.35;margin-top:4px}
+ #home .home-detection{gap:5px;margin-top:8px}
+ #home .detection-title{width:100%;font-size:8px}
+ #home .home-detection button{padding:6px 7px;gap:4px}
+ #home .home-detection button b{font-size:8px}
+ #home .home-detection button small{font-size:7px}
+ #home .home-bottom-links{gap:5px}
+ #home .home-bottom-links button{padding:7px 8px;gap:4px}
+ #home .home-bottom-links button b{font-size:8px}
+ #home .home-bottom-links button span{font-size:11px}
+}
+@media(max-height:740px) and (max-width:700px){
+ #home .home-welcome{grid-template-columns:1fr .8fr;align-items:center}
+ #home .home-quran-art{height:110px}
+ #home .home-welcome p{display:none}
+ #home .home-welcome .actions .btn.light{display:none}
+ #home .home-live-strip{padding:9px}
+ #home .home-transcript p{font-size:8px}
+ #home .home-bottom-links{display:none}
+}
+
 </style>
 <style id="mimbar-pwa-enhancements">
 :root{--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px)}
@@ -178,7 +498,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 
 </style>
 </head>
-<body>
+<body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
  <g fill="#456c53" stroke="#456c53" stroke-linejoin="round">
   <path d="M28 520h304v-24H55v-34h42v-35h39v-35h39v-35h39v-35h39v-35h39v-35h40v278z" opacity=".65"/>
@@ -210,26 +530,52 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
- <div class="hero">
-  <div><div class="eyebrow">A little knowledge, every day</div><h1>Assalamu’alaikum.<br><span>Welcome to MIMBAR.</span></h1><p>Your space to listen, learn and explore Islamic knowledge — with references you can trace and a calmer way to understand.</p><div class="actions"><button class="btn" onclick="go('live')">◉ &nbsp; Open MIMBAR Live</button><button class="btn light" onclick="go('local')">⌖ &nbsp; Find a mosque</button></div></div>
-  <div class="heroart"><img src="mimbar-hero-learning.png" alt="An open book on a carved wooden reading stand, with a stack of books, a soft lantern and a leafy plant"></div>
+ <section class="hero home-welcome">
+  <div class="home-welcome-copy">
+   <div class="eyebrow">A LITTLE KNOWLEDGE, EVERY DAY</div>
+   <h1>Assalamu’alaikum.<br><span>Welcome to MIMBAR.</span></h1>
+   <p>A friendly space to listen, understand and explore Islamic knowledge — with references you can check for yourself.</p>
+   <div class="actions">
+    <button class="btn" onclick="go('live')">◉ &nbsp; Open MIMBAR Live</button>
+    <button class="btn light" onclick="go('local')">⌖ &nbsp; Find a mosque</button>
+   </div>
+  </div>
+  <div class="heroart home-quran-art">
+   <img src="mimbar-hero-learning.png" alt="An open Quran on a carved wooden reading stand beside books, a soft lantern and a leafy plant">
+  </div>
+ </section>
+
+ <section class="home-live-strip" aria-label="MIMBAR Live">
+  <div class="home-live-heading">
+   <div><span class="live-pulse"></span><span class="eyebrow">THE FEATURED EXPERIENCE</span>
+    <h2>MIMBAR Live</h2>
+    <p>Follow Friday khutbahs and ceramah in your language.</p>
+   </div>
+   <button class="btn" onclick="go('live')">Try Live →</button>
+  </div>
+  <div class="home-live-preview">
+   <div class="home-transcript">
+    <small>BAHASA MELAYU · ORIGINAL</small>
+    <p>“Marilah kita memperkukuh hubungan sesama masyarakat...”</p>
+   </div>
+   <div class="home-transcript translated">
+    <small>ENGLISH · AUTO TRANSLATION</small>
+    <p>“Let us strengthen the bonds within our community...”</p>
+   </div>
+  </div>
+  <div class="home-detection">
+   <span class="detection-title">✧ &nbsp; Along the way, MIMBAR can help identify:</span>
+   <button onclick="go('verify')"><b>Quran quotations</b><small>Surah & verse references</small></button>
+   <button onclick="go('verify')"><b>Hadith quotations</b><small>Collection & grading evidence</small></button>
+  </div>
+ </section>
+
+ <div class="home-bottom-links">
+  <button onclick="go('local')"><span>⌖</span><b>MIMBAR Local</b></button>
+  <button onclick="go('library')"><span>▤</span><b>Islamic Library</b></button>
+  <button onclick="go('saved')"><span>♡</span><b>My Library</b></button>
+  <button onclick="go('help')"><span>ⓘ</span><b>Help & Info</b></button>
  </div>
- <div class="sectionhead"><div><div class="eyebrow">Start exploring</div><h2>Your MIMBAR space</h2><p>Everything important, one calm place.</p></div><button class="linkbtn" onclick="go('explore')">Explore all →</button></div>
- <div class="quickgrid">
-  <button class="quick" style="--wash:#deebdf" onclick="go('live')"><div class="qicon">◉</div><b>MIMBAR Live</b><small>Follow khutbahs with transcript and translation.</small></button>
-  <button class="quick" style="--wash:#dcebf0" onclick="go('verify')"><div class="qicon">✧</div><b>Quran & Hadith</b><small>Explore references and source evidence.</small></button>
-  <button class="quick" style="--wash:#eee7f2" onclick="go('local')"><div class="qicon">⌖</div><b>MIMBAR Local</b><small>Find mosques and surau around Brunei.</small></button>
-  <button class="quick" style="--wash:#f3e8d8" onclick="go('library')"><div class="qicon">▤</div><b>Islamic Library</b><small>Browse khutbahs and learning resources.</small></button>
- </div>
- <div class="sectionhead"><div><div class="eyebrow">For your journey</div><h2>Discover on MIMBAR</h2><p>Swipe to explore featured spaces.</p></div><button class="linkbtn" onclick="go('explore')">View all →</button></div>
- <div class="carousel">
-  <article class="feature"><div><div class="ficon">🎧</div><h3>Friday Companion</h3><p>Stay with the khutbah, understand key points and follow references.</p></div><button onclick="go('live')">Open companion →</button></article>
-  <article class="feature"><div><div class="ficon">📖</div><h3>Quran & Hadith</h3><p>Trace a quotation to its source and see the evidence clearly.</p></div><button onclick="go('verify')">Explore references →</button></article>
-  <article class="feature"><div><div class="ficon">🕌</div><h3>Find a mosque</h3><p>Discover local places of worship with a simple directory.</p></div><button onclick="go('local')">Explore local →</button></article>
-  <article class="feature"><div><div class="ficon">🌱</div><h3>Learn at your pace</h3><p>Short, welcoming introductions to Islamic knowledge.</p></div><button onclick="go('explore')">Start learning →</button></article>
- </div>
- <div class="sectionhead"><div><div class="eyebrow">A moment to reflect</div><h2>Daily reflection</h2></div></div>
- <div class="contentgrid"><div class="daily"><div class="eyebrow">Quran · Al-Inshirah 94:5</div><blockquote>“For indeed, with hardship comes ease.”</blockquote><small>English rendering · verify translation edition in source details</small></div><div class="panel"><div class="eyebrow">Your personal space</div><h2>Keep learning, your way.</h2><p class="muted" style="font-size:13px;line-height:1.7">Save references, write reflections and return to what matters to you.</p><button class="btn ghost" onclick="go('saved')">Open My Library →</button></div></div>
 </section>
 
 <section class="page" id="live">
@@ -298,8 +644,21 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   <button class="quick" style="--wash:#e3eee2" onclick="openHelpModal('sources')"><div class="qicon">⌕</div><b>Sources & References</b><small>How source information is identified.</small></button>
   <button class="quick" style="--wash:#dcebf0" onclick="openHelpModal('feedback')"><div class="qicon">✉</div><b>Contact & Feedback</b><small>Share an idea or report a problem.</small></button>
  </div>
+ <div class="eyebrow" style="margin:26px 0 10px">DAILY TOOLS</div>
+ <div class="quickgrid" style="margin-top:0">
+  <button class="quick" style="--wash:#deebdf" onclick="openHelpModal('prayer')"><div class="qicon">◷</div><b>Prayer times</b><small>Brunei timetable · official MORA data connection pending.</small></button>
+  <button class="quick" style="--wash:#dcebf0" onclick="openHelpModal('qibla')"><div class="qicon">⌖</div><b>Qibla direction</b><small>Compass guidance and device calibration.</small></button>
+ </div>
  <div class="panel" style="margin-top:18px"><b>Independent platform</b><p class="muted" style="font-size:13px;line-height:1.7;margin:8px 0 0">MIMBAR is independently developed. Official institutions and publications may be referenced as information sources; this does not imply affiliation, partnership or endorsement.</p></div>
 </section>
+
+
+<footer class="site-footer">
+ <div class="footer-brand"><b>MIMBAR</b><span>Share · Learn · Explore</span></div>
+ <div class="footer-links"><button onclick="openHelpPip('terms')">Terms & Conditions</button><button onclick="openHelpPip('faq')">FAQs</button><button onclick="openHelpPip('privacy')">Privacy</button><button onclick="openHelpPip('about')">About MIMBAR</button></div>
+ <p>Independent platform · Official information sources · Not affiliated with or endorsed by any institution.</p>
+ <small>© <span id="footerYear"></span> MIMBAR. Information is shared for learning and reference.</small>
+</footer>
 
 </main></div>
 <nav class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="live"><span>◉</span>Live</button><button data-page="local"><span>⌖</span>Local</button><button data-page="library"><span>▤</span>Library</button><button data-page="saved"><span>♡</span>My</button><button data-page="help"><span>ⓘ</span>Help</button></nav>
@@ -322,7 +681,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 <div class="toast" id="toast"></div>
 <script>
 const labels={home:'Your Islamic knowledge companion',live:'MIMBAR Live',local:'MIMBAR Local',verify:'Quran & Hadith',library:'Islamic Library',explore:'Explore Islam',saved:'My Library',help:'Help & Information'};
-function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumb').textContent=labels[page]||'MIMBAR';window.scrollTo({top:0,behavior:'smooth'});if(page==='saved')renderNotes()}
+function go(page){document.body.classList.toggle('home-lock',page==='home');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumb').textContent=labels[page]||'MIMBAR';window.scrollTo({top:0,behavior:'smooth'});if(page==='saved')renderNotes()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 function openPip(type){const pip=document.getElementById('pip');if(type==='quran'){document.getElementById('pipTitle').textContent='Quran reference · Preview';document.getElementById('pipBody').innerHTML='<div class="arabic">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</div><p style="text-align:center;margin:10px 0">For indeed, with hardship comes ease.</p><b>Surah Ash-Sharh · 94:5</b><p class="muted" style="font-size:11px;margin-top:9px">Illustrative reference preview. Confirm against the selected Mushaf text and translation edition.</p>'}else{document.getElementById('pipTitle').textContent='Hadith reference · Preview';document.getElementById('pipBody').innerHTML='<div class="arabic">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</div><p style="text-align:center;margin:10px 0">Actions are judged by intentions.</p><div style="display:flex;justify-content:space-between;gap:8px"><b>Sahih al-Bukhari · Hadith 1</b><span class="tag">Sahih</span></div><p class="muted" style="font-size:11px;margin-top:9px">Illustrative reference preview. Production version must show edition and grading evidence.</p>'}pip.classList.add('show')}
@@ -497,7 +856,7 @@ renderNotes();
 // Help Centre: standard modal + draggable floating PiP.
 const helpContent={
  about:{title:"About MIMBAR",html:"<h3>A space to share and learn</h3><p>MIMBAR is an independent knowledge companion designed to make Islamic learning easier to explore, with references users can trace.</p><p>It is not a religious authority and does not issue fatwas or religious rulings.</p><p>Official publications and institutions may be identified as information sources. MIMBAR is not affiliated with or endorsed by them.</p>"},
- faq:{title:"Frequently Asked Questions",html:"<details open><summary>Is MIMBAR a religious authority?</summary><p>No. MIMBAR is a knowledge-sharing platform. It does not issue fatwas or replace qualified religious guidance.</p></details><details><summary>How are Quran and Hadith references shown?</summary><p>References should identify the source, edition or collection and relevant details. Candidate matches must be labelled as candidates until checked.</p></details><details><summary>Does MIMBAR provide live translation?</summary><p>The current preview can demonstrate microphone access and sample content. Full live transcription and translation require connected speech and translation services.</p></details><details><summary>Are mosque listings live?</summary><p>The directory is a preview until a verified and maintained mosque dataset is connected.</p></details>"},
+ faq:{title:"Frequently Asked Questions",html:"<details open><summary>Is MIMBAR a religious authority?</summary><p>No. MIMBAR is a knowledge-sharing platform. It does not issue fatwas or replace qualified religious guidance.</p></details><details><summary>How are Quran and Hadith references shown?</summary><p>References should identify the source, edition or collection and relevant details. Candidate matches must be labelled as candidates until checked.</p></details><details><summary>Does MIMBAR provide live translation?</summary><p>The current preview can demonstrate microphone access and sample content. Full live transcription and translation require connected speech and translation services.</p></details><details><summary>Are mosque listings live?</summary><p>The directory is a preview until a verified and maintained mosque dataset is connected.</p></details><details><summary>Are prayer times official?</summary><p>The prayer-time area is prepared for an official MORA timetable connection. Until that connection is available, MIMBAR does not display or estimate prayer times.</p></details><details><summary>How accurate is the Qibla compass?</summary><p>The preview shows an approximate Brunei reference bearing. A calibrated device compass and precise location service are needed for a more accurate direction.</p></details>"},
  terms:{title:"Terms & Conditions",html:"<h3>Using MIMBAR</h3><p>Use MIMBAR for personal learning and knowledge sharing. Do not treat its content as a substitute for professional, legal or qualified religious advice.</p><p>Check important quotations against the original publication and cited edition. Report errors or unclear references through the feedback area.</p><p>Content availability, features and source coverage may change as the service develops. Do not misuse the app, interfere with its operation or redistribute material without permission.</p><p><b>Preview status:</b> These are concise preview terms, not a final legal agreement. They should be reviewed before public production release.</p>"},
  privacy:{title:"Privacy",html:"<h3>What this preview does</h3><p>Some preferences, notes and saved references may be stored locally in your browser on this device.</p><p>Microphone access is requested only when you choose a listening feature. Your browser controls that permission. In this preview, microphone access does not mean audio is being sent to a MIMBAR server.</p><p>Cloud accounts, server-side storage, analytics and feedback delivery are not connected in this build.</p><p><b>Before production:</b> a complete privacy notice must describe any connected providers, retention periods, data transfers and user controls.</p>"},
  sources:{title:"Sources & References",html:"<h3>Traceable information</h3><p>MIMBAR aims to show where a quotation or learning resource comes from, including publication or collection details and links where available.</p><p>Exact matches, candidate matches, translations and paraphrases should be clearly distinguished. A result not found in an indexed source does not prove that it is fabricated.</p><p>Hadith grading should be attributed to an identifiable recognised reference. If sources differ, the difference should be shown rather than hidden.</p><p>Institutions named as sources are not necessarily reviewers, partners or endorsers of MIMBAR.</p>"},
@@ -519,5 +878,27 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeHelpModal();cl
  handle.addEventListener('pointermove',e=>{if(!drag)return;pip.style.left=Math.max(8,Math.min(innerWidth-pip.offsetWidth-8,e.clientX-drag.x))+'px';pip.style.top=Math.max(8,Math.min(innerHeight-pip.offsetHeight-8,e.clientY-drag.y))+'px';pip.style.right='auto';pip.style.bottom='auto'});
  handle.addEventListener('pointerup',()=>drag=null);handle.addEventListener('pointercancel',()=>drag=null);
 })();
+
+
+function enableQiblaCompass(){
+ const status=document.getElementById('qiblaStatus'),needle=document.getElementById('qiblaNeedle'),bearing=document.getElementById('qiblaBearing');
+ const start=()=>{
+  let got=false;
+  const handler=(e)=>{
+   let heading=null;
+   if(typeof e.webkitCompassHeading==='number') heading=e.webkitCompassHeading;
+   else if(typeof e.alpha==='number') heading=360-e.alpha;
+   if(heading!==null){needle.style.transform=`rotate(${(292-heading+360)%360}deg)`;bearing.textContent='292° NW';status.textContent='Compass active · approximate Brunei bearing';got=true;}
+  };
+  window.addEventListener('deviceorientation',handler,true);
+  status.textContent='Move your phone in a figure-eight to calibrate';
+  setTimeout(()=>{if(!got)status.textContent='Sensor unavailable · showing approximate bearing';},3500);
+ };
+ if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+  DeviceOrientationEvent.requestPermission().then(v=>{if(v==='granted')start();else status.textContent='Compass permission was not granted';}).catch(()=>status.textContent='Compass permission is unavailable');
+ }else if('DeviceOrientationEvent' in window){start();}
+ else status.textContent='This device does not provide a compass sensor';
+}
+document.getElementById('footerYear').textContent=new Date().getFullYear();
 
 </script></body></html>
