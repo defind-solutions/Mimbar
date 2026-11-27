@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8f0e5">
+<meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MIMBAR">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>MIMBAR — Listen · Understand · Verify</title>
+<style>
+:root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9bbda5;outline-offset:2px}
+.app{max-width:1500px;margin:auto;min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+.sidebar{height:100vh;position:sticky;top:0;padding:26px 18px;background:#fffefaed;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:12px;padding:3px 10px 30px}.brandmark{width:44px;height:44px;border-radius:16px;background:linear-gradient(145deg,#527b63,#244d3c);display:grid;place-items:center;color:#fff;font:26px Georgia;box-shadow:0 8px 20px #315a4333}.brand b{font-size:21px;letter-spacing:2.5px}.brand small{display:block;color:#87938a;font-size:10px;letter-spacing:1px}
+.navlabel{font-size:10px;font-weight:850;letter-spacing:1.8px;color:#a0aaa1;padding:12px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#718078;padding:13px 14px;border-radius:15px;text-align:left;display:flex;align-items:center;gap:13px;font-weight:650;transition:.22s}.nav button .ico{font-size:19px;width:24px;text-align:center}.nav button:hover{background:#f0f5ef;color:var(--deep);transform:translateX(2px)}.nav button.active{background:#e4eee3;color:var(--deep);box-shadow:inset 3px 0 #527b63}.sidefoot{margin-top:auto}.independent{padding:15px;background:#eff4ed;border:1px solid #e0e9de;border-radius:18px;color:#64766a;font-size:11px}.independent b{display:block;color:var(--green);font-size:12px;margin-bottom:4px}
+main{position:relative;min-width:0;overflow:hidden;padding:25px clamp(18px,4vw,58px) 100px}
+.mimbar-watermark{position:fixed;right:1%;top:23%;width:min(350px,39vw);height:560px;opacity:.055;pointer-events:none;z-index:0;filter:drop-shadow(0 12px 10px #315b400c)}
+.topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.crumb{font-size:12px;color:#7d8980}.topright{display:flex;gap:10px;align-items:center}.langswitch{display:flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:#fffefa}.langopt{border:0;border-radius:99px;padding:7px 10px;background:transparent;color:#7b887f;font-size:10px;font-weight:900}.langopt.active{background:#e3eee2;color:var(--deep)}.roundbtn,.avatar{height:42px;width:42px;border-radius:50%;background:#fffefa;border:1px solid var(--line);display:grid;place-items:center;color:var(--green);font-size:17px}.avatar{background:var(--lilac);font-weight:850}
+.page{display:none;position:relative;z-index:1;animation:enter .35s ease both}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:900}.muted{color:var(--muted)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(29px,4vw,44px);letter-spacing:-1.7px;line-height:1.1;margin:9px 0 12px}h2{font-size:22px;letter-spacing:-.5px;margin-bottom:5px}h3{font-size:15px;margin-bottom:5px}.lead{color:#718078;max-width:680px;font-size:16px;line-height:1.7}
+.hero{position:relative;overflow:hidden;min-height:320px;padding:clamp(25px,4vw,45px);border-radius:32px;background:linear-gradient(115deg,#e2eee2 0%,#edf2e8 48%,#e4edf0 100%);box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:15px}
+.hero:after{content:"";position:absolute;width:370px;height:370px;right:-95px;top:-130px;border:1px solid #79978135;border-radius:50%;box-shadow:0 0 0 25px #7997810c,0 0 0 55px #79978109,0 0 0 90px #79978108}
+.hero h1{max-width:590px}.hero h1 span{color:#416c57}.hero p{max-width:560px;color:#65766a;line-height:1.75}.heroart{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;min-height:230px}.heroart .halo{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffffffd9 0 33%,#ffffff77 34% 58%,#ffffff20 59%);display:grid;place-items:center;animation:float 7s ease-in-out infinite}.heroart svg{width:175px;filter:drop-shadow(0 14px 12px #345c3d20)}@keyframes float{50%{transform:translateY(-9px)}}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px 17px;background:var(--green);color:white;font-size:13px;font-weight:800;box-shadow:0 8px 18px #416c5726;transition:.2s}.btn:hover{background:var(--deep);transform:translateY(-2px)}.btn.light{background:#fffefa;color:var(--green);border:1px solid #dce6dc;box-shadow:none}.btn.ghost{background:#e9f1e8;color:var(--deep);box-shadow:none}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:31px 0 14px;gap:10px}.sectionhead p{font-size:12px;color:var(--muted);margin:3px 0 0}.linkbtn{background:none;color:var(--green);font-size:12px;font-weight:850;padding:8px}
+.quickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.quick{background:#fffefa;border:1px solid var(--line);border-radius:21px;padding:17px;text-align:left;min-height:145px;box-shadow:0 5px 18px #304c3a0a;transition:.24s;position:relative;overflow:hidden}.quick:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-38px;bottom:-42px;background:var(--wash);opacity:.65}.quick:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cbdccc}.qicon{width:42px;height:42px;border-radius:14px;background:var(--wash);display:grid;place-items:center;font-size:20px;margin-bottom:14px}.quick b{display:block;font-size:14px}.quick small{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:4px}
+.contentgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.panel{background:#fffefa;border:1px solid var(--line);border-radius:23px;padding:20px;box-shadow:0 7px 22px #304c3a08}.carousel{display:flex;gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 2px 13px;scrollbar-width:thin}.feature{scroll-snap-align:start;flex:0 0 260px;min-height:180px;border-radius:21px;padding:19px;display:flex;flex-direction:column;justify-content:space-between;background:var(--sand);position:relative;overflow:hidden}.feature:nth-child(2){background:var(--blue)}.feature:nth-child(3){background:var(--lilac)}.feature:nth-child(4){background:#e5efe4}.feature .ficon{font-size:27px}.feature p{font-size:12px;color:#66756c;margin:7px 0}.feature button{align-self:flex-start;border-radius:11px;padding:8px 12px;background:#ffffffcf;color:var(--deep);font-size:11px;font-weight:850}
+.daily{background:linear-gradient(145deg,#f1e8d9,#f7f1e8);border:1px solid #eee4d5;border-radius:23px;padding:21px;height:100%;position:relative;overflow:hidden}.daily:after{content:"۞";position:absolute;right:9px;bottom:-38px;font-size:125px;color:#987f5b;opacity:.09}.daily blockquote{font:19px/1.7 Georgia,serif;margin:16px 0;color:#435d4b}.daily small{color:#7a8178}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:17px 0}.search{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-width:220px;flex:1}.search input{border:0;outline:0;background:transparent;width:100%;color:var(--ink)}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.chip{border:1px solid var(--line);border-radius:99px;background:#fff;padding:8px 13px;color:#68776e;font-size:11px}.chip.active{background:#e3eee2;border-color:#d0e0d0;color:var(--deep);font-weight:850}
+.livehero{background:linear-gradient(120deg,#dcebdd,#eaf1e8 58%,#e1edf0);border-radius:27px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;overflow:hidden}.livehero:after{content:"";position:absolute;right:85px;bottom:-115px;width:230px;height:230px;border:1px solid #62856c33;border-radius:50%;box-shadow:0 0 0 22px #62856c0b,0 0 0 48px #62856c09}.pulse{position:relative;z-index:1;width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--green);font-size:26px;box-shadow:0 0 0 10px #ffffff50;animation:pulse 2.5s infinite}@keyframes pulse{50%{box-shadow:0 0 0 19px #ffffff17}}
+.controlrow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.transcript{background:#fff;border:1px solid var(--line);border-radius:23px;padding:22px;margin-top:16px;box-shadow:0 8px 22px #304c3a08}.transcript p{line-height:2;color:#596a60;font-size:16px}.transcript .hl{padding:3px 6px;border-radius:7px;font-weight:750;cursor:pointer}.quran{background:#e0edf3;color:#426b7d}.sahih{background:#dff0e2;color:#28613c}.hasan{background:#fff0d6;color:#805817}.weak{background:#fbe3e3;color:#913c3c}.unknown{background:#e9ebef;color:#50596b}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mosquelist{display:grid;gap:10px}.mosque{display:flex;gap:13px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:17px;background:#fff}.mosqueicon{width:54px;height:54px;border-radius:15px;background:#e4eee3;display:grid;place-items:center;font-size:24px;flex:none}.mosque small{display:block;color:var(--muted);font-size:11px}.mapbox{height:280px;border-radius:20px;background-color:#e8efe5;background-image:linear-gradient(32deg,transparent 47%,#cad9c8 48%,#cad9c8 50%,transparent 51%),linear-gradient(115deg,transparent 47%,#cad9c8 48%,#cad9c8 50%,transparent 51%),linear-gradient(#dce7d8 1px,transparent 1px),linear-gradient(90deg,#dce7d8 1px,transparent 1px);background-size:100% 100%,100% 100%,36px 36px,36px 36px;position:relative;overflow:hidden;display:grid;place-items:center;color:#687d6c}.pin{position:absolute;width:30px;height:30px;background:var(--green);border:3px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;color:#fff;box-shadow:0 5px 13px #244d3c44}.pin span{transform:rotate(45deg);font-size:11px}.pin.a{top:22%;left:28%}.pin.b{top:55%;left:62%}.pin.c{top:34%;left:78%}
+.docrow{display:flex;align-items:center;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}.docicon{width:43px;height:43px;border-radius:14px;background:#e5eee3;display:grid;place-items:center;font-size:19px;flex:none}.docrow small{display:block;color:var(--muted);font-size:11px}.tag{font-size:10px;font-weight:850;border-radius:99px;padding:5px 8px;background:#edf2eb;color:var(--green)}
+.notearea{width:100%;border:1px solid var(--line);border-radius:15px;padding:13px;background:white;color:var(--ink);min-height:100px;resize:vertical}
+.bottomnav{display:none}.pip{position:fixed;z-index:50;right:24px;bottom:25px;width:min(390px,calc(100vw - 28px));background:#fffefa;border:1px solid #dce5dc;border-radius:23px;box-shadow:0 25px 75px #203b3150;padding:17px;display:none;animation:enter .2s}.pip.show{display:block}.piphead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.piphead button{background:#edf2ec;color:var(--deep);border-radius:50%;width:30px;height:30px}.arabic{text-align:center;font-size:27px;line-height:1.9;background:#edf3eb;border-radius:15px;padding:15px;color:#315342}.pipfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toast{position:fixed;z-index:90;bottom:95px;left:50%;transform:translate(-50%,20px);opacity:0;background:#244d3c;color:white;border-radius:99px;padding:11px 17px;font-size:12px;box-shadow:var(--shadow);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.app{grid-template-columns:220px 1fr}.quickgrid{grid-template-columns:repeat(2,1fr)}.contentgrid{grid-template-columns:1fr}.daily{min-height:210px}}
+@media(max-width:700px){.langopt{padding:6px 8px}.topright{gap:7px}.app{display:block}.sidebar{display:none}main{padding:18px 16px 110px}.topbar{margin-bottom:22px}.hero{grid-template-columns:1fr;min-height:0;padding:25px 23px}.heroart{position:absolute;right:-30px;bottom:-22px;opacity:.42;min-height:0}.heroart .halo{width:175px;height:175px}.heroart svg{width:140px}.hero h1{font-size:32px;max-width:330px}.hero p{font-size:14px;max-width:390px}.quickgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick{min-height:136px;padding:15px}.sectionhead{margin-top:26px}.split{grid-template-columns:1fr}.livehero{padding:22px}.pulse{width:58px;height:58px;flex:none}.bottomnav{position:fixed;display:flex;z-index:30;left:0;right:0;bottom:0;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:#fffefaed;border-top:1px solid var(--line);backdrop-filter:blur(18px)}.bottomnav button{background:transparent;color:#89938c;display:grid;justify-items:center;gap:3px;font-size:10px;min-width:54px}.bottomnav button span{font-size:20px}.bottomnav button.active{color:var(--green);font-weight:850}.pip{right:14px;bottom:85px}.mimbar-watermark{right:-5%;top:24%;width:56vw;height:470px;opacity:.055}.lead{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+<style id="mimbar-pwa-enhancements">
+:root{--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px)}
+body{padding-bottom:var(--safe-bottom)}
+button,.btn,.nav button,.langopt{touch-action:manipulation}
+img,svg{max-width:100%}
+.mobile-bottom-nav{display:none}
+.install-btn{border:1px solid var(--line);background:#fffefa;color:var(--deep);border-radius:13px;padding:9px 12px;font-weight:750;font-size:12px}
+.status-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:99px;background:#f0f5ef;color:#55715d;font-size:11px;font-weight:700}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#91ad8e}
+.page-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.transcript-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media(max-width:900px){
+ .app{display:block;min-height:100dvh}
+ .sidebar{display:none}
+ main{padding:calc(16px + var(--safe-top)) 16px calc(88px + var(--safe-bottom))}
+ .topbar{margin-bottom:20px}
+ .hero{grid-template-columns:1fr;min-height:unset}
+ .heroart{min-height:160px}
+ .heroart .halo{width:160px;height:160px}
+ .heroart svg{width:130px}
+ .mobile-bottom-nav{display:flex;position:fixed;z-index:50;left:10px;right:10px;bottom:calc(8px + var(--safe-bottom));background:#fffefaf2;backdrop-filter:blur(18px);border:1px solid #dfe7dd;border-radius:20px;box-shadow:0 10px 35px #294c3820;padding:7px;justify-content:space-around}
+ .mobile-bottom-nav button{flex:1;background:transparent;color:#78877d;border-radius:13px;padding:7px 3px;font-size:10px;font-weight:750;display:flex;flex-direction:column;align-items:center;gap:2px}
+ .mobile-bottom-nav button.active{background:#e5eee3;color:#28543d}
+ .mobile-bottom-nav span{font-size:18px;line-height:1.2}
+ .mimbar-watermark{position:absolute;top:280px;right:-30px;width:220px;height:360px}
+}
+@media(max-width:560px){
+ h1{font-size:31px}
+ .lead{font-size:14px}
+ .topright{gap:6px}
+ .roundbtn,.avatar{width:36px;height:36px}
+ .langopt{padding:6px 8px}
+ .hero{padding:23px;border-radius:25px}
+ .grid,.cards,.feature-grid{grid-template-columns:1fr!important}
+ .pip{max-width:calc(100vw - 24px)}
+}
+@media(orientation:landscape) and (max-height:600px) and (max-width:1000px){
+ main{padding:12px 18px 76px}
+ .topbar{margin-bottom:12px}
+ .hero{grid-template-columns:1.2fr .8fr;min-height:220px;padding:20px}
+ .heroart{min-height:130px}
+ .heroart .halo{width:130px;height:130px}
+ .heroart svg{width:105px}
+ .mobile-bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));bottom:calc(5px + var(--safe-bottom))}
+ .mobile-bottom-nav button{flex-direction:row;justify-content:center;font-size:11px}
+}
+@media(min-width:901px) and (orientation:landscape){
+ .app{grid-template-columns:260px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
+ <g fill="#456c53" stroke="#456c53" stroke-linejoin="round">
+  <path d="M28 520h304v-24H55v-34h42v-35h39v-35h39v-35h39v-35h39v-35h39v-35h40v278z" opacity=".65"/>
+  <path d="M180 292h139v-17H180zM195 275v-26h108v26z" opacity=".85"/>
+  <path d="M188 249l61-34 61 34v10H188z" opacity=".85"/>
+  <path d="M243 215v-26h12v26M249 189l-8-13h16z"/>
+  <path d="M190 263h120v-8H190zM198 263v-42h7v42m24 0v-42h7v42m24 0v-42h7v42m24 0v-42h7v42" opacity=".7"/>
+  <path d="M214 292v-19q0-27 25-27t25 27v19z" fill="none" stroke-width="7" opacity=".8"/>
+  <path d="M225 292v-18q0-14 14-14t14 14v18" fill="none" stroke-width="4" opacity=".8"/>
+  <path d="M55 462h42m-3-35h42m-3-35h42m-3-35h42m-3-35h42" fill="none" stroke-width="5" opacity=".7"/>
+  <path d="M78 480q14-18 28 0q-14 18-28 0zm39-35q14-18 28 0q-14 18-28 0zm39-35q14-18 28 0q-14 18-28 0zm39-35q14-18 28 0q-14 18-28 0z" fill="none" stroke-width="3" opacity=".5"/>
+ </g>
+</svg>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">م</div><div><b>MIMBAR</b><small>LISTEN · UNDERSTAND · VERIFY</small></div></div>
+ <div class="navlabel">YOUR SPACE</div><nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
+  <button data-page="live"><span class="ico">◉</span>MIMBAR Live</button>
+  <button data-page="local"><span class="ico">⌖</span>MIMBAR Local</button>
+  <button data-page="verify"><span class="ico">✧</span>Quran & Hadith</button>
+  <button data-page="library"><span class="ico">▤</span>Islamic Library</button>
+  <button data-page="explore"><span class="ico">✺</span>Explore Islam</button>
+  <button data-page="saved"><span class="ico">♡</span>My Library</button>
+ </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
+</aside>
+<main><div style="margin:0 0 18px;padding:10px 13px;border:1px solid #eadfbd;background:#fbf5e7;border-radius:14px;color:#76633d;font-size:11px"><b>Preview build:</b> UI interactions and local saving work on this device. Live translation, verified source matching, mosque data and cloud sync require backend connections.</div>
+ <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
+
+<section class="page active" id="home">
+ <div class="hero">
+  <div><div class="eyebrow">A little knowledge, every day</div><h1>Assalamu’alaikum.<br><span>Welcome to MIMBAR.</span></h1><p>Your space to listen, learn and explore Islamic knowledge — with references you can trace and a calmer way to understand.</p><div class="actions"><button class="btn" onclick="go('live')">◉ &nbsp; Open MIMBAR Live</button><button class="btn light" onclick="go('local')">⌖ &nbsp; Find a mosque</button></div></div>
+  <div class="heroart"><div class="halo"><svg viewBox="0 0 200 210" aria-hidden="true"><g fill="#54785f" opacity=".86"><path d="M36 184V92h18V68h22V44h12V20h12v24h22v24h18v24h18v92z"/><path d="M55 184v-67h90v67z" fill="#e7efe4"/><path d="M70 184v-52h60v52z" fill="#91aa92"/><path d="M91 184v-36q9-20 18 0v36z" fill="#edf3e9"/><path d="M26 184h148v9H26z"/></g><g fill="none" stroke="#54785f" stroke-width="3"><path d="M45 92h110M58 68h84M78 44h44"/><path d="M100 18v-8m-7 8h14"/></g></svg></div></div>
+ </div>
+ <div class="sectionhead"><div><div class="eyebrow">Start exploring</div><h2>Your MIMBAR space</h2><p>Everything important, one calm place.</p></div><button class="linkbtn" onclick="go('explore')">Explore all →</button></div>
+ <div class="quickgrid">
+  <button class="quick" style="--wash:#deebdf" onclick="go('live')"><div class="qicon">◉</div><b>MIMBAR Live</b><small>Follow khutbahs with transcript and translation.</small></button>
+  <button class="quick" style="--wash:#dcebf0" onclick="go('verify')"><div class="qicon">✧</div><b>Quran & Hadith</b><small>Explore references and source evidence.</small></button>
+  <button class="quick" style="--wash:#eee7f2" onclick="go('local')"><div class="qicon">⌖</div><b>MIMBAR Local</b><small>Find mosques and surau around Brunei.</small></button>
+  <button class="quick" style="--wash:#f3e8d8" onclick="go('library')"><div class="qicon">▤</div><b>Islamic Library</b><small>Browse khutbahs and learning resources.</small></button>
+ </div>
+ <div class="sectionhead"><div><div class="eyebrow">For your journey</div><h2>Discover on MIMBAR</h2><p>Swipe to explore featured spaces.</p></div><button class="linkbtn" onclick="go('explore')">View all →</button></div>
+ <div class="carousel">
+  <article class="feature"><div><div class="ficon">🎧</div><h3>Friday Companion</h3><p>Stay with the khutbah, understand key points and follow references.</p></div><button onclick="go('live')">Open companion →</button></article>
+  <article class="feature"><div><div class="ficon">📖</div><h3>Quran & Hadith</h3><p>Trace a quotation to its source and see the evidence clearly.</p></div><button onclick="go('verify')">Explore references →</button></article>
+  <article class="feature"><div><div class="ficon">🕌</div><h3>Find a mosque</h3><p>Discover local places of worship with a simple directory.</p></div><button onclick="go('local')">Explore local →</button></article>
+  <article class="feature"><div><div class="ficon">🌱</div><h3>Learn at your pace</h3><p>Short, welcoming introductions to Islamic knowledge.</p></div><button onclick="go('explore')">Start learning →</button></article>
+ </div>
+ <div class="sectionhead"><div><div class="eyebrow">A moment to reflect</div><h2>Daily reflection</h2></div></div>
+ <div class="contentgrid"><div class="daily"><div class="eyebrow">Quran · Al-Inshirah 94:5</div><blockquote>“For indeed, with hardship comes ease.”</blockquote><small>English rendering · verify translation edition in source details</small></div><div class="panel"><div class="eyebrow">Your personal space</div><h2>Keep learning, your way.</h2><p class="muted" style="font-size:13px;line-height:1.7">Save references, write reflections and return to what matters to you.</p><button class="btn ghost" onclick="go('saved')">Open My Library →</button></div></div>
+</section>
+
+<section class="page" id="live">
+ <div class="eyebrow">Listen · Understand · Verify</div><h1>MIMBAR Live</h1><p class="lead">A live khutbah companion that keeps the original words, translation and references together.</p>
+ <div class="livehero"><div><div class="eyebrow">Live listening studio</div><h2 style="font-size:28px;margin:10px 0">Follow the sermon,<br>not the screen.</h2><p class="muted" style="margin:0;font-size:13px">Your listening space for Friday khutbahs.</p></div><div class="pulse">◉</div></div>
+ <div class="controlrow"><button class="btn" id="micBtn" onclick="toggleMic()">🎙 Test microphone</button><button class="btn light" onclick="toggleDemo()">▶ Play sample khutbah</button><button class="btn ghost" onclick="openPip('quran')">View reference PiP</button></div><p class="muted" id="micStatus" style="font-size:12px">Microphone is not active. Sample transcript is demonstration content.</p>
+ <div class="transcript"><div style="display:flex;justify-content:space-between;gap:10px"><b>Bahasa Melayu · Original transcript</b><span class="tag">DEMO</span></div><p id="transcriptText">Marilah kita memperbaiki akhlak dan menjaga amanah. <span class="hl sahih" onclick="openPip('hadith')">Sesungguhnya setiap amalan itu berdasarkan niat.</span> Marilah kita memperbaharui niat dalam setiap pekerjaan.</p><div style="border-top:1px solid var(--line);padding-top:15px"><b>English translation</b><p id="translationText" style="margin:8px 0 0">Let us improve our character and uphold trust. <span class="hl sahih" onclick="openPip('hadith')">Actions are judged by intentions.</span> Let us renew our intentions in everything we do.</p></div><p class="muted" style="font-size:11px;margin:13px 0 0">Demonstration only. Live speech recognition and translation require connected services.</p></div>
+ <div class="sectionhead"><div><h2>Reference colour guide</h2><p>Tap a highlighted passage to inspect its source panel.</p></div></div><div class="chips"><span class="chip" style="background:#e0edf3">Quran reference</span><span class="chip" style="background:#dff0e2">Sahih</span><span class="chip" style="background:#fff0d6">Hasan</span><span class="chip" style="background:#fbe3e3">Da'if</span><span class="chip">Unverified</span></div>
+</section>
+
+<section class="page" id="local">
+ <div class="eyebrow">Around your community</div><h1>MIMBAR Local</h1><p class="lead">A Brunei-focused mosque and surau directory. Search by name, kampung or district.</p>
+ <div class="toolbar"><div class="search">⌕ <input id="mosqueSearch" placeholder="Search mosque, kampung or district…" oninput="filterMosques()"></div><button class="btn ghost" onclick="toast('Location access will be available when location services are connected.')">◎ Near me</button></div>
+ <div class="chips"><button class="chip active" onclick="setDistrict(this,'All')">All districts</button><button class="chip" onclick="setDistrict(this,'Brunei-Muara')">Brunei-Muara</button><button class="chip" onclick="setDistrict(this,'Tutong')">Tutong</button><button class="chip" onclick="setDistrict(this,'Belait')">Belait</button><button class="chip" onclick="setDistrict(this,'Temburong')">Temburong</button></div>
+ <div class="split"><div class="panel"><div style="display:flex;justify-content:space-between"><b>Mosque directory</b><span class="tag" id="mosqueCount">3 demo entries</span></div><div class="mosquelist" id="mosqueList" style="margin-top:12px">
+ <div class="mosque" data-name="demo mosque brunei-muara" data-district="Brunei-Muara"><div class="mosqueicon">🕌</div><div><b>Demo Mosque Listing</b><small>Brunei-Muara · Illustrative placeholder</small></div></div>
+ <div class="mosque" data-name="demo surau tutong" data-district="Tutong"><div class="mosqueicon">🕌</div><div><b>Demo Surau Listing</b><small>Tutong · Illustrative placeholder</small></div></div>
+ <div class="mosque" data-name="demo mosque belait" data-district="Belait"><div class="mosqueicon">🕌</div><div><b>Demo Mosque Listing</b><small>Belait · Illustrative placeholder</small></div></div></div></div>
+ <div class="mapbox"><span class="muted" style="font-size:12px">Map preview · sample pins only</span><div class="pin a"><span>1</span></div><div class="pin b"><span>2</span></div><div class="pin c"><span>3</span></div></div></div>
+ <p class="muted" style="font-size:11px;margin-top:13px">Directory entries and map pins are placeholders, not verified mosque locations. A trusted directory and map data source must be connected before public launch.</p>
+</section>
+
+<section class="page" id="verify">
+ <div class="eyebrow">Trace the source</div><h1>Quran & Hadith</h1><p class="lead">Explore quotations with source transparency. MIMBAR identifies references; it does not issue fatwas or religious rulings.</p>
+ <div class="panel" style="margin-top:20px"><h2>Check a quotation</h2><p class="muted" style="font-size:13px">Enter a Quran or Hadith quotation to see how source matching will work.</p><textarea class="notearea" id="quoteInput" placeholder="Paste a quotation in Arabic, Malay or English…"></textarea><div class="actions"><button class="btn" onclick="checkQuote()">Check reference</button><button class="btn light" onclick="document.getElementById('quoteInput').value='';document.getElementById('checkResult').innerHTML=''">Clear</button></div><div id="checkResult" style="margin-top:15px"></div></div>
+ <div class="sectionhead"><div><h2>How verification is presented</h2><p>Clear labels, never guesswork.</p></div></div><div class="quickgrid">
+  <div class="quick" style="--wash:#dcebf0"><div class="qicon">📘</div><b>Exact match</b><small>Wording matched to an identified source.</small></div>
+  <div class="quick" style="--wash:#e3eee2"><div class="qicon">🔎</div><b>Candidate match</b><small>Possible source; requires confirmation.</small></div>
+  <div class="quick" style="--wash:#f3e8d8"><div class="qicon">⚖️</div><b>Grading evidence</b><small>Show named grading sources and conflicts.</small></div>
+  <div class="quick" style="--wash:#eee7f2"><div class="qicon">ⓘ</div><b>Not found</b><small>Not found in indexed sources does not mean fabricated.</small></div>
+ </div>
+</section>
+
+<section class="page" id="library">
+ <div class="eyebrow">Read · Listen · Learn</div><h1>Islamic Library</h1><p class="lead">A searchable home for khutbahs, Quran resources and learning materials with clear source details.</p>
+ <div class="toolbar"><div class="search">⌕ <input id="librarySearch" placeholder="Search library…" oninput="filterDocs()"></div></div>
+ <div class="chips"><button class="chip active" onclick="docFilter(this,'All')">All resources</button><button class="chip" onclick="docFilter(this,'Khutbah')">Khutbah</button><button class="chip" onclick="docFilter(this,'Quran')">Quran</button><button class="chip" onclick="docFilter(this,'Learning')">Learning</button></div>
+ <div class="panel" id="docList"><div class="docrow" data-type="Khutbah" data-title="friday khutbah archive"><div class="docicon">📄</div><div><b>Friday khutbah archive</b><small>Source collection to be connected · placeholder</small></div><span class="tag">Khutbah</span></div><div class="docrow" data-type="Quran" data-title="quran reading resources"><div class="docicon">📖</div><div><b>Quran reading resources</b><small>Translation editions and source details · placeholder</small></div><span class="tag">Quran</span></div><div class="docrow" data-type="Learning" data-title="getting started with islam"><div class="docicon">🌿</div><div><b>Getting started with Islam</b><small>Introductory learning collection · placeholder</small></div><span class="tag">Learning</span></div></div>
+ <p class="muted" style="font-size:11px;margin-top:13px">No live document collection is connected in this prototype. Source links, permissions and publication metadata will be checked before content is indexed.</p>
+</section>
+
+<section class="page" id="explore">
+ <div class="eyebrow">Discover at your own pace</div><h1>Explore Islam</h1><p class="lead">A welcoming starting point for learning about Islamic beliefs, worship, history and values.</p>
+ <div class="quickgrid" style="margin-top:23px">
+  <button class="quick" style="--wash:#deebdf" onclick="openArticle('The foundations of Islam','An introductory learning topic. A complete version will include carefully sourced explanations, references and further reading.')"><div class="qicon">☪</div><b>Foundations of Islam</b><small>Core beliefs and the five pillars.</small></button>
+  <button class="quick" style="--wash:#dcebf0" onclick="openArticle('Understanding the Quran','Explore the Quran, its structure, themes and translations with clear source details.')"><div class="qicon">📖</div><b>Understanding the Quran</b><small>Structure, themes and reading.</small></button>
+  <button class="quick" style="--wash:#eee7f2" onclick="openArticle('Prophetic character','Learn about values and character in the Prophetic tradition through identified source references.')"><div class="qicon">🌱</div><b>Prophetic character</b><small>Values, conduct and compassion.</small></button>
+  <button class="quick" style="--wash:#f3e8d8" onclick="openArticle('Islamic history','An introduction to key periods and people in Islamic history, with references for further reading.')"><div class="qicon">⌛</div><b>Islamic history</b><small>People, places and milestones.</small></button>
+ </div><div class="panel" id="article" style="display:none;margin-top:20px"><div style="display:flex;justify-content:space-between;gap:12px"><h2 id="articleTitle"></h2><button class="chip" onclick="document.getElementById('article').style.display='none'">Close ✕</button></div><p id="articleBody" class="muted" style="line-height:1.8"></p><span class="tag">Introductory preview</span></div>
+</section>
+
+<section class="page" id="saved">
+ <div class="eyebrow">Your personal space</div><h1>My Library</h1><p class="lead">Keep personal notes and return to references that matter to you.</p>
+ <div class="panel" style="margin-top:20px"><h2>Personal notes</h2><p class="muted" style="font-size:13px">Notes are stored locally on this device in this prototype.</p><textarea id="noteInput" class="notearea" placeholder="Write a reflection or learning note…"></textarea><div class="actions"><button class="btn" onclick="saveNote()">＋ Save note</button></div><div id="noteList" style="margin-top:15px"></div></div>
+ <div class="sectionhead"><div><h2>Saved references</h2><p>Your bookmarked source passages will appear here.</p></div></div><div class="panel" id="savedItems"><p class="muted" style="font-size:13px">No saved references yet. Reference bookmarking will be connected in a later build.</p></div>
+</section>
+</main></div>
+<nav class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="live"><span>◉</span>Live</button><button data-page="local"><span>⌖</span>Local</button><button data-page="library"><span>▤</span>Library</button><button data-page="saved"><span>♡</span>My</button></nav>
+<div class="pip" id="pip"><div class="piphead"><b id="pipTitle">Reference details</b><div><button onclick="minimisePip()">−</button> <button onclick="closePip()">×</button></div></div><div id="pipBody"></div><div class="pipfoot"><button class="chip" onclick="toast('Previous reference is not available in this demo.')">← Previous</button><button class="chip" onclick="toast('Next reference is not available in this demo.')">Next →</button><button class="chip" onclick="toast('Saved references will be connected to your library.')">♡ Save</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const labels={home:'Your Islamic knowledge companion',live:'MIMBAR Live',local:'MIMBAR Local',verify:'Quran & Hadith',library:'Islamic Library',explore:'Explore Islam',saved:'My Library'};
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumb').textContent=labels[page]||'MIMBAR';window.scrollTo({top:0,behavior:'smooth'});if(page==='saved')renderNotes()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function openPip(type){const pip=document.getElementById('pip');if(type==='quran'){document.getElementById('pipTitle').textContent='Quran reference · Preview';document.getElementById('pipBody').innerHTML='<div class="arabic">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</div><p style="text-align:center;margin:10px 0">For indeed, with hardship comes ease.</p><b>Surah Ash-Sharh · 94:5</b><p class="muted" style="font-size:11px;margin-top:9px">Illustrative reference preview. Confirm against the selected Mushaf text and translation edition.</p>'}else{document.getElementById('pipTitle').textContent='Hadith reference · Preview';document.getElementById('pipBody').innerHTML='<div class="arabic">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</div><p style="text-align:center;margin:10px 0">Actions are judged by intentions.</p><div style="display:flex;justify-content:space-between;gap:8px"><b>Sahih al-Bukhari · Hadith 1</b><span class="tag">Sahih</span></div><p class="muted" style="font-size:11px;margin-top:9px">Illustrative reference preview. Production version must show edition and grading evidence.</p>'}pip.classList.add('show')}
+function closePip(){document.getElementById('pip').classList.remove('show')}
+function minimisePip(){document.getElementById('pip').innerHTML='<button class="btn" onclick="restorePip()">◉ Reference open · Expand</button>';document.getElementById('pip').style.width='auto'}
+function restorePip(){location.reload()}
+let demoTimer=null;function toggleDemo(){if(demoTimer){clearInterval(demoTimer);demoTimer=null;toast('Sample khutbah paused.');return}const samples=[['Marilah kita memperbaiki akhlak dan menjaga amanah.','Let us improve our character and uphold trust.'],['Allah mengingatkan kita bahawa sesungguhnya bersama kesukaran ada kemudahan.','Allah reminds us that with hardship comes ease.'],['Marilah kita memperbaharui niat dalam setiap pekerjaan.','Let us renew our intentions in everything we do.']];let i=0;demoTimer=setInterval(()=>{i=(i+1)%samples.length;document.getElementById('transcriptText').textContent=samples[i][0];document.getElementById('translationText').textContent=samples[i][1]},4000);toast('Sample transcript is running.')}
+let micStream=null;async function toggleMic(){const s=document.getElementById('micStatus');if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;s.textContent='Microphone stopped';document.getElementById('micBtn').textContent='🎙 Test microphone';return}try{micStream=await navigator.mediaDevices.getUserMedia({audio:true});s.textContent='Microphone permission granted · audio test only';document.getElementById('micBtn').textContent='■ Stop microphone';toast('Microphone connected. Transcription is not connected.')}catch(e){s.textContent='Microphone unavailable or permission denied';toast('Please allow microphone access in your browser.')}}
+let district='All';function setDistrict(el,d){district=d;document.querySelectorAll('#local .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');filterMosques()}function filterMosques(){const q=(document.getElementById('mosqueSearch').value||'').toLowerCase();let n=0;document.querySelectorAll('#mosqueList .mosque').forEach(m=>{const ok=m.dataset.name.includes(q)&&(district==='All'||m.dataset.district===district);m.style.display=ok?'flex':'none';if(ok)n++});document.getElementById('mosqueCount').textContent=n+' demo entries'}
+let dtype='All';function docFilter(el,d){dtype=d;document.querySelectorAll('#library .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');filterDocs()}function filterDocs(){const q=(document.getElementById('librarySearch').value||'').toLowerCase();document.querySelectorAll('#docList .docrow').forEach(r=>r.style.display=((dtype==='All'||r.dataset.type===dtype)&&r.dataset.title.includes(q))?'flex':'none')}
+function checkQuote(){const q=document.getElementById('quoteInput').value.trim(),out=document.getElementById('checkResult');if(!q){toast('Enter a quotation first.');return}out.innerHTML='<div class="panel" style="background:#f5f4ed"><b>Demo result · Source lookup not connected</b><p class="muted" style="font-size:12px;margin:8px 0">Your quotation has not been checked against a live indexed source. MIMBAR will distinguish exact matches, candidate matches and quotations not found in indexed sources.</p><span class="tag">Not verified</span></div>'}
+function openArticle(title,body){document.getElementById('articleTitle').textContent=title;document.getElementById('articleBody').textContent=body;document.getElementById('article').style.display='block';document.getElementById('article').scrollIntoView({behavior:'smooth',block:'start'})}
+function saveNote(){const v=document.getElementById('noteInput').value.trim();if(!v){toast('Write a note first.');return}const arr=JSON.parse(localStorage.getItem('mimbarNotes')||'[]');arr.unshift({text:v,date:new Date().toLocaleString()});localStorage.setItem('mimbarNotes',JSON.stringify(arr));document.getElementById('noteInput').value='';renderNotes();toast('Note saved on this device.')}
+function renderNotes(){const arr=JSON.parse(localStorage.getItem('mimbarNotes')||'[]');document.getElementById('noteList').innerHTML=arr.map(n=>`<div class="docrow"><div class="docicon">✎</div><div><b>${escapeHtml(n.text)}</b><small>${escapeHtml(n.date)}</small></div></div>`).join('')||'<p class="muted" style="font-size:12px">No notes saved yet.</p>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const translations = {
+"Your Islamic knowledge companion":"Teman ilmu Islam anda","YOUR SPACE":"RUANG ANDA",
+"Home":"Utama","MIMBAR Local":"MIMBAR Setempat","Quran & Hadith":"Al-Quran & Hadis",
+"Islamic Library":"Perpustakaan Islam","Explore Islam":"Kenali Islam","My Library":"Perpustakaan Saya",
+"Independent platform":"Platform bebas",
+"Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.":"Sumber maklumat rasmi. Pengalaman pengguna lebih baik. MIMBAR tidak bersekutu atau disokong oleh mana-mana institusi.",
+"A little knowledge, every day":"Sedikit ilmu, setiap hari","Welcome to MIMBAR.":"Selamat datang ke MIMBAR.",
+"Your space to listen, learn and explore Islamic knowledge — with references you can trace and a calmer way to understand.":"Ruang anda untuk mendengar, belajar dan meneroka ilmu Islam — dengan rujukan yang boleh dijejaki dan pemahaman yang lebih tenang.",
+"Open MIMBAR Live":"Buka MIMBAR Live","Find a mosque":"Cari masjid","Start exploring":"Mula meneroka",
+"Your MIMBAR space":"Ruang MIMBAR anda","Everything important, one calm place.":"Segala yang penting, dalam satu ruang yang tenang.",
+"Explore all →":"Teroka semua →","Follow khutbahs with transcript and translation.":"Ikuti khutbah dengan transkrip dan terjemahan.",
+"Explore references and source evidence.":"Teroka rujukan dan bukti sumber.",
+"Find mosques and surau around Brunei.":"Cari masjid dan surau di seluruh Brunei.",
+"Browse khutbahs and learning resources.":"Terokai khutbah dan bahan pembelajaran.",
+"For your journey":"Untuk perjalanan ilmu anda","Discover on MIMBAR":"Terokai di MIMBAR",
+"Swipe to explore featured spaces.":"Leret untuk meneroka ruang pilihan.",
+"Friday Companion":"Teman Jumaat","Stay with the khutbah, understand key points and follow references.":"Ikuti khutbah, fahami isi penting dan semak rujukan.",
+"Open companion →":"Buka teman khutbah →","Trace a quotation to its source and see the evidence clearly.":"Jejaki petikan kepada sumber asal dan lihat buktinya dengan jelas.",
+"Explore references →":"Teroka rujukan →","Discover local places of worship with a simple directory.":"Temui tempat ibadah berhampiran melalui direktori ringkas.",
+"Explore local →":"Teroka setempat →","Learn at your pace":"Belajar mengikut keselesaan anda",
+"Short, welcoming introductions to Islamic knowledge.":"Pengenalan ringkas dan mesra kepada ilmu Islam.",
+"Start learning →":"Mula belajar →","A moment to reflect":"Masa untuk merenung","Daily reflection":"Renungan harian",
+"Your personal space":"Ruang peribadi anda","Keep learning, your way.":"Terus belajar, mengikut cara anda.",
+"Save references, write reflections and return to what matters to you.":"Simpan rujukan, catat renungan dan kembali kepada perkara yang bermakna.",
+"Open My Library →":"Buka Perpustakaan Saya →","Listen · Understand · Verify":"Dengar · Fahami · Sahkan",
+"A live khutbah companion that keeps the original words, translation and references together.":"Teman khutbah langsung yang menghimpunkan teks asal, terjemahan dan rujukan.",
+"Live listening studio":"Studio pendengaran langsung","Follow the sermon,":"Ikuti khutbah,","not the screen.":"bukan skrin.",
+"Your listening space for Friday khutbahs.":"Ruang pendengaran anda untuk khutbah Jumaat.",
+"Test microphone":"Uji mikrofon","Play sample khutbah":"Mainkan contoh khutbah","View reference PiP":"Lihat rujukan PiP",
+"Microphone is not active. Sample transcript is demonstration content.":"Mikrofon tidak aktif. Transkrip contoh ini hanyalah demonstrasi.",
+"Bahasa Melayu · Original transcript":"Bahasa Melayu · Transkrip asal","English translation":"Terjemahan Bahasa Inggeris",
+"Reference colour guide":"Panduan warna rujukan","Tap a highlighted passage to inspect its source panel.":"Tekan petikan yang diserlahkan untuk melihat panel sumber.",
+"Quran reference":"Rujukan Al-Quran","Unverified":"Belum disahkan","Around your community":"Di sekitar komuniti anda",
+"A Brunei-focused mosque and surau directory. Search by name, kampung or district.":"Direktori masjid dan surau yang memfokuskan Brunei. Cari mengikut nama, kampung atau daerah.",
+"Search mosque, kampung or district…":"Cari masjid, kampung atau daerah…","Near me":"Berdekatan saya",
+"All districts":"Semua daerah","Mosque directory":"Direktori masjid","Trace the source":"Jejaki sumber",
+"Explore quotations with source transparency. MIMBAR identifies references; it does not issue fatwas or religious rulings.":"Terokai petikan dengan ketelusan sumber. MIMBAR mengenal pasti rujukan; ia tidak mengeluarkan fatwa atau hukum agama.",
+"Check a quotation":"Semak petikan","Enter a Quran or Hadith quotation to see how source matching will work.":"Masukkan petikan Al-Quran atau Hadis untuk melihat cara padanan sumber berfungsi.",
+"Paste a quotation in Arabic, Malay or English…":"Tampal petikan dalam bahasa Arab, Melayu atau Inggeris…",
+"Check reference":"Semak rujukan","Clear":"Kosongkan","How verification is presented":"Cara pengesahan dipaparkan",
+"Exact match":"Padanan tepat","Wording matched to an identified source.":"Teks sepadan dengan sumber yang dikenal pasti.",
+"Candidate match":"Calon padanan","Possible source; requires confirmation.":"Sumber yang berkemungkinan; perlu pengesahan.",
+"Grading evidence":"Bukti penilaian","Show named grading sources and conflicts.":"Paparkan sumber penilaian dan percanggahan.",
+"Not found":"Tidak ditemui","Not found in indexed sources does not mean fabricated.":"Tidak ditemui dalam sumber terindeks tidak bermakna ia direka.",
+"Read · Listen · Learn":"Baca · Dengar · Belajar",
+"A searchable home for khutbahs, Quran resources and learning materials with clear source details.":"Ruang carian untuk khutbah, sumber Al-Quran dan bahan pembelajaran dengan butiran sumber yang jelas.",
+"Search library…":"Cari dalam perpustakaan…","All resources":"Semua sumber","Khutbah":"Khutbah","Quran":"Al-Quran","Learning":"Pembelajaran",
+"Friday khutbah archive":"Arkib khutbah Jumaat","Quran reading resources":"Sumber bacaan Al-Quran","Getting started with Islam":"Mengenali Islam",
+"Discover at your own pace":"Terokai mengikut keselesaan anda",
+"A welcoming starting point for learning about Islamic beliefs, worship, history and values.":"Permulaan yang mesra untuk mempelajari kepercayaan, ibadah, sejarah dan nilai Islam.",
+"Foundations of Islam":"Asas-asas Islam","Core beliefs and the five pillars.":"Kepercayaan asas dan lima rukun Islam.",
+"Understanding the Quran":"Memahami Al-Quran","Structure, themes and reading.":"Struktur, tema dan pembacaan.",
+"Prophetic character":"Akhlak Rasulullah","Values, conduct and compassion.":"Nilai, tingkah laku dan kasih sayang.",
+"Islamic history":"Sejarah Islam","People, places and milestones.":"Tokoh, tempat dan peristiwa penting.",
+"Personal notes":"Nota peribadi","Notes are stored locally on this device in this prototype.":"Nota disimpan pada peranti ini sahaja dalam prototaip ini.",
+"Write a reflection or learning note…":"Tulis renungan atau nota pembelajaran…","＋ Save note":"＋ Simpan nota",
+"Saved references":"Rujukan tersimpan"
+};
+let currentLanguage=localStorage.getItem('mimbarLanguage')||'en';
+function setLanguage(lang){
+ currentLanguage=lang;localStorage.setItem('mimbarLanguage',lang);document.documentElement.lang=lang;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+ while((node=walker.nextNode())){
+  const raw=node.nodeValue,key=raw.trim();if(!key)continue;
+  if(lang==='ms'&&translations[key])node.nodeValue=raw.replace(key,translations[key]);
+  else if(lang==='en'){const pair=Object.entries(translations).find(([en,ms])=>ms===key);if(pair)node.nodeValue=raw.replace(key,pair[0]);}
+ }
+ document.querySelectorAll('[placeholder]').forEach(el=>{
+  if(!el.dataset.placeholderEn)el.dataset.placeholderEn=el.getAttribute('placeholder');
+  const en=el.dataset.placeholderEn;el.placeholder=lang==='ms'?(translations[en]||en):en;
+ });
+ document.getElementById('langEN').classList.toggle('active',lang==='en');
+ document.getElementById('langMS').classList.toggle('active',lang==='ms');
+}
+
+setLanguage(currentLanguage);
+renderNotes();
+
+// MIMBAR PWA enhancements
+(function(){
+ const navButtons=[...document.querySelectorAll('.mobile-bottom-nav button')];
+ const originalGo=window.go;
+ if(typeof originalGo==='function'){
+   window.go=function(page){
+     originalGo(page);
+     navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+     window.scrollTo({top:0,behavior:'smooth'});
+   };
+ }
+ // Install prompt (Android/Chromium); iOS users can use Share > Add to Home Screen.
+ let installPrompt=null;
+ window.addEventListener('beforeinstallprompt',e=>{
+   e.preventDefault();installPrompt=e;
+   const btn=document.getElementById('installBtn');if(btn)btn.hidden=false;
+ });
+ const installBtn=document.getElementById('installBtn');
+ if(installBtn)installBtn.addEventListener('click',async()=>{
+   if(!installPrompt){toast('On iPhone/iPad: open Share, then choose Add to Home Screen.');return;}
+   installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;
+ });
+ window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
+ // Register offline cache service worker.
+ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+ }
+ // Live speech recognition: actual browser speech-to-text where supported.
+ let recognition=null, listening=false;
+ const micStatus=document.getElementById('micStatus');
+ const micBtn=document.getElementById('micBtn');
+ const transcript=document.getElementById('transcriptText');
+ function setMicStatus(msg){if(micStatus)micStatus.textContent=msg;}
+ window.toggleMic=function(){
+   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(listening){try{recognition.stop()}catch(e){};listening=false; if(micBtn)micBtn.innerHTML='🎙 Start listening';setMicStatus('Microphone stopped.');return;}
+   if(!SR){setMicStatus('Live speech recognition is not supported in this browser. Try Chrome on Android or use the sample khutbah.');toast('Speech recognition is not available in this browser.');return;}
+   recognition=new SR();recognition.lang='ms-MY';recognition.continuous=true;recognition.interimResults=true;
+   recognition.onstart=()=>{listening=true;if(micBtn)micBtn.innerHTML='■ Stop listening';setMicStatus('Listening in Bahasa Melayu…');};
+   recognition.onerror=e=>{setMicStatus('Microphone issue: '+e.error+'. Check permission and try again.');};
+   recognition.onend=()=>{listening=false;if(micBtn)micBtn.innerHTML='🎙 Start listening';};
+   recognition.onresult=e=>{
+     let finalText='', interim='';
+     for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t+' ';else interim+=t;}
+     if(finalText&&transcript){transcript.dataset.live=(transcript.dataset.live||'')+finalText;transcript.textContent=transcript.dataset.live+(interim?' '+interim:'');}
+     else if(interim&&transcript){transcript.textContent=(transcript.dataset.live||'')+interim;}
+   };
+   try{recognition.start()}catch(e){setMicStatus('Could not start microphone. Please retry.');}
+ };
+ // Explicit demo mode status; avoid implying demo translation is live.
+ const oldDemo=window.toggleDemo;
+ if(typeof oldDemo==='function'){
+   window.toggleDemo=function(){oldDemo();setMicStatus('Sample khutbah mode — demonstration transcript and translation, not a live translation service.');};
+ }
+ // Save reference snippets locally from PiP.
+ const oldOpenPip=window.openPip;
+ if(typeof oldOpenPip==='function'){
+   window.openPip=function(type){
+     oldOpenPip(type);
+     const pip=document.getElementById('pip');
+     if(pip&&!document.getElementById('savePipRef')){
+       const b=document.createElement('button');b.id='savePipRef';b.className='btn';b.textContent='♡ Save reference';
+       b.onclick=()=>{const title=document.getElementById('pipTitle')?.textContent||'MIMBAR reference';const body=document.getElementById('pipBody')?.innerText||'';let a=JSON.parse(localStorage.getItem('mimbarSavedRefs')||'[]');a.unshift({title,body,date:new Date().toLocaleDateString()});localStorage.setItem('mimbarSavedRefs',JSON.stringify(a));toast('Reference saved on this device.');};
+       pip.appendChild(b);
+     }
+   };
+ }
+ // Keep saved references visible in My Library.
+ const oldRenderNotes=window.renderNotes;
+ if(typeof oldRenderNotes==='function'){
+   window.renderNotes=function(){oldRenderNotes();const box=document.getElementById('savedItems');if(box){const a=JSON.parse(localStorage.getItem('mimbarSavedRefs')||'[]');box.innerHTML=a.map(x=>'<div class="docrow"><div class="docicon">♡</div><div><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.date)+'</small><p>'+escapeHtml(x.body.slice(0,180))+'</p></div></div>').join('')||'<p class="muted">No saved references yet.</p>';}}
+ }
+ // Mark demo-only data clearly.
+ document.querySelectorAll('[data-demo]').forEach(el=>el.setAttribute('aria-label','Demonstration content'));
+})();
+
+</script></body></html>
