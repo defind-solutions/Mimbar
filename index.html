@@ -456,6 +456,12 @@ body.home-lock #home .home-bottom-links{flex:none}
 .firebase-status.connected:before{background:#5c9a6b;box-shadow:0 0 0 3px #5c9a6b20}
 .firebase-status.error:before{background:#c36a62}
 @media(max-width:700px){.firebase-status{font-size:7px;padding:5px 7px}.firebase-status{max-width:120px;overflow:hidden;text-overflow:ellipsis}}
+
+.firebase-status{font-size:10px;color:#8b7956;background:#f8f1e4;border:1px solid #eee2ca;border-radius:99px;padding:7px 10px;white-space:nowrap}
+.firebase-status.connected{color:#326346;background:#e8f2e7;border-color:#d8e8d6}
+.firebase-status.error{color:#9a4545;background:#faeaea;border-color:#f0d6d6}
+@media(max-width:700px){.firebase-status{font-size:8px;padding:5px 7px;max-width:118px;overflow:hidden;text-overflow:ellipsis}}
+
 </style>
 <style id="mimbar-pwa-enhancements">
 :root{--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px)}
@@ -577,7 +583,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   <button data-page="help"><span class="ico">ⓘ</span>Help & Information</button>
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
 </aside>
-<main><div style="margin:0 0 18px;padding:10px 13px;border:1px solid #eadfbd;background:#fbf5e7;border-radius:14px;color:#76633d;font-size:11px"><b>Preview build:</b> UI interactions and local saving work on this device. Live translation, verified source matching, mosque data and cloud sync require backend connections.</div>
+<main><div style="margin:0 0 18px;padding:10px 13px;border:1px solid #eadfbd;background:#fbf5e7;border-radius:14px;color:#76633d;font-size:11px"><b>Development preview:</b> Firebase reference data can connect here. Live speech transcription, translation, verified source matching, mosque directory and account-based cloud sync are still being developed.</div>
  <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><span id="firebaseStatus" class="firebase-status" role="status">Connecting database…</span><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
@@ -759,7 +765,52 @@ let demoTimer=null;function toggleDemo(){if(demoTimer){clearInterval(demoTimer);
 let micStream=null;async function toggleMic(){const s=document.getElementById('micStatus');if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;s.textContent='Microphone stopped';document.getElementById('micBtn').textContent='🎙 Test microphone';return}try{micStream=await navigator.mediaDevices.getUserMedia({audio:true});s.textContent='Microphone permission granted · audio test only';document.getElementById('micBtn').textContent='■ Stop microphone';toast('Microphone connected. Transcription is not connected.')}catch(e){s.textContent='Microphone unavailable or permission denied';toast('Please allow microphone access in your browser.')}}
 let district='All';function setDistrict(el,d){district=d;document.querySelectorAll('#local .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');filterMosques()}function filterMosques(){const q=(document.getElementById('mosqueSearch').value||'').toLowerCase();let n=0;document.querySelectorAll('#mosqueList .mosque').forEach(m=>{const ok=m.dataset.name.includes(q)&&(district==='All'||m.dataset.district===district);m.style.display=ok?'flex':'none';if(ok)n++});document.getElementById('mosqueCount').textContent=n+' demo entries'}
 let dtype='All';function docFilter(el,d){dtype=d;document.querySelectorAll('#library .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');filterDocs()}function filterDocs(){const q=(document.getElementById('librarySearch').value||'').toLowerCase();document.querySelectorAll('#docList .docrow').forEach(r=>r.style.display=((dtype==='All'||r.dataset.type===dtype)&&r.dataset.title.includes(q))?'flex':'none')}
-function checkQuote(){const q=document.getElementById('quoteInput').value.trim(),out=document.getElementById('checkResult');if(!q){toast('Enter a quotation first.');return}out.innerHTML='<div class="panel" style="background:#f5f4ed"><b>Demo result · Source lookup not connected</b><p class="muted" style="font-size:12px;margin:8px 0">Your quotation has not been checked against a live indexed source. MIMBAR will distinguish exact matches, candidate matches and quotations not found in indexed sources.</p><span class="tag">Not verified</span></div>'}
+function checkQuote(){
+ const q=document.getElementById('quoteInput').value.trim(),out=document.getElementById('checkResult');
+ if(!q){toast('Enter a quotation first.');return}
+ const fb=window.MIMBAR_FIREBASE;
+ if(!fb?.data){
+  out.innerHTML='<div class="panel"><b>Database is not connected yet</b><p class="muted" style="font-size:12px;margin:8px 0">Please wait for the Firebase connection, then try again. This quotation has not been verified.</p><span class="tag">Not verified</span></div>';return;
+ }
+ const norm=v=>String(v||'').toLocaleLowerCase().normalize('NFKC').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[\\s\\p{P}\\p{S}]+/gu,' ').trim();
+ const needle=norm(q);
+ const records=[
+  ...(fb.data.quranReferences||[]).map(r=>({...r,_kind:'Quran'})),
+  ...(fb.data.hadithReferences||[]).map(r=>({...r,_kind:'Hadith'}))
+ ];
+ const fields=['arabicText','englishTranslation','malayTranslation','text','translation','content'];
+ const matches=records.filter(r=>fields.some(k=>{
+  const hay=norm(r[k]);return hay && (hay===needle || hay.includes(needle) || needle.includes(hay) && needle.length>18);
+ }));
+ if(!matches.length){
+  out.innerHTML='<div class="panel"><b>No exact text match in the currently indexed records</b><p class="muted" style="font-size:12px;margin:8px 0">This only means MIMBAR did not find this wording in the records currently loaded from Firestore. It does not prove the quotation is fabricated or inauthentic.</p><span class="tag">Not found in indexed records</span><p class="muted" style="font-size:11px;margin:9px 0 0">Records checked: '+records.length+'</p></div>';return;
+ }
+ out.innerHTML=matches.slice(0,8).map(r=>{
+  const title=r.title||r.reference||r.surahName||r.collection||r._kind+' reference';
+  const source=r.gradingSource||r.sourceName||r.source||r.collection||'Source details not supplied';
+  const grade=r.grade||'Not specified';
+  const status=r.verificationStatus||'Not independently verified';
+  const text=r.arabicText||r.englishTranslation||r.malayTranslation||r.text||r.content||'';
+  const url=r.sourceUrl||r.url||'';
+  return '<div class="panel" style="margin:9px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+escapeHtml(r._kind+' · '+title)+'</b><span class="tag">'+escapeHtml(status)+'</span></div><p style="margin:10px 0;color:var(--ink)">'+escapeHtml(text)+'</p><small class="muted">Source: '+escapeHtml(source)+' · Grade: '+escapeHtml(grade)+'</small>'+(url?'<p style="margin:8px 0 0"><a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open source</a></p>':'')+'</div>';
+ }).join('');
+ if(matches.length>8) out.insertAdjacentHTML('beforeend','<p class="muted" style="font-size:11px">Showing 8 of '+matches.length+' matching records.</p>');
+}
+function renderFirestoreLibrary(){
+ const fb=window.MIMBAR_FIREBASE, host=document.getElementById('docList');
+ if(!fb?.data || !host) return;
+ const items=fb.data.publicContent||[];
+ if(!items.length) return; // Keep the explanatory placeholders until actual content is published.
+ host.innerHTML=items.map(x=>{
+  const title=x.title||x.name||x.heading||'Untitled resource';
+  const body=x.description||x.summary||x.content||x.body||'Published resource';
+  const type=x.category||x.type||x.contentType||'Learning';
+  const source=x.sourceName||x.source||x.publisher||'Source not specified';
+  const url=x.sourceUrl||x.url||x.fileUrl||'';
+  return '<div class="docrow" data-type="'+escapeHtml(type)+'" data-title="'+escapeHtml(title.toLowerCase())+'"><div class="docicon">📄</div><div style="min-width:0;flex:1"><b>'+escapeHtml(title)+'</b><small>'+escapeHtml(source)+' · '+escapeHtml(body.slice(0,150))+'</small>'+(url?'<small><a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">Open resource</a></small>':'')+'</div><span class="tag">'+escapeHtml(type)+'</span></div>';
+ }).join('');
+ if(typeof filterDocs==='function') filterDocs();
+}
 function openArticle(title,body){document.getElementById('articleTitle').textContent=title;document.getElementById('articleBody').textContent=body;document.getElementById('article').style.display='block';document.getElementById('article').scrollIntoView({behavior:'smooth',block:'start'})}
 function saveNote(){const v=document.getElementById('noteInput').value.trim();if(!v){toast('Write a note first.');return}const arr=JSON.parse(localStorage.getItem('mimbarNotes')||'[]');arr.unshift({text:v,date:new Date().toLocaleString()});localStorage.setItem('mimbarNotes',JSON.stringify(arr));document.getElementById('noteInput').value='';renderNotes();toast('Note saved on this device.')}
 function renderNotes(){const arr=JSON.parse(localStorage.getItem('mimbarNotes')||'[]');document.getElementById('noteList').innerHTML=arr.map(n=>`<div class="docrow"><div class="docicon">✎</div><div><b>${escapeHtml(n.text)}</b><small>${escapeHtml(n.date)}</small></div></div>`).join('')||'<p class="muted" style="font-size:12px">No notes saved yet.</p>'}
@@ -1028,6 +1079,7 @@ try {
   window.MIMBAR_FIREBASE = {
     app, db, data,
     refresh: async () => {
+      setFirebaseStatus("Refreshing Firestore…");
       const [q,h,c] = await Promise.all([
         getDocs(query(collection(db,"quranRecords"),limit(100))),
         getDocs(query(collection(db,"hadithRecords"),limit(100))),
@@ -1036,10 +1088,13 @@ try {
       data.quranReferences=toRecords(q);
       data.hadithReferences=toRecords(h);
       data.publicContent=toRecords(c);
+      if(typeof renderFirestoreLibrary==="function") renderFirestoreLibrary();
+      setFirebaseStatus(`Firebase connected · ${data.quranReferences.length} Quran · ${data.hadithReferences.length} Hadith`,"connected");
       return data;
     }
   };
   setFirebaseStatus(`Firebase connected · ${data.quranReferences.length} Quran · ${data.hadithReferences.length} Hadith`,"connected");
+  if(typeof renderFirestoreLibrary==="function") renderFirestoreLibrary();
   console.info("MIMBAR Firebase connected", {
     quranRecords:data.quranReferences.length,
     hadithRecords:data.hadithReferences.length,
