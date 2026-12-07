@@ -448,6 +448,14 @@ body.home-lock #home .home-bottom-links{flex:none}
 /* v16 fix: Quran hero artwork is embedded in index.html so it cannot go missing on GitHub Pages */
 #home .home-quran-art img{display:block;width:100%;height:100%;object-fit:cover}
 
+
+
+/* Firebase connection indicator */
+.firebase-status{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #e1e9df;border-radius:99px;background:#fffefa;color:#77847b;font-size:9px;font-weight:800;white-space:nowrap}
+.firebase-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#c5a66c}
+.firebase-status.connected:before{background:#5c9a6b;box-shadow:0 0 0 3px #5c9a6b20}
+.firebase-status.error:before{background:#c36a62}
+@media(max-width:700px){.firebase-status{font-size:7px;padding:5px 7px}.firebase-status{max-width:120px;overflow:hidden;text-overflow:ellipsis}}
 </style>
 <style id="mimbar-pwa-enhancements">
 :root{--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px)}
@@ -570,7 +578,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
 </aside>
 <main><div style="margin:0 0 18px;padding:10px 13px;border:1px solid #eadfbd;background:#fbf5e7;border-radius:14px;color:#76633d;font-size:11px"><b>Preview build:</b> UI interactions and local saving work on this device. Live translation, verified source matching, mosque data and cloud sync require backend connections.</div>
- <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
+ <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><span id="firebaseStatus" class="firebase-status" role="status">Connecting database…</span><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
  <section class="hero home-welcome">
@@ -960,4 +968,88 @@ function enableQiblaCompass(){
 }
 document.getElementById('footerYear').textContent=new Date().getFullYear();
 
+</script>
+<script type="module">
+/* MIMBAR Firebase Web integration.
+   Public reference collections are read-only from the client.
+   User-specific writes should be added only after Authentication and rules are configured. */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+  getFirestore, collection, doc, getDoc, getDocs, query, limit
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBuv2QA2MUUsxdevgVN7Ln6LTNHl8rQhiY",
+  authDomain: "mimbar-6c060.firebaseapp.com",
+  projectId: "mimbar-6c060",
+  storageBucket: "mimbar-6c060.firebasestorage.app",
+  messagingSenderId: "651543083972",
+  appId: "1:651543083972:web:744d52fdc6458e11274291",
+  measurementId: "G-ELLGB21C33"
+};
+
+const statusEl = document.getElementById("firebaseStatus");
+function setFirebaseStatus(message, state=""){
+  if(!statusEl) return;
+  statusEl.textContent = message;
+  statusEl.classList.remove("connected","error");
+  if(state) statusEl.classList.add(state);
+}
+try {
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Read the setup/configuration documents created in the Firestore console.
+  const [quranSetupSnap, hadithSetupSnap] = await Promise.all([
+    getDoc(doc(db, "quranReferences", "setup")),
+    getDoc(doc(db, "hadithReferences", "setup"))
+  ]);
+  const setup = {
+    quran: quranSetupSnap.exists() ? quranSetupSnap.data() : null,
+    hadith: hadithSetupSnap.exists() ? hadithSetupSnap.data() : null
+  };
+
+  // Fetch published records. Empty collections are valid during initial setup.
+  const [quranSnap, hadithSnap, contentSnap] = await Promise.all([
+    getDocs(query(collection(db, "quranRecords"), limit(100))),
+    getDocs(query(collection(db, "hadithRecords"), limit(100))),
+    getDocs(query(collection(db, "publicContent"), limit(100)))
+  ]);
+  const toRecords = snap => snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  const data = {
+    setup,
+    quranReferences: toRecords(quranSnap),
+    hadithReferences: toRecords(hadithSnap),
+    publicContent: toRecords(contentSnap),
+    connectedAt: new Date().toISOString()
+  };
+
+  // Public read-only data interface for MIMBAR screens and future features.
+  window.MIMBAR_FIREBASE = {
+    app, db, data,
+    refresh: async () => {
+      const [q,h,c] = await Promise.all([
+        getDocs(query(collection(db,"quranRecords"),limit(100))),
+        getDocs(query(collection(db,"hadithRecords"),limit(100))),
+        getDocs(query(collection(db,"publicContent"),limit(100)))
+      ]);
+      data.quranReferences=toRecords(q);
+      data.hadithReferences=toRecords(h);
+      data.publicContent=toRecords(c);
+      return data;
+    }
+  };
+  setFirebaseStatus(`Firebase connected · ${data.quranReferences.length} Quran · ${data.hadithReferences.length} Hadith`,"connected");
+  console.info("MIMBAR Firebase connected", {
+    quranRecords:data.quranReferences.length,
+    hadithRecords:data.hadithReferences.length,
+    publicContent:data.publicContent.length,
+    quranSetup:!!setup.quran,
+    hadithSetup:!!setup.hadith
+  });
+} catch (error) {
+  console.error("MIMBAR Firebase connection error:",error);
+  setFirebaseStatus("Database connection issue","error");
+  window.MIMBAR_FIREBASE_ERROR = error;
+}
 </script></body></html>
