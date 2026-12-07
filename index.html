@@ -1034,8 +1034,15 @@ async function checkQuote(){
    jobs.push(get('https://api.alquran.cloud/v1/search/'+encodeURIComponent(term)+'/all/'+encodeURIComponent(edition),10000)
     .then(j=>(j?.data?.matches||[]).map(r=>({...r,_edition:edition}))).catch(()=>[]));
   }
+  // Secondary Quran index: UmmahAPI supports searchable Malay, Indonesian and English translations.
+  const secondaryTerms=[q,...terms.slice(0,4)].filter(Boolean);
+  const secondaryJobs=secondaryTerms.map(term=>get('https://ummahapi.com/api/quran/search?q='+encodeURIComponent(term)+'&translation='+(isIndonesian?'indonesian':isMalay?'malay':'sahih_international')+'&limit=10',11000).then(j=>{
+   let d=j?.data??j?.results??j?.matches??[];if(!Array.isArray(d))d=Array.isArray(d.matches)?d.matches:Array.isArray(d.ayahs)?d.ayahs:[];
+   return d.map(r=>({...r,_secondaryProvider:'UmmahAPI'}));
+  }).catch(()=>[]));
+  const secondary=await Promise.all(secondaryJobs);
   const groups=await Promise.all(jobs),map=new Map();
-  for(const r of groups.flat()){
+  for(const r of [...groups.flat(),...secondary.flat()]){
    const key=(r.surah?.number||'')+':'+(r.numberInSurah||'');if(key===':')continue;
    const candidate=similarity(q,r.text||'');const old=map.get(key);
    if(!old||candidate.score>old._match.score)map.set(key,{...r,_match:candidate});
@@ -1103,7 +1110,8 @@ async function checkQuote(){
    html+='<div class="panel" style="margin:10px 0"><div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.05em">SOURCE IDENTIFICATION</div><div style="font-size:21px;font-weight:800;margin:4px 0">Not identified in available indexes</div><p class="muted" style="font-size:12px">No sufficiently close wording match was found. MIMBAR rejects loose keyword overlap and unrelated narrations rather than guessing. It may be a paraphrase, a translation variant, a saying, or a narration outside the indexed collections. This result does not prove it is fabricated.</p></div>';
   }
   if(localMatches.length)html+='<details class="panel" style="margin-top:8px"><summary>MIMBAR curated records ('+localMatches.length+')</summary>'+localMatches.slice(0,4).map(r=>'<p>'+esc(r.title||r.reference||r.collection||'Saved reference')+'</p>').join('')+'</details>';
-  html+='<p class="muted" style="font-size:10px;margin:8px 2px">Search status: Quran '+(qAvailable?'responded':'unavailable')+' · Hadith '+(hAvailable?'responded':'unavailable')+'. Identification is based on wording evidence, not AI religious judgement.</p>';
+  html+='<section class="panel" style="margin-top:12px"><b>Related reference sources</b><p class="muted" style="font-size:11px">Live searchable indexes and official publication portals are kept distinct. A linked portal is not claimed to have been automatically searched.</p><div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px"><a target="_blank" rel="noopener" href="https://www.mufti.gov.bn/">Jabatan Mufti Brunei ↗</a><a target="_blank" rel="noopener" href="https://www.mora.gov.bn/">MORA / KHEU ↗</a><a target="_blank" rel="noopener" href="https://unissa.edu.bn/journal">UNISSA Journal ↗</a><a target="_blank" rel="noopener" href="https://www.islam.gov.my/en/quran-hadith/myhadith-portal">JAKIM myHadith ↗</a><a target="_blank" rel="noopener" href="https://www.islam.gov.my/en/quran-hadith/smart-hadith">JAKIM Smart Hadith ↗</a><a target="_blank" rel="noopener" href="https://www.muis.gov.sg/resources/">MUIS Resources ↗</a></div><p class="muted" style="font-size:10px;margin-top:8px">Automatic text search: AlQuran Cloud, UmmahAPI and MIMBAR Firebase records. JAKIM, MUIS, MORA, Jabatan Mufti and UNISSA are provided as primary-source portals for manual source confirmation unless their records are separately indexed into MIMBAR.</p></section>';
+  html+='<p class="muted" style="font-size:10px;margin:8px 2px">Search status: Quran '+(qAvailable?'AlQuran Cloud + UmmahAPI attempted':'external indexes unavailable')+' · Hadith '+(hAvailable?'UmmahAPI responded':'unavailable')+' · Firebase curated records '+local.length+'. Identification is based on wording evidence, not AI religious judgement.</p>';
   out.innerHTML=html;
  }catch(e){out.innerHTML='<div class="panel"><b>Search could not be completed</b><p class="muted" style="font-size:12px">'+esc(e.name==='AbortError'?'A source search timed out. Please try a shorter phrase.':e.message)+' No verification result has been produced.</p></div>';}
  finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.originalText||'Identify Source';}}
@@ -1231,7 +1239,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=46',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=47',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
@@ -1815,7 +1823,7 @@ console.info("MIMBAR Firebase connected", {
    <section class="mt-card">
     <span class="mt-status">BRUNEI KNOWLEDGE SOURCES</span><h3>Mufti · MORA · UNISSA</h3>
     <p>Open and test the original publications. MIMBAR is an independent project and is not endorsed by these institutions.</p>
-    <p><a class="mt-link" href="https://www.mufti.gov.bn/" target="_blank" rel="noopener">Jabatan Mufti Kerajaan ↗</a><br><a class="mt-link" href="https://www.mufti.gov.bn/fatwa-mufti-kerajaan/" target="_blank" rel="noopener">Fatwa Mufti Kerajaan ↗</a><br><a class="mt-link" href="https://www.mora.gov.bn/" target="_blank" rel="noopener">Kementerian Hal Ehwal Ugama / MORA ↗</a><br><a class="mt-link" href="https://unissa.edu.bn/journal" target="_blank" rel="noopener">UNISSA Digital Journal ↗</a></p>
+    <p><a class="mt-link" href="https://www.mufti.gov.bn/" target="_blank" rel="noopener">Jabatan Mufti Kerajaan ↗</a><br><a class="mt-link" href="https://www.mufti.gov.bn/fatwa-mufti-kerajaan/" target="_blank" rel="noopener">Fatwa Mufti Kerajaan ↗</a><br><a class="mt-link" href="https://www.mora.gov.bn/" target="_blank" rel="noopener">Kementerian Hal Ehwal Ugama / MORA ↗</a><br><a class="mt-link" href="https://unissa.edu.bn/journal" target="_blank" rel="noopener">UNISSA Digital Journal ↗</a><br><a class="mt-link" href="https://www.islam.gov.my/en/quran-hadith/myhadith-portal" target="_blank" rel="noopener">JAKIM myHadith Portal ↗</a><br><a class="mt-link" href="https://www.islam.gov.my/en/quran-hadith/smart-hadith" target="_blank" rel="noopener">JAKIM Smart Hadith ↗</a><br><a class="mt-link" href="https://www.muis.gov.sg/resources/" target="_blank" rel="noopener">MUIS Resources ↗</a><br><a class="mt-link" href="https://www.mora.gov.bn/Lists/WaktuSolat/WaktuSolat.aspx" target="_blank" rel="noopener">MORA Official Prayer Timetable ↗</a></p>
     <div class="mt-result">Journal articles and Mufti publications are source material for reading and research, not automatic Hadith authentication or a replacement for qualified scholarly guidance.</div>
    </section>
    <section class="mt-card">
@@ -1825,7 +1833,7 @@ console.info("MIMBAR Firebase connected", {
     <div class="mt-result">Directory and event listings need a maintained verified dataset before being labelled live inside MIMBAR.</div>
    </section>
   </div>
-  <p class="mt-small" style="margin-top:14px">MIMBAR integrated test build v36 · Quran source: AlQuran Cloud · Hadith source: Words of Rasulullah API · Prayer timetable: MORA official site · Mufti and UNISSA links are primary-source portals. External APIs may change or become unavailable.</p>
+  <p class="mt-small" style="margin-top:14px">MIMBAR source test build v47 · Quran search: AlQuran Cloud + UmmahAPI · Hadith search: UmmahAPI + MIMBAR curated Firebase records · Prayer calculation: AlAdhan estimate, compared against official MORA timetable · Mufti, MORA, UNISSA, JAKIM and MUIS portals are primary sources; portal content is not automatically indexed unless imported and source-checked. External APIs may change or become unavailable.</p>
  </div>
 </div>
 <script>
@@ -2153,7 +2161,7 @@ console.info("MIMBAR Firebase connected", {
    <div class="md-muted" id="mdPrayerDate" style="margin-top:8px">Waiting for location…</div>
    <div id="mdPrayerList" style="margin-top:7px"><div class="md-prayer"><span>Status</span><strong>Location required</strong></div></div>
    <div class="md-card" style="margin-bottom:0"><div class="md-muted">NEXT PRAYER</div><b id="mdNextPrayer">—</b><div id="mdCountdown" style="font-size:25px;font-weight:850;font-variant-numeric:tabular-nums">— — : — — : — —</div></div>
-   <p class="md-muted">Calculation: custom 20° Fajr / 18° Isha, Shafi Asr, using AlAdhan API. This is not an official MORA timetable.</p>
+   <p class="md-muted">Calculated estimate using AlAdhan (20° Fajr / 18° Isha, Shafi Asr). For the authoritative Brunei timetable, compare with <a href="https://www.mora.gov.bn/Lists/WaktuSolat/WaktuSolat.aspx" target="_blank" rel="noopener">MORA Waktu Sembahyang ↗</a>. MORA notes district adjustments: Belait +3 minutes and Tutong +1 minute.</p>
    <a href="https://www.mora.gov.bn/SitePages/WaktuSembahyang.aspx" target="_blank" rel="noopener">Open official MORA Waktu Sembahyang ↗</a>
   </div>
   <div class="md-card" id="mdQiblaSection">
