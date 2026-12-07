@@ -996,67 +996,68 @@ async function checkQuote(){
  const q=document.getElementById('quoteInput').value.trim(),out=document.getElementById('checkResult');
  if(!q){toast('Enter a quotation first.');return}
  const btn=document.querySelector('#verify button[onclick="checkQuote()"]')||Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='Find Source');
- if(btn){btn.disabled=true;btn.dataset.originalText=btn.textContent;btn.textContent='Searching sources…'}
- out.innerHTML='<div class="panel"><b>Searching Quran and Hadith reference services…</b><p class="muted" style="font-size:12px">Detecting language and searching available indexes. Candidate results are not authenticity verdicts.</p></div>';
+ if(btn){btn.disabled=true;btn.dataset.originalText=btn.textContent;btn.textContent='Identifying source…'}
+ out.innerHTML='<div class="panel"><b>Identifying quotation…</b><p class="muted" style="font-size:12px">Comparing the wording against Quran and Hadith indexes.</p></div>';
  const esc=escapeHtml,detected=detectQuoteLanguage(q);
  const norm=v=>String(v||'').toLocaleLowerCase().normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[\s\p{P}\p{S}]+/gu,' ').trim();
  const isArabic=detected.code==='ar',isIndonesian=detected.code==='id',isMalay=detected.code==='ms'||detected.code==='ms-id-uncertain';
- const language=isIndonesian?'indonesian':isMalay?'malay':'sahih_international';
  const get=async url=>{const r=await fetch(url,{headers:{'Accept':'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()};
  const arr=j=>{let d=j?.data??j?.results??j?.hadiths??j?.matches??[];if(Array.isArray(d))return d;if(Array.isArray(d.results))return d.results;if(Array.isArray(d.hadiths))return d.hadiths;if(Array.isArray(d.matches))return d.matches;return d&&typeof d==='object'?[d]:[]};
  const quranSearch=async()=>{
-  // AlQuran Cloud searches one keyword per request, not arbitrary semantic sentences.
-  // Search distinctive words separately, then rank/filter actual returned verse text.
-  const tokens=isArabic
-    ? [q.replace(/[ۖ-۩ً-ٰٟـ]/g,'').trim()]
-    : q.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>=4);
-  const unique=[...new Set(tokens)].slice(0,5);
-  if(!unique.length)return [];
+  const tokens=isArabic?[q.replace(/[ۖ-۩ً-ٰٟـ]/g,'').trim()]:q.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>=4);
+  const unique=[...new Set(tokens)].slice(0,5);if(!unique.length)return [];
   const edition=isArabic?'quran-uthmani':isIndonesian?'id.indonesian':isMalay?'ms.basmeih':'en.sahih';
-  const requests=unique.map(term=>get('https://api.alquran.cloud/v1/search/'+encodeURIComponent(term)+'/all/'+encodeURIComponent(edition)).catch(()=>null));
-  const responses=await Promise.all(requests);
-  const all=[];
-  responses.filter(Boolean).forEach(j=>{
-    const matches=j?.data?.matches;
-    if(Array.isArray(matches))all.push(...matches);
-  });
-  const qNorm=norm(q);
-  const qTokens=isArabic?[qNorm]:unique.map(norm);
-  const byRef=new Map();
-  for(const r of all){
-    if(!r)continue;
-    const text=norm(r.text||'');
-    const ref=(r.surah?.number||'')+':'+(r.numberInSurah||'');
-    if(!text||!ref)continue;
-    const hits=qTokens.filter(t=>t && (text.includes(t) || (t.length>3 && text.split(' ').includes(t)))).length;
-    const score=hits/Math.max(1,qTokens.length);
-    const exact=text===qNorm;
-    const old=byRef.get(ref);
-    const item={...r,_relevance:score,_matchedTerms:hits,_exact:exact};
-    if(!old||item._relevance>old._relevance)byRef.set(ref,item);
+  const responses=await Promise.all(unique.map(term=>get('https://api.alquran.cloud/v1/search/'+encodeURIComponent(term)+'/all/'+encodeURIComponent(edition)).catch(()=>null)));
+  const all=[];responses.filter(Boolean).forEach(j=>{if(Array.isArray(j?.data?.matches))all.push(...j.data.matches)});
+  const qNorm=norm(q),byRef=new Map();
+  for(const r of all){if(!r)continue;const text=norm(r.text||''),ref=(r.surah?.number||'')+':'+(r.numberInSurah||'');if(!text||ref===':')continue;
+   const hits=unique.map(norm).filter(t=>t&&(text.includes(t)||text.split(' ').includes(t))).length;
+   const item={...r,_relevance:hits/Math.max(1,unique.length),_matchedTerms:hits,_exact:text===qNorm};
+   const old=byRef.get(ref);if(!old||item._relevance>old._relevance)byRef.set(ref,item);
   }
-  // A verse must share at least two distinctive terms (or be a true exact text match).
-  return [...byRef.values()]
-    .filter(r=>r._exact || (r._matchedTerms>=2 && r._relevance>=0.30))
-    .sort((x,y)=>Number(y._exact)-Number(x._exact)||y._relevance-x._relevance)
-    .slice(0,10);
+  return [...byRef.values()].filter(r=>r._exact||(r._matchedTerms>=2&&r._relevance>=0.3)).sort((a,b)=>Number(b._exact)-Number(a._exact)||b._relevance-a._relevance).slice(0,5);
  };
- const translateToEnglish=async text=>{const from=isIndonesian?'id':isMalay?'ms':null;if(!from)return text;try{const j=await get('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,450))+'&langpair='+from+'|en');return j?.responseData?.translatedText||text;}catch(e){return text;}};
+ let englishQuery='';
+ const translateToEnglish=async text=>{
+  if(isArabic||(!isIndonesian&&!isMalay))return text;
+  try{const from=isIndonesian?'id':'ms';const j=await get('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,450))+'&langpair='+from+'|en');englishQuery=j?.responseData?.translatedText||'';return englishQuery||text;}catch(e){return text;}
+ };
  const hadithSearch=async()=>{
   const queries=[q];if(!isArabic&&(isIndonesian||isMalay)){const en=await translateToEnglish(q);if(en&&norm(en)!==norm(q))queries.push(en);}
   const tasks=[];for(const term of queries){tasks.push(get('https://ummahapi.com/api/hadith/search?q='+encodeURIComponent(term)+'&limit=10').then(j=>({provider:'UmmahAPI',rows:arr(j)})).catch(()=>null));tasks.push(get('https://sahih-al-bukhari.com/api/v1/search?q='+encodeURIComponent(term)+'&limit=10').then(j=>({provider:'Words of Rasulullah',rows:arr(j)})).catch(()=>null));}
-  return (await Promise.all(tasks)).filter(Boolean).flatMap(x=>x.rows.filter(Boolean).map(r=>({...r,_provider:x.provider}))).slice(0,20);
+  return (await Promise.all(tasks)).filter(Boolean).flatMap(x=>x.rows.filter(Boolean).map(r=>({...r,_provider:x.provider}))).slice(0,30);
+ };
+ const tokensFor=v=>norm(v).split(' ').filter(w=>w.length>2&&!['yang','dan','atau','dari','dalam','untuk','the','and','who','about','with','that','this','from','have','his','her','their','maka','akan','adalah'].includes(w));
+ const relevance=(query,text)=>{
+  const a=[...new Set(tokensFor(query))],b=new Set(tokensFor(text));if(!a.length||!b.size)return 0;
+  const hits=a.filter(w=>b.has(w)||[...b].some(x=>x.length>5&&w.length>5&&(x.includes(w)||w.includes(x)))).length;
+  return hits/a.length;
  };
  try{
   const [qr,hr]=await Promise.allSettled([quranSearch(),hadithSearch()]);
   const qRows=qr.status==='fulfilled'?qr.value:[],hRows=hr.status==='fulfilled'?hr.value:[];
   const fb=window.MIMBAR_FIREBASE,local=[...(fb?.data?.quranReferences||[]),...(fb?.data?.quranRecords||[]),...(fb?.data?.hadithReferences||[]),...(fb?.data?.hadithRecords||[])].filter(r=>r&&(r.arabicText||r.englishTranslation||r.malayTranslation||r.text||r.content));
-  const localMatches=local.filter(r=>['arabicText','englishTranslation','malayTranslation','text','translation','content'].some(k=>{const h=norm(r[k]);return h&&(h===norm(q)||h.includes(norm(q))||(norm(q).length>18&&norm(q).includes(h)));}));
+  const localMatches=local.filter(r=>['arabicText','englishTranslation','malayTranslation','text','translation','content'].some(k=>{const t=norm(r[k]);return t&&(t===norm(q)||t.includes(norm(q))||(norm(q).length>18&&norm(q).includes(t)));}));
+  const uniqueHadith=[],seen=new Set();
+  for(const r of hRows){const arab=r.arabic||r.text_ar||r.arabic_text||'',eng=r.hadith_english||r.english||r.translation||r.text||r.text_en||'',key=(r.canonical||r.url||'')+'|'+(r.reference||r.number||'')+'|'+norm(arab||eng);if(!seen.has(key)){seen.add(key);const score=Math.max(relevance(q,arab),relevance(q,eng),englishQuery?relevance(englishQuery,eng):0);uniqueHadith.push({...r,_score:score,_arab:arab,_eng:eng});}}
+  uniqueHadith.sort((a,b)=>b._score-a._score);
+  const bestH=uniqueHadith[0],bestQ=qRows[0];
+  const qScore=bestQ?(bestQ._exact?1:bestQ._relevance):0,hScore=bestH?bestH._score:0;
+  const hadithStrong=!!bestH&&hScore>=0.28&&(hScore>=qScore||qRows.length===0);
+  const quranStrong=!!bestQ&&(bestQ._exact||qScore>=0.45)&&(!hadithStrong||qScore>hScore+0.12);
   let html='<div class="muted" style="font-size:12px;margin-bottom:8px">Detected language: <b>'+esc(detected.label)+'</b></div>';
-  if(qRows.length){html+='<div class="panel" style="margin:10px 0"><b>Quran · Candidate verses ('+qRows.length+')</b><p class="muted" style="font-size:11px">Keyword matches are not proof that a whole quotation is exact.</p>'+qRows.slice(0,8).map(r=>{const surah=r.surah?.englishName||r.surah_name||r.surahName||r.surah?.name||('Surah '+(r.surah?.number||r.surahNumber||r.surah_id||''));const num=r.numberInSurah||r.ayahNumber||r.ayah||r.verse_number||r.number||'';const arab=r.text_uthmani||r.arabic||r.arabicText||r.textArabic||'';const trans=r.translation||r.transliteration||r.text||r.english||r.translation_text||'';const ref=r.reference||((surah&&num)?surah+' · '+num:surah);const url=r.url||r.link||'';return '<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(ref)+'</b>'+(arab?'<div class="arabic" style="margin:8px 0">'+esc(arab)+'</div>':'')+(trans?'<p style="font-size:13px;margin:6px 0">'+esc(trans)+'</p>':'')+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">Open source ↗</a>':'')+'</div>';}).join('')+'</div>';}else html+='<div class="panel" style="margin:10px 0"><b>Quran</b><p class="muted" style="font-size:12px">No relevant Quran verse was found for this wording in the selected searchable translation. MIMBAR filtered out unrelated keyword hits. This does not prove the quotation is fabricated or authentic.</p></div>';
-  if(hRows.length){const seen=new Set(),unique=hRows.filter(r=>{const k=(r.canonical||r.url||'')+'|'+(r.reference||r.number||'')+'|'+(r.arabic||r.text_ar||r.hadith_english||r.english||'');if(seen.has(k))return false;seen.add(k);return true;});html+='<div class="panel" style="margin:10px 0"><b>Hadith · Candidate narrations ('+unique.length+')</b><p class="muted" style="font-size:11px">Independent indexes. Check the original collection and grading source.</p>'+unique.slice(0,8).map(r=>{const co=r.collection,bo=r.book,ch=r.chapter,g=r.grade;const coll=(co&&typeof co==='object'?(co.name||co.title):co)||(bo&&typeof bo==='object'?(bo.name||bo.title):bo)||r._provider||'Hadith collection';const num=r.hadith_number||r.number||r.reference_number||'';const title=(ch&&typeof ch==='object'?(ch.name||ch.title):ch)||'';const grade=g&&typeof g==='object'?(g.label||g.grade||'Not supplied'):g||r.hadith_grade||'Not supplied';const grader=(g&&typeof g==='object'?(g.grader||''):'')||r.grader||r.grading_source||'';const arab=r.arabic||r.text_ar||r.arabic_text||'';const eng=r.hadith_english||r.english||r.translation||r.text||r.text_en||'';const link=r.canonical||r.url||r.source_url||'';return '<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(coll)+(num?' · '+esc(num):'')+'</b>'+(title?'<div class="muted" style="font-size:11px">'+esc(title)+'</div>':'')+(arab?'<div class="arabic" style="margin:8px 0">'+esc(arab)+'</div>':'')+(eng?'<p style="font-size:13px;margin:6px 0">'+esc(eng)+'</p>':'')+'<small class="muted">Grade: '+esc(grade)+(grader?' · Grader: '+esc(grader):'')+'</small>'+(link?'<p style="margin:7px 0 0"><a href="'+esc(link)+'" target="_blank" rel="noopener">Open source record ↗</a></p>':'')+'</div>';}).join('')+'</div>';}else html+='<div class="panel" style="margin:10px 0"><b>Hadith</b><p class="muted" style="font-size:12px">No Hadith candidate returned. Try Arabic wording or a shorter phrase. A failed search does not prove fabrication.</p></div>';
-  if(localMatches.length)html+='<div class="panel" style="margin:10px 0"><b>MIMBAR Firebase records ('+localMatches.length+')</b><p class="muted" style="font-size:11px">Matches in your own curated database.</p>'+localMatches.slice(0,4).map(r=>'<p>'+esc(r.title||r.reference||r.collection||'Saved reference')+' · '+esc(r.grade||'Grade not supplied')+'</p>').join('')+'</div>';
-  html+='<div class="panel" style="margin:10px 0"><b>Search status</b><p class="muted" style="font-size:12px">Quran service: '+(qr.status==='fulfilled'?'responded':'unavailable')+' · Hadith service: '+(hr.status==='fulfilled'?'responded':'unavailable')+' · Firebase reference records checked: '+local.length+'. Search candidates are not authenticity verdicts.</p></div>';
+  if(hadithStrong){
+   const r=bestH,g=r.grade,collection=r.collection,book=r.book,coll=(collection&&typeof collection==='object'?(collection.name||collection.title):collection)||(book&&typeof book==='object'?(book.name||book.title):book)||r._provider||'Hadith collection',num=r.hadith_number||r.number||r.reference_number||r.reference||'',grade=g&&typeof g==='object'?(g.label||g.grade||'Not supplied'):g||r.hadith_grade||'Not supplied',grader=(g&&typeof g==='object'?(g.grader||''):'')||r.grader||r.grading_source||'',link=r.canonical||r.url||r.source_url||'';
+   html+='<div class="panel" style="margin:10px 0"><div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">LIKELY SOURCE TYPE</div><div style="font-size:22px;font-weight:800;margin:4px 0">Hadith</div><p class="muted" style="font-size:12px">Best wording match found in an independent Hadith index. This is a candidate reference, not an independent authenticity ruling.</p><div style="border-top:1px solid var(--line);padding-top:10px"><b>'+esc(coll)+(num?' · '+esc(num):'')+'</b>'+(r._arab?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px">Show Arabic text</summary><div class="arabic" style="margin:8px 0">'+esc(r._arab)+'</div></details>':'')+(r._eng?'<p style="font-size:13px;margin:8px 0">'+esc(r._eng.length>420?r._eng.slice(0,420)+'…':r._eng)+'</p>':'')+'<small class="muted">Reported grade: '+esc(grade)+(grader?' · '+esc(grader):'')+'</small>'+(link?'<p style="margin:8px 0 0"><a href="'+esc(link)+'" target="_blank" rel="noopener">Open source record ↗</a></p>':'')+'</div></div>';
+   if(uniqueHadith.length>1)html+='<details class="panel" style="margin:8px 0"><summary style="cursor:pointer;font-size:12px">Show '+(uniqueHadith.length-1)+' other possible Hadith matches</summary>'+uniqueHadith.slice(1,4).map(x=>'<p style="font-size:12px;border-top:1px solid var(--line);padding-top:8px">'+esc(x.collection?.name||x.collection||x.book?.name||x.book||x._provider||'Hadith')+' · '+esc(x.hadith_number||x.number||x.reference||'Reference unavailable')+'</p>').join('')+'</details>';
+  }else if(quranStrong){
+   const r=bestQ,surah=r.surah?.englishName||r.surah_name||r.surahName||r.surah?.name||'Surah reference',num=r.numberInSurah||r.ayahNumber||r.ayah||r.verse_number||'',arab=r.text_uthmani||r.arabic||r.arabicText||'',trans=r.text||r.translation||'';
+   html+='<div class="panel" style="margin:10px 0"><div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">LIKELY SOURCE TYPE</div><div style="font-size:22px;font-weight:800;margin:4px 0">Quran · '+esc(surah)+(num?' '+esc(num):'')+'</div><p class="muted" style="font-size:12px">A close wording match was found in a Quran translation index. Confirm against the Arabic verse and translation edition.</p>'+(arab?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px">Show Arabic verse</summary><div class="arabic" style="margin:8px 0">'+esc(arab)+'</div></details>':'')+(trans?'<p style="font-size:13px;margin-top:8px">'+esc(trans.length>420?trans.slice(0,420)+'…':trans)+'</p>':'')+'</div>';
+  }else{
+   html+='<div class="panel" style="margin:10px 0"><div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">SOURCE TYPE</div><div style="font-size:20px;font-weight:800;margin:4px 0">Not identified yet</div><p class="muted" style="font-size:12px">No sufficiently close Quran verse or Hadith wording match was found. Try the original Arabic wording or a shorter exact phrase. This does not mean the quotation is fabricated.</p></div>';
+  }
+  if(localMatches.length)html+='<details class="panel" style="margin:8px 0"><summary style="cursor:pointer;font-size:12px">MIMBAR saved reference matches ('+localMatches.length+')</summary>'+localMatches.slice(0,3).map(r=>'<p style="font-size:12px">'+esc(r.title||r.reference||r.collection||'Saved reference')+' · '+esc(r.grade||'Grade not supplied')+'</p>').join('')+'</details>';
+  html+='<p class="muted" style="font-size:10px;margin:8px 2px">Language: '+esc(detected.label)+' · Search services: Quran '+(qr.status==='fulfilled'?'responded':'unavailable')+', Hadith '+(hr.status==='fulfilled'?'responded':'unavailable')+'. Candidate identification only; no fatwa or final authentication.</p>';
   out.innerHTML=html;
  }catch(e){out.innerHTML='<div class="panel"><b>Search could not be completed</b><p class="muted" style="font-size:12px">'+esc(e.message)+' Please retry. No verification result has been produced.</p></div>';}
  finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.originalText||'Find Source';}}
