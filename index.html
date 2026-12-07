@@ -645,90 +645,6 @@ img,svg,video,iframe{
  body:not(.home-lock) .livehero{padding:16px}
 }
 
-
-/* MIMBAR v24 — iPhone Duo / foldable-aware layout.
-   Falls back to ordinary responsive sizing when Safari's experimental
-   viewport-segment APIs are unavailable or disabled. */
-@supports (padding: env(viewport-segment-left 0 0)) {
-  body { padding:
-    env(viewport-segment-top 0 0, 0px)
-    env(viewport-segment-right 0 0, 0px)
-    env(viewport-segment-bottom 0 0, 0px)
-    env(viewport-segment-left 0 0, 0px);
-  }
-}
-@media (horizontal-viewport-segments: 2) {
-  html, body { width:100%; min-height:100%; overflow-x:hidden; }
-  body:not(.home-lock) .app {
-    display:grid;
-    grid-template-columns:
-      minmax(0, env(viewport-segment-width 0 0))
-      minmax(0, env(viewport-segment-width 1 0));
-    column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
-    width:100%;
-    min-height:100dvh;
-    overflow:visible;
-  }
-  body:not(.home-lock) .sidebar {
-    display:flex;
-    position:sticky;
-    top:0;
-    width:auto;
-    height:100dvh;
-    min-width:0;
-    padding:calc(14px + env(safe-area-inset-top,0px)) 10px calc(14px + env(safe-area-inset-bottom,0px));
-    overflow-y:auto;
-  }
-  body:not(.home-lock) main {
-    width:100%;
-    min-width:0;
-    min-height:100dvh;
-    height:auto;
-    padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(96px + env(safe-area-inset-bottom,0px));
-    overflow:visible;
-  }
-  body:not(.home-lock) .mobile-bottom-nav,
-  body:not(.home-lock) .bottomnav { display:none!important; }
-  body:not(.home-lock) .sidebar .brand { padding:4px 4px 20px; gap:8px; }
-  body:not(.home-lock) .sidebar .brand b { font-size:21px; }
-  body:not(.home-lock) .sidebar .nav button { padding:11px 8px; gap:8px; font-size:12px; }
-}
-@media (vertical-viewport-segments: 2) {
-  html,body { overflow-x:hidden; overflow-y:auto; }
-  body:not(.home-lock) .app {
-    display:block;
-    min-height:100dvh;
-    height:auto;
-    overflow:visible;
-  }
-  body:not(.home-lock) .sidebar { display:none; }
-  body:not(.home-lock) main {
-    display:block;
-    height:auto;
-    min-height:100dvh;
-    overflow:visible;
-    padding:
-      calc(14px + env(safe-area-inset-top,0px))
-      calc(14px + env(safe-area-inset-right,0px))
-      calc(100px + env(safe-area-inset-bottom,0px))
-      calc(14px + env(safe-area-inset-left,0px));
-  }
-}
-/* iPhone Duo outer display is short and wide; keep controls and content
-   clear of Safari/system UI and avoid desktop-width assumptions. */
-@media (max-width:700px) and (max-height:520px) {
-  body:not(.home-lock) main { padding-top:calc(10px + env(safe-area-inset-top,0px)); }
-  body:not(.home-lock) .topbar { gap:8px; margin-bottom:12px; }
-  body:not(.home-lock) .topbar .crumb { min-width:0; }
-  body:not(.home-lock) .livehero { padding:16px; }
-  body:not(.home-lock) .bottomnav,
-  body:not(.home-lock) .mobile-bottom-nav {
-    left:calc(8px + env(safe-area-inset-left,0px));
-    right:calc(8px + env(safe-area-inset-right,0px));
-    bottom:calc(6px + env(safe-area-inset-bottom,0px));
-  }
-}
-
 </style>
 <style id="mimbar-pwa-enhancements">
 :root{--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px)}
@@ -1654,38 +1570,6 @@ console.info("MIMBAR Firebase connected", {
    if(now-lastTouchEnd<=300 && e.cancelable)e.preventDefault();
    lastTouchEnd=now;
  },{passive:false});
-})();
-
-</script>
-<script>
-
-/* Detect changing iPhone Duo/foldable viewport geometry without identifying
-   the handset by user-agent. The layout follows actual viewport segments. */
-(function(){
-  function updateFoldLayout(){
-    const segments=window.viewport && Array.isArray(window.viewport.segments)
-      ? window.viewport.segments : null;
-    document.documentElement.classList.toggle('has-viewport-segments',!!(segments && segments.length>1));
-    document.documentElement.classList.toggle('two-horizontal-segments',
-      !!(segments && segments.length===2 && segments[0].y===segments[1].y));
-    document.documentElement.classList.toggle('two-vertical-segments',
-      !!(segments && segments.length===2 && segments[0].x===segments[1].x));
-    if(segments && segments.length>1){
-      document.documentElement.style.setProperty('--mimbar-segment-count',String(segments.length));
-      console.info('MIMBAR display segments',segments.map(x=>({width:Math.round(x.width),height:Math.round(x.height)})));
-    }else{
-      document.documentElement.style.removeProperty('--mimbar-segment-count');
-    }
-  }
-  updateFoldLayout();
-  window.addEventListener('resize',updateFoldLayout,{passive:true});
-  window.addEventListener('orientationchange',()=>setTimeout(updateFoldLayout,150),{passive:true});
-  if(navigator.devicePosture && navigator.devicePosture.addEventListener){
-    navigator.devicePosture.addEventListener('change',updateFoldLayout);
-  }
-  if(window.visualViewport){
-    window.visualViewport.addEventListener('resize',updateFoldLayout,{passive:true});
-  }
 })();
 
 </script>
