@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v43-home-screen-lock">
+<meta name="mimbar-build" content="v44-nearby-masjid-fix">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -882,12 +882,9 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  <div class="eyebrow">Masjid & Ummah</div><h1>Masjid & Community</h1><p class="lead">A Brunei-focused mosque and surau directory. Search by name, kampung or district.</p>
  <div class="toolbar"><div class="search">⌕ <input id="mosqueSearch" placeholder="Search mosque, kampung or district…" oninput="filterMosques()"></div><button class="btn ghost" onclick="MIMBAR_DAILY.open('nearby')">◎ Near me</button></div>
  <div class="chips"><button class="chip active" onclick="setDistrict(this,'All')">All districts</button><button class="chip" onclick="setDistrict(this,'Brunei-Muara')">Brunei-Muara</button><button class="chip" onclick="setDistrict(this,'Tutong')">Tutong</button><button class="chip" onclick="setDistrict(this,'Belait')">Belait</button><button class="chip" onclick="setDistrict(this,'Temburong')">Temburong</button></div>
- <div class="split"><div class="panel"><div style="display:flex;justify-content:space-between"><b>Mosque directory</b><span class="tag" id="mosqueCount">3 demo entries</span></div><div class="mosquelist" id="mosqueList" style="margin-top:12px">
- <div class="mosque" data-name="demo mosque brunei-muara" data-district="Brunei-Muara"><div class="mosqueicon">🕌</div><div><b>Demo Mosque Listing</b><small>Brunei-Muara · Illustrative placeholder</small></div></div>
- <div class="mosque" data-name="demo surau tutong" data-district="Tutong"><div class="mosqueicon">🕌</div><div><b>Demo Surau Listing</b><small>Tutong · Illustrative placeholder</small></div></div>
- <div class="mosque" data-name="demo mosque belait" data-district="Belait"><div class="mosqueicon">🕌</div><div><b>Demo Mosque Listing</b><small>Belait · Illustrative placeholder</small></div></div></div></div>
- <div class="mapbox"><span class="muted" style="font-size:12px">Map preview · sample pins only</span><div class="pin a"><span>1</span></div><div class="pin b"><span>2</span></div><div class="pin c"><span>3</span></div></div></div>
- <p class="muted" style="font-size:11px;margin-top:13px">Directory entries and map pins are placeholders, not verified mosque locations. A trusted directory and map data source must be connected before public launch.</p>
+ <div class="split"><div class="panel"><div style="display:flex;justify-content:space-between"><b>Mosque directory</b><span class="tag" id="mosqueCount">Location required</span></div><div class="mosquelist" id="mosqueList" style="margin-top:12px"><div class="muted" style="padding:12px">Tap “Near me” to find mapped mosques and surau around your location.</div></div></div>
+ <div class="mapbox" id="mosqueMapBox"><span class="muted" style="font-size:12px">Map preview appears after location search</span></div></div>
+ <p class="muted" style="font-size:11px;margin-top:13px">Live community map results from OpenStreetMap. Coverage may be incomplete; listings are not an official MORA directory. Verify details before travelling.</p>
 </section>
 
 <section class="page" id="verify">
@@ -982,7 +979,7 @@ function minimisePip(){document.getElementById('pip').innerHTML='<button class="
 function restorePip(){location.reload()}
 let demoTimer=null;function toggleDemo(){if(demoTimer){clearInterval(demoTimer);demoTimer=null;toast('Sample khutbah paused.');return}const samples=[['Marilah kita memperbaiki akhlak dan menjaga amanah.','Let us improve our character and uphold trust.'],['Allah mengingatkan kita bahawa sesungguhnya bersama kesukaran ada kemudahan.','Allah reminds us that with hardship comes ease.'],['Marilah kita memperbaharui niat dalam setiap pekerjaan.','Let us renew our intentions in everything we do.']];let i=0;demoTimer=setInterval(()=>{i=(i+1)%samples.length;document.getElementById('transcriptText').textContent=samples[i][0];document.getElementById('translationText').textContent=samples[i][1]},4000);toast('Sample transcript is running.')}
 let micStream=null;async function toggleMic(){const s=document.getElementById('micStatus');if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;s.textContent='Microphone stopped';document.getElementById('micBtn').textContent='🎙 Test microphone';return}try{micStream=await navigator.mediaDevices.getUserMedia({audio:true});s.textContent='Microphone permission granted · audio test only';document.getElementById('micBtn').textContent='■ Stop microphone';toast('Microphone connected. Transcription is not connected.')}catch(e){s.textContent='Microphone unavailable or permission denied';toast('Please allow microphone access in your browser.')}}
-let district='All';function setDistrict(el,d){district=d;document.querySelectorAll('#local .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');filterMosques()}function filterMosques(){const q=(document.getElementById('mosqueSearch').value||'').toLowerCase();let n=0;document.querySelectorAll('#mosqueList .mosque').forEach(m=>{const ok=m.dataset.name.includes(q)&&(district==='All'||m.dataset.district===district);m.style.display=ok?'flex':'none';if(ok)n++});document.getElementById('mosqueCount').textContent=n+' demo entries'}
+let district='All';function escapeMosqueText(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}let liveMosques=[];function setDistrict(el,d){district=d;document.querySelectorAll('#local .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');filterMosques()}function filterMosques(){const q=(document.getElementById('mosqueSearch').value||'').toLowerCase();const rows=liveMosques.filter(m=>(!q||m.name.toLowerCase().includes(q))&&(district==='All'||!m.district||m.district===district));renderMosqueDirectory(rows)}function renderMosqueDirectory(rows){const list=document.getElementById('mosqueList'),count=document.getElementById('mosqueCount');if(!list||!count)return;count.textContent=rows.length+' mapped places';if(!rows.length){list.innerHTML='<div class="muted" style="padding:12px">No mapped places match this search. Try All districts or search again near your location.</div>';return;}list.innerHTML=rows.map(m=>'<div class="mosque" style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #e3e9df;border-radius:14px;margin:8px 0"><div class="mosqueicon">🕌</div><div style="flex:1;min-width:0"><b>'+escapeMosqueText(m.name)+'</b><small style="display:block">'+m.distance.toFixed(1)+' km away · OpenStreetMap</small></div><a class="btn light" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+m.lat+','+m.lon+'">Directions ↗</a></div>').join('')}
 let dtype='All';function docFilter(el,d){dtype=d;document.querySelectorAll('#library .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');filterDocs()}function filterDocs(){const q=(document.getElementById('librarySearch').value||'').toLowerCase();document.querySelectorAll('#docList .docrow').forEach(r=>r.style.display=((dtype==='All'||r.dataset.type===dtype)&&r.dataset.title.includes(q))?'flex':'none')}
 function detectQuoteLanguage(text){
  const t=String(text||'').trim();if(!t)return {code:'unknown',label:'Not detected'};
@@ -2034,7 +2031,7 @@ console.info("MIMBAR Firebase connected", {
 </script>
 
 
-<style id="mimbar-v43-home-screen-lock">
+<style id="mimbar-v44-nearby-masjid-fix">
 @media (max-width:700px), (pointer:coarse) {
   html, body {
     width:100%!important;
@@ -2286,16 +2283,60 @@ console.info("MIMBAR Firebase connected", {
   };
   update();countTimer=setInterval(update,1000);
  }
+ async function queryOverpass(query){
+  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+  let lastError=null;
+  for(const endpoint of endpoints){
+   try{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},body:'data='+encodeURIComponent(query),signal:controller.signal});
+    clearTimeout(timer);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return await res.json();
+   }catch(e){lastError=e;}
+  }
+  throw lastError||new Error('All map search services are unavailable.');
+ }
+ function makeMosqueQuery(radius){
+  const around='(around:'+radius+','+coords.lat+','+coords.lon+')';
+  return '[out:json][timeout:25];(nwr["amenity"="place_of_worship"]["religion"="muslim"]'+around+';nwr["amenity"="place_of_worship"]["name"~"mosque|masjid|surau|musolla|musalla",i]'+around+';nwr["building"="mosque"]'+around+';nwr["name"~"masjid|mosque|surau|musolla|musalla",i]'+around+';);out center tags;';
+ }
+ function mapDirectoryResults(items){
+  const box=$('mosqueMapBox');if(!box)return;
+  if(!coords){box.innerHTML='<span class="muted">Allow location access to show nearby places on the map.</span>';return;}
+  const pad=0.08, left=coords.lon-pad,right=coords.lon+pad,top=coords.lat+pad,bottom=coords.lat-pad;
+  box.innerHTML='<iframe title="Nearby mosque map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:250px;border:0;border-radius:14px" src="https://www.openstreetmap.org/export/embed.html?bbox='+left+'%2C'+bottom+'%2C'+right+'%2C'+top+'&layer=mapnik&marker='+coords.lat+'%2C'+coords.lon+'"></iframe>';
+ }
  async function nearby(){
   if(!coords){$('mdNearbyList').textContent='Allow location access first.';locate();return;}
-  $('mdNearbyList').textContent='Searching OpenStreetMap for nearby mosques and Muslim places of worship…';
-  const query='[out:json][timeout:20];(node(around:7000,'+coords.lat+','+coords.lon+')["amenity"="place_of_worship"]["religion"="muslim"];way(around:7000,'+coords.lat+','+coords.lon+')["amenity"="place_of_worship"]["religion"="muslim"];relation(around:7000,'+coords.lat+','+coords.lon+')["amenity"="place_of_worship"]["religion"="muslim"];);out center tags;';
+  $('mdNearbyList').textContent='Searching mapped mosques and surau within 15 km…';
+  const list=document.getElementById('mosqueList');
+  if(list)list.innerHTML='<div class="muted" style="padding:12px">Searching OpenStreetMap near your location…</div>';
   try{
-   const res=await fetch('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query));if(!res.ok)throw new Error('Map data service HTTP '+res.status);
-   const j=await res.json(),items=(j.elements||[]).map(x=>{const lat=x.lat??x.center?.lat,lon=x.lon??x.center?.lon;if(lat==null||lon==null)return null;const t=x.tags||{};return {name:t.name||t['name:ms']||'Unnamed Muslim place of worship',lat,lon,d:distKm(lat,lon)};}).filter(Boolean).sort((a,b)=>a.d-b.d).slice(0,12);
-   if(!items.length){$('mdNearbyList').textContent='No mapped mosque found within 7 km. Try the official MORA directory or widen your search on the map.';return;}
-   $('mdNearbyList').innerHTML=items.map(x=>'<div class="md-prayer"><span><b>'+escapeHtml(x.name)+'</b><br><small>'+x.d.toFixed(1)+' km away</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lon+'">Directions ↗</a></div>').join('')+'<p class="md-muted">Community OpenStreetMap data. Check details locally; not an official MORA listing.</p>';
-  }catch(e){$('mdNearbyList').textContent='Nearby search unavailable: '+e.message+'. Open the map link to search manually.';}
+   let j=await queryOverpass(makeMosqueQuery(15000));
+   let elements=j.elements||[];
+   if(!elements.length){j=await queryOverpass(makeMosqueQuery(40000));elements=j.elements||[];}
+   const seen=new Set();
+   const items=elements.map(x=>{
+    const lat=x.lat??x.center?.lat,lon=x.lon??x.center?.lon;if(lat==null||lon==null)return null;
+    const t=x.tags||{},name=t.name||t['name:ms']||t['name:en']||t['official_name']||'Unnamed Muslim place of worship';
+    const key=(name.toLowerCase()+'|'+lat.toFixed(5)+'|'+lon.toFixed(5));if(seen.has(key))return null;seen.add(key);
+    return {name,lat,lon,d:distKm(lat,lon),type:t.amenity==='place_of_worship'?'Place of worship':'Mosque building',district:/belait/i.test(t['addr:district']||'')?'Belait':/tutong/i.test(t['addr:district']||'')?'Tutong':/temburong/i.test(t['addr:district']||'')?'Temburong':'Brunei-Muara'};
+   }).filter(Boolean).sort((a,b)=>a.d-b.d).slice(0,40);
+   liveMosques=items.map(x=>({name:x.name,lat:x.lat,lon:x.lon,distance:x.d,district:x.district}));
+   renderMosqueDirectory(liveMosques);
+   mapDirectoryResults(items);
+   if(!items.length){
+    $('mdNearbyList').textContent='No mosque or surau is currently mapped in OpenStreetMap within 40 km of this location. This does not mean there are no mosques nearby. Try searching by mosque name or use the official MORA directory.';
+    $('mdNearbyList').innerHTML+=' <p><a href="https://www.mora.gov.bn" target="_blank" rel="noopener">Open MORA mosque information ↗</a></p>';
+    return;
+   }
+   $('mdNearbyList').innerHTML=items.slice(0,15).map(x=>'<div class="md-prayer"><span><b>'+escapeHtml(x.name)+'</b><br><small>'+x.d.toFixed(1)+' km away · '+escapeHtml(x.type)+'</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lon+'">Directions ↗</a></div>').join('')+'<p class="md-muted">OpenStreetMap community data · '+items.length+' mapped results. Not an official MORA directory.</p>';
+  }catch(e){
+   const msg='Nearby search service unavailable: '+(e.name==='AbortError'?'request timed out':e.message)+'. Check your internet connection and retry.';
+   $('mdNearbyList').textContent=msg;
+   if(list)list.innerHTML='<div class="muted" style="padding:12px">'+escapeHtml(msg)+'</div>';
+  }
  }
  function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function toggleMap(){
@@ -2319,7 +2360,7 @@ console.info("MIMBAR Firebase connected", {
 </script>
 
 
-<style id="mimbar-v43-home-screen-lock">
+<style id="mimbar-v44-nearby-masjid-fix">
 @media (max-width:700px), (pointer:coarse) {
   html:has(body.home-lock) {
     height:100%!important;
@@ -2383,7 +2424,7 @@ console.info("MIMBAR Firebase connected", {
   body.home-lock .mimbar-watermark {pointer-events:none!important}
 }
 </style>
-<script id="mimbar-v43-home-screen-lock-script">
+<script id="mimbar-v44-nearby-masjid-fix-script">
 (function(){
  const isHome=()=>document.body.classList.contains('home-lock');
  function resetHome(){
