@@ -778,7 +778,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
   <button data-page="live"><span class="ico">◉</span>MIMBAR Live · Khutbah Companion</button>
   <button data-page="local"><span class="ico">⌖</span>Masjid & Community</button>
-  <button data-page="verify"><span class="ico">✧</span>Ayat & Hadith</button>
+  <button data-page="verify"><span class="ico">✧</span>Quran & Hadith</button>
   <button data-page="library"><span class="ico">▤</span>Ilm Library</button>
   <button data-page="explore"><span class="ico">✺</span>Discover Deen</button>
   <button data-page="saved"><span class="ico">♡</span>My Notes & Bookmarks</button>
@@ -835,7 +835,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   </div>
   <div class="home-space-grid">
    <button class="home-space live-space" onclick="go('live')"><span class="space-symbol">◉</span><b>MIMBAR Live · Khutbah Companion</b><small>Khutbah transcript and translation</small><span class="space-arrow">↗</span></button>
-   <button class="home-space quran-space" onclick="go('verify')"><span class="space-symbol">✧</span><b>Ayat & Hadith</b><small>Trace quotations and sources</small><span class="space-arrow">↗</span></button>
+   <button class="home-space quran-space" onclick="go('verify')"><span class="space-symbol">✧</span><b>Quran & Hadith</b><small>Trace quotations and sources</small><span class="space-arrow">↗</span></button>
    <button class="home-space local-space" onclick="go('local')"><span class="space-symbol">⌖</span><b>Masjid & Community</b><small>Masjid and surau directory</small><span class="space-arrow">↗</span></button>
    <button class="home-space library-space" onclick="go('library')"><span class="space-symbol">▤</span><b>Ilm Library</b><small>Khutbahs and learning resources</small><span class="space-arrow">↗</span></button>
   </div>
@@ -861,7 +861,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   <p id="transcriptText" style="white-space:pre-wrap;line-height:1.8;min-height:120px;margin:13px 0">Your captured khutbah or ceramah will appear here. Tap “Begin Khutbah Capture” to begin.</p>
   <div id="interimText" style="color:var(--muted);font-style:italic;font-size:12px;min-height:20px"></div>
   <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Translation</b><p id="translationText" class="muted" style="margin:7px 0 0;font-size:12px">Choose your target language above. A translation engine is not connected yet, so MIMBAR will not fabricate translated text.</p></div>
-  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Ayah & Hadith Recognition</b><p id="liveReferenceStatus" class="muted" style="font-size:12px;margin:7px 0 0">Possible references will be searched against the Quran and Hadith records currently loaded from your Firestore database. Candidate matches require manual confirmation.</p><div id="liveReferenceMatches" style="margin-top:10px"></div></div>
+  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Quran & Hadith Recognition</b><p id="liveReferenceStatus" class="muted" style="font-size:12px;margin:7px 0 0">Possible references will be searched against the Quran and Hadith records currently loaded from your Firestore database. Candidate matches require manual confirmation.</p><div id="liveReferenceMatches" style="margin-top:10px"></div></div>
  </div>
  <div class="sectionhead"><div><h2>Reference Status Guide</h2><p>Only confirmed source records should receive a grading label.</p></div></div>
  <div class="chips"><span class="chip" style="background:#e0edf3">Quran reference</span><span class="chip" style="background:#dff0e2">Sahih · source stated</span><span class="chip" style="background:#fff0d6">Hasan · source stated</span><span class="chip" style="background:#fbe3e3">Da'if · source stated</span><span class="chip">Unverified / candidate</span></div>
@@ -880,8 +880,8 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 </section>
 
 <section class="page" id="verify">
- <div class="eyebrow">Trace the Reference</div><h1>Ayat & Hadith</h1><p class="lead">Explore quotations with source transparency. MIMBAR identifies references; it does not issue fatwas or religious rulings.</p>
- <div class="panel" style="margin-top:20px"><h2>Check an Ayah or Hadith</h2><p class="muted" style="font-size:13px">Search external Quran and Hadith reference indexes alongside MIMBAR's own curated records. Results are candidate references, not religious rulings.</p><div id="quoteLanguageStatus" class="muted" style="font-size:12px;margin:10px 0 6px">Detected language: waiting for text</div><textarea class="notearea" id="quoteInput" placeholder="Paste a quotation in Arabic, Malay, Indonesian or English…"></textarea><div class="actions"><button class="btn" onclick="checkQuote()">Find Source</button><button class="btn light" onclick="document.getElementById('quoteInput').value='';document.getElementById('quoteLanguageStatus').textContent='Detected language: waiting for text';document.getElementById('checkResult').innerHTML=''">Clear</button></div><div id="checkResult" style="margin-top:15px"></div></div>
+ <div class="eyebrow">Trace the Reference</div><h1>Quran & Hadith</h1><p class="lead">Explore quotations with source transparency. MIMBAR identifies references; it does not issue fatwas or religious rulings.</p>
+ <div class="panel" style="margin-top:20px"><h2>Check a Quran verse or Hadith</h2><p class="muted" style="font-size:13px">Search external Quran and Hadith reference indexes alongside MIMBAR's own curated records. Results are candidate references, not religious rulings.</p><div id="quoteLanguageStatus" class="muted" style="font-size:12px;margin:10px 0 6px">Detected language: waiting for text</div><textarea class="notearea" id="quoteInput" placeholder="Paste a quotation in Arabic, Malay, Indonesian or English…"></textarea><div class="actions"><button class="btn" onclick="checkQuote()">Find Source</button><button class="btn light" onclick="document.getElementById('quoteInput').value='';document.getElementById('quoteLanguageStatus').textContent='Detected language: waiting for text';document.getElementById('checkResult').innerHTML=''">Clear</button></div><div id="checkResult" style="margin-top:15px"></div></div>
  <div class="sectionhead"><div><h2>How verification is presented</h2><p>Clear labels, never guesswork.</p></div></div><div class="quickgrid">
   <div class="quick" style="--wash:#dcebf0"><div class="qicon">📘</div><b>Exact match</b><small>Wording matched to an identified source.</small></div>
   <div class="quick" style="--wash:#e3eee2"><div class="qicon">🔎</div><b>Candidate match</b><small>Possible source; requires confirmation.</small></div>
@@ -961,7 +961,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 
 <div class="toast" id="toast"></div>
 <script>
-const labels={home:'A companion for Ilm, reflection and learning',live:'MIMBAR Live · Khutbah Companion',local:'Masjid & Community',verify:'Ayat & Hadith',library:'Ilm Library',explore:'Discover Deen',saved:'My Notes & Bookmarks',help:'Guidance & Help'};
+const labels={home:'A companion for Ilm, reflection and learning',live:'MIMBAR Live · Khutbah Companion',local:'Masjid & Community',verify:'Quran & Hadith',library:'Ilm Library',explore:'Discover Deen',saved:'My Notes & Bookmarks',help:'Guidance & Help'};
 function go(page){document.body.classList.toggle('home-lock',page==='home');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumb').textContent=labels[page]||'MIMBAR';window.scrollTo({top:0,behavior:'smooth'});if(page==='saved')renderNotes()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -1079,11 +1079,11 @@ function renderFirestoreLibrary(){
 function openArticle(title,body){document.getElementById('articleTitle').textContent=title;document.getElementById('articleBody').textContent=body;document.getElementById('article').style.display='block';document.getElementById('article').scrollIntoView({behavior:'smooth',block:'start'})}
 function saveNote(){const v=document.getElementById('noteInput').value.trim();if(!v){toast('Write a note first.');return}const arr=JSON.parse(localStorage.getItem('mimbarNotes')||'[]');arr.unshift({text:v,date:new Date().toLocaleString()});localStorage.setItem('mimbarNotes',JSON.stringify(arr));document.getElementById('noteInput').value='';renderNotes();toast('Note saved on this device.')}
 function renderNotes(){const arr=JSON.parse(localStorage.getItem('mimbarNotes')||'[]');document.getElementById('noteList').innerHTML=arr.map(n=>`<div class="docrow"><div class="docicon">✎</div><div><b>${escapeHtml(n.text)}</b><small>${escapeHtml(n.date)}</small></div></div>`).join('')||'<p class="muted" style="font-size:12px">No notes saved yet.</p>'}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeHtml(value){const s=String(value??'');return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 const translations = {
 "A companion for Ilm, reflection and learning":"Teman ilmu Islam anda","YOUR SPACE":"RUANG ANDA",
-"Home":"Utama","Masjid & Community":"MIMBAR Setempat","Ayat & Hadith":"Al-Quran & Hadis",
+"Home":"Utama","Masjid & Community":"MIMBAR Setempat","Quran & Hadith":"Al-Quran & Hadis",
 "Ilm Library":"Perpustakaan Islam","Discover Deen":"Kenali Islam","My Notes & Bookmarks":"Perpustakaan Saya",
 "Independent platform":"Platform bebas",
 "Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.":"Sumber maklumat rasmi. Pengalaman pengguna lebih baik. MIMBAR tidak bersekutu atau disokong oleh mana-mana institusi.",
@@ -1118,7 +1118,7 @@ const translations = {
 "Search mosque, kampung or district…":"Cari masjid, kampung atau daerah…","Near me":"Berdekatan saya",
 "All districts":"Semua daerah","Mosque directory":"Direktori masjid","Trace the Reference":"Jejaki sumber",
 "Explore quotations with source transparency. MIMBAR identifies references; it does not issue fatwas or religious rulings.":"Terokai petikan dengan ketelusan sumber. MIMBAR mengenal pasti rujukan; ia tidak mengeluarkan fatwa atau hukum agama.",
-"Check an Ayah or Hadith":"Semak petikan","Search the Quran and Hadith records currently indexed in MIMBAR. Results depend on the records and translations available in the database.":"Masukkan petikan Al-Quran atau Hadis untuk melihat cara padanan sumber berfungsi.",
+"Check a Quran verse or Hadith":"Semak petikan","Search the Quran and Hadith records currently indexed in MIMBAR. Results depend on the records and translations available in the database.":"Masukkan petikan Al-Quran atau Hadis untuk melihat cara padanan sumber berfungsi.",
 "Paste a quotation in Arabic, Malay or English…":"Tampal petikan dalam bahasa Arab, Melayu atau Inggeris…",
 "Find Source":"Semak rujukan","Clear":"Kosongkan","How verification is presented":"Cara pengesahan dipaparkan",
 "Exact match":"Padanan tepat","Wording matched to an identified source.":"Teks sepadan dengan sumber yang dikenal pasti.",
