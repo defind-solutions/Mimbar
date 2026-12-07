@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v38-pwa-installable">
+<meta name="mimbar-build" content="v39-mobile-zoom-lock">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1982,6 +1982,42 @@ console.info("MIMBAR Firebase connected", {
      window.scrollBy({top:e.deltaY,left:e.deltaX,behavior:'auto'});
    }
  },{passive:false,capture:true});
+})();
+</script>
+
+
+<style id="mimbar-mobile-zoom-lock">
+@media (max-width:900px), (pointer:coarse) {
+  html, body {
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: none;
+  }
+  body { -webkit-text-size-adjust: 100%; }
+  input, textarea, select, button { touch-action: manipulation; }
+}
+</style>
+<script id="mimbar-mobile-zoom-lock-script">
+(function(){
+  const phoneLike = () => window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  // Prevent pinch zoom and double-tap zoom on phones only. Normal one-finger scrolling remains enabled.
+  document.addEventListener('touchmove', function(e){
+    if(phoneLike() && e.touches && e.touches.length > 1) e.preventDefault();
+  }, {passive:false});
+  ['gesturestart','gesturechange','gestureend'].forEach(type=>{
+    document.addEventListener(type, function(e){
+      if(phoneLike()) e.preventDefault();
+    }, {passive:false});
+  });
+  let lastTouchEnd=0;
+  document.addEventListener('touchend',function(e){
+    if(!phoneLike()) return;
+    const now=Date.now();
+    if(now-lastTouchEnd<=300) e.preventDefault();
+    lastTouchEnd=now;
+  },{passive:false});
+  document.addEventListener('wheel',function(e){
+    if(phoneLike() && (e.ctrlKey || e.metaKey)) e.preventDefault();
+  },{passive:false});
 })();
 </script>
 
