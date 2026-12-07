@@ -738,22 +738,32 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 
 </style>
 
-<style id="mimbar-v30-scroll-and-results-fix">
-/* Content pages must grow with their results; only the compact Home page remains locked. */
+<style id="mimbar-v33-scroll-grade-styles">
+/* Desktop: keep the document as the scroll container; do not trap scrolling inside main. */
 @media (min-width:901px){
- body:not(.home-lock){height:auto!important;min-height:100vh;overflow-x:hidden!important;overflow-y:auto!important}
- body:not(.home-lock) .app{height:auto!important;min-height:100vh;overflow:visible!important;align-items:start}
- body:not(.home-lock) main{height:auto!important;min-height:100vh;overflow:visible!important;overflow-y:visible!important}
- body:not(.home-lock) .page.active{height:auto!important;min-height:0;overflow:visible!important}
- body:not(.home-lock) #checkResult{overflow:visible!important;max-height:none!important}
+ html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+ body:not(.home-lock){position:static!important;display:block!important}
+ body:not(.home-lock) .app{display:grid!important;grid-template-columns:260px minmax(0,1fr)!important;align-items:start!important;height:auto!important;min-height:100vh!important;overflow:visible!important}
+ body:not(.home-lock) .sidebar{position:sticky!important;top:0!important;height:100vh!important;align-self:start!important}
+ body:not(.home-lock) main{height:auto!important;min-height:100vh!important;overflow:visible!important;min-width:0!important}
+ body:not(.home-lock) .page.active{height:auto!important;min-height:0!important;overflow:visible!important}
+ body:not(.home-lock) #checkResult{height:auto!important;max-height:none!important;overflow:visible!important}
 }
+/* Mobile/tablet: allow natural page scroll and safe-area clearance. */
 @media (max-width:900px){
  html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
- body:not(.home-lock){position:relative!important;display:block!important;overflow-y:auto!important}
+ body:not(.home-lock){position:relative!important;display:block!important}
  body:not(.home-lock) .app{display:block!important;height:auto!important;min-height:100dvh!important;overflow:visible!important}
  body:not(.home-lock) main{display:block!important;height:auto!important;min-height:calc(100dvh - 72px)!important;overflow:visible!important;padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
  body:not(.home-lock) .page.active{display:block!important;height:auto!important;overflow:visible!important;min-height:0!important}
+ body:not(.home-lock) #checkResult{overflow:visible!important;max-height:none!important}
 }
+.grade-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.35;border:1px solid transparent;vertical-align:middle}
+.grade-sahih{background:#e1f1e5;color:#17643a;border-color:#b9ddc2}
+.grade-hasan{background:#fff1cf;color:#865600;border-color:#f0d78e}
+.grade-daif{background:#fde4e2;color:#a52b27;border-color:#f3b7b2}
+.grade-mawdu{background:#f4d9df;color:#8e1735;border-color:#e9aebb}
+.grade-unknown{background:#edf0ed;color:#59645d;border-color:#d9dfd9}
 </style>
 
 </head>
@@ -1033,6 +1043,17 @@ async function checkQuote(){
   const hits=a.filter(w=>b.has(w)||[...b].some(x=>x.length>5&&w.length>5&&(x.includes(w)||w.includes(x)))).length;
   return hits/a.length;
  };
+ const gradeBadge=(raw)=>{
+  const value=raw&&typeof raw==='object'?(raw.label||raw.grade||raw.name||''):raw;
+  const label=String(value||'Not supplied').trim();
+  const n=label.toLowerCase();
+  let cls='grade-unknown';
+  if(/\b(sahih|ṣaḥīḥ|صحيح)\b/.test(n))cls='grade-sahih';
+  else if(/\b(hasan|ḥasan|حسن)\b/.test(n))cls='grade-hasan';
+  else if(/\b(mawdu|mawḍū|موضوع|fabricated)\b/.test(n))cls='grade-mawdu';
+  else if(/\b(da.?if|ḍa.?if|ضعيف|weak)\b/.test(n))cls='grade-daif';
+  return '<span class="grade-pill '+cls+'">'+esc(label)+'</span>';
+ };
  try{
   const [qr,hr]=await Promise.allSettled([quranSearch(),hadithSearch()]);
   const qRows=qr.status==='fulfilled'?qr.value:[],hRows=hr.status==='fulfilled'?hr.value:[];
@@ -1048,8 +1069,8 @@ async function checkQuote(){
   let html='<div class="muted" style="font-size:12px;margin-bottom:8px">Detected language: <b>'+esc(detected.label)+'</b></div>';
   if(hadithStrong){
    const r=bestH,g=r.grade,collection=r.collection,book=r.book,coll=(collection&&typeof collection==='object'?(collection.name||collection.title):collection)||(book&&typeof book==='object'?(book.name||book.title):book)||r._provider||'Hadith collection',num=r.hadith_number||r.number||r.reference_number||r.reference||'',grade=g&&typeof g==='object'?(g.label||g.grade||'Not supplied'):g||r.hadith_grade||'Not supplied',grader=(g&&typeof g==='object'?(g.grader||''):'')||r.grader||r.grading_source||'',link=r.canonical||r.url||r.source_url||'';
-   html+='<div class="panel" style="margin:10px 0"><div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">LIKELY SOURCE TYPE</div><div style="font-size:22px;font-weight:800;margin:4px 0">Hadith</div><p class="muted" style="font-size:12px">Best wording match found in an independent Hadith index. This is a candidate reference, not an independent authenticity ruling.</p><div style="border-top:1px solid var(--line);padding-top:10px"><b>'+esc(coll)+(num?' · '+esc(num):'')+'</b>'+(r._arab?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px">Show Arabic text</summary><div class="arabic" style="margin:8px 0">'+esc(r._arab)+'</div></details>':'')+(r._eng?'<p style="font-size:13px;margin:8px 0">'+esc(r._eng.length>420?r._eng.slice(0,420)+'…':r._eng)+'</p>':'')+'<small class="muted">Reported grade: '+esc(grade)+(grader?' · '+esc(grader):'')+'</small>'+(link?'<p style="margin:8px 0 0"><a href="'+esc(link)+'" target="_blank" rel="noopener">Open source record ↗</a></p>':'')+'</div></div>';
-   if(uniqueHadith.length>1)html+='<details class="panel" style="margin:8px 0"><summary style="cursor:pointer;font-size:12px">Show '+(uniqueHadith.length-1)+' other possible Hadith matches</summary>'+uniqueHadith.slice(1,4).map(x=>'<p style="font-size:12px;border-top:1px solid var(--line);padding-top:8px">'+esc(x.collection?.name||x.collection||x.book?.name||x.book||x._provider||'Hadith')+' · '+esc(x.hadith_number||x.number||x.reference||'Reference unavailable')+'</p>').join('')+'</details>';
+   html+='<div class="panel" style="margin:10px 0"><div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">LIKELY SOURCE TYPE</div><div style="font-size:22px;font-weight:800;margin:4px 0">Hadith</div><p class="muted" style="font-size:12px">Best wording match found in an independent Hadith index. This is a candidate reference, not an independent authenticity ruling.</p><div style="border-top:1px solid var(--line);padding-top:10px"><b>'+esc(coll)+(num?' · '+esc(num):'')+'</b>'+(r._arab?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px">Show Arabic text</summary><div class="arabic" style="margin:8px 0">'+esc(r._arab)+'</div></details>':'')+(r._eng?'<p style="font-size:13px;margin:8px 0">'+esc(r._eng.length>420?r._eng.slice(0,420)+'…':r._eng)+'</p>':'')+'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px"><small class="muted">Reported grading:</small>'+gradeBadge(grade)+'</div>'+(grader?'<small class="muted" style="display:block;margin-top:5px">Grading source: '+esc(grader)+'</small>':'<small class="muted" style="display:block;margin-top:5px">Grading source not supplied by this result</small>')+(link?'<p style="margin:8px 0 0"><a href="'+esc(link)+'" target="_blank" rel="noopener">Open source record ↗</a></p>':'')+'</div></div>';
+   if(uniqueHadith.length>1)html+='<details class="panel" style="margin:8px 0"><summary style="cursor:pointer;font-size:12px">Show '+(uniqueHadith.length-1)+' other possible Hadith matches</summary>'+uniqueHadith.slice(1,4).map(x=>{const gx=x.grade,gl=gx&&typeof gx==='object'?(gx.label||gx.grade||'Not supplied'):gx||x.hadith_grade||'Not supplied';return '<p style="font-size:12px;border-top:1px solid var(--line);padding:9px 0">'+esc(x.collection?.name||x.collection||x.book?.name||x.book||x._provider||'Hadith')+' · '+esc(x.hadith_number||x.number||x.reference||'Reference unavailable')+'<br>'+gradeBadge(gl)+'</p>';}).join('')+'</details>';
   }else if(quranStrong){
    const r=bestQ,surah=r.surah?.englishName||r.surah_name||r.surahName||r.surah?.name||'Surah reference',num=r.numberInSurah||r.ayahNumber||r.ayah||r.verse_number||'',arab=r.text_uthmani||r.arabic||r.arabicText||'',trans=r.text||r.translation||'';
    html+='<div class="panel" style="margin:10px 0"><div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">LIKELY SOURCE TYPE</div><div style="font-size:22px;font-weight:800;margin:4px 0">Quran · '+esc(surah)+(num?' '+esc(num):'')+'</div><p class="muted" style="font-size:12px">A close wording match was found in a Quran translation index. Confirm against the Arabic verse and translation edition.</p>'+(arab?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px">Show Arabic verse</summary><div class="arabic" style="margin:8px 0">'+esc(arab)+'</div></details>':'')+(trans?'<p style="font-size:13px;margin-top:8px">'+esc(trans.length>420?trans.slice(0,420)+'…':trans)+'</p>':'')+'</div>';
