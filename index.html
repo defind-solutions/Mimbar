@@ -1231,7 +1231,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=38',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=45',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
@@ -2360,102 +2360,41 @@ console.info("MIMBAR Firebase connected", {
 </script>
 
 
-<style id="mimbar-v44-nearby-masjid-fix">
+<style id="mimbar-v45-home-scroll-return-fix">
 @media (max-width:700px), (pointer:coarse) {
-  html:has(body.home-lock) {
-    height:100%!important;
-    min-height:100%!important;
-    overflow:hidden!important;
-    overscroll-behavior:none!important;
-  }
-  body.home-lock {
-    position:fixed!important;
-    inset:0!important;
-    width:100%!important;
-    height:100dvh!important;
-    min-height:0!important;
-    max-height:100dvh!important;
-    margin:0!important;
-    overflow:hidden!important;
-    overscroll-behavior:none!important;
-    touch-action:pan-x!important;
-  }
-  body.home-lock .app {
-    position:fixed!important;
-    inset:0!important;
-    width:100%!important;
-    height:100dvh!important;
-    min-height:0!important;
-    max-height:100dvh!important;
-    overflow:hidden!important;
-  }
-  body.home-lock main {
-    position:absolute!important;
-    inset:0 0 calc(66px + env(safe-area-inset-bottom)) 0!important;
-    width:100%!important;
-    height:auto!important;
-    min-height:0!important;
-    max-height:none!important;
-    overflow:hidden!important;
-    overscroll-behavior:none!important;
-    padding-top:calc(10px + env(safe-area-inset-top))!important;
-    padding-bottom:8px!important;
-  }
-  body.home-lock #home {
-    position:absolute!important;
-    inset:auto 0 0 0!important;
-    top:var(--mimbar-home-top,58px)!important;
-    height:calc(100% - var(--mimbar-home-top,58px))!important;
-    min-height:0!important;
-    max-height:none!important;
-    overflow:hidden!important;
-    overscroll-behavior:none!important;
-    justify-content:flex-start!important;
-  }
-  body.home-lock .bottomnav {
-    position:fixed!important;
-    left:0!important;right:0!important;bottom:0!important;
-    height:calc(62px + env(safe-area-inset-bottom))!important;
-    max-height:calc(62px + env(safe-area-inset-bottom))!important;
-    overflow:hidden!important;
-    padding-bottom:env(safe-area-inset-bottom)!important;
-    touch-action:manipulation!important;
-  }
-  body.home-lock .mimbar-watermark {pointer-events:none!important}
+ html:has(body.home-lock){height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
+ body.home-lock{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important}
+ body.home-lock .app{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important}
+ body.home-lock main{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;overflow-y:visible!important;padding-top:calc(10px + env(safe-area-inset-top))!important;padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+ body.home-lock #home{position:relative!important;inset:auto!important;top:auto!important;display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overscroll-behavior-y:auto!important;justify-content:flex-start!important}
+ body.home-lock .bottomnav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;height:calc(62px + env(safe-area-inset-bottom))!important;max-height:calc(62px + env(safe-area-inset-bottom))!important;overflow:hidden!important;padding-bottom:env(safe-area-inset-bottom)!important;touch-action:manipulation!important;z-index:1000!important}
+ body.home-lock .mimbar-watermark{pointer-events:none!important}
 }
 </style>
-<script id="mimbar-v44-nearby-masjid-fix-script">
+<script id="mimbar-v45-home-scroll-return-fix-script">
 (function(){
- const isHome=()=>document.body.classList.contains('home-lock');
- function resetHome(){
-  if(!isHome())return;
-  try{window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}
-  if(document.scrollingElement)document.scrollingElement.scrollTop=0;
-  document.body.scrollTop=0;document.documentElement.scrollTop=0;
-  const main=document.querySelector('body.home-lock main');
-  if(main)main.scrollTop=0;
-  const home=document.getElementById('home');
-  if(home)home.scrollTop=0;
- }
- // Prevent the iOS rubber-band / page-drag behaviour only while Home is active.
- document.addEventListener('touchmove',function(e){
-  if(!isHome())return;
-  if(e.target.closest('button,a,input,textarea,select,[role="button"]'))return;
-  e.preventDefault();
- },{passive:false});
- document.addEventListener('wheel',function(e){if(isHome())e.preventDefault();},{passive:false});
+ // Home must scroll vertically like a normal mobile page. Keep horizontal overflow locked.
  const originalGo=window.go;
  if(typeof originalGo==='function'){
   window.go=function(page){
    const result=originalGo.apply(this,arguments);
-   if(page==='home'){document.body.classList.add('home-lock');setTimeout(resetHome,0);setTimeout(resetHome,120);}
-   else{document.body.classList.remove('home-lock');}
+   document.body.classList.toggle('home-lock',page==='home');
+   if(page==='home'){
+    requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'auto'}));
+   }
    return result;
   };
  }
- window.addEventListener('load',()=>{setTimeout(resetHome,60);setTimeout(resetHome,250);});
- window.addEventListener('pageshow',()=>setTimeout(resetHome,80));
- window.addEventListener('orientationchange',()=>setTimeout(resetHome,250));
+ // Remove stale fixed-position scroll lock left by earlier builds on first load.
+ function normalizeHome(){
+  if(document.body.classList.contains('home-lock')){
+   document.body.style.removeProperty('position');
+   document.body.style.removeProperty('height');
+   document.body.style.removeProperty('overflow');
+  }
+ }
+ window.addEventListener('pageshow',normalizeHome);
+ window.addEventListener('orientationchange',()=>setTimeout(normalizeHome,100));
 })();
 </script>
 
