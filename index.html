@@ -1573,4 +1573,174 @@ console.info("MIMBAR Firebase connected", {
 })();
 
 </script>
+
+<style>
+#mimbarTestLauncher{position:fixed;right:18px;bottom:18px;z-index:99980;border:0;border-radius:999px;background:#244d3d;color:#fff;padding:13px 18px;font:700 13px 'Plus Jakarta Sans',sans-serif;box-shadow:0 8px 28px #142d2438;cursor:pointer}
+#mimbarTestOverlay{display:none;position:fixed;inset:0;z-index:99990;background:#10231dcc;backdrop-filter:blur(5px);padding:14px;overflow:auto}
+#mimbarTestOverlay.open{display:block}
+#mimbarTestPanel{max-width:900px;margin:22px auto;background:#fbfaf6;color:#26352d;border-radius:22px;padding:20px;box-shadow:0 20px 70px #0005;font-family:'Plus Jakarta Sans',sans-serif}
+#mimbarTestPanel h2{font-size:22px;margin:0 0 5px;color:#244d3d}
+#mimbarTestPanel h3{font-size:15px;margin:0 0 9px}
+#mimbarTestPanel p{font-size:12px;line-height:1.55;color:#617068}
+#mimbarTestPanel .mt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+#mimbarTestPanel .mt-card{background:#fff;border:1px solid #e4e9e2;border-radius:15px;padding:14px;min-width:0}
+#mimbarTestPanel input,#mimbarTestPanel textarea,#mimbarTestPanel select{width:100%;box-sizing:border-box;border:1px solid #d8e0d8;border-radius:10px;padding:11px;font:13px inherit;background:#fff;color:#26352d;margin:5px 0}
+#mimbarTestPanel textarea{min-height:78px;resize:vertical}
+#mimbarTestPanel button.mt-btn{border:0;border-radius:10px;background:#315b48;color:white;padding:10px 13px;font-weight:700;font-size:12px;cursor:pointer;margin:4px 4px 4px 0}
+#mimbarTestPanel button.mt-light{background:#e8eee8;color:#315b48}
+#mimbarTestPanel .mt-result{background:#f2f5f0;border-radius:10px;padding:10px;margin-top:9px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+#mimbarTestPanel .mt-status{display:inline-block;font-size:10px;font-weight:800;padding:4px 8px;border-radius:20px;background:#edf1eb;color:#49604f;margin-bottom:8px}
+#mimbarTestPanel .mt-link{color:#315b8a;text-decoration:underline;font-size:12px}
+#mimbarTestPanel .mt-close{float:right;border:0;background:transparent;font-size:25px;cursor:pointer;color:#52645a}
+#mimbarTestPanel .mt-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#mimbarTestPanel .mt-small{font-size:10px;color:#758178}
+#mimbarTestPanel .mt-result .arabic{font-size:22px;line-height:1.9;text-align:right;direction:rtl}
+@media(max-width:650px){#mimbarTestPanel{margin:0 auto;padding:15px;border-radius:17px}#mimbarTestPanel .mt-grid{grid-template-columns:1fr}#mimbarTestLauncher{right:12px;bottom:12px}}
+</style>
+<button id="mimbarTestLauncher" type="button" onclick="MIMBAR_TEST.open()">MIMBAR · Live Test</button>
+<div id="mimbarTestOverlay" role="dialog" aria-modal="true" aria-label="MIMBAR live feature test">
+ <div id="mimbarTestPanel">
+  <button class="mt-close" onclick="MIMBAR_TEST.close()" aria-label="Close">×</button>
+  <h2>MIMBAR Live Feature Test</h2>
+  <p>Testing workspace · Results come from connected external sources or your device. A candidate match is not a religious ruling or proof of authenticity.</p>
+  <div class="mt-grid">
+   <section class="mt-card">
+    <span class="mt-status">LIVE API TEST</span><h3>Ayah & Quran Quote Search</h3>
+    <p>Searches Quran text through AlQuran Cloud. Treat results as candidate matches; compare the complete wording and translation edition.</p>
+    <textarea id="mtQuranQuery" placeholder="Paste a Quran quotation or a distinctive phrase (Arabic or English)"></textarea>
+    <button class="mt-btn" onclick="MIMBAR_TEST.quran()">Search Quran</button>
+    <div id="mtQuranResult" class="mt-result" aria-live="polite">Ready to search.</div>
+    <p class="mt-small">Source: AlQuran Cloud · Arabic text must remain verbatim. <a class="mt-link" href="https://alquran.cloud/terms-and-conditions" target="_blank" rel="noopener">Terms & attribution</a></p>
+   </section>
+   <section class="mt-card">
+    <span class="mt-status">LIVE API TEST</span><h3>Hadith Quote Search</h3>
+    <p>Searches the Arabic text/topic index across six collections. Results include source collection, reference and available grading evidence.</p>
+    <textarea id="mtHadithQuery" placeholder="Paste Arabic wording, a phrase, or a topic such as patience / niyyah"></textarea>
+    <button class="mt-btn" onclick="MIMBAR_TEST.hadith()">Search Hadith</button>
+    <div id="mtHadithResult" class="mt-result" aria-live="polite">Ready to search.</div>
+    <p class="mt-small">API provider is independent and not an official Brunei authority. <a class="mt-link" href="https://sahih-al-bukhari.com/api/" target="_blank" rel="noopener">API documentation & licences</a></p>
+   </section>
+   <section class="mt-card">
+    <span class="mt-status">OFFICIAL SOURCE</span><h3>Waktu Solat · Brunei</h3>
+    <p>Open the official MORA timetable. Choose the month and year on MORA's page. District adjustment: Belait +3 minutes; Tutong +1 minute. Brunei-Muara and Temburong use the base timetable.</p>
+    <a class="mt-link" href="https://www.mora.gov.bn/SitePages/WaktuSembahyang.aspx" target="_blank" rel="noopener">Open MORA Waktu Sembahyang ↗</a>
+    <div class="mt-result">The official source is available, but a supported machine-readable live feed has not been established in this standalone build. No estimated prayer times are shown here.</div>
+   </section>
+   <section class="mt-card">
+    <span class="mt-status">DEVICE TEST</span><h3>Arah Kiblat · Compass</h3>
+    <p>Uses your device location and compass heading to calculate the bearing to the Kaaba. Allow location and motion permissions. Accuracy depends on your phone compass calibration.</p>
+    <button class="mt-btn" onclick="MIMBAR_TEST.qibla()">Check Qibla direction</button>
+    <div id="mtQiblaResult" class="mt-result">Location permission not requested yet.</div>
+   </section>
+   <section class="mt-card">
+    <span class="mt-status">MICROPHONE TEST</span><h3>MIMBAR Live · Khutbah Capture</h3>
+    <p>Tests browser speech recognition. Select the spoken language. This captures speech; it does not translate automatically.</p>
+    <select id="mtSpeechLang"><option value="ms-MY">Bahasa Melayu</option><option value="en-US">English</option><option value="ar-SA">Arabic</option><option value="id-ID">Bahasa Indonesia</option><option value="ur-PK">Urdu</option></select>
+    <div class="mt-row"><button class="mt-btn" onclick="MIMBAR_TEST.startSpeech()">Start microphone</button><button class="mt-btn mt-light" onclick="MIMBAR_TEST.stopSpeech()">Stop</button></div>
+    <div id="mtSpeechResult" class="mt-result">Microphone has not started.</div>
+    <p class="mt-small">Browser/device support varies. Speech recognition may use the browser provider's online service.</p>
+   </section>
+   <section class="mt-card">
+    <span class="mt-status">OPTIONAL TRANSLATION TEST</span><h3>Translate Khutbah Text</h3>
+    <p>Optional machine-translation test for ordinary speech only. Do not use this translation as a Quran/Hadith translation or religious authority. Text is sent to MyMemory's public translation service.</p>
+    <textarea id="mtTranslateInput" placeholder="Paste a short Malay or English sentence"></textarea>
+    <div class="mt-row"><select id="mtTranslatePair" style="width:auto;flex:1"><option value="ms|en">Malay → English</option><option value="en|ms">English → Malay</option><option value="id|en">Indonesian → English</option><option value="ar|en">Arabic → English</option></select><button class="mt-btn" onclick="MIMBAR_TEST.translate()">Translate</button></div>
+    <div id="mtTranslateResult" class="mt-result">Translation is not enabled until you submit text.</div>
+   </section>
+   <section class="mt-card">
+    <span class="mt-status">BRUNEI KNOWLEDGE SOURCES</span><h3>Mufti · MORA · UNISSA</h3>
+    <p>Open and test the original publications. MIMBAR is an independent project and is not endorsed by these institutions.</p>
+    <p><a class="mt-link" href="https://www.mufti.gov.bn/" target="_blank" rel="noopener">Jabatan Mufti Kerajaan ↗</a><br><a class="mt-link" href="https://www.mufti.gov.bn/fatwa-mufti-kerajaan/" target="_blank" rel="noopener">Fatwa Mufti Kerajaan ↗</a><br><a class="mt-link" href="https://www.mora.gov.bn/" target="_blank" rel="noopener">Kementerian Hal Ehwal Ugama / MORA ↗</a><br><a class="mt-link" href="https://unissa.edu.bn/journal" target="_blank" rel="noopener">UNISSA Digital Journal ↗</a></p>
+    <div class="mt-result">Journal articles and Mufti publications are source material for reading and research, not automatic Hadith authentication or a replacement for qualified scholarly guidance.</div>
+   </section>
+   <section class="mt-card">
+    <span class="mt-status">SERVICE DIRECTORY</span><h3>Masjid & Majlis</h3>
+    <p>Use verified official listings and announcements. This build does not invent mosque coordinates, opening hours or event schedules.</p>
+    <p><a class="mt-link" href="https://www.mora.gov.bn/" target="_blank" rel="noopener">MORA official website ↗</a><br><a class="mt-link" href="https://www.mufti.gov.bn/" target="_blank" rel="noopener">Jabatan Mufti news & events ↗</a></p>
+    <div class="mt-result">Directory and event listings need a maintained verified dataset before being labelled live inside MIMBAR.</div>
+   </section>
+  </div>
+  <p class="mt-small" style="margin-top:14px">Testing build v27 · Quran source: AlQuran Cloud · Hadith source: Words of Rasulullah API · Prayer timetable: MORA official site · Mufti and UNISSA links are primary-source portals. External APIs may change or become unavailable.</p>
+ </div>
+</div>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const set=(id,s)=>{const e=$(id);if(e)e.innerHTML=s;};
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let recognition=null, transcript='';
+ function open(){ $('mimbarTestOverlay').classList.add('open'); }
+ function close(){ $('mimbarTestOverlay').classList.remove('open'); stopSpeech(); }
+ async function quran(){
+  const q=$('mtQuranQuery').value.trim(); if(!q)return set('mtQuranResult','Enter a phrase first.');
+  set('mtQuranResult','Searching Quran text…');
+  try{
+   const words=q.trim().split(/\s+/).slice(0,7).join(' ');
+   const url='https://api.alquran.cloud/v1/search/'+encodeURIComponent(words)+'/all/en';
+   const r=await fetch(url); if(!r.ok)throw new Error('HTTP '+r.status);
+   const j=await r.json(); const matches=j?.data?.matches||[];
+   if(!matches.length){set('mtQuranResult','No candidate found in this search. This does not prove the quotation is fabricated. Try a shorter distinctive phrase or Arabic wording.');return;}
+   set('mtQuranResult',matches.slice(0,8).map(m=>'<div style="border-bottom:1px solid #dce4dc;padding:8px 0"><b>'+esc(m.surah?.englishName||'Surah')+' · '+esc(m.surah?.number)+':'+esc(m.numberInSurah)+'</b><p>'+esc(m.text)+'</p><span class="mt-small">Candidate match · '+esc(m.edition?.name||'translation edition')+'</span></div>').join('')+'<p class="mt-small">Compare the full Arabic verse and the cited translation before confirming.</p>');
+  }catch(e){set('mtQuranResult','Search unavailable: '+esc(e.message)+'. Check your connection or try again.');}
+ }
+ async function hadith(){
+  const q=$('mtHadithQuery').value.trim(); if(!q)return set('mtHadithResult','Enter a phrase or topic first.');
+  set('mtHadithResult','Searching six Hadith collections…');
+  try{
+   const r=await fetch('https://sahih-al-bukhari.com/api/v1/search?q='+encodeURIComponent(q)+'&limit=10');
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   const j=await r.json(); let rows=j.results||j.data?.results||j.hadiths||j.data||[];
+   if(!Array.isArray(rows))rows=[];
+   if(!rows.length){set('mtHadithResult','No candidate returned. Try Arabic wording, a shorter phrase or a topic/transliteration. No match is not proof that a narration is fabricated.');return;}
+   set('mtHadithResult',rows.slice(0,8).map(x=>{
+    const grade=x.grade?.label||x.grade||'Grade not supplied';
+    const ref=x.reference||((x.book||x.collection||'Hadith')+' '+(x.number||''));
+    const arab=x.arabic||x.text_ar||x.text||'';
+    const eng=x.english||x.translation||'';
+    const link=x.canonical||'';
+    return '<div style="border-bottom:1px solid #dce4dc;padding:9px 0"><b>'+esc(ref)+'</b> · '+esc(grade)+(x.grade?.grader?' — '+esc(x.grade.grader):'')+(arab?'<div class="arabic">'+esc(arab)+'</div>':'')+(eng?'<p>'+esc(eng)+'</p>':'')+(link?'<a class="mt-link" target="_blank" rel="noopener" href="'+esc(link)+'">Open source record ↗</a>':'')+'</div>';
+   }).join(''));
+  }catch(e){set('mtHadithResult','Hadith search unavailable: '+esc(e.message)+'. You can still test an individual record via the API documentation.');}
+ }
+ async function qibla(){
+  set('mtQiblaResult','Requesting device location…');
+  if(!navigator.geolocation){set('mtQiblaResult','Geolocation is not supported by this browser.');return;}
+  navigator.geolocation.getCurrentPosition(pos=>{
+   const lat=pos.coords.latitude*Math.PI/180, lon=pos.coords.longitude*Math.PI/180;
+   const kaabaLat=21.422487*Math.PI/180, kaabaLon=39.826206*Math.PI/180;
+   const dLon=kaabaLon-lon;
+   const y=Math.sin(dLon),x=Math.cos(lat)*Math.tan(kaabaLat)-Math.sin(lat)*Math.cos(dLon);
+   const bearing=(Math.atan2(y,x)*180/Math.PI+360)%360;
+   window.MIMBAR_QIBLA_BEARING=bearing;
+   set('mtQiblaResult','<b>Qibla bearing: '+bearing.toFixed(1)+'° from true north</b><br>Location accuracy reported by device: ±'+Math.round(pos.coords.accuracy)+' m.<br><span class="mt-small">This is a geographic bearing, not a compass heading. Rotate your device using a calibrated compass to align it. Browser/device orientation support varies.</span>');
+  },e=>set('mtQiblaResult','Location unavailable: '+esc(e.message)),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+ }
+ function startSpeech(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){set('mtSpeechResult','Speech recognition is not supported in this browser. Try Chrome on Android or a supported browser.');return;}
+  stopSpeech(); recognition=new SR(); recognition.lang=$('mtSpeechLang').value; recognition.continuous=true; recognition.interimResults=true;
+  recognition.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)transcript+=t+' ';else interim+=t;}set('mtSpeechResult','<b>Captured speech</b><br>'+esc(transcript+interim));};
+  recognition.onerror=e=>set('mtSpeechResult','Microphone error: '+esc(e.error));
+  recognition.onend=()=>{if(recognition)set('mtSpeechResult',esc(transcript||'Capture ended.'));};
+  try{recognition.start();set('mtSpeechResult','Listening… speak near your microphone.');}catch(e){set('mtSpeechResult','Could not start: '+esc(e.message));}
+ }
+ function stopSpeech(){if(recognition){const r=recognition;recognition=null;try{r.stop();}catch(e){}}}
+ async function translate(){
+  const text=$('mtTranslateInput').value.trim();if(!text)return set('mtTranslateResult','Enter text first.');
+  const pair=$('mtTranslatePair').value.split('|');
+  set('mtTranslateResult','Requesting machine translation…');
+  try{
+   const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+pair[0]+'|'+pair[1];
+   const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();
+   const translated=j?.responseData?.translatedText;
+   if(!translated)throw new Error(j?.responseDetails||'No translation returned');
+   set('mtTranslateResult','<b>Machine translation · '+pair[0].toUpperCase()+' → '+pair[1].toUpperCase()+'</b><br>'+esc(translated)+'<p class="mt-small">Unreviewed machine translation. Do not use for Quranic verses, Hadith wording, religious rulings or formal publication.</p>');
+  }catch(e){set('mtTranslateResult','Translation unavailable: '+esc(e.message));}
+ }
+ window.MIMBAR_TEST={open,close,quran,hadith,qibla,startSpeech,stopSpeech,translate};
+ $('mimbarTestOverlay').addEventListener('click',e=>{if(e.target===$('mimbarTestOverlay'))close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+</script>
+
 </body></html>
