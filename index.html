@@ -451,16 +451,9 @@ body.home-lock #home .home-bottom-links{flex:none}
 
 
 /* Firebase connection indicator */
-.firebase-status{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #e1e9df;border-radius:99px;background:#fffefa;color:#77847b;font-size:9px;font-weight:800;white-space:nowrap}
-.firebase-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#c5a66c}
-.firebase-status.connected:before{background:#5c9a6b;box-shadow:0 0 0 3px #5c9a6b20}
-.firebase-status.error:before{background:#c36a62}
-@media(max-width:700px){.firebase-status{font-size:7px;padding:5px 7px}.firebase-status{max-width:120px;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:700px){}
 
-.firebase-status{font-size:10px;color:#8b7956;background:#f8f1e4;border:1px solid #eee2ca;border-radius:99px;padding:7px 10px;white-space:nowrap}
-.firebase-status.connected{color:#326346;background:#e8f2e7;border-color:#d8e8d6}
-.firebase-status.error{color:#9a4545;background:#faeaea;border-color:#f0d6d6}
-@media(max-width:700px){.firebase-status{font-size:8px;padding:5px 7px;max-width:118px;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:700px){}
 
 
 /* MIMBAR Home refresh v17 — compact, calmer, less repetitive */
@@ -492,6 +485,54 @@ body.home-lock #home .home-bottom-links{flex:none}
 .tile-link{font-size:11px;font-weight:700;color:var(--green);margin-top:2px}
 @media(max-width:900px){.home-space-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-compact-hero{gap:18px;padding:24px}.home-compact-art{height:150px}}
 @media(max-width:620px){.home-compact-hero{grid-template-columns:1fr;padding:22px;gap:15px}.home-compact-art{height:145px;max-width:100%}.home-quickbar{gap:7px}.home-quickbar button{padding:10px 8px;gap:7px}.home-quickbar b{font-size:10px}.home-quickbar small{font-size:9px}.quick-icon{width:29px;height:29px}.home-space-grid{gap:8px}.home-space{min-height:124px;padding:12px}.home-lower-row{grid-template-columns:1fr}.home-section-heading>.muted{display:none}}
+
+
+/* MIMBAR v20 — daily glance and verified events */
+.home-info-row{display:grid;grid-template-columns:1.12fr .88fr;gap:12px;margin:0 0 22px}
+.prayer-count-card{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0;padding:14px 17px;border:1px solid #dfe8dc;border-radius:17px;background:linear-gradient(110deg,#fffefa,#edf4eb);box-shadow:0 5px 18px rgba(44,75,54,.035)}
+.prayer-count-left{display:flex;align-items:center;gap:11px;min-width:0}
+.prayer-count-left .eyebrow{font-size:9px;margin-bottom:4px}
+.prayer-count-left b,.prayer-count-left small{display:block}
+.prayer-count-left b{font-size:13px;color:var(--ink)}
+.prayer-count-left small{font-size:10px;color:var(--muted);margin-top:3px}
+.prayer-count-right{text-align:right;flex:none}
+.prayer-count-right small,.prayer-count-right span{display:block;color:var(--muted);font-size:8px;letter-spacing:.8px}
+.prayer-count-right strong{display:block;font-family:"Outfit",sans-serif;font-size:22px;letter-spacing:.4px;color:var(--green);font-variant-numeric:tabular-nums}
+.prayer-count-right span{font-size:9px;letter-spacing:0;margin-top:2px}
+.home-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.home-shortcuts button{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:15px;color:var(--ink);cursor:pointer;min-width:0}
+.home-shortcuts b,.home-shortcuts small{display:block}
+.home-shortcuts b{font-size:11px}.home-shortcuts small{font-size:9px;color:var(--muted);margin-top:3px}
+.home-events{margin:0 0 23px;padding:17px 18px 16px;border:1px solid #e4e9df;border-radius:19px;background:rgba(255,254,250,.84)}
+.home-events .home-section-heading{margin-bottom:12px}
+.home-events .home-section-heading h2{font-size:18px}
+.home-events .home-section-heading>a{font-size:10px;font-weight:750;color:var(--green);text-decoration:none;white-space:nowrap}
+.home-events-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.event-empty,.event-card{display:flex;align-items:center;gap:11px;min-width:0;padding:12px 13px;border-radius:13px;background:#f5f7f1;border:1px solid #e8ede4}
+.event-empty-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:#e4eee2;color:#47725a;font-size:17px}
+.event-empty b,.event-empty small,.event-card b,.event-card small{display:block}
+.event-empty b,.event-card b{font-size:11px;color:var(--ink)}
+.event-empty small,.event-card small{font-size:9px;line-height:1.5;color:var(--muted);margin-top:3px}
+.event-card{align-items:flex-start;background:#fffefa}
+.event-date{flex:none;width:43px;padding:7px 3px;text-align:center;border-radius:10px;background:#e9f0e7;color:#426c54}
+.event-date b{font-family:"Outfit",sans-serif;font-size:15px}
+.event-date small{font-size:8px;text-transform:uppercase;margin:0}
+.event-card-content{min-width:0}
+.event-card a{display:inline-block;margin-top:5px;font-size:9px;font-weight:800;color:var(--green);text-decoration:none}
+@media(max-width:850px){.home-info-row{grid-template-columns:1fr}.home-shortcuts{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.home-events-list{grid-template-columns:1fr}.prayer-count-card{align-items:flex-start}.prayer-count-right strong{font-size:19px}.home-events{padding:14px}}
+/* Use the same wordmark face wherever MIMBAR is used as a product name. */
+.brand b,#home .home-compact-copy h1 span,#home .home-space b,#live>h1,#local>h1,#verify>h1,#library>h1{font-family:"Outfit",sans-serif;font-weight:800;letter-spacing:-.045em}
+
+
+/* MIMBAR Android live-test controls */
+#live .controlrow{display:flex;flex-wrap:wrap;gap:9px}
+#live .controlrow .btn{min-height:44px}
+#live .transcript{background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:17px}
+#live #transcriptText{overflow-wrap:anywhere}
+#live .chip{font-size:10px}
+#live #liveReferenceMatches .panel{margin:8px 0;padding:12px}
+@media(max-width:600px){#live .controlrow{display:grid;grid-template-columns:1fr 1fr}#live .controlrow #micBtn{grid-column:1/-1}#live .controlrow .btn{width:100%;justify-content:center}}
 
 </style>
 <style id="mimbar-pwa-enhancements">
@@ -615,7 +656,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
 </aside>
 <main>
- <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><span id="firebaseStatus" class="firebase-status" role="status">Connecting database…</span><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
+ <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
  <section class="home-compact-hero">
@@ -633,10 +674,28 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   </div>
  </section>
 
- <section class="home-quickbar" aria-label="Quick tools">
-  <button onclick="openHelpModal('prayer')"><span class="quick-icon">☼</span><span><b>Prayer times</b><small>Local timetable</small></span></button>
-  <button onclick="openHelpModal('qibla')"><span class="quick-icon blue">⌖</span><span><b>Qibla</b><small>Direction</small></span></button>
-  <button onclick="go('local')"><span class="quick-icon lilac">⌖</span><span><b>Find a mosque</b><small>Brunei directory</small></span></button>
+ <section class="home-info-row" aria-label="Daily essentials">
+  <article class="prayer-count-card">
+   <div class="prayer-count-left">
+    <span class="quick-icon">☼</span>
+    <div><div class="eyebrow">NEXT PRAYER</div><b id="homeNextPrayer">Prayer timetable</b><small id="homePrayerTime">Official Brunei timings</small></div>
+   </div>
+   <div class="prayer-count-right"><small id="homePrayerCountdownLabel">COUNTDOWN</small><strong id="homePrayerCountdown">— — : — — : — —</strong><span id="homePrayerStatus">Waiting for verified timetable</span></div>
+  </article>
+  <div class="home-shortcuts">
+   <button onclick="openHelpModal('qibla')"><span class="quick-icon blue">⌖</span><span><b>Qibla</b><small>Direction</small></span></button>
+   <button onclick="go('local')"><span class="quick-icon lilac">⌖</span><span><b>Find a mosque</b><small>Brunei directory</small></span></button>
+  </div>
+ </section>
+
+ <section class="home-events">
+  <div class="home-section-heading">
+   <div><div class="eyebrow">FROM VERIFIED SOURCES</div><h2>Upcoming ceramah & events</h2></div>
+   <a href="https://www.mora.gov.bn/SitePages/Home.aspx" target="_blank" rel="noopener">MORA announcements ↗</a>
+  </div>
+  <div id="homeEventsList" class="home-events-list">
+   <div class="event-empty"><span class="event-empty-icon">✦</span><div><b>Checking official announcements</b><small>Verified events will appear here when the latest listings are synced.</small></div></div>
+  </div>
  </section>
 
  <section class="home-discover-compact">
@@ -655,13 +714,25 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 </section>
 
 <section class="page" id="live">
- <div class="eyebrow">Listen · Understand · Verify</div><h1>MIMBAR Live</h1><p class="lead">A live khutbah companion that keeps the original words, translation and references together.</p>
- <div class="livehero"><div><div class="eyebrow">Live listening studio</div><h2 style="font-size:28px;margin:10px 0">Follow the sermon,<br>not the screen.</h2><p class="muted" style="margin:0;font-size:13px">Your listening space for Friday khutbahs.</p></div><div class="pulse">◉</div></div>
- <div class="controlrow"><button class="btn" id="micBtn" onclick="toggleMic()">🎙 Test microphone</button><button class="btn light" onclick="toggleDemo()">▶ Play sample khutbah</button><button class="btn ghost" onclick="openPip('quran')">View reference PiP</button></div><p class="muted" id="micStatus" style="font-size:12px">Microphone is not active. Sample transcript is demonstration content.</p>
- <div class="transcript"><div style="display:flex;justify-content:space-between;gap:10px"><b>Bahasa Melayu · Original transcript</b><span class="tag">DEMO</span></div><p id="transcriptText">Marilah kita memperbaiki akhlak dan menjaga amanah. <span class="hl sahih" onclick="openPip('hadith')">Sesungguhnya setiap amalan itu berdasarkan niat.</span> Marilah kita memperbaharui niat dalam setiap pekerjaan.</p><div style="border-top:1px solid var(--line);padding-top:15px"><b>English translation</b><p id="translationText" style="margin:8px 0 0">Let us improve our character and uphold trust. <span class="hl sahih" onclick="openPip('hadith')">Actions are judged by intentions.</span> Let us renew our intentions in everything we do.</p></div><p class="muted" style="font-size:11px;margin:13px 0 0">Demonstration only. Live speech recognition and translation require connected services.</p></div>
- <div class="sectionhead"><div><h2>Reference colour guide</h2><p>Tap a highlighted passage to inspect its source panel.</p></div></div><div class="chips"><span class="chip" style="background:#e0edf3">Quran reference</span><span class="chip" style="background:#dff0e2">Sahih</span><span class="chip" style="background:#fff0d6">Hasan</span><span class="chip" style="background:#fbe3e3">Da'if</span><span class="chip">Unverified</span></div>
+ <div class="eyebrow">Listen · Capture · Check</div><h1>MIMBAR Live</h1>
+ <p class="lead">Capture a khutbah or ceramah in Bahasa Melayu, keep a live transcript and check possible Quran and Hadith references.</p>
+ <div class="livehero"><div><div class="eyebrow">LIVE SERMON CAPTURE</div><h2 style="font-size:27px;margin:10px 0">Listen to the khutbah.<br>Keep every important word.</h2><p class="muted" style="margin:0;font-size:13px">Designed for Android Chrome. Keep this page open while listening.</p></div><div class="pulse">◉</div></div>
+ <div class="panel" style="margin-top:16px">
+  <div class="controlrow"><button class="btn" id="micBtn" onclick="toggleMic()">🎙 Start live capture</button><button class="btn light" id="saveSessionBtn" onclick="saveLiveSession()">☁ Save transcript</button><button class="btn ghost" onclick="exportLiveTranscript()">↓ Export TXT</button></div>
+  <p class="muted" id="micStatus" role="status" style="font-size:12px;margin:10px 0 0">Ready. Allow microphone access when Chrome asks. Speech recognition availability depends on your Android Chrome version and network.</p>
+  <div class="chips" style="margin-top:12px"><span class="chip" id="captureState">Not recording</span><span class="chip">Language: Bahasa Melayu (Malaysia)</span><span class="chip" id="cloudSaveState">Cloud save not tested</span></div>
+ </div>
+ <div class="transcript" style="margin-top:14px">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Live transcript · Bahasa Melayu</b><span class="tag" id="transcriptModeTag">READY</span></div>
+  <p id="transcriptText" style="white-space:pre-wrap;line-height:1.8;min-height:120px;margin:13px 0">Your captured speech will appear here. Tap “Start live capture” to begin.</p>
+  <div id="interimText" style="color:var(--muted);font-style:italic;font-size:12px;min-height:20px"></div>
+  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>English translation</b><p id="translationText" class="muted" style="margin:7px 0 0;font-size:12px">Translation is not connected in this free test build. The original Malay transcript will be captured; no automatic translation will be fabricated.</p></div>
+  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Reference detection</b><p id="liveReferenceStatus" class="muted" style="font-size:12px;margin:7px 0 0">Possible references will be searched against the Quran and Hadith records currently loaded from your Firestore database. Candidate matches require manual confirmation.</p><div id="liveReferenceMatches" style="margin-top:10px"></div></div>
+ </div>
+ <div class="sectionhead"><div><h2>Reference colour guide</h2><p>Only confirmed source records should receive a grading label.</p></div></div>
+ <div class="chips"><span class="chip" style="background:#e0edf3">Quran reference</span><span class="chip" style="background:#dff0e2">Sahih · source stated</span><span class="chip" style="background:#fff0d6">Hasan · source stated</span><span class="chip" style="background:#fbe3e3">Da'if · source stated</span><span class="chip">Unverified / candidate</span></div>
+ <p class="muted" style="font-size:11px;margin-top:12px">Privacy note: microphone audio is processed by the browser's speech-recognition service. This page stores the transcript, not an audio recording. Browser speech recognition may send audio to the browser provider for processing.</p>
 </section>
-
 <section class="page" id="local">
  <div class="eyebrow">Around your community</div><h1>MIMBAR Local</h1><p class="lead">A Brunei-focused mosque and surau directory. Search by name, kampung or district.</p>
  <div class="toolbar"><div class="search">⌕ <input id="mosqueSearch" placeholder="Search mosque, kampung or district…" oninput="filterMosques()"></div><button class="btn ghost" onclick="toast('Location access will be available when location services are connected.')">◎ Near me</button></div>
@@ -676,7 +747,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 
 <section class="page" id="verify">
  <div class="eyebrow">Trace the source</div><h1>Quran & Hadith</h1><p class="lead">Explore quotations with source transparency. MIMBAR identifies references; it does not issue fatwas or religious rulings.</p>
- <div class="panel" style="margin-top:20px"><h2>Check a quotation</h2><p class="muted" style="font-size:13px">Enter a Quran or Hadith quotation to see how source matching will work.</p><textarea class="notearea" id="quoteInput" placeholder="Paste a quotation in Arabic, Malay or English…"></textarea><div class="actions"><button class="btn" onclick="checkQuote()">Check reference</button><button class="btn light" onclick="document.getElementById('quoteInput').value='';document.getElementById('checkResult').innerHTML=''">Clear</button></div><div id="checkResult" style="margin-top:15px"></div></div>
+ <div class="panel" style="margin-top:20px"><h2>Check a quotation</h2><p class="muted" style="font-size:13px">Search the Quran and Hadith records currently indexed in MIMBAR. Results depend on the records and translations available in the database.</p><textarea class="notearea" id="quoteInput" placeholder="Paste a quotation in Arabic, Malay or English…"></textarea><div class="actions"><button class="btn" onclick="checkQuote()">Check reference</button><button class="btn light" onclick="document.getElementById('quoteInput').value='';document.getElementById('checkResult').innerHTML=''">Clear</button></div><div id="checkResult" style="margin-top:15px"></div></div>
  <div class="sectionhead"><div><h2>How verification is presented</h2><p>Clear labels, never guesswork.</p></div></div><div class="quickgrid">
   <div class="quick" style="--wash:#dcebf0"><div class="qicon">📘</div><b>Exact match</b><small>Wording matched to an identified source.</small></div>
   <div class="quick" style="--wash:#e3eee2"><div class="qicon">🔎</div><b>Candidate match</b><small>Possible source; requires confirmation.</small></div>
@@ -856,7 +927,7 @@ const translations = {
 "Search mosque, kampung or district…":"Cari masjid, kampung atau daerah…","Near me":"Berdekatan saya",
 "All districts":"Semua daerah","Mosque directory":"Direktori masjid","Trace the source":"Jejaki sumber",
 "Explore quotations with source transparency. MIMBAR identifies references; it does not issue fatwas or religious rulings.":"Terokai petikan dengan ketelusan sumber. MIMBAR mengenal pasti rujukan; ia tidak mengeluarkan fatwa atau hukum agama.",
-"Check a quotation":"Semak petikan","Enter a Quran or Hadith quotation to see how source matching will work.":"Masukkan petikan Al-Quran atau Hadis untuk melihat cara padanan sumber berfungsi.",
+"Check a quotation":"Semak petikan","Search the Quran and Hadith records currently indexed in MIMBAR. Results depend on the records and translations available in the database.":"Masukkan petikan Al-Quran atau Hadis untuk melihat cara padanan sumber berfungsi.",
 "Paste a quotation in Arabic, Malay or English…":"Tampal petikan dalam bahasa Arab, Melayu atau Inggeris…",
 "Check reference":"Semak rujukan","Clear":"Kosongkan","How verification is presented":"Cara pengesahan dipaparkan",
 "Exact match":"Padanan tepat","Wording matched to an identified source.":"Teks sepadan dengan sumber yang dikenal pasti.",
@@ -930,21 +1001,132 @@ renderNotes();
  const micBtn=document.getElementById('micBtn');
  const transcript=document.getElementById('transcriptText');
  function setMicStatus(msg){if(micStatus)micStatus.textContent=msg;}
+ let liveFinalText="";
+ const interimEl=document.getElementById('interimText');
+ const setCaptureState=msg=>{const el=document.getElementById('captureState');if(el)el.textContent=msg;};
+ function renderLiveCandidates(text){
+   const root=document.getElementById('liveReferenceMatches');
+   const status=document.getElementById('liveReferenceStatus');
+   const fb=window.MIMBAR_FIREBASE;
+   if(!root||!status||!fb?.data)return;
+   const normal=s=>String(s||'').toLocaleLowerCase().normalize('NFKC')
+     .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+     .replace(/[\s\p{P}\p{S}]+/gu,' ').trim();
+   const words=normal(text).split(' ').filter(Boolean);
+   if(words.length<5)return;
+   const records=[
+     ...(fb.data.quranReferences||[]).map(r=>({...r,_kind:'Quran'})),
+     ...(fb.data.hadithReferences||[]).map(r=>({...r,_kind:'Hadith'}))
+   ];
+   const fields=['arabicText','englishTranslation','malayTranslation','text','translation','content'];
+   const found=[];
+   for(const r of records){
+     for(const f of fields){
+       const candidate=normal(r[f]);
+       if(candidate && candidate.length>15 && (normal(text).includes(candidate) || candidate.includes(normal(text).slice(-Math.min(normal(text).length,90))))){
+         found.push({r,matched:r[f]});break;
+       }
+     }
+   }
+   if(found.length){
+     status.textContent='Possible source wording found. Please inspect the source details; this is not an automatic authenticity verdict.';
+     root.innerHTML=found.slice(0,3).map(({r,matched})=>{
+       const title=r.title||r.reference||r.surahName||r.collection||r._kind+' reference';
+       const grade=r.grade||r.hadithGrade||'Not supplied';
+       const source=r.gradingSource||r.sourceName||r.source||r.collection||'Source details not supplied';
+       return `<div class="panel"><b>${escapeHtml(r._kind)} · ${escapeHtml(title)}</b><p style="font-size:12px;margin:7px 0">${escapeHtml(String(matched).slice(0,360))}</p><small class="muted">Source: ${escapeHtml(source)} · Grade: ${escapeHtml(grade)}</small><p class="muted" style="font-size:10px;margin:6px 0 0">Candidate match only — verify edition and reference before relying on it.</p></div>`;
+     }).join('');
+   }else{
+     status.textContent='No close text match detected in the currently loaded records. This does not mean the quotation is fabricated.';
+   }
+ }
+ function appendFinalSpeech(text){
+   if(!text.trim())return;
+   liveFinalText=(liveFinalText?liveFinalText+' ':'')+text.trim();
+   if(transcript)transcript.textContent=liveFinalText;
+   if(interimEl)interimEl.textContent='';
+   const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='LIVE CAPTURE';
+   renderLiveCandidates(liveFinalText);
+ }
  window.toggleMic=function(){
    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-   if(listening){try{recognition.stop()}catch(e){};listening=false; if(micBtn)micBtn.innerHTML='🎙 Start listening';setMicStatus('Microphone stopped.');return;}
-   if(!SR){setMicStatus('Live speech recognition is not supported in this browser. Try Chrome on Android or use the sample khutbah.');toast('Speech recognition is not available in this browser.');return;}
-   recognition=new SR();recognition.lang='ms-MY';recognition.continuous=true;recognition.interimResults=true;
-   recognition.onstart=()=>{listening=true;if(micBtn)micBtn.innerHTML='■ Stop listening';setMicStatus('Listening in Bahasa Melayu…');};
-   recognition.onerror=e=>{setMicStatus('Microphone issue: '+e.error+'. Check permission and try again.');};
-   recognition.onend=()=>{listening=false;if(micBtn)micBtn.innerHTML='🎙 Start listening';};
-   recognition.onresult=e=>{
-     let finalText='', interim='';
-     for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t+' ';else interim+=t;}
-     if(finalText&&transcript){transcript.dataset.live=(transcript.dataset.live||'')+finalText;transcript.textContent=transcript.dataset.live+(interim?' '+interim:'');}
-     else if(interim&&transcript){transcript.textContent=(transcript.dataset.live||'')+interim;}
-   };
-   try{recognition.start()}catch(e){setMicStatus('Could not start microphone. Please retry.');}
+   if(listening){
+     try{recognition?.stop();}catch(e){}
+     listening=false;
+     if(micBtn)micBtn.textContent='🎙 Resume capture';
+     setMicStatus('Capture paused. Your transcript remains on this page.');
+     setCaptureState('Paused');
+     return;
+   }
+   if(!SR){
+     setMicStatus('Speech recognition is unavailable in this Chrome build. Update Chrome or use a supported browser. You can still paste a sermon transcript into the checker.');
+     toast('Speech recognition is not available on this device/browser.');
+     return;
+   }
+   try{
+     recognition=new SR();
+     recognition.lang='ms-MY';
+     recognition.continuous=true;
+     recognition.interimResults=true;
+     recognition.maxAlternatives=1;
+     recognition.onstart=()=>{
+       listening=true;
+       if(micBtn)micBtn.textContent='■ Stop capture';
+       setMicStatus('Listening in Bahasa Melayu. Keep Chrome open and the screen awake.');
+       setCaptureState('Listening');
+       const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='LIVE';
+     };
+     recognition.onerror=e=>{
+       setMicStatus('Speech recognition issue: '+e.error+'. Check microphone permission, internet connection and Chrome settings.');
+       if(e.error==='not-allowed'||e.error==='service-not-allowed'){listening=false;setCaptureState('Permission needed');}
+     };
+     recognition.onend=()=>{
+       listening=false;
+       if(micBtn)micBtn.textContent='🎙 Resume capture';
+       if(document.getElementById('captureState')?.textContent==='Listening')setCaptureState('Paused');
+     };
+     recognition.onresult=e=>{
+       let interim='';
+       for(let i=e.resultIndex;i<e.results.length;i++){
+         const text=e.results[i][0].transcript||'';
+         if(e.results[i].isFinal)appendFinalSpeech(text);
+         else interim+=text;
+       }
+       if(interimEl)interimEl.textContent=interim?'Hearing: '+interim:'';
+     };
+     recognition.start();
+   }catch(err){
+     setMicStatus('Could not start capture: '+err.message+'. Please retry.');
+   }
+ };
+ window.saveLiveSession=async function(){
+   const cloud=document.getElementById('cloudSaveState');
+   const transcriptText=liveFinalText.trim();
+   if(!transcriptText){toast('There is no captured transcript to save yet.');return;}
+   // Always keep a local copy first, so a Firestore permission issue does not lose the session.
+   const local={title:'Khutbah / Ceramah',transcript:transcriptText,createdAt:new Date().toISOString()};
+   const saved=JSON.parse(localStorage.getItem('mimbarLiveSessions')||'[]');
+   saved.unshift(local);localStorage.setItem('mimbarLiveSessions',JSON.stringify(saved.slice(0,30)));
+   try{
+     const fb=window.MIMBAR_FIREBASE;
+     if(!fb?.saveLiveTranscript)throw new Error('Firebase is not ready.');
+     const id=await fb.saveLiveTranscript(local);
+     if(cloud)cloud.textContent='Saved to cloud';
+     toast('Transcript saved to your MIMBAR account database.');
+     console.info('MIMBAR transcript saved',id);
+   }catch(err){
+     if(cloud)cloud.textContent='Saved on this device';
+     console.warn('Cloud transcript save unavailable:',err);
+     toast('Saved on this device. Cloud saving needs Firestore write permission.');
+   }
+ };
+ window.exportLiveTranscript=function(){
+   const text=liveFinalText.trim();
+   if(!text){toast('There is no transcript to export yet.');return;}
+   const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement('a');a.href=url;a.download='MIMBAR-khutbah-transcript.txt';a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  // Explicit demo mode status; avoid implying demo translation is live.
  const oldDemo=window.toggleDemo;
@@ -1022,14 +1204,16 @@ function enableQiblaCompass(){
 }
 document.getElementById('footerYear').textContent=new Date().getFullYear();
 
+
 </script>
 <script type="module">
 /* MIMBAR Firebase Web integration.
    Public reference collections are read-only from the client.
    User-specific writes should be added only after Authentication and rules are configured. */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
-  getFirestore, collection, doc, getDoc, getDocs, query, limit
+  getFirestore, collection, doc, getDoc, getDocs, query, limit, addDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1042,16 +1226,19 @@ const firebaseConfig = {
   measurementId: "G-ELLGB21C33"
 };
 
-const statusEl = document.getElementById("firebaseStatus");
+// Connection state stays internal; technical details are never shown in the public header.
 function setFirebaseStatus(message, state=""){
-  if(!statusEl) return;
-  statusEl.textContent = message;
-  statusEl.classList.remove("connected","error");
-  if(state) statusEl.classList.add(state);
+  console.info("MIMBAR service status:", state || "info", message);
 }
 try {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+  const auth = getAuth(app);
+  let currentUser = auth.currentUser;
+  if (!currentUser) {
+    const credential = await signInAnonymously(auth);
+    currentUser = credential.user;
+  }
 
   // Read the setup/configuration documents created in the Firestore console.
   const [quranSetupSnap, hadithSetupSnap] = await Promise.all([
@@ -1080,7 +1267,22 @@ try {
 
   // Public read-only data interface for MIMBAR screens and future features.
   window.MIMBAR_FIREBASE = {
-    app, db, data,
+    app, db, auth, user: currentUser, data,
+    saveLiveTranscript: async (payload) => {
+      const user = auth.currentUser;
+      if (!user) throw new Error("Sign-in is not ready. Please reload and try again.");
+      const safe = {
+        title: String(payload.title || "Khutbah / Ceramah transcript").slice(0,120),
+        language: "ms-MY",
+        transcript: String(payload.transcript || "").slice(0,60000),
+        createdAt: serverTimestamp(),
+        clientCreatedAt: new Date().toISOString(),
+        source: "MIMBAR Live Android Chrome test"
+      };
+      if (!safe.transcript.trim()) throw new Error("There is no transcript to save.");
+      const ref = await addDoc(collection(db,"users",user.uid,"liveTranscripts"), safe);
+      return ref.id;
+    },
     refresh: async () => {
       setFirebaseStatus("Refreshing Firestore…");
       const [q,h,c] = await Promise.all([
@@ -1092,13 +1294,87 @@ try {
       data.hadithReferences=toRecords(h);
       data.publicContent=toRecords(c);
       if(typeof renderFirestoreLibrary==="function") renderFirestoreLibrary();
-      setFirebaseStatus(`Firebase connected · ${data.quranReferences.length} Quran · ${data.hadithReferences.length} Hadith`,"connected");
+      if(typeof renderHomePrayerAndEvents==="function") renderHomePrayerAndEvents();
+      setFirebaseStatus("Reference database ready","connected");
       return data;
     }
   };
-  setFirebaseStatus(`Firebase connected · ${data.quranReferences.length} Quran · ${data.hadithReferences.length} Hadith`,"connected");
+  setFirebaseStatus("Reference database ready","connected");
   if(typeof renderFirestoreLibrary==="function") renderFirestoreLibrary();
-  console.info("MIMBAR Firebase connected", {
+  
+// MIMBAR v20: prayer countdown and verified event cards.
+// Prayer data contract in Firestore publicContent: {contentType:"prayer-times", district:"Brunei-Muara",
+// date:"YYYY-MM-DD", prayers:{Subuh:"HH:MM", Syuruk:"HH:MM", Zohor:"HH:MM", Asar:"HH:MM", Maghrib:"HH:MM", Isyak:"HH:MM"}}
+// Event contract: {contentType:"event", title, eventDate:"YYYY-MM-DD", time, venue, sourceUrl, published:true}
+function renderHomePrayerAndEvents(){
+  const data = window.MIMBAR_FIREBASE?.data?.publicContent || [];
+  renderHomePrayer(data);
+  renderHomeEvents(data);
+}
+function renderHomePrayer(records){
+  const nameEl=document.getElementById("homeNextPrayer");
+  const timeEl=document.getElementById("homePrayerTime");
+  const countEl=document.getElementById("homePrayerCountdown");
+  const statusEl=document.getElementById("homePrayerStatus");
+  if(!nameEl||!timeEl||!countEl||!statusEl)return;
+  const today=new Date();
+  const dateKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+  const row=records.find(x=>x.contentType==="prayer-times" && x.date===dateKey && x.prayers && typeof x.prayers==="object");
+  if(!row){
+    nameEl.textContent="Timetable syncing";
+    timeEl.textContent="Brunei-Muara · MORA source";
+    countEl.textContent="— — : — — : — —";
+    statusEl.textContent="Verified timings not yet available";
+    return;
+  }
+  const order=["Subuh","Zohor","Asar","Maghrib","Isyak"];
+  const now=new Date();
+  const candidates=order.map(n=>{
+    const t=row.prayers[n]; if(!t || !/^\d{1,2}:\d{2}$/.test(t))return null;
+    const [hh,mm]=t.split(":").map(Number); const d=new Date(now); d.setHours(hh,mm,0,0);
+    return {name:n,time:t,date:d};
+  }).filter(Boolean);
+  let next=candidates.find(x=>x.date>now);
+  if(!next){nameEl.textContent="Next prayer";timeEl.textContent="Today's prayers complete";countEl.textContent="— — : — — : — —";statusEl.textContent="Awaiting tomorrow's verified timetable";return;}
+  nameEl.textContent=next.name;
+  timeEl.textContent=`Today · ${next.time}`;
+  const update=()=>{
+    const ms=Math.max(0,next.date-Date.now());
+    const total=Math.floor(ms/1000);
+    const hh=String(Math.floor(total/3600)).padStart(2,"0");
+    const mm=String(Math.floor((total%3600)/60)).padStart(2,"0");
+    const ss=String(total%60).padStart(2,"0");
+    countEl.textContent=`${hh}:${mm}:${ss}`;
+    statusEl.textContent="Time remaining";
+  };
+  update();
+  if(window.__mimbarPrayerTimer)clearInterval(window.__mimbarPrayerTimer);
+  window.__mimbarPrayerTimer=setInterval(update,1000);
+}
+function renderHomeEvents(records){
+  const root=document.getElementById("homeEventsList"); if(!root)return;
+  const today=new Date(); today.setHours(0,0,0,0);
+  const events=records.filter(x=>x.contentType==="event" && x.published===true && x.title && x.eventDate)
+    .filter(x=>{const d=new Date(x.eventDate+"T00:00:00");return !isNaN(d)&&d>=today})
+    .sort((a,b)=>a.eventDate.localeCompare(b.eventDate)).slice(0,4);
+  if(!events.length){
+    root.innerHTML='<div class="event-empty"><span class="event-empty-icon">✦</span><div><b>No verified upcoming listings yet</b><small>New announcements will appear here after they are checked against official sources.</small></div></div>';
+    return;
+  }
+  root.innerHTML=events.map(e=>{
+    const d=new Date(e.eventDate+"T00:00:00");
+    const day=String(d.getDate()).padStart(2,"0");
+    const month=d.toLocaleDateString("en",{month:"short"});
+    const link=e.sourceUrl && /^https:\/\/(www\.)?mora\.gov\.bn\//i.test(e.sourceUrl)
+      ? `<a href="${e.sourceUrl}" target="_blank" rel="noopener">Official announcement ↗</a>` : "";
+    const venue=e.venue?` · ${e.venue}`:"";
+    const time=e.time?` · ${e.time}`:"";
+    return `<article class="event-card"><div class="event-date"><b>${day}</b><small>${month}</small></div><div class="event-card-content"><b>${escapeHtml(e.title)}</b><small>${escapeHtml(time+venue)}</small>${link}</div></article>`;
+  }).join("");
+}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+console.info("MIMBAR Firebase connected", {
     quranRecords:data.quranReferences.length,
     hadithRecords:data.hadithReferences.length,
     publicContent:data.publicContent.length,
@@ -1107,7 +1383,11 @@ try {
   });
 } catch (error) {
   console.error("MIMBAR Firebase connection error:",error);
-  setFirebaseStatus("Database connection issue","error");
+  setFirebaseStatus("Reference database unavailable","error");
   window.MIMBAR_FIREBASE_ERROR = error;
+  // Calm, non-technical message for visitors. Detailed diagnostics remain in the developer console.
+  if (typeof toast === "function") {
+    toast("Some MIMBAR services are temporarily unavailable. Please try again later.");
+  }
 }
 </script></body></html>
