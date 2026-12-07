@@ -1017,7 +1017,7 @@ async function checkQuote(){
  const translate=async(text,from)=>{try{const j=await get('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,450))+'&langpair='+from+'|en',9000);return j?.responseData?.translatedText||''}catch(e){return ''}};
  const similarity=(query,text)=>{
   const a=tokens(query),b=new Set(tokens(text));if(!a.length||!b.size)return {score:0,hits:0,total:a.length};
-  const hits=a.filter(w=>b.has(w)||[...b].some(x=>w.length>=5&&x.length>=5&&(x.includes(w)||w.includes(x)))).length;
+  const hits=a.filter(w=>b.has(w)).length;
   return {score:hits/a.length,hits,total:a.length};
  };
  const phraseWindows=(words)=>{const out=[];for(let n=Math.min(4,words.length);n>=2;n--){for(let i=0;i<=words.length-n;i++)out.push(words.slice(i,i+n).join(' '));}return out.slice(0,7)};
@@ -1062,7 +1062,7 @@ async function checkQuote(){
    const key=(r.collection?.name||r.collection||r.book?.name||r.book||'')+'|'+(r.hadith_number||r.number||r.reference||'');
    if(!map.has(key)||map.get(key)._match.score<best.score)map.set(key,{...r,_arab:ar,_eng:en,_match:best});
   }
-  return [...map.values()].filter(r=>r._match.hits>=3&&r._match.score>=0.55).sort((a,b)=>b._match.score-a._match.score).slice(0,12);
+  return [...map.values()].filter(r=>r._match.hits>=3&&r._match.total>=3&&r._match.score>=0.82).sort((a,b)=>b._match.score-a._match.score).slice(0,8);
  };
  const gradeBadge=(raw,source)=>{
   const label=String(raw||'').trim(),n=label.toLowerCase();
@@ -1085,12 +1085,12 @@ async function checkQuote(){
   // Only classify when a strong textual match exists and clearly outranks the competing source.
   let type='unknown',winner=null;
   if(bestQ&&qScore>=0.72&&(!bestH||qScore>=hScore+0.12)){type='quran';winner=bestQ}
-  else if(bestH&&hScore>=0.72&&(!bestQ||hScore>=qScore+0.12)){type='hadith';winner=bestH}
+  else if(bestH&&hScore>=0.82&&bestH._match.hits>=3&&(!bestQ||hScore>=qScore+0.12)){type='hadith';winner=bestH}
   else if(bestQ||bestH){type='ambiguous'}
   let html='<div class="muted" style="font-size:12px;margin-bottom:8px">Detected language: <b>'+esc(detected.label)+'</b></div>';
   if(type==='hadith'){
    const r=winner,g=r.grade&&typeof r.grade==='object'?(r.grade.label||r.grade.grade||r.grade.name||''):r.grade||r.hadith_grade||'',gradeSource=(r.grade&&typeof r.grade==='object'?(r.grade.grader||r.grade.source||''):'')||r.grader||r.grading_source||'',coll=(r.collection&&typeof r.collection==='object'?(r.collection.name||r.collection.title):r.collection)||(r.book&&typeof r.book==='object'?(r.book.name||r.book.title):r.book)||'Hadith collection',num=r.hadith_number||r.number||r.reference_number||r.reference||'',link=r.canonical||r.url||r.source_url||'';
-   html+='<div class="panel" style="margin:10px 0"><div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.05em">SOURCE IDENTIFICATION</div><div style="font-size:22px;font-weight:800;margin:4px 0">Likely Hadith</div><p class="muted" style="font-size:12px">Strong wording overlap found in a Hadith index. This is a source candidate, not a ruling on authenticity.</p><b>'+esc(coll)+(num?' · '+esc(num):'')+'</b>'+(r._arab?'<details style="margin-top:8px"><summary>Show original Arabic</summary><div class="arabic" style="margin:8px 0">'+esc(r._arab)+'</div></details>':'')+(r._eng?'<p style="font-size:13px;margin:8px 0">'+esc(r._eng.length>360?r._eng.slice(0,360)+'…':r._eng)+'</p>':'')+'<div style="display:flex;align-items:center;gap:8px;margin-top:9px">Hadith grade: '+gradeBadge(g,gradeSource)+'</div><small class="muted" style="display:block;margin-top:5px">'+(gradeSource?'Grading source: '+esc(gradeSource):'Grading authority not identified; grade not independently verified.')+'</small>'+(link?'<p><a href="'+esc(link)+'" target="_blank" rel="noopener">Open original record ↗</a></p>':'')+'<small class="muted">Text match: '+Math.round(hScore*100)+'% of meaningful words</small></div>';
+   html+='<div class="panel" style="margin:10px 0"><div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.05em">SOURCE IDENTIFICATION</div><div style="font-size:22px;font-weight:800;margin:4px 0">Likely Hadith</div><p class="muted" style="font-size:12px">A close wording match was found in a Hadith index. This is a source candidate, not a ruling on authenticity.</p><b>'+esc(coll)+(num?' · '+esc(num):'')+'</b>'+(r._arab?'<details style="margin-top:8px"><summary>Show original Arabic</summary><div class="arabic" style="margin:8px 0">'+esc(r._arab)+'</div></details>':'')+(r._eng?'<p style="font-size:13px;margin:8px 0">'+esc(r._eng.length>360?r._eng.slice(0,360)+'…':r._eng)+'</p>':'')+'<div style="display:flex;align-items:center;gap:8px;margin-top:9px">Hadith grade: '+gradeBadge(g,gradeSource)+'</div><small class="muted" style="display:block;margin-top:5px">'+(gradeSource?'Grading source: '+esc(gradeSource):'Grading authority not identified; grade not independently verified.')+'</small>'+(link?'<p><a href="'+esc(link)+'" target="_blank" rel="noopener">Open original record ↗</a></p>':'')+'<small class="muted">Text match: '+Math.round(hScore*100)+'% of meaningful words</small></div>';
    if(hRows.length>1)html+='<details class="panel"><summary>Other possible Hadith references ('+(hRows.length-1)+')</summary>'+hRows.slice(1,5).map(x=>'<p>'+esc(x.collection?.name||x.collection||x.book?.name||x.book||'Hadith')+' · '+esc(x.hadith_number||x.number||x.reference||'Reference not supplied')+'</p>').join('')+'</details>';
   }else if(type==='quran'){
    const r=winner,surah=r.surah?.englishName||r.surah_name||r.surahName||r.surah?.name||'Surah reference',num=r.numberInSurah||r.ayahNumber||r.ayah||r.verse_number||'',arab=r.text_uthmani||r.arabic||r.arabicText||'',trans=r.text||r.translation||'';
@@ -1100,7 +1100,7 @@ async function checkQuote(){
    if(bestQ)html+='<details class="panel"><summary>Possible Quran candidate · '+esc(bestQ.surah?.englishName||bestQ.surah_name||'Reference')+' '+esc(bestQ.numberInSurah||'')+'</summary><p>'+esc((bestQ.text||'').slice(0,320))+'</p></details>';
    if(bestH)html+='<details class="panel"><summary>Possible Hadith candidate · '+esc(bestH.collection?.name||bestH.collection||bestH.book?.name||bestH.book||'Collection')+'</summary><p>'+esc((bestH._eng||'').slice(0,320))+'</p></details>';
   }else{
-   html+='<div class="panel" style="margin:10px 0"><div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.05em">SOURCE IDENTIFICATION</div><div style="font-size:21px;font-weight:800;margin:4px 0">Not identified in available indexes</div><p class="muted" style="font-size:12px">No sufficiently close wording match was found. It may be a paraphrase, a translation variant, a saying, or a narration outside the indexed collections. This result does not prove it is fabricated.</p></div>';
+   html+='<div class="panel" style="margin:10px 0"><div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.05em">SOURCE IDENTIFICATION</div><div style="font-size:21px;font-weight:800;margin:4px 0">Not identified in available indexes</div><p class="muted" style="font-size:12px">No sufficiently close wording match was found. MIMBAR rejects loose keyword overlap and unrelated narrations rather than guessing. It may be a paraphrase, a translation variant, a saying, or a narration outside the indexed collections. This result does not prove it is fabricated.</p></div>';
   }
   if(localMatches.length)html+='<details class="panel" style="margin-top:8px"><summary>MIMBAR curated records ('+localMatches.length+')</summary>'+localMatches.slice(0,4).map(r=>'<p>'+esc(r.title||r.reference||r.collection||'Saved reference')+'</p>').join('')+'</details>';
   html+='<p class="muted" style="font-size:10px;margin:8px 2px">Search status: Quran '+(qAvailable?'responded':'unavailable')+' · Hadith '+(hAvailable?'responded':'unavailable')+'. Identification is based on wording evidence, not AI religious judgement.</p>';
@@ -1231,7 +1231,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=45',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=46',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
