@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Share · Learn · Explore</title>
+<title>MIMBAR — Ilm · Tadabbur · Share</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -757,17 +757,17 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  <div class="brand"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 40V21.5C8 12.4 15.2 5 24 5s16 7.4 16 16.5V40" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M15 40V22c0-5.1 4-9.2 9-9.2s9 4.1 9 9.2v18" stroke="currentColor" stroke-width="2.4"/><path d="M5 40h38M19 40V28c0-2.8 2.2-5 5-5s5 2.2 5 5v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div><div><b>MIMBAR</b><small>SHARE · LEARN · EXPLORE</small></div></div>
  <div class="navlabel">YOUR SPACE</div><nav class="nav">
   <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
-  <button data-page="live"><span class="ico">◉</span>MIMBAR Live</button>
-  <button data-page="local"><span class="ico">⌖</span>MIMBAR Local</button>
-  <button data-page="verify"><span class="ico">✧</span>Quran & Hadith</button>
-  <button data-page="library"><span class="ico">▤</span>Islamic Library</button>
-  <button data-page="explore"><span class="ico">✺</span>Explore Islam</button>
-  <button data-page="saved"><span class="ico">♡</span>My Library</button>
-  <button data-page="help"><span class="ico">ⓘ</span>Help & Information</button>
+  <button data-page="live"><span class="ico">◉</span>MIMBAR Live · Khutbah Companion</button>
+  <button data-page="local"><span class="ico">⌖</span>Masjid & Community</button>
+  <button data-page="verify"><span class="ico">✧</span>Ayat & Hadith</button>
+  <button data-page="library"><span class="ico">▤</span>Ilm Library</button>
+  <button data-page="explore"><span class="ico">✺</span>Discover Deen</button>
+  <button data-page="saved"><span class="ico">♡</span>My Notes & Bookmarks</button>
+  <button data-page="help"><span class="ico">ⓘ</span>Guidance & Help</button>
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
 </aside>
 <main>
- <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
+ <header class="topbar"><div class="crumb" id="crumb">A companion for Ilm, reflection and learning</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
  <section class="home-compact-hero">
@@ -776,7 +776,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
    <h1>Assalamu’alaikum.<br><span>Welcome to MIMBAR.</span></h1>
    <p>Your calm space to listen, learn and explore — with references you can trace.</p>
    <div class="actions">
-    <button class="btn" onclick="go('live')">◉ &nbsp; Open MIMBAR Live</button>
+    <button class="btn" onclick="go('live')">◉ &nbsp; Open MIMBAR Live · Khutbah Companion</button>
     <button class="btn light" onclick="go('verify')">✧ &nbsp; Check a reference</button>
    </div>
   </div>
@@ -795,13 +795,13 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   </article>
   <div class="home-shortcuts">
    <button onclick="openHelpModal('qibla')"><span class="quick-icon blue">⌖</span><span><b>Qibla</b><small>Direction</small></span></button>
-   <button onclick="go('local')"><span class="quick-icon lilac">⌖</span><span><b>Find a mosque</b><small>Brunei directory</small></span></button>
+   <button onclick="go('local')"><span class="quick-icon lilac">⌖</span><span><b>Find a Masjid</b><small>Brunei directory</small></span></button>
   </div>
  </section>
 
  <section class="home-events">
   <div class="home-section-heading">
-   <div><div class="eyebrow">FROM VERIFIED SOURCES</div><h2>Upcoming ceramah & events</h2></div>
+   <div><div class="eyebrow">FROM VERIFIED SOURCES</div><h2>Upcoming Majlis & Ceramah</h2></div>
    <a href="https://www.mora.gov.bn/SitePages/Home.aspx" target="_blank" rel="noopener">MORA announcements ↗</a>
   </div>
   <div id="homeEventsList" class="home-events-list">
@@ -812,24 +812,24 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  <section class="home-discover-compact">
   <div class="home-section-heading">
    <div><div class="eyebrow">EXPLORE WHEN YOU NEED IT</div><h2>Your MIMBAR spaces</h2></div>
-   <span class="muted">Choose a space to begin</span>
+   <span class="muted">Choose a space for your learning</span>
   </div>
   <div class="home-space-grid">
-   <button class="home-space live-space" onclick="go('live')"><span class="space-symbol">◉</span><b>MIMBAR Live</b><small>Khutbah transcript and translation</small><span class="space-arrow">↗</span></button>
-   <button class="home-space quran-space" onclick="go('verify')"><span class="space-symbol">✧</span><b>Quran & Hadith</b><small>Trace quotations and sources</small><span class="space-arrow">↗</span></button>
-   <button class="home-space local-space" onclick="go('local')"><span class="space-symbol">⌖</span><b>MIMBAR Local</b><small>Masjid and surau directory</small><span class="space-arrow">↗</span></button>
-   <button class="home-space library-space" onclick="go('library')"><span class="space-symbol">▤</span><b>Islamic Library</b><small>Khutbahs and learning resources</small><span class="space-arrow">↗</span></button>
+   <button class="home-space live-space" onclick="go('live')"><span class="space-symbol">◉</span><b>MIMBAR Live · Khutbah Companion</b><small>Khutbah transcript and translation</small><span class="space-arrow">↗</span></button>
+   <button class="home-space quran-space" onclick="go('verify')"><span class="space-symbol">✧</span><b>Ayat & Hadith</b><small>Trace quotations and sources</small><span class="space-arrow">↗</span></button>
+   <button class="home-space local-space" onclick="go('local')"><span class="space-symbol">⌖</span><b>Masjid & Community</b><small>Masjid and surau directory</small><span class="space-arrow">↗</span></button>
+   <button class="home-space library-space" onclick="go('library')"><span class="space-symbol">▤</span><b>Ilm Library</b><small>Khutbahs and learning resources</small><span class="space-arrow">↗</span></button>
   </div>
  </section>
 
 </section>
 
 <section class="page" id="live">
- <div class="eyebrow">Listen · Capture · Check</div><h1>MIMBAR Live</h1>
+ <div class="eyebrow">Listen · Capture · Verify</div><h1>MIMBAR Live · Khutbah Companion</h1>
  <p class="lead">Capture a khutbah or ceramah in Bahasa Melayu, keep a live transcript and check possible Quran and Hadith references.</p>
- <div class="livehero"><div><div class="eyebrow">LIVE SERMON CAPTURE</div><h2 style="font-size:27px;margin:10px 0">Listen to the khutbah.<br>Keep every important word.</h2><p class="muted" style="margin:0;font-size:13px">Designed for Android Chrome. Keep this page open while listening.</p></div><div class="pulse">◉</div></div>
+ <div class="livehero"><div><div class="eyebrow">LIVE SERMON CAPTURE</div><h2 style="font-size:27px;margin:10px 0">Listen to the khutbah.<br>Preserve every important word.</h2><p class="muted" style="margin:0;font-size:13px">Designed for Android Chrome. Keep this page open while listening.</p></div><div class="pulse">◉</div></div>
  <div class="panel" style="margin-top:16px">
-  <div class="controlrow"><button class="btn" id="micBtn" onclick="toggleMic()">🎙 Start live capture</button><button class="btn light" id="saveSessionBtn" onclick="saveLiveSession()">☁ Save transcript</button><button class="btn ghost" onclick="exportLiveTranscript()">↓ Export TXT</button><button class="btn ghost" onclick="startNewLiveSession()">＋ New session</button><button class="btn ghost" onclick="deleteLastLiveTranscript()">✕ Delete last saved</button></div>
+  <div class="controlrow"><button class="btn" id="micBtn" onclick="toggleMic()">🎙 Begin Khutbah Capture</button><button class="btn light" id="saveSessionBtn" onclick="saveLiveSession()">☁ Save Khutbah Notes</button><button class="btn ghost" onclick="exportLiveTranscript()">↓ Export TXT</button><button class="btn ghost" onclick="startNewLiveSession()">＋ New Majlis</button><button class="btn ghost" onclick="deleteLastLiveTranscript()">✕ Delete Last Saved Notes</button></div>
   <div class="toolbar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:15px">
    <label class="panel" style="padding:12px;margin:0"><span style="display:block;font-size:11px;font-weight:700;margin-bottom:7px">SPEECH LANGUAGE (INPUT)</span><select id="speechLanguage" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)"><option value="ms-MY" selected>Bahasa Melayu</option><option value="en-US">English</option><option value="id-ID">Bahasa Indonesia</option><option value="ur-PK">Urdu</option><option value="ar-SA">Arabic</option></select></label>
    <label class="panel" style="padding:12px;margin:0"><span style="display:block;font-size:11px;font-weight:700;margin-bottom:7px">TRANSLATE INTO (OUTPUT)</span><select id="targetLanguage" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)"><option value="ms" selected>Bahasa Melayu</option><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="ur">Urdu</option></select></label>
@@ -838,18 +838,18 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   <div class="chips" style="margin-top:12px"><span class="chip" id="captureState">Not recording</span><span class="chip" id="languageState">Input: Bahasa Melayu → Output: Bahasa Melayu</span><span class="chip" id="cloudSaveState">Cloud save not tested</span></div>
  </div>
  <div class="transcript" style="margin-top:14px">
-  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Live transcript · Bahasa Melayu</b><span class="tag" id="transcriptModeTag">READY</span></div>
-  <p id="transcriptText" style="white-space:pre-wrap;line-height:1.8;min-height:120px;margin:13px 0">Your captured speech will appear here. Tap “Start live capture” to begin.</p>
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Live Khutbah Notes · Bahasa Melayu</b><span class="tag" id="transcriptModeTag">READY</span></div>
+  <p id="transcriptText" style="white-space:pre-wrap;line-height:1.8;min-height:120px;margin:13px 0">Your captured khutbah or ceramah will appear here. Tap “Begin Khutbah Capture” to begin.</p>
   <div id="interimText" style="color:var(--muted);font-style:italic;font-size:12px;min-height:20px"></div>
-  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>English translation</b><p id="translationText" class="muted" style="margin:7px 0 0;font-size:12px">Choose your target language above. A translation engine is not connected yet, so MIMBAR will not fabricate translated text.</p></div>
-  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Reference detection</b><p id="liveReferenceStatus" class="muted" style="font-size:12px;margin:7px 0 0">Possible references will be searched against the Quran and Hadith records currently loaded from your Firestore database. Candidate matches require manual confirmation.</p><div id="liveReferenceMatches" style="margin-top:10px"></div></div>
+  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Translation</b><p id="translationText" class="muted" style="margin:7px 0 0;font-size:12px">Choose your target language above. A translation engine is not connected yet, so MIMBAR will not fabricate translated text.</p></div>
+  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Ayah & Hadith Recognition</b><p id="liveReferenceStatus" class="muted" style="font-size:12px;margin:7px 0 0">Possible references will be searched against the Quran and Hadith records currently loaded from your Firestore database. Candidate matches require manual confirmation.</p><div id="liveReferenceMatches" style="margin-top:10px"></div></div>
  </div>
- <div class="sectionhead"><div><h2>Reference colour guide</h2><p>Only confirmed source records should receive a grading label.</p></div></div>
+ <div class="sectionhead"><div><h2>Reference Status Guide</h2><p>Only confirmed source records should receive a grading label.</p></div></div>
  <div class="chips"><span class="chip" style="background:#e0edf3">Quran reference</span><span class="chip" style="background:#dff0e2">Sahih · source stated</span><span class="chip" style="background:#fff0d6">Hasan · source stated</span><span class="chip" style="background:#fbe3e3">Da'if · source stated</span><span class="chip">Unverified / candidate</span></div>
  <p class="muted" style="font-size:11px;margin-top:12px">Privacy note: microphone audio is processed by the browser's speech-recognition service. This page stores the transcript, not an audio recording. Browser speech recognition may send audio to the browser provider for processing.</p>
 </section>
 <section class="page" id="local">
- <div class="eyebrow">Around your community</div><h1>MIMBAR Local</h1><p class="lead">A Brunei-focused mosque and surau directory. Search by name, kampung or district.</p>
+ <div class="eyebrow">Masjid & Ummah</div><h1>Masjid & Community</h1><p class="lead">A Brunei-focused mosque and surau directory. Search by name, kampung or district.</p>
  <div class="toolbar"><div class="search">⌕ <input id="mosqueSearch" placeholder="Search mosque, kampung or district…" oninput="filterMosques()"></div><button class="btn ghost" onclick="toast('Location access will be available when location services are connected.')">◎ Near me</button></div>
  <div class="chips"><button class="chip active" onclick="setDistrict(this,'All')">All districts</button><button class="chip" onclick="setDistrict(this,'Brunei-Muara')">Brunei-Muara</button><button class="chip" onclick="setDistrict(this,'Tutong')">Tutong</button><button class="chip" onclick="setDistrict(this,'Belait')">Belait</button><button class="chip" onclick="setDistrict(this,'Temburong')">Temburong</button></div>
  <div class="split"><div class="panel"><div style="display:flex;justify-content:space-between"><b>Mosque directory</b><span class="tag" id="mosqueCount">3 demo entries</span></div><div class="mosquelist" id="mosqueList" style="margin-top:12px">
@@ -861,8 +861,8 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 </section>
 
 <section class="page" id="verify">
- <div class="eyebrow">Trace the source</div><h1>Quran & Hadith</h1><p class="lead">Explore quotations with source transparency. MIMBAR identifies references; it does not issue fatwas or religious rulings.</p>
- <div class="panel" style="margin-top:20px"><h2>Check a quotation</h2><p class="muted" style="font-size:13px">Search the Quran and Hadith records currently indexed in MIMBAR. Results depend on the records and translations available in the database.</p><textarea class="notearea" id="quoteInput" placeholder="Paste a quotation in Arabic, Malay or English…"></textarea><div class="actions"><button class="btn" onclick="checkQuote()">Check reference</button><button class="btn light" onclick="document.getElementById('quoteInput').value='';document.getElementById('checkResult').innerHTML=''">Clear</button></div><div id="checkResult" style="margin-top:15px"></div></div>
+ <div class="eyebrow">Trace the Reference</div><h1>Ayat & Hadith</h1><p class="lead">Explore quotations with source transparency. MIMBAR identifies references; it does not issue fatwas or religious rulings.</p>
+ <div class="panel" style="margin-top:20px"><h2>Check an Ayah or Hadith</h2><p class="muted" style="font-size:13px">Search the Quran and Hadith records currently indexed in MIMBAR. Results depend on the records and translations available in the database.</p><textarea class="notearea" id="quoteInput" placeholder="Paste a quotation in Arabic, Malay or English…"></textarea><div class="actions"><button class="btn" onclick="checkQuote()">Find Source</button><button class="btn light" onclick="document.getElementById('quoteInput').value='';document.getElementById('checkResult').innerHTML=''">Clear</button></div><div id="checkResult" style="margin-top:15px"></div></div>
  <div class="sectionhead"><div><h2>How verification is presented</h2><p>Clear labels, never guesswork.</p></div></div><div class="quickgrid">
   <div class="quick" style="--wash:#dcebf0"><div class="qicon">📘</div><b>Exact match</b><small>Wording matched to an identified source.</small></div>
   <div class="quick" style="--wash:#e3eee2"><div class="qicon">🔎</div><b>Candidate match</b><small>Possible source; requires confirmation.</small></div>
@@ -872,15 +872,15 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 </section>
 
 <section class="page" id="library">
- <div class="eyebrow">Read · Listen · Learn</div><h1>Islamic Library</h1><p class="lead">A searchable home for khutbahs, Quran resources and learning materials with clear source details.</p>
+ <div class="eyebrow">Read · Listen · Reflect</div><h1>Ilm Library</h1><p class="lead">A searchable home for khutbahs, Quran resources and learning materials with clear source details.</p>
  <div class="toolbar"><div class="search">⌕ <input id="librarySearch" placeholder="Search library…" oninput="filterDocs()"></div></div>
  <div class="chips"><button class="chip active" onclick="docFilter(this,'All')">All resources</button><button class="chip" onclick="docFilter(this,'Khutbah')">Khutbah</button><button class="chip" onclick="docFilter(this,'Quran')">Quran</button><button class="chip" onclick="docFilter(this,'Learning')">Learning</button></div>
- <div class="panel" id="docList"><div class="docrow" data-type="Khutbah" data-title="friday khutbah archive"><div class="docicon">📄</div><div><b>Friday khutbah archive</b><small>Source collection to be connected · placeholder</small></div><span class="tag">Khutbah</span></div><div class="docrow" data-type="Quran" data-title="quran reading resources"><div class="docicon">📖</div><div><b>Quran reading resources</b><small>Translation editions and source details · placeholder</small></div><span class="tag">Quran</span></div><div class="docrow" data-type="Learning" data-title="getting started with islam"><div class="docicon">🌿</div><div><b>Getting started with Islam</b><small>Introductory learning collection · placeholder</small></div><span class="tag">Learning</span></div></div>
+ <div class="panel" id="docList"><div class="docrow" data-type="Khutbah" data-title="friday khutbah archive"><div class="docicon">📄</div><div><b>Khutbah Archive</b><small>Source collection to be connected · placeholder</small></div><span class="tag">Khutbah</span></div><div class="docrow" data-type="Quran" data-title="quran reading resources"><div class="docicon">📖</div><div><b>Quran & Ayat resources</b><small>Translation editions and source details · placeholder</small></div><span class="tag">Quran</span></div><div class="docrow" data-type="Learning" data-title="getting started with islam"><div class="docicon">🌿</div><div><b>Getting started with Islam</b><small>Introductory learning collection · placeholder</small></div><span class="tag">Learning</span></div></div>
  <p class="muted" style="font-size:11px;margin-top:13px">No live document collection is connected in this prototype. Source links, permissions and publication metadata will be checked before content is indexed.</p>
 </section>
 
 <section class="page" id="explore">
- <div class="eyebrow">Discover at your own pace</div><h1>Explore Islam</h1><p class="lead">A welcoming starting point for learning about Islamic beliefs, worship, history and values.</p>
+ <div class="eyebrow">Explore at Your Own Pace</div><h1>Discover Deen</h1><p class="lead">A welcoming starting point for learning about Islamic beliefs, worship, history and values.</p>
  <div class="quickgrid" style="margin-top:23px">
   <button class="quick" style="--wash:#deebdf" onclick="openArticle('The foundations of Islam','An introductory learning topic. A complete version will include carefully sourced explanations, references and further reading.')"><div class="qicon">☪</div><b>Foundations of Islam</b><small>Core beliefs and the five pillars.</small></button>
   <button class="quick" style="--wash:#dcebf0" onclick="openArticle('Understanding the Quran','Explore the Quran, its structure, themes and translations with clear source details.')"><div class="qicon">📖</div><b>Understanding the Quran</b><small>Structure, themes and reading.</small></button>
@@ -890,13 +890,13 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 </section>
 
 <section class="page" id="saved">
- <div class="eyebrow">Your personal space</div><h1>My Library</h1><p class="lead">Keep personal notes and return to references that matter to you.</p>
- <div class="panel" style="margin-top:20px"><h2>Personal notes</h2><p class="muted" style="font-size:13px">Notes are stored locally on this device in this prototype.</p><textarea id="noteInput" class="notearea" placeholder="Write a reflection or learning note…"></textarea><div class="actions"><button class="btn" onclick="saveNote()">＋ Save note</button></div><div id="noteList" style="margin-top:15px"></div></div>
- <div class="sectionhead"><div><h2>Saved references</h2><p>Your bookmarked source passages will appear here.</p></div></div><div class="panel" id="savedItems"><p class="muted" style="font-size:13px">No saved references yet. Reference bookmarking will be connected in a later build.</p></div>
+ <div class="eyebrow">Your personal space</div><h1>My Notes & Bookmarks</h1><p class="lead">Keep personal notes and return to references that matter to you.</p>
+ <div class="panel" style="margin-top:20px"><h2>My Reflections</h2><p class="muted" style="font-size:13px">Notes are stored locally on this device in this prototype.</p><textarea id="noteInput" class="notearea" placeholder="Write a reflection or learning note…"></textarea><div class="actions"><button class="btn" onclick="saveNote()">＋ Save note</button></div><div id="noteList" style="margin-top:15px"></div></div>
+ <div class="sectionhead"><div><h2>Bookmarked References</h2><p>Your bookmarked source passages will appear here.</p></div></div><div class="panel" id="savedItems"><p class="muted" style="font-size:13px">No saved references yet. Reference bookmarking will be connected in a later build.</p></div>
 </section>
 
 <section class="page" id="help">
- <div class="eyebrow">A little help, whenever you need it</div><h1>Help & Information</h1>
+ <div class="eyebrow">A little help, whenever you need it</div><h1>Guidance & Help</h1>
  <p class="lead">Simple answers about MIMBAR, how information is presented and how your data is handled.</p>
  <div class="quickgrid help-grid" style="margin-top:22px">
   <button class="quick" style="--wash:#deebdf" onclick="openHelpModal('about')"><div class="qicon">ⓘ</div><b>About MIMBAR</b><small>Our purpose and independent approach.</small></button>
@@ -908,15 +908,15 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  </div>
  <div class="eyebrow" style="margin:26px 0 10px">DAILY TOOLS</div>
  <div class="quickgrid" style="margin-top:0">
-  <button class="quick" style="--wash:#deebdf" onclick="openHelpModal('prayer')"><div class="qicon">◷</div><b>Prayer times</b><small>Brunei timetable · official MORA data connection pending.</small></button>
-  <button class="quick" style="--wash:#dcebf0" onclick="openHelpModal('qibla')"><div class="qicon">⌖</div><b>Qibla direction</b><small>Compass guidance and device calibration.</small></button>
+  <button class="quick" style="--wash:#deebdf" onclick="openHelpModal('prayer')"><div class="qicon">◷</div><b>Waktu Solat</b><small>Brunei timetable · official MORA data connection pending.</small></button>
+  <button class="quick" style="--wash:#dcebf0" onclick="openHelpModal('qibla')"><div class="qicon">⌖</div><b>Arah Kiblat</b><small>Compass guidance and device calibration.</small></button>
  </div>
  <div class="panel" style="margin-top:18px"><b>Independent platform</b><p class="muted" style="font-size:13px;line-height:1.7;margin:8px 0 0">MIMBAR is independently developed. Official institutions and publications may be referenced as information sources; this does not imply affiliation, partnership or endorsement.</p></div>
 </section>
 
 
 <footer class="site-footer">
- <div class="footer-brand"><b>MIMBAR</b><span>Share · Learn · Explore</span></div>
+ <div class="footer-brand"><b>MIMBAR</b><span>Ilm · Tadabbur · Share</span></div>
  <div class="footer-links"><button onclick="openHelpPip('terms')">Terms & Conditions</button><button onclick="openHelpPip('faq')">FAQs</button><button onclick="openHelpPip('privacy')">Privacy</button><button onclick="openHelpPip('about')">About MIMBAR</button></div>
  <p>Independent platform · Official information sources · Not affiliated with or endorsed by any institution.</p>
  <small>© <span id="footerYear"></span> MIMBAR. Information is shared for learning and reference.</small>
@@ -924,11 +924,11 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 
 </main></div>
 <nav class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="live"><span>◉</span>Live</button><button data-page="local"><span>⌖</span>Local</button><button data-page="library"><span>▤</span>Library</button><button data-page="saved"><span>♡</span>My</button><button data-page="help"><span>ⓘ</span>Help</button></nav>
-<div class="pip" id="pip"><div class="piphead"><b id="pipTitle">Reference details</b><div><button onclick="minimisePip()">−</button> <button onclick="closePip()">×</button></div></div><div id="pipBody"></div><div class="pipfoot"><button class="chip" onclick="toast('Previous reference is not available in this demo.')">← Previous</button><button class="chip" onclick="toast('Next reference is not available in this demo.')">Next →</button><button class="chip" onclick="toast('Saved references will be connected to your library.')">♡ Save</button></div></div>
+<div class="pip" id="pip"><div class="piphead"><b id="pipTitle">Reference details</b><div><button onclick="minimisePip()">−</button> <button onclick="closePip()">×</button></div></div><div id="pipBody"></div><div class="pipfoot"><button class="chip" onclick="toast('Previous reference is not available in this demo.')">← Previous</button><button class="chip" onclick="toast('Next reference is not available in this demo.')">Next →</button><button class="chip" onclick="toast('Bookmarked References will be connected to your library.')">♡ Save</button></div></div>
 
 <div class="help-overlay" id="helpOverlay" onclick="if(event.target===this)closeHelpModal()">
  <section class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
-  <div class="help-modal-head"><div><div class="eyebrow">MIMBAR Help Centre</div><h2 id="helpModalTitle">Help & Information</h2></div><button class="modal-close" onclick="closeHelpModal()" aria-label="Close">×</button></div>
+  <div class="help-modal-head"><div><div class="eyebrow">MIMBAR Help Centre</div><h2 id="helpModalTitle">Guidance & Help</h2></div><button class="modal-close" onclick="closeHelpModal()" aria-label="Close">×</button></div>
   <div class="help-modal-body" id="helpModalBody"></div>
   <div class="help-modal-foot"><button class="btn light" onclick="openHelpPip(currentHelpSection)">Open as floating window</button><button class="btn" onclick="closeHelpModal()">Done</button></div>
  </section>
@@ -942,7 +942,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 
 <div class="toast" id="toast"></div>
 <script>
-const labels={home:'Your Islamic knowledge companion',live:'MIMBAR Live',local:'MIMBAR Local',verify:'Quran & Hadith',library:'Islamic Library',explore:'Explore Islam',saved:'My Library',help:'Help & Information'};
+const labels={home:'A companion for Ilm, reflection and learning',live:'MIMBAR Live · Khutbah Companion',local:'Masjid & Community',verify:'Ayat & Hadith',library:'Ilm Library',explore:'Discover Deen',saved:'My Notes & Bookmarks',help:'Guidance & Help'};
 function go(page){document.body.classList.toggle('home-lock',page==='home');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumb').textContent=labels[page]||'MIMBAR';window.scrollTo({top:0,behavior:'smooth'});if(page==='saved')renderNotes()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -1006,14 +1006,14 @@ function renderNotes(){const arr=JSON.parse(localStorage.getItem('mimbarNotes')|
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 const translations = {
-"Your Islamic knowledge companion":"Teman ilmu Islam anda","YOUR SPACE":"RUANG ANDA",
-"Home":"Utama","MIMBAR Local":"MIMBAR Setempat","Quran & Hadith":"Al-Quran & Hadis",
-"Islamic Library":"Perpustakaan Islam","Explore Islam":"Kenali Islam","My Library":"Perpustakaan Saya",
+"A companion for Ilm, reflection and learning":"Teman ilmu Islam anda","YOUR SPACE":"RUANG ANDA",
+"Home":"Utama","Masjid & Community":"MIMBAR Setempat","Ayat & Hadith":"Al-Quran & Hadis",
+"Ilm Library":"Perpustakaan Islam","Discover Deen":"Kenali Islam","My Notes & Bookmarks":"Perpustakaan Saya",
 "Independent platform":"Platform bebas",
 "Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.":"Sumber maklumat rasmi. Pengalaman pengguna lebih baik. MIMBAR tidak bersekutu atau disokong oleh mana-mana institusi.",
 "A little knowledge, every day":"Sedikit ilmu, setiap hari","Welcome to MIMBAR.":"Selamat datang ke MIMBAR.",
 "Your space to listen, learn and explore Islamic knowledge — with references you can trace and a calmer way to understand.":"Ruang anda untuk mendengar, belajar dan meneroka ilmu Islam — dengan rujukan yang boleh dijejaki dan pemahaman yang lebih tenang.",
-"Translate Live Sermon":"Terjemah Khutbah & Ceramah","Live transcription · English translation · Automatic sermon notes":"Transkripsi langsung · Terjemahan Bahasa Inggeris · Nota automatik","Prayer times":"Waktu sembahyang","Brunei-Muara · MORA timetable · 27 Nov 2026":"Brunei-Muara · Jadual MORA · 27 Nov 2026","Qibla":"Arah kiblat","Find a mosque":"Cari masjid","Start exploring":"Mula meneroka",
+"Translate Live Sermon":"Terjemah Khutbah & Ceramah","Live transcription · Translation · Automatic sermon notes":"Transkripsi langsung · Terjemahan Bahasa Inggeris · Nota automatik","Waktu Solat":"Waktu sembahyang","Brunei-Muara · MORA timetable · 27 Nov 2026":"Brunei-Muara · Jadual MORA · 27 Nov 2026","Qibla":"Arah kiblat","Find a Masjid":"Cari masjid","Start exploring":"Mula meneroka",
 "Your MIMBAR space":"Ruang MIMBAR anda","Everything important, one calm place.":"Segala yang penting, dalam satu ruang yang tenang.",
 "Explore all →":"Teroka semua →","Follow khutbahs with transcript and translation.":"Ikuti khutbah dengan transkrip dan terjemahan.",
 "Explore references and source evidence.":"Teroka rujukan dan bukti sumber.",
@@ -1029,39 +1029,39 @@ const translations = {
 "Start learning →":"Mula belajar →","A moment to reflect":"Masa untuk merenung","Daily reflection":"Renungan harian",
 "Your personal space":"Ruang peribadi anda","Keep learning, your way.":"Terus belajar, mengikut cara anda.",
 "Save references, write reflections and return to what matters to you.":"Simpan rujukan, catat renungan dan kembali kepada perkara yang bermakna.",
-"Open My Library →":"Buka Perpustakaan Saya →","Listen · Understand · Verify":"Dengar · Fahami · Sahkan",
-"A live khutbah companion that keeps the original words, translation and references together.":"Teman khutbah langsung yang menghimpunkan teks asal, terjemahan dan rujukan.",
+"Open My Notes & Bookmarks →":"Buka Perpustakaan Saya →","Listen · Understand · Verify":"Dengar · Fahami · Sahkan",
+"A live khutbah companion that brings the original words, translation and source references together.":"Teman khutbah langsung yang menghimpunkan teks asal, terjemahan dan rujukan.",
 "Live listening studio":"Studio pendengaran langsung","Follow the sermon,":"Ikuti khutbah,","not the screen.":"bukan skrin.",
 "Your listening space for Friday khutbahs.":"Ruang pendengaran anda untuk khutbah Jumaat.",
 "Test microphone":"Uji mikrofon","Play sample khutbah":"Mainkan contoh khutbah","View reference PiP":"Lihat rujukan PiP",
 "Microphone is not active. Sample transcript is demonstration content.":"Mikrofon tidak aktif. Transkrip contoh ini hanyalah demonstrasi.",
-"Bahasa Melayu · Original transcript":"Bahasa Melayu · Transkrip asal","English translation":"Terjemahan Bahasa Inggeris",
-"Reference colour guide":"Panduan warna rujukan","Tap a highlighted passage to inspect its source panel.":"Tekan petikan yang diserlahkan untuk melihat panel sumber.",
-"Quran reference":"Rujukan Al-Quran","Unverified":"Belum disahkan","Around your community":"Di sekitar komuniti anda",
+"Bahasa Melayu · Original transcript":"Bahasa Melayu · Transkrip asal","Translation":"Terjemahan Bahasa Inggeris",
+"Reference Status Guide":"Panduan warna rujukan","Tap a highlighted passage to inspect its source panel.":"Tekan petikan yang diserlahkan untuk melihat panel sumber.",
+"Quran reference":"Rujukan Al-Quran","Unverified":"Belum disahkan","Masjid & Ummah":"Di sekitar komuniti anda",
 "A Brunei-focused mosque and surau directory. Search by name, kampung or district.":"Direktori masjid dan surau yang memfokuskan Brunei. Cari mengikut nama, kampung atau daerah.",
 "Search mosque, kampung or district…":"Cari masjid, kampung atau daerah…","Near me":"Berdekatan saya",
-"All districts":"Semua daerah","Mosque directory":"Direktori masjid","Trace the source":"Jejaki sumber",
+"All districts":"Semua daerah","Mosque directory":"Direktori masjid","Trace the Reference":"Jejaki sumber",
 "Explore quotations with source transparency. MIMBAR identifies references; it does not issue fatwas or religious rulings.":"Terokai petikan dengan ketelusan sumber. MIMBAR mengenal pasti rujukan; ia tidak mengeluarkan fatwa atau hukum agama.",
-"Check a quotation":"Semak petikan","Search the Quran and Hadith records currently indexed in MIMBAR. Results depend on the records and translations available in the database.":"Masukkan petikan Al-Quran atau Hadis untuk melihat cara padanan sumber berfungsi.",
+"Check an Ayah or Hadith":"Semak petikan","Search the Quran and Hadith records currently indexed in MIMBAR. Results depend on the records and translations available in the database.":"Masukkan petikan Al-Quran atau Hadis untuk melihat cara padanan sumber berfungsi.",
 "Paste a quotation in Arabic, Malay or English…":"Tampal petikan dalam bahasa Arab, Melayu atau Inggeris…",
-"Check reference":"Semak rujukan","Clear":"Kosongkan","How verification is presented":"Cara pengesahan dipaparkan",
+"Find Source":"Semak rujukan","Clear":"Kosongkan","How verification is presented":"Cara pengesahan dipaparkan",
 "Exact match":"Padanan tepat","Wording matched to an identified source.":"Teks sepadan dengan sumber yang dikenal pasti.",
 "Candidate match":"Calon padanan","Possible source; requires confirmation.":"Sumber yang berkemungkinan; perlu pengesahan.",
 "Grading evidence":"Bukti penilaian","Show named grading sources and conflicts.":"Paparkan sumber penilaian dan percanggahan.",
 "Not found":"Tidak ditemui","Not found in indexed sources does not mean fabricated.":"Tidak ditemui dalam sumber terindeks tidak bermakna ia direka.",
-"Read · Listen · Learn":"Baca · Dengar · Belajar",
+"Read · Listen · Reflect":"Baca · Dengar · Belajar",
 "A searchable home for khutbahs, Quran resources and learning materials with clear source details.":"Ruang carian untuk khutbah, sumber Al-Quran dan bahan pembelajaran dengan butiran sumber yang jelas.",
 "Search library…":"Cari dalam perpustakaan…","All resources":"Semua sumber","Khutbah":"Khutbah","Quran":"Al-Quran","Learning":"Pembelajaran",
-"Friday khutbah archive":"Arkib khutbah Jumaat","Quran reading resources":"Sumber bacaan Al-Quran","Getting started with Islam":"Mengenali Islam",
-"Discover at your own pace":"Terokai mengikut keselesaan anda",
+"Khutbah Archive":"Arkib khutbah Jumaat","Quran & Ayat resources":"Sumber bacaan Al-Quran","Getting started with Islam":"Mengenali Islam",
+"Explore at Your Own Pace":"Terokai mengikut keselesaan anda",
 "A welcoming starting point for learning about Islamic beliefs, worship, history and values.":"Permulaan yang mesra untuk mempelajari kepercayaan, ibadah, sejarah dan nilai Islam.",
 "Foundations of Islam":"Asas-asas Islam","Core beliefs and the five pillars.":"Kepercayaan asas dan lima rukun Islam.",
 "Understanding the Quran":"Memahami Al-Quran","Structure, themes and reading.":"Struktur, tema dan pembacaan.",
 "Prophetic character":"Akhlak Rasulullah","Values, conduct and compassion.":"Nilai, tingkah laku dan kasih sayang.",
 "Islamic history":"Sejarah Islam","People, places and milestones.":"Tokoh, tempat dan peristiwa penting.",
-"Personal notes":"Nota peribadi","Notes are stored locally on this device in this prototype.":"Nota disimpan pada peranti ini sahaja dalam prototaip ini.",
+"My Reflections":"Nota peribadi","Notes are stored locally on this device in this prototype.":"Nota disimpan pada peranti ini sahaja dalam prototaip ini.",
 "Write a reflection or learning note…":"Tulis renungan atau nota pembelajaran…","＋ Save note":"＋ Simpan nota",
-"Saved references":"Rujukan tersimpan"
+"Bookmarked References":"Rujukan tersimpan"
 };
 let currentLanguage=localStorage.getItem('mimbarLanguage')||'en';
 function setLanguage(lang){
@@ -1168,7 +1168,7 @@ renderNotes();
    if(listening){
      try{recognition?.stop();}catch(e){}
      listening=false;
-     if(micBtn)micBtn.textContent='🎙 Resume capture';
+     if(micBtn)micBtn.textContent='🎙 Resume Capture';
      setMicStatus('Capture paused. Your transcript remains on this page.');
      setCaptureState('Paused');
      return;
@@ -1186,7 +1186,7 @@ renderNotes();
      recognition.maxAlternatives=1;
      recognition.onstart=()=>{
        listening=true;
-       if(micBtn)micBtn.textContent='■ Stop capture';
+       if(micBtn)micBtn.textContent='■ End Capture';
        setMicStatus('Listening in '+(document.getElementById('speechLanguage')?.selectedOptions[0]?.textContent||'selected language')+'. Keep Chrome open and the screen awake.');
        setCaptureState('Listening');
        const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='LIVE';
@@ -1197,7 +1197,7 @@ renderNotes();
      };
      recognition.onend=()=>{
        listening=false;
-       if(micBtn)micBtn.textContent='🎙 Resume capture';
+       if(micBtn)micBtn.textContent='🎙 Resume Capture';
        if(document.getElementById('captureState')?.textContent==='Listening')setCaptureState('Paused');
      };
      recognition.onresult=e=>{
@@ -1240,12 +1240,12 @@ renderNotes();
    if(!confirm('Start a new session? The current transcript will be cleared from this screen. Saved copies will remain.'))return;
    if(listening){try{recognition?.stop()}catch(e){} listening=false;}
    liveFinalText='';
-   if(transcript)transcript.textContent='New session ready. Tap “Start live capture” to begin.';
+   if(transcript)transcript.textContent='New Majlis ready. Tap “Begin Khutbah Capture” to begin.';
    if(interimEl)interimEl.textContent='';
    const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='READY';
    setCaptureState('Not recording');
-   if(micBtn)micBtn.textContent='🎙 Start live capture';
-   setMicStatus('New session started. Previous saved transcripts are not affected.');
+   if(micBtn)micBtn.textContent='🎙 Begin Khutbah Capture';
+   setMicStatus('New Majlis started. Previous saved transcripts are not affected.');
    const matches=document.getElementById('liveReferenceMatches');if(matches)matches.innerHTML='';
    const refStatus=document.getElementById('liveReferenceStatus');if(refStatus)refStatus.textContent='Reference matching will begin when new speech is captured.';
    const cloud=document.getElementById('cloudSaveState');if(cloud)cloud.textContent='Not saved';
@@ -1270,7 +1270,7 @@ renderNotes();
    const output=document.getElementById('targetLanguage');
    const state=document.getElementById('languageState');
    if(state)state.textContent='Input: '+input.selectedOptions[0].textContent+' → Output: '+output.selectedOptions[0].textContent;
-   if(listening){try{recognition?.stop()}catch(e){};setMicStatus('Input language changed. Tap Resume capture to continue using the new language.');}
+   if(listening){try{recognition?.stop()}catch(e){};setMicStatus('Input language changed. Tap Resume Capture to continue using the new language.');}
  });
  document.getElementById('targetLanguage')?.addEventListener('change',()=>{
    const input=document.getElementById('speechLanguage');
@@ -1306,7 +1306,7 @@ renderNotes();
      }
    };
  }
- // Keep saved references visible in My Library.
+ // Keep saved references visible in My Notes & Bookmarks.
  const oldRenderNotes=window.renderNotes;
  if(typeof oldRenderNotes==='function'){
    window.renderNotes=function(){oldRenderNotes();const box=document.getElementById('savedItems');if(box){const a=JSON.parse(localStorage.getItem('mimbarSavedRefs')||'[]');box.innerHTML=a.map(x=>'<div class="docrow"><div class="docicon">♡</div><div><b>'+escapeHtml(x.title)+'</b><small>'+escapeHtml(x.date)+'</small><p>'+escapeHtml(x.body.slice(0,180))+'</p></div></div>').join('')||'<p class="muted">No saved references yet.</p>';}}
@@ -1318,7 +1318,7 @@ renderNotes();
 
 // Help Centre: standard modal + draggable floating PiP.
 const helpContent={
- about:{title:"About MIMBAR",html:"<h3>A space to share and learn</h3><p>MIMBAR is an independent knowledge companion designed to make Islamic learning easier to explore, with references users can trace.</p><p>It is not a religious authority and does not issue fatwas or religious rulings.</p><p>Official publications and institutions may be identified as information sources. MIMBAR is not affiliated with or endorsed by them.</p>"},
+ about:{title:"About MIMBAR",html:"<h3>A space for Ilm, reflection and sharing</h3><p>MIMBAR is an independent knowledge companion designed to make Islamic learning easier to explore, with references users can trace.</p><p>It is not a religious authority and does not issue fatwas or religious rulings.</p><p>Official publications and institutions may be identified as information sources. MIMBAR is not affiliated with or endorsed by them.</p>"},
  faq:{title:"Frequently Asked Questions",html:"<details open><summary>Is MIMBAR a religious authority?</summary><p>No. MIMBAR is a knowledge-sharing platform. It does not issue fatwas or replace qualified religious guidance.</p></details><details><summary>How are Quran and Hadith references shown?</summary><p>References should identify the source, edition or collection and relevant details. Candidate matches must be labelled as candidates until checked.</p></details><details><summary>Does MIMBAR provide live translation?</summary><p>The current preview can demonstrate microphone access and sample content. Full live transcription and translation require connected speech and translation services.</p></details><details><summary>Are mosque listings live?</summary><p>The directory is a preview until a verified and maintained mosque dataset is connected.</p></details><details><summary>Are prayer times official?</summary><p>The prayer-time area is prepared for an official MORA timetable connection. Until that connection is available, MIMBAR does not display or estimate prayer times.</p></details><details><summary>How accurate is the Qibla compass?</summary><p>The preview shows an approximate Brunei reference bearing. A calibrated device compass and precise location service are needed for a more accurate direction.</p></details>"},
  terms:{title:"Terms & Conditions",html:"<h3>Using MIMBAR</h3><p>Use MIMBAR for personal learning and knowledge sharing. Do not treat its content as a substitute for professional, legal or qualified religious advice.</p><p>Check important quotations against the original publication and cited edition. Report errors or unclear references through the feedback area.</p><p>Content availability, features and source coverage may change as the service develops. Do not misuse the app, interfere with its operation or redistribute material without permission.</p><p><b>Preview status:</b> These are concise preview terms, not a final legal agreement. They should be reviewed before public production release.</p>"},
  privacy:{title:"Privacy",html:"<h3>What this preview does</h3><p>Some preferences, notes and saved references may be stored locally in your browser on this device.</p><p>Microphone access is requested only when you choose a listening feature. Your browser controls that permission. In this preview, microphone access does not mean audio is being sent to a MIMBAR server.</p><p>Cloud accounts, server-side storage, analytics and feedback delivery are not connected in this build.</p><p><b>Before production:</b> a complete privacy notice must describe any connected providers, retention periods, data transfers and user controls.</p>"},
@@ -1437,7 +1437,7 @@ try {
         transcript: String(payload.transcript || "").slice(0,60000),
         createdAt: serverTimestamp(),
         clientCreatedAt: new Date().toISOString(),
-        source: "MIMBAR Live Android Chrome test"
+        source: "MIMBAR Live · Khutbah Companion Android Chrome test"
       };
       if (!safe.transcript.trim()) throw new Error("There is no transcript to save.");
       const ref = await addDoc(collection(db,"users",user.uid,"liveTranscripts"), safe);
