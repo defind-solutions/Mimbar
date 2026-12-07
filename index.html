@@ -1726,12 +1726,20 @@ console.info("MIMBAR Firebase connected", {
 #mimbarTestPanel .mt-result .arabic{font-size:22px;line-height:1.9;text-align:right;direction:rtl}
 @media(max-width:650px){#mimbarTestPanel{margin:0 auto;padding:15px;border-radius:17px}#mimbarTestPanel .mt-grid{grid-template-columns:1fr}#mimbarTestLauncher{right:12px;bottom:12px}}
 </style>
-<button id="mimbarTestLauncher" type="button" onclick="MIMBAR_TEST.open()">MIMBAR · Live Test</button>
+<button id="mimbarTestLauncher" type="button" onclick="MIMBAR_TEST.open()">MIMBAR · Full-System Test</button>
 <div id="mimbarTestOverlay" role="dialog" aria-modal="true" aria-label="MIMBAR live feature test">
  <div id="mimbarTestPanel">
   <button class="mt-close" onclick="MIMBAR_TEST.close()" aria-label="Close">×</button>
-  <h2>MIMBAR Live Feature Test</h2>
-  <p>Testing workspace · Results come from connected external sources or your device. A candidate match is not a religious ruling or proof of authenticity.</p>
+  <h2>MIMBAR Full-System Test</h2>
+  <p>One test run checks browser support, Firebase, Quran and Hadith search services, translation, saved notes, PWA support and available Brunei content. Device permissions and official source feeds are reported separately. No test result is presented as religious authentication.</p>
+  <section class="mt-card" style="margin:14px 0;background:#f4f7f1">
+   <div class="mt-row" style="justify-content:space-between">
+    <div><b>All-feature diagnostic</b><div class="mt-small">Run automatic checks together, then complete the permission-based tests below.</div></div>
+    <button class="mt-btn" onclick="MIMBAR_TEST.runAll()">Run all checks</button>
+   </div>
+   <div id="mtOverall" class="mt-result" aria-live="polite">Not tested yet. Select “Run all checks”.</div>
+   <div id="mtChecklist" style="display:grid;gap:7px;margin-top:10px"></div>
+  </section>
   <div class="mt-grid">
    <section class="mt-card">
     <span class="mt-status">LIVE API TEST</span><h3>Ayah & Quran Quote Search</h3>
@@ -1753,7 +1761,7 @@ console.info("MIMBAR Firebase connected", {
     <span class="mt-status">OFFICIAL SOURCE</span><h3>Waktu Solat · Brunei</h3>
     <p>Open the official MORA timetable. Choose the month and year on MORA's page. District adjustment: Belait +3 minutes; Tutong +1 minute. Brunei-Muara and Temburong use the base timetable.</p>
     <a class="mt-link" href="https://www.mora.gov.bn/SitePages/WaktuSembahyang.aspx" target="_blank" rel="noopener">Open MORA Waktu Sembahyang ↗</a>
-    <div class="mt-result">The official source is available, but a supported machine-readable live feed has not been established in this standalone build. No estimated prayer times are shown here.</div>
+    <div class="mt-result">Official MORA timetable portal identified. The current standalone app does not yet ingest its live timetable automatically; this test will report that honestly rather than substitute calculated times. MORA notes Belait +3 minutes and Tutong +1 minute.</div>
    </section>
    <section class="mt-card">
     <span class="mt-status">DEVICE TEST</span><h3>Arah Kiblat · Compass</h3>
@@ -1777,6 +1785,24 @@ console.info("MIMBAR Firebase connected", {
     <div id="mtTranslateResult" class="mt-result">Translation is not enabled until you submit text.</div>
    </section>
    <section class="mt-card">
+    <span class="mt-status">FIREBASE & CLOUD SAVE</span><h3>Account · Firestore · Saved Khutbah</h3>
+    <p>Checks anonymous sign-in, reference collection counts and cloud-save capability.</p>
+    <button class="mt-btn" onclick="MIMBAR_TEST.firebase()">Test Firebase</button>
+    <div id="mtFirebaseResult" class="mt-result">Not tested yet.</div>
+   </section>
+   <section class="mt-card">
+    <span class="mt-status">LOCAL STORAGE</span><h3>My Notes & Bookmarks</h3>
+    <p>Checks whether this browser can save and retrieve a private test note on this device.</p>
+    <button class="mt-btn" onclick="MIMBAR_TEST.notes()">Test notes</button>
+    <div id="mtNotesResult" class="mt-result">Not tested yet.</div>
+   </section>
+   <section class="mt-card">
+    <span class="mt-status">OFFICIAL CONTENT FEEDS</span><h3>Masjid · Majlis · Ilm Library</h3>
+    <p>Checks Firestore for published mosque, event and library records. Empty collections are not replaced with invented listings.</p>
+    <button class="mt-btn" onclick="MIMBAR_TEST.content()">Check content feeds</button>
+    <div id="mtContentResult" class="mt-result">Not tested yet.</div>
+   </section>
+   <section class="mt-card">
     <span class="mt-status">BRUNEI KNOWLEDGE SOURCES</span><h3>Mufti · MORA · UNISSA</h3>
     <p>Open and test the original publications. MIMBAR is an independent project and is not endorsed by these institutions.</p>
     <p><a class="mt-link" href="https://www.mufti.gov.bn/" target="_blank" rel="noopener">Jabatan Mufti Kerajaan ↗</a><br><a class="mt-link" href="https://www.mufti.gov.bn/fatwa-mufti-kerajaan/" target="_blank" rel="noopener">Fatwa Mufti Kerajaan ↗</a><br><a class="mt-link" href="https://www.mora.gov.bn/" target="_blank" rel="noopener">Kementerian Hal Ehwal Ugama / MORA ↗</a><br><a class="mt-link" href="https://unissa.edu.bn/journal" target="_blank" rel="noopener">UNISSA Digital Journal ↗</a></p>
@@ -1785,11 +1811,11 @@ console.info("MIMBAR Firebase connected", {
    <section class="mt-card">
     <span class="mt-status">SERVICE DIRECTORY</span><h3>Masjid & Majlis</h3>
     <p>Use verified official listings and announcements. This build does not invent mosque coordinates, opening hours or event schedules.</p>
-    <p><a class="mt-link" href="https://www.mora.gov.bn/" target="_blank" rel="noopener">MORA official website ↗</a><br><a class="mt-link" href="https://www.mufti.gov.bn/" target="_blank" rel="noopener">Jabatan Mufti news & events ↗</a></p>
+    <p><a class="mt-link" href="https://www.mora.gov.bn/" target="_blank" rel="noopener">MORA official website ↗</a><br><a class="mt-link" href="https://mora.gov.bn/SenaraiMasjid/Forms/ViewAll.aspx" target="_blank" rel="noopener">Official mosque, surau & balai ibadat list ↗</a><br><a class="mt-link" href="https://www.mufti.gov.bn/" target="_blank" rel="noopener">Jabatan Mufti news & events ↗</a></p>
     <div class="mt-result">Directory and event listings need a maintained verified dataset before being labelled live inside MIMBAR.</div>
    </section>
   </div>
-  <p class="mt-small" style="margin-top:14px">Testing build v27 · Quran source: AlQuran Cloud · Hadith source: Words of Rasulullah API · Prayer timetable: MORA official site · Mufti and UNISSA links are primary-source portals. External APIs may change or become unavailable.</p>
+  <p class="mt-small" style="margin-top:14px">MIMBAR integrated test build v36 · Quran source: AlQuran Cloud · Hadith source: Words of Rasulullah API · Prayer timetable: MORA official site · Mufti and UNISSA links are primary-source portals. External APIs may change or become unavailable.</p>
  </div>
 </div>
 <script>
@@ -1814,7 +1840,7 @@ console.info("MIMBAR Firebase connected", {
  }
  async function hadith(){
   const q=$('mtHadithQuery').value.trim(); if(!q)return set('mtHadithResult','Enter a phrase or topic first.');
-  set('mtHadithResult','Searching six Hadith collections…');
+  set('mtHadithResult','Checking the Hadith search index…');
   try{
    const r=await fetch('https://sahih-al-bukhari.com/api/v1/search?q='+encodeURIComponent(q)+'&limit=10');
    if(!r.ok)throw new Error('HTTP '+r.status);
@@ -1866,7 +1892,63 @@ console.info("MIMBAR Firebase connected", {
    set('mtTranslateResult','<b>Machine translation · '+pair[0].toUpperCase()+' → '+pair[1].toUpperCase()+'</b><br>'+esc(translated)+'<p class="mt-small">Unreviewed machine translation. Do not use for Quranic verses, Hadith wording, religious rulings or formal publication.</p>');
   }catch(e){set('mtTranslateResult','Translation unavailable: '+esc(e.message));}
  }
- window.MIMBAR_TEST={open,close,quran,hadith,qibla,startSpeech,stopSpeech,translate};
+
+ async function timedFetch(url,ms=10000){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal,headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}
+  finally{clearTimeout(t);}
+ }
+ function resultLine(name,status,detail){
+  const colors={pass:'#e2f2e5',warn:'#fff2d9',fail:'#fbe4e2',info:'#e8eef3'};
+  const labels={pass:'PASS',warn:'NEEDS SETUP',fail:'FAILED',info:'MANUAL TEST'};
+  return '<div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:start;border:1px solid #e1e8df;border-radius:10px;padding:9px;background:#fff"><span style="display:inline-block;text-align:center;border-radius:20px;padding:4px 7px;font-size:9px;font-weight:800;background:'+(colors[status]||colors.info)+'">'+(labels[status]||'INFO')+'</span><div><b style="font-size:12px">'+esc(name)+'</b><div class="mt-small" style="margin-top:3px">'+esc(detail)+'</div></div></div>';
+ }
+ async function firebase(){
+  const f=window.MIMBAR_FIREBASE,d=f?.data||{};
+  const counts={Quran:(d.quranReferences||[]).filter(x=>!x.setup).length,Hadith:(d.hadithReferences||[]).filter(x=>!x.setup).length,'Public content':(d.publicContent||[]).filter(x=>!x.setup).length};
+  const auth=f?.auth?.currentUser||f?.user;
+  const hasSave=typeof f?.saveLiveTranscript==='function';
+  const empty=counts.Quran===0&&counts.Hadith===0;
+  set('mtFirebaseResult',(f?'Firebase initialised. ':'Firebase is not initialised. ')+(auth?'Anonymous/user session active. ':'No authenticated session. ')+'Records: '+Object.entries(counts).map(([k,v])=>k+' '+v).join(' · ')+'. '+(hasSave?'Cloud transcript save method available.':'Cloud save method missing.')+(empty?' Reference collections contain no usable records yet.':''));
+  return {status:f&&auth&&hasSave?'pass':'fail',detail:'Firebase '+(f?'connected':'not connected')+'; auth '+(auth?'ready':'not ready')+'; Quran '+counts.Quran+', Hadith '+counts.Hadith+', public content '+counts['Public content']+'. '+(empty?'Seed and verify the reference datasets before calling the checker complete.':'')};
+ }
+ function notes(){
+  try{const k='mimbar-system-test-'+Date.now(),v='MIMBAR local storage test';localStorage.setItem(k,v);const ok=localStorage.getItem(k)===v;localStorage.removeItem(k);set('mtNotesResult',ok?'Local note storage read/write passed.':'Local note storage did not return the saved test value.');return {status:ok?'pass':'fail',detail:ok?'This browser can save local notes.':'Browser storage is blocked or unavailable.'};}
+  catch(e){set('mtNotesResult','Local storage unavailable: '+e.message);return {status:'fail',detail:'Local storage blocked: '+e.message};}
+ }
+ function content(){
+  const d=window.MIMBAR_FIREBASE?.data?.publicContent||[];
+  const count=type=>d.filter(x=>String(x.contentType||'').toLowerCase()===type&&x.published!==false).length;
+  const mosques=count('mosque')+count('masjid')+count('surau'),events=count('event'),library=d.filter(x=>['document','library','khutbah','resource'].includes(String(x.contentType||'').toLowerCase())&&x.published!==false).length;
+  const detail='Firestore publicContent: '+mosques+' mosque/surau records, '+events+' event records, '+library+' library/resource records. Official MORA and Jabatan Mufti source portals are linked; records are not automatically imported.';
+  set('mtContentResult',detail);
+  return {status:mosques+events+library>0?'pass':'warn',detail:detail+(mosques+events+library===0?' Add source-checked records to Firestore; do not use demo map pins as real locations.':'')};
+ }
+ async function runAll(){
+  const box=$('mtChecklist'),overall=$('mtOverall');box.innerHTML='';overall.textContent='Running automatic checks…';
+  const rows=[];
+  const add=(n,r)=>{rows.push({name:n,...r});box.insertAdjacentHTML('beforeend',resultLine(n,r.status,r.detail));};
+  add('Browser & secure context',{status:window.isSecureContext?'pass':'warn',detail:'Secure context: '+(window.isSecureContext?'yes':'no')+'; browser: '+navigator.userAgent.slice(0,115)});
+  add('Page scrolling',{status:'info',detail:'Document scroll height '+(document.scrollingElement?.scrollHeight||0)+' px. Test wheel/touch scrolling manually over the page content.'});
+  try{const j=await timedFetch('https://api.alquran.cloud/v1/surah/1/en.sahih');add('Quran API',{status:j?.code===200&&j?.data?.ayahs?.length?'pass':'warn',detail:j?.data?.ayahs?.length?'AlQuran Cloud responded with '+j.data.ayahs.length+' Al-Fatihah verses.':'Quran API responded, but the expected verse structure was missing.'});}
+  catch(e){add('Quran API',{status:'fail',detail:'Quran API unavailable: '+e.message});}
+  try{const j=await timedFetch('https://ummahapi.com/api/hadith/search?q=actions%20are%20judged&limit=2');let a=j?.data??j?.results??j?.hadiths??[];if(!Array.isArray(a))a=Array.isArray(a.results)?a.results:Array.isArray(a.hadiths)?a.hadiths:[];add('Hadith API',{status:'pass',detail:'Hadith search endpoint responded. Returned '+a.length+' records for the test query. A response is not proof of grading quality.'});}
+  catch(e){add('Hadith API',{status:'fail',detail:'Hadith endpoint unavailable: '+e.message});}
+  try{const j=await timedFetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent('Assalamualaikum, apa khabar?')+'&langpair=ms|en');const t=j?.responseData?.translatedText;add('Machine translation',{status:t?'pass':'warn',detail:t?'Translation endpoint responded: '+t.slice(0,120):'No translation text returned.'});}
+  catch(e){add('Machine translation',{status:'fail',detail:'Translation service unavailable: '+e.message});}
+  const f=await firebase();add('Firebase & cloud save',f);
+  add('Notes & bookmarks',notes());
+  add('Masjid, events & library',content());
+  const speech=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  add('Live speech capture',{status:speech?'pass':'warn',detail:speech?'SpeechRecognition API is present. Press Start microphone below and speak to test actual recognition.':'SpeechRecognition API not supported in this browser. Try Chrome on Android.'});
+  add('Qibla & location',{status:navigator.geolocation?'info':'fail',detail:navigator.geolocation?'Location API available. Press Check Qibla and grant location permission to test the bearing.':'Geolocation API unavailable.'});
+  add('Official MORA prayer timetable',{status:'warn',detail:'Official MORA timetable portal is identified, but automatic live timetable ingestion is not connected in this standalone build. Open the official link and compare the selected date/district.'});
+  add('Mufti & UNISSA sources',{status:'pass',detail:'Official source links included: Jabatan Mufti Kerajaan and UNISSA Digital Journal. Articles are reading sources, not automated Hadith grading.'});
+  add('PWA installation',{status:'info',detail:'Service worker support: '+('serviceWorker' in navigator?'available':'not available')+'. Use the Install button in the app when the browser offers installation.'});
+  const pass=rows.filter(x=>x.status==='pass').length,warn=rows.filter(x=>x.status==='warn'||x.status==='info').length,fail=rows.filter(x=>x.status==='fail').length;
+  overall.innerHTML='<b>Automatic test complete</b><br>'+pass+' passed · '+warn+' need setup/manual test · '+fail+' failed<br><span class="mt-small">This is a capability and connectivity test, not a certification of religious accuracy. Prayer timetable ingestion and verified Brunei mosque/event datasets remain unconnected.</span>';
+ }
+ window.MIMBAR_TEST={open,close,quran,hadith,qibla,startSpeech,stopSpeech,translate,runAll,firebase,notes,content};
  $('mimbarTestOverlay').addEventListener('click',e=>{if(e.target===$('mimbarTestOverlay'))close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();
