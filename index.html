@@ -470,7 +470,7 @@ body.home-lock #home .home-bottom-links{flex:none}
 .home-compact-copy p{max-width:560px;color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 17px}
 .home-compact-art{height:175px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:19px}
 .home-compact-art img{width:100%;height:100%;object-fit:cover;border-radius:19px}
-.home-quickbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 27px}
+.home-quickbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
 .home-quickbar button{display:flex;align-items:center;gap:11px;text-align:left;padding:12px 14px;border:1px solid var(--line);background:rgba(255,255,255,.72);border-radius:15px;color:var(--ink);cursor:pointer;min-width:0}
 .home-quickbar button:hover,.home-space:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(42,70,54,.08)}
 .quick-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#e4eee2;color:#3e6e56;font-size:19px;flex:none}
@@ -614,7 +614,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   <button data-page="help"><span class="ico">ⓘ</span>Help & Information</button>
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
 </aside>
-<main><div style="margin:0 0 18px;padding:10px 13px;border:1px solid #eadfbd;background:#fbf5e7;border-radius:14px;color:#76633d;font-size:11px"><b>Development preview:</b> Firebase reference data can connect here. Live speech transcription, translation, verified source matching, mosque directory and account-based cloud sync are still being developed.</div>
+<main>
  <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><span id="firebaseStatus" class="firebase-status" role="status">Connecting database…</span><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
@@ -652,18 +652,6 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   </div>
  </section>
 
- <section class="home-lower-row">
-  <button class="home-friday-tile" onclick="go('live')">
-   <span class="eyebrow">FOR FRIDAY</span><b>Friday Companion</b>
-   <small>Follow the khutbah and keep useful references together.</small>
-   <span class="tile-link">Open companion →</span>
-  </button>
-  <button class="home-personal-tile" onclick="go('saved')">
-   <span class="eyebrow">YOUR PERSONAL SPACE</span><b>My Library</b>
-   <small>Save references and personal notes for later.</small>
-   <span class="tile-link">View saved items →</span>
-  </button>
- </section>
 </section>
 
 <section class="page" id="live">
