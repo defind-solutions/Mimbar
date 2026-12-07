@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#e8f0e5">
+<meta name="theme-color" content="#e8f0e5">\n<meta name="mimbar-build" content="v37-mobile-cache-reset">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1231,9 +1231,22 @@ renderNotes();
    installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;
  });
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
- // Register offline cache service worker.
+ // MIMBAR cache reset: prevent older mobile/PWA builds from pinning stale HTML.
+ // This release intentionally disables the previous service worker until a versioned
+ // offline cache strategy is deployed and tested.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+   window.addEventListener('load',async()=>{
+     try{
+       const registrations=await navigator.serviceWorker.getRegistrations();
+       await Promise.all(registrations.map(reg=>reg.unregister()));
+     }catch(e){}
+     try{
+       if('caches' in window){
+         const keys=await caches.keys();
+         await Promise.all(keys.filter(k=>/mimbar|workbox|precache/i.test(k)).map(k=>caches.delete(k)));
+       }
+     }catch(e){}
+   });
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
