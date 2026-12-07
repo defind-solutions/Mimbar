@@ -1069,7 +1069,7 @@ async function checkQuote(){
   let html='<div class="muted" style="font-size:12px;margin-bottom:8px">Detected language: <b>'+esc(detected.label)+'</b></div>';
   if(hadithStrong){
    const r=bestH,g=r.grade,collection=r.collection,book=r.book,coll=(collection&&typeof collection==='object'?(collection.name||collection.title):collection)||(book&&typeof book==='object'?(book.name||book.title):book)||r._provider||'Hadith collection',num=r.hadith_number||r.number||r.reference_number||r.reference||'',grade=g&&typeof g==='object'?(g.label||g.grade||'Not supplied'):g||r.hadith_grade||'Not supplied',grader=(g&&typeof g==='object'?(g.grader||''):'')||r.grader||r.grading_source||'',link=r.canonical||r.url||r.source_url||'';
-   html+='<div class="panel" style="margin:10px 0"><div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">LIKELY SOURCE TYPE</div><div style="font-size:22px;font-weight:800;margin:4px 0">Hadith</div><p class="muted" style="font-size:12px">Best wording match found in an independent Hadith index. This is a candidate reference, not an independent authenticity ruling.</p><div style="border-top:1px solid var(--line);padding-top:10px"><b>'+esc(coll)+(num?' · '+esc(num):'')+'</b>'+(r._arab?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px">Show Arabic text</summary><div class="arabic" style="margin:8px 0">'+esc(r._arab)+'</div></details>':'')+(r._eng?'<p style="font-size:13px;margin:8px 0">'+esc(r._eng.length>420?r._eng.slice(0,420)+'…':r._eng)+'</p>':'')+'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px"><small class="muted">Reported grading:</small>'+gradeBadge(grade)+'</div>'+(grader?'<small class="muted" style="display:block;margin-top:5px">Grading source: '+esc(grader)+'</small>':'<small class="muted" style="display:block;margin-top:5px">Grading source not supplied by this result</small>')+(link?'<p style="margin:8px 0 0"><a href="'+esc(link)+'" target="_blank" rel="noopener">Open source record ↗</a></p>':'')+'</div></div>';
+   html+='<div class="panel" style="margin:10px 0"><div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.05em">LIKELY SOURCE TYPE</div><div style="font-size:22px;font-weight:800;margin:4px 0">Hadith</div><p class="muted" style="font-size:12px">Best wording match found in an independent Hadith index. This is a candidate reference, not an independent authenticity ruling.</p><div style="border-top:1px solid var(--line);padding-top:10px"><b>'+esc(coll)+(num?' · '+esc(num):'')+'</b>'+(r._arab?'<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12px">Show Arabic text</summary><div class="arabic" style="margin:8px 0">'+esc(r._arab)+'</div></details>':'')+(r._eng?'<p style="font-size:13px;margin:8px 0">'+esc(r._eng.length>420?r._eng.slice(0,420)+'…':r._eng)+'</p>':'')+'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px"><small class="muted">Reported grading:</small>'+(grader?gradeBadge(grade):gradeBadge('Unverified · source not supplied'))+'</div>'+(grader?'<small class="muted" style="display:block;margin-top:5px">Grading source: '+esc(grader)+'</small>':'<small class="muted" style="display:block;margin-top:5px">The index did not identify the original grading authority; this grade is not independently verified.</small>')+(link?'<p style="margin:8px 0 0"><a href="'+esc(link)+'" target="_blank" rel="noopener">Open source record ↗</a></p>':'')+'</div></div>';
    if(uniqueHadith.length>1)html+='<details class="panel" style="margin:8px 0"><summary style="cursor:pointer;font-size:12px">Show '+(uniqueHadith.length-1)+' other possible Hadith matches</summary>'+uniqueHadith.slice(1,4).map(x=>{const gx=x.grade,gl=gx&&typeof gx==='object'?(gx.label||gx.grade||'Not supplied'):gx||x.hadith_grade||'Not supplied';return '<p style="font-size:12px;border-top:1px solid var(--line);padding:9px 0">'+esc(x.collection?.name||x.collection||x.book?.name||x.book||x._provider||'Hadith')+' · '+esc(x.hadith_number||x.number||x.reference||'Reference unavailable')+'<br>'+gradeBadge(gl)+'</p>';}).join('')+'</details>';
   }else if(quranStrong){
    const r=bestQ,surah=r.surah?.englishName||r.surah_name||r.surahName||r.surah?.name||'Surah reference',num=r.numberInSurah||r.ayahNumber||r.ayah||r.verse_number||'',arab=r.text_uthmani||r.arabic||r.arabicText||'',trans=r.text||r.translation||'';
@@ -1842,6 +1842,36 @@ console.info("MIMBAR Firebase connected", {
  window.MIMBAR_TEST={open,close,quran,hadith,qibla,startSpeech,stopSpeech,translate};
  $('mimbarTestOverlay').addEventListener('click',e=>{if(e.target===$('mimbarTestOverlay'))close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+</script>
+
+
+<style id="mimbar-v34-force-document-scroll">
+@media (min-width:901px){
+ html{height:auto!important;min-height:100%!important;overflow-y:scroll!important;overflow-x:hidden!important}
+ body{height:auto!important;min-height:100vh!important;overflow-y:visible!important;overflow-x:hidden!important}
+ body:not(.home-lock){display:block!important;position:relative!important;height:auto!important;min-height:100vh!important;overflow:visible!important}
+ body:not(.home-lock) .app{display:grid!important;grid-template-columns:260px minmax(0,1fr)!important;width:100%!important;height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important}
+ body:not(.home-lock) main{display:block!important;position:relative!important;width:auto!important;height:auto!important;min-height:100vh!important;max-height:none!important;overflow:visible!important;overflow-y:visible!important}
+ body:not(.home-lock) .page.active{display:block!important;position:relative!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+ body:not(.home-lock) .sidebar{position:sticky!important;top:0!important;height:100vh!important;align-self:start!important}
+}
+</style>
+<script id="mimbar-v34-wheel-fallback">
+(function(){
+ if(window.__mimbarV34WheelFix)return;
+ window.__mimbarV34WheelFix=true;
+ function isHome(){return document.body.classList.contains('home-lock')||document.querySelector('#home.page.active')!==null;}
+ window.addEventListener('wheel',function(e){
+   if(isHome()||Math.abs(e.deltaY)<1)return;
+   const t=e.target;
+   if(t&&t.closest&&t.closest('textarea,input,select,[contenteditable="true"],.modal,.pip,.scrollable,.no-page-wheel'))return;
+   const root=document.scrollingElement||document.documentElement;
+   if(root&&root.scrollHeight>root.clientHeight+2){
+     e.preventDefault();
+     window.scrollBy({top:e.deltaY,left:e.deltaX,behavior:'auto'});
+   }
+ },{passive:false,capture:true});
 })();
 </script>
 
