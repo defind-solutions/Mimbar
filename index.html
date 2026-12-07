@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v39-mobile-zoom-lock">
+<meta name="mimbar-build" content="v40-mobile-home-layout">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2018,6 +2018,86 @@ console.info("MIMBAR Firebase connected", {
   document.addEventListener('wheel',function(e){
     if(phoneLike() && (e.ctrlKey || e.metaKey)) e.preventDefault();
   },{passive:false});
+})();
+</script>
+
+
+<style id="mimbar-v40-mobile-home-layout">
+@media (max-width:700px), (pointer:coarse) {
+  html, body {
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow-x:clip!important;
+    overscroll-behavior-x:none!important;
+  }
+  body { margin:0!important; }
+  .app, main, .page, .page.active, #home {
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    overflow-x:clip!important;
+  }
+  main {
+    padding-top:calc(18px + env(safe-area-inset-top))!important;
+    padding-left:16px!important;
+    padding-right:16px!important;
+    padding-bottom:calc(100px + env(safe-area-inset-bottom))!important;
+  }
+  .topbar {
+    position:relative!important;
+    display:flex!important;
+    min-height:48px!important;
+    align-items:center!important;
+    flex-wrap:wrap!important;
+    gap:8px!important;
+    margin:0 0 18px!important;
+    padding-top:2px!important;
+  }
+  .crumb { max-width:52vw!important; overflow-wrap:anywhere!important; }
+  .topright { max-width:100%!important; flex-wrap:wrap!important; justify-content:flex-end!important; }
+  .hero { width:100%!important; max-width:100%!important; overflow:hidden!important; margin-top:0!important; }
+  .hero h1 { display:block!important; visibility:visible!important; overflow:visible!important; }
+  .bottomnav {
+    left:0!important; right:0!important; bottom:0!important;
+    width:100%!important; max-width:100%!important;
+    padding-bottom:calc(9px + env(safe-area-inset-bottom))!important;
+    z-index:80!important;
+  }
+  #mimbarTestLauncher {
+    right:12px!important;
+    bottom:calc(76px + env(safe-area-inset-bottom))!important;
+    max-width:calc(100vw - 24px)!important;
+    font-size:11px!important;
+    padding:10px 14px!important;
+    z-index:79!important;
+  }
+}
+@media (max-width:390px) {
+  .topbar { align-items:flex-start!important; }
+  .topright { gap:5px!important; }
+  .hero h1 { font-size:29px!important; }
+  .bottomnav button { min-width:0!important; }
+}
+</style>
+<script id="mimbar-v40-mobile-position-reset">
+(function(){
+  const phone=()=>window.matchMedia('(max-width:700px), (pointer:coarse)').matches;
+  function resetTop(){
+    if(!phone()) return;
+    try{history.scrollRestoration='manual';}catch(e){}
+    window.scrollTo(0,0);
+    if(document.scrollingElement)document.scrollingElement.scrollTop=0;
+    const main=document.querySelector('main');
+    if(main && main.scrollTop)main.scrollTop=0;
+  }
+  window.addEventListener('load',()=>setTimeout(resetTop,80),{once:true});
+  window.addEventListener('pageshow',()=>setTimeout(resetTop,80));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(resetTop,80);});
+  window.addEventListener('orientationchange',()=>setTimeout(resetTop,250));
+  // Keep browser zoom locked on touch devices while preserving one-finger scrolling.
+  document.addEventListener('touchmove',e=>{if(phone()&&e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+  ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>{if(phone())e.preventDefault();},{passive:false}));
 })();
 </script>
 
