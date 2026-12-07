@@ -1,40 +1,30 @@
 {
-  "id": "./",
-  "name": "MIMBAR \u2014 Share, Learn, Explore",
+  "id": "/Mimbar/",
+  "name": "MIMBAR — Islamic Knowledge Companion",
   "short_name": "MIMBAR",
-  "description": "A welcoming space to share, discover and learn about Islam through traceable sources.",
-  "start_url": "./",
+  "description": "An independent Islamic knowledge companion to listen, learn and explore with traceable references.",
+  "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#f5f4ed",
   "theme_color": "#e8f0e5",
   "icons": [
     {
-      "src": "favicon-32.png",
-      "sizes": "32x32",
-      "type": "image/png"
-    },
-    {
-      "src": "apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-maskable-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any"
     }
   ]
 }
