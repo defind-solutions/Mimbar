@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -534,6 +534,201 @@ body.home-lock #home .home-bottom-links{flex:none}
 #live #liveReferenceMatches .panel{margin:8px 0;padding:12px}
 @media(max-width:600px){#live .controlrow{display:grid;grid-template-columns:1fr 1fr}#live .controlrow #micBtn{grid-column:1/-1}#live .controlrow .btn{width:100%;justify-content:center}}
 
+
+/* MIMBAR v23 — responsive phone layouts + reliable iOS scrolling */
+:root{
+ --safe-top:env(safe-area-inset-top,0px);
+ --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+html{
+ width:100%;
+ min-height:100%;
+ overflow-x:hidden;
+ -webkit-text-size-adjust:100%;
+ text-size-adjust:100%;
+ touch-action:pan-y pinch-zoom;
+}
+body{
+ width:100%;
+ min-height:100vh;
+ min-height:100dvh;
+ overflow-x:hidden;
+ overflow-y:auto;
+ overscroll-behavior-y:contain;
+ -webkit-overflow-scrolling:touch;
+}
+.app{
+ width:100%;
+ min-height:100vh;
+ min-height:100dvh;
+}
+main{
+ min-width:0;
+ overflow:visible;
+}
+.page.active{
+ min-width:0;
+ width:100%;
+}
+input,textarea,select,button{
+ max-width:100%;
+}
+input,textarea,select{
+ font-size:16px;
+}
+img,svg,video,iframe{
+ max-width:100%;
+}
+@media(max-width:900px){
+ html,body{
+  height:auto;
+  min-height:100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+ }
+ body:not(.home-lock){
+  position:relative;
+  display:block;
+ }
+ body:not(.home-lock) .app{
+  display:block;
+  height:auto;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow:visible;
+ }
+ body:not(.home-lock) main{
+  display:block;
+  height:auto;
+  min-height:calc(100dvh - 72px);
+  overflow:visible;
+  padding-top:calc(16px + var(--safe-top));
+  padding-bottom:calc(100px + var(--safe-bottom));
+  -webkit-overflow-scrolling:touch;
+ }
+ body:not(.home-lock) .page.active{
+  display:block;
+  overflow:visible;
+  min-height:0;
+  padding-bottom:16px;
+ }
+ body:not(.home-lock) .bottomnav,
+ body:not(.home-lock) .mobile-bottom-nav{
+  bottom:calc(8px + var(--safe-bottom));
+ }
+}
+@media(max-width:600px){
+ main{padding-left:clamp(12px,4vw,20px);padding-right:clamp(12px,4vw,20px)}
+ .panel,.transcript{padding:clamp(14px,4vw,20px)}
+ .livehero{padding:clamp(17px,4.5vw,26px);gap:12px}
+ .livehero h2{font-size:clamp(20px,5vw,27px)!important}
+ .controlrow .btn{min-height:44px}
+ .toolbar select{min-width:0}
+ .split,.contentgrid{grid-template-columns:minmax(0,1fr)}
+ .quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mimbar-watermark{max-width:42vw;pointer-events:none}
+}
+@media(max-width:370px){
+ h1{font-size:28px}
+ .quickgrid{gap:8px}
+ .quick{padding:12px;min-height:125px}
+ .livehero{align-items:flex-start}
+ .pulse{width:48px;height:48px;flex:none}
+ .bottomnav button,.mobile-bottom-nav button{font-size:9px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+ body:not(.home-lock) main{
+  padding-top:calc(8px + var(--safe-top));
+  padding-bottom:calc(82px + var(--safe-bottom));
+ }
+ body:not(.home-lock) .topbar{margin-bottom:12px}
+ body:not(.home-lock) .livehero{padding:16px}
+}
+
+
+/* MIMBAR v24 — iPhone Duo / foldable-aware layout.
+   Falls back to ordinary responsive sizing when Safari's experimental
+   viewport-segment APIs are unavailable or disabled. */
+@supports (padding: env(viewport-segment-left 0 0)) {
+  body { padding:
+    env(viewport-segment-top 0 0, 0px)
+    env(viewport-segment-right 0 0, 0px)
+    env(viewport-segment-bottom 0 0, 0px)
+    env(viewport-segment-left 0 0, 0px);
+  }
+}
+@media (horizontal-viewport-segments: 2) {
+  html, body { width:100%; min-height:100%; overflow-x:hidden; }
+  body:not(.home-lock) .app {
+    display:grid;
+    grid-template-columns:
+      minmax(0, env(viewport-segment-width 0 0))
+      minmax(0, env(viewport-segment-width 1 0));
+    column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+    width:100%;
+    min-height:100dvh;
+    overflow:visible;
+  }
+  body:not(.home-lock) .sidebar {
+    display:flex;
+    position:sticky;
+    top:0;
+    width:auto;
+    height:100dvh;
+    min-width:0;
+    padding:calc(14px + env(safe-area-inset-top,0px)) 10px calc(14px + env(safe-area-inset-bottom,0px));
+    overflow-y:auto;
+  }
+  body:not(.home-lock) main {
+    width:100%;
+    min-width:0;
+    min-height:100dvh;
+    height:auto;
+    padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(96px + env(safe-area-inset-bottom,0px));
+    overflow:visible;
+  }
+  body:not(.home-lock) .mobile-bottom-nav,
+  body:not(.home-lock) .bottomnav { display:none!important; }
+  body:not(.home-lock) .sidebar .brand { padding:4px 4px 20px; gap:8px; }
+  body:not(.home-lock) .sidebar .brand b { font-size:21px; }
+  body:not(.home-lock) .sidebar .nav button { padding:11px 8px; gap:8px; font-size:12px; }
+}
+@media (vertical-viewport-segments: 2) {
+  html,body { overflow-x:hidden; overflow-y:auto; }
+  body:not(.home-lock) .app {
+    display:block;
+    min-height:100dvh;
+    height:auto;
+    overflow:visible;
+  }
+  body:not(.home-lock) .sidebar { display:none; }
+  body:not(.home-lock) main {
+    display:block;
+    height:auto;
+    min-height:100dvh;
+    overflow:visible;
+    padding:
+      calc(14px + env(safe-area-inset-top,0px))
+      calc(14px + env(safe-area-inset-right,0px))
+      calc(100px + env(safe-area-inset-bottom,0px))
+      calc(14px + env(safe-area-inset-left,0px));
+  }
+}
+/* iPhone Duo outer display is short and wide; keep controls and content
+   clear of Safari/system UI and avoid desktop-width assumptions. */
+@media (max-width:700px) and (max-height:520px) {
+  body:not(.home-lock) main { padding-top:calc(10px + env(safe-area-inset-top,0px)); }
+  body:not(.home-lock) .topbar { gap:8px; margin-bottom:12px; }
+  body:not(.home-lock) .topbar .crumb { min-width:0; }
+  body:not(.home-lock) .livehero { padding:16px; }
+  body:not(.home-lock) .bottomnav,
+  body:not(.home-lock) .mobile-bottom-nav {
+    left:calc(8px + env(safe-area-inset-left,0px));
+    right:calc(8px + env(safe-area-inset-right,0px));
+    bottom:calc(6px + env(safe-area-inset-bottom,0px));
+  }
+}
+
 </style>
 <style id="mimbar-pwa-enhancements">
 :root{--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px)}
@@ -718,15 +913,19 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  <p class="lead">Capture a khutbah or ceramah in Bahasa Melayu, keep a live transcript and check possible Quran and Hadith references.</p>
  <div class="livehero"><div><div class="eyebrow">LIVE SERMON CAPTURE</div><h2 style="font-size:27px;margin:10px 0">Listen to the khutbah.<br>Keep every important word.</h2><p class="muted" style="margin:0;font-size:13px">Designed for Android Chrome. Keep this page open while listening.</p></div><div class="pulse">◉</div></div>
  <div class="panel" style="margin-top:16px">
-  <div class="controlrow"><button class="btn" id="micBtn" onclick="toggleMic()">🎙 Start live capture</button><button class="btn light" id="saveSessionBtn" onclick="saveLiveSession()">☁ Save transcript</button><button class="btn ghost" onclick="exportLiveTranscript()">↓ Export TXT</button></div>
+  <div class="controlrow"><button class="btn" id="micBtn" onclick="toggleMic()">🎙 Start live capture</button><button class="btn light" id="saveSessionBtn" onclick="saveLiveSession()">☁ Save transcript</button><button class="btn ghost" onclick="exportLiveTranscript()">↓ Export TXT</button><button class="btn ghost" onclick="startNewLiveSession()">＋ New session</button><button class="btn ghost" onclick="deleteLastLiveTranscript()">✕ Delete last saved</button></div>
+  <div class="toolbar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:15px">
+   <label class="panel" style="padding:12px;margin:0"><span style="display:block;font-size:11px;font-weight:700;margin-bottom:7px">SPEECH LANGUAGE (INPUT)</span><select id="speechLanguage" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)"><option value="ms-MY" selected>Bahasa Melayu</option><option value="en-US">English</option><option value="id-ID">Bahasa Indonesia</option><option value="ur-PK">Urdu</option><option value="ar-SA">Arabic</option></select></label>
+   <label class="panel" style="padding:12px;margin:0"><span style="display:block;font-size:11px;font-weight:700;margin-bottom:7px">TRANSLATE INTO (OUTPUT)</span><select id="targetLanguage" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)"><option value="ms" selected>Bahasa Melayu</option><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="ur">Urdu</option></select></label>
+  </div>
   <p class="muted" id="micStatus" role="status" style="font-size:12px;margin:10px 0 0">Ready. Allow microphone access when Chrome asks. Speech recognition availability depends on your Android Chrome version and network.</p>
-  <div class="chips" style="margin-top:12px"><span class="chip" id="captureState">Not recording</span><span class="chip">Language: Bahasa Melayu (Malaysia)</span><span class="chip" id="cloudSaveState">Cloud save not tested</span></div>
+  <div class="chips" style="margin-top:12px"><span class="chip" id="captureState">Not recording</span><span class="chip" id="languageState">Input: Bahasa Melayu → Output: Bahasa Melayu</span><span class="chip" id="cloudSaveState">Cloud save not tested</span></div>
  </div>
  <div class="transcript" style="margin-top:14px">
   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Live transcript · Bahasa Melayu</b><span class="tag" id="transcriptModeTag">READY</span></div>
   <p id="transcriptText" style="white-space:pre-wrap;line-height:1.8;min-height:120px;margin:13px 0">Your captured speech will appear here. Tap “Start live capture” to begin.</p>
   <div id="interimText" style="color:var(--muted);font-style:italic;font-size:12px;min-height:20px"></div>
-  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>English translation</b><p id="translationText" class="muted" style="margin:7px 0 0;font-size:12px">Translation is not connected in this free test build. The original Malay transcript will be captured; no automatic translation will be fabricated.</p></div>
+  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>English translation</b><p id="translationText" class="muted" style="margin:7px 0 0;font-size:12px">Choose your target language above. A translation engine is not connected yet, so MIMBAR will not fabricate translated text.</p></div>
   <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Reference detection</b><p id="liveReferenceStatus" class="muted" style="font-size:12px;margin:7px 0 0">Possible references will be searched against the Quran and Hadith records currently loaded from your Firestore database. Candidate matches require manual confirmation.</p><div id="liveReferenceMatches" style="margin-top:10px"></div></div>
  </div>
  <div class="sectionhead"><div><h2>Reference colour guide</h2><p>Only confirmed source records should receive a grading label.</p></div></div>
@@ -1001,7 +1200,7 @@ renderNotes();
  const micBtn=document.getElementById('micBtn');
  const transcript=document.getElementById('transcriptText');
  function setMicStatus(msg){if(micStatus)micStatus.textContent=msg;}
- let liveFinalText="";
+ let liveFinalText="", lastCloudTranscriptId=null;
  const interimEl=document.getElementById('interimText');
  const setCaptureState=msg=>{const el=document.getElementById('captureState');if(el)el.textContent=msg;};
  function renderLiveCandidates(text){
@@ -1065,14 +1264,14 @@ renderNotes();
    }
    try{
      recognition=new SR();
-     recognition.lang='ms-MY';
+     recognition.lang=document.getElementById('speechLanguage')?.value||'ms-MY';
      recognition.continuous=true;
      recognition.interimResults=true;
      recognition.maxAlternatives=1;
      recognition.onstart=()=>{
        listening=true;
        if(micBtn)micBtn.textContent='■ Stop capture';
-       setMicStatus('Listening in Bahasa Melayu. Keep Chrome open and the screen awake.');
+       setMicStatus('Listening in '+(document.getElementById('speechLanguage')?.selectedOptions[0]?.textContent||'selected language')+'. Keep Chrome open and the screen awake.');
        setCaptureState('Listening');
        const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='LIVE';
      };
@@ -1111,6 +1310,7 @@ renderNotes();
      const fb=window.MIMBAR_FIREBASE;
      if(!fb?.saveLiveTranscript)throw new Error('Firebase is not ready.');
      const id=await fb.saveLiveTranscript(local);
+     lastCloudTranscriptId=id;
      if(cloud)cloud.textContent='Saved to cloud';
      toast('Transcript saved to your MIMBAR account database.');
      console.info('MIMBAR transcript saved',id);
@@ -1120,6 +1320,50 @@ renderNotes();
      toast('Saved on this device. Cloud saving needs Firestore write permission.');
    }
  };
+ window.startNewLiveSession=function(){
+   if(!confirm('Start a new session? The current transcript will be cleared from this screen. Saved copies will remain.'))return;
+   if(listening){try{recognition?.stop()}catch(e){} listening=false;}
+   liveFinalText='';
+   if(transcript)transcript.textContent='New session ready. Tap “Start live capture” to begin.';
+   if(interimEl)interimEl.textContent='';
+   const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='READY';
+   setCaptureState('Not recording');
+   if(micBtn)micBtn.textContent='🎙 Start live capture';
+   setMicStatus('New session started. Previous saved transcripts are not affected.');
+   const matches=document.getElementById('liveReferenceMatches');if(matches)matches.innerHTML='';
+   const refStatus=document.getElementById('liveReferenceStatus');if(refStatus)refStatus.textContent='Reference matching will begin when new speech is captured.';
+   const cloud=document.getElementById('cloudSaveState');if(cloud)cloud.textContent='Not saved';
+ };
+ window.deleteLastLiveTranscript=async function(){
+   if(!lastCloudTranscriptId){toast('No cloud-saved transcript from this session is selected for deletion.');return;}
+   if(!confirm('Permanently delete the most recently cloud-saved transcript? This cannot be undone.'))return;
+   try{
+     await window.MIMBAR_FIREBASE.deleteLiveTranscript(lastCloudTranscriptId);
+     const arr=JSON.parse(localStorage.getItem('mimbarLiveSessions')||'[]');
+     arr.shift();localStorage.setItem('mimbarLiveSessions',JSON.stringify(arr));
+     lastCloudTranscriptId=null;
+     const cloud=document.getElementById('cloudSaveState');if(cloud)cloud.textContent='Last cloud save deleted';
+     toast('The last cloud-saved transcript was deleted.');
+   }catch(err){
+     console.warn('Transcript deletion failed:',err);
+     toast('Could not delete the cloud transcript. Check your connection and Firestore rules.');
+   }
+ };
+ document.getElementById('speechLanguage')?.addEventListener('change',()=>{
+   const input=document.getElementById('speechLanguage');
+   const output=document.getElementById('targetLanguage');
+   const state=document.getElementById('languageState');
+   if(state)state.textContent='Input: '+input.selectedOptions[0].textContent+' → Output: '+output.selectedOptions[0].textContent;
+   if(listening){try{recognition?.stop()}catch(e){};setMicStatus('Input language changed. Tap Resume capture to continue using the new language.');}
+ });
+ document.getElementById('targetLanguage')?.addEventListener('change',()=>{
+   const input=document.getElementById('speechLanguage');
+   const output=document.getElementById('targetLanguage');
+   const state=document.getElementById('languageState');
+   if(state)state.textContent='Input: '+input.selectedOptions[0].textContent+' → Output: '+output.selectedOptions[0].textContent;
+   const translation=document.getElementById('translationText');
+   if(translation)translation.textContent='Output language selected: '+output.selectedOptions[0].textContent+'. Translation engine is not connected yet; no automatic translation is being generated.';
+ });
  window.exportLiveTranscript=function(){
    const text=liveFinalText.trim();
    if(!text){toast('There is no transcript to export yet.');return;}
@@ -1213,7 +1457,7 @@ document.getElementById('footerYear').textContent=new Date().getFullYear();
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
-  getFirestore, collection, doc, getDoc, getDocs, query, limit, addDoc, serverTimestamp
+  getFirestore, collection, doc, getDoc, getDocs, query, limit, addDoc, deleteDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -1282,6 +1526,12 @@ try {
       if (!safe.transcript.trim()) throw new Error("There is no transcript to save.");
       const ref = await addDoc(collection(db,"users",user.uid,"liveTranscripts"), safe);
       return ref.id;
+    },
+    deleteLiveTranscript: async (transcriptId) => {
+      const user = auth.currentUser;
+      if (!user || !transcriptId) throw new Error("No saved transcript is selected.");
+      await deleteDoc(doc(db,"users",user.uid,"liveTranscripts",transcriptId));
+      return true;
     },
     refresh: async () => {
       setFirebaseStatus("Refreshing Firestore…");
@@ -1390,4 +1640,53 @@ console.info("MIMBAR Firebase connected", {
     toast("Some MIMBAR services are temporarily unavailable. Please try again later.");
   }
 }
-</script></body></html>
+</script><script>
+
+/* MIMBAR v23: prevent browser pinch/double-tap zoom on touch devices.
+   This is intentionally applied because the product owner requested a fixed-scale app view. */
+(function(){
+ let lastTouchEnd=0;
+ document.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
+ document.addEventListener('gesturechange',function(e){e.preventDefault();},{passive:false});
+ document.addEventListener('gestureend',function(e){e.preventDefault();},{passive:false});
+ document.addEventListener('touchend',function(e){
+   const now=Date.now();
+   if(now-lastTouchEnd<=300 && e.cancelable)e.preventDefault();
+   lastTouchEnd=now;
+ },{passive:false});
+})();
+
+</script>
+<script>
+
+/* Detect changing iPhone Duo/foldable viewport geometry without identifying
+   the handset by user-agent. The layout follows actual viewport segments. */
+(function(){
+  function updateFoldLayout(){
+    const segments=window.viewport && Array.isArray(window.viewport.segments)
+      ? window.viewport.segments : null;
+    document.documentElement.classList.toggle('has-viewport-segments',!!(segments && segments.length>1));
+    document.documentElement.classList.toggle('two-horizontal-segments',
+      !!(segments && segments.length===2 && segments[0].y===segments[1].y));
+    document.documentElement.classList.toggle('two-vertical-segments',
+      !!(segments && segments.length===2 && segments[0].x===segments[1].x));
+    if(segments && segments.length>1){
+      document.documentElement.style.setProperty('--mimbar-segment-count',String(segments.length));
+      console.info('MIMBAR display segments',segments.map(x=>({width:Math.round(x.width),height:Math.round(x.height)})));
+    }else{
+      document.documentElement.style.removeProperty('--mimbar-segment-count');
+    }
+  }
+  updateFoldLayout();
+  window.addEventListener('resize',updateFoldLayout,{passive:true});
+  window.addEventListener('orientationchange',()=>setTimeout(updateFoldLayout,150),{passive:true});
+  if(navigator.devicePosture && navigator.devicePosture.addEventListener){
+    navigator.devicePosture.addEventListener('change',updateFoldLayout);
+  }
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',updateFoldLayout,{passive:true});
+  }
+})();
+
+</script>
+</body></html>
