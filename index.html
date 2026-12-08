@@ -1783,6 +1783,51 @@ body.home-lock #home{height:auto!important;min-height:0!important;overflow:visib
  #home .mimbar-radio-inline{position:relative!important;inset:auto!important;transform:none!important}
 }
 </style>
+
+<style id="mimbar-v76-native-touch-layout">
+/* Native-feeling responsive shell for iOS Safari, Android Chrome and tablets */
+:root{--m76-safe-top:env(safe-area-inset-top,0px);--m76-safe-bottom:env(safe-area-inset-bottom,0px)}
+html,body{width:100%;max-width:100%;overflow-x:hidden!important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,[role=button],input,select,textarea{touch-action:manipulation}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.55;cursor:not-allowed}
+.mimbar-watermark,.home-nearest-backdrop,.home-explore-backdrop{pointer-events:none}
+.home-nearest-modal,.home-explore-modal{z-index:50000!important;position:fixed!important;inset:0!important;padding:calc(12px + var(--m76-safe-top)) 12px calc(12px + var(--m76-safe-bottom))!important;align-items:center!important;justify-content:center!important}
+.home-nearest-dialog,.home-explore-dialog{position:relative!important;z-index:2!important;width:min(520px,calc(100vw - 24px))!important;max-height:calc(100dvh - 24px - var(--m76-safe-top) - var(--m76-safe-bottom))!important;overflow:auto!important;overscroll-behavior:contain!important;padding:18px!important}
+.home-nearest-dialog-head,.home-explore-head{position:sticky!important;top:-18px!important;z-index:5!important;background:#fffefa!important;padding:3px 0 10px!important}
+.home-nearest-close,.home-explore-close{position:relative!important;z-index:10!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;display:grid!important;place-items:center!important;font-size:26px!important;touch-action:manipulation!important;pointer-events:auto!important}
+.home-nearest-dialog button,.home-explore-dialog button{position:relative;z-index:3;min-height:42px;pointer-events:auto!important}
+.home-nearest-backdrop,.home-explore-backdrop{z-index:0!important}
+.home-nearest-dialog{margin:auto!important}
+.home-explore-dialog{margin:auto!important}
+.home-nearest-card-modal .home-nearest-map iframe{width:100%!important;max-width:100%!important}
+#firebaseStatus,#firebaseStatusBanner,.firebase-status,.firebase-status-pill,.firebase-connection-status,[data-firebase-status]{display:none!important}
+#mimbarTestLauncher{display:none!important;pointer-events:none!important}
+#mimbarTestOverlay{z-index:60000!important}
+@media(max-width:700px){
+ body.home-lock .app{min-height:100svh!important;height:auto!important}
+ body.home-lock main{min-height:100svh!important;height:auto!important;padding-left:14px!important;padding-right:14px!important;padding-bottom:calc(82px + var(--m76-safe-bottom))!important}
+ body.home-lock #home{display:flex!important;flex-direction:column!important;gap:12px!important;min-height:0!important;height:auto!important;justify-content:flex-start!important}
+ body.home-lock .home-compact-hero{width:100%!important;min-height:0!important;margin:0!important}
+ body.home-lock .prayer-count-card,.home-nearest-launch,.home-quran-radio{width:100%!important;box-sizing:border-box!important}
+ body.home-lock .home-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;width:100%!important;margin:0!important}
+ body.home-lock .home-shortcuts button{min-height:66px!important;justify-content:center!important;padding:10px!important;font-size:13px!important}
+ body.home-lock .home-discover-compact{width:100%!important;margin:0!important}
+ body.home-lock .bottomnav{z-index:1200!important;bottom:0!important;padding-bottom:var(--m76-safe-bottom)!important}
+ .home-nearest-dialog,.home-explore-dialog{width:min(520px,calc(100vw - 24px))!important;border-radius:20px!important}
+}
+@media(min-width:701px) and (max-width:1100px){
+ body.home-lock main{padding:18px 22px 100px!important}
+ body.home-lock #home{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-content:start!important}
+ body.home-lock .home-compact-hero{grid-column:1/-1!important}
+ body.home-lock .home-discover-compact{grid-column:1/-1!important}
+ body.home-lock .home-shortcuts{grid-column:1/-1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.home-lock .prayer-count-card,.home-nearest-launch,.home-quran-radio{width:100%!important;box-sizing:border-box!important}
+}
+@media(hover:none) and (pointer:coarse){
+ button,a,[role=button]{min-height:42px}
+}
+</style>
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -2346,7 +2391,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=75',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=76',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
@@ -2942,7 +2987,7 @@ console.info("MIMBAR Firebase connected", {
 #mimbarTestPanel .mt-result .arabic{font-size:22px;line-height:1.9;text-align:right;direction:rtl}
 @media(max-width:650px){#mimbarTestPanel{margin:0 auto;padding:15px;border-radius:17px}#mimbarTestPanel .mt-grid{grid-template-columns:1fr}#mimbarTestLauncher{right:12px;bottom:12px}}
 </style>
-<button id="mimbarTestLauncher" type="button" onclick="MIMBAR_TEST.open()">MIMBAR · Full-System Test</button>
+
 <div id="mimbarTestOverlay" role="dialog" aria-modal="true" aria-label="MIMBAR live feature test">
  <div id="mimbarTestPanel">
   <button class="mt-close" onclick="MIMBAR_TEST.close()" aria-label="Close">×</button>
@@ -4013,7 +4058,7 @@ console.info("MIMBAR Firebase connected", {
   }else if(kind==='qibla'){
    const deg=Number(data?.bearing);
    title.textContent='Qibla direction · PiP';
-   body.innerHTML='<div id="featurePipCompass" style="transform:rotate(0deg)"><span style="font-size:12px;font-weight:800;color:#315b46;z-index:1">N</span></div><h3 style="text-align:center;color:#315b46;margin:0">'+(Number.isFinite(deg)?deg.toFixed(1)+'° from true north':'Bearing unavailable')+'</h3><p style="text-align:center;margin:5px 0;color:#7b887f">Geographic bearing to the Kaaba. Compass heading depends on device sensors and calibration.</p><div class="pip-actions" style="justify-content:center"><button type="button" onclick="MIMBAR_DAILY.open(\\'qibla\\')">Open full Qibla tools</button></div>';
+   body.innerHTML='<div id="featurePipCompass" style="transform:rotate(0deg)"><span style="font-size:12px;font-weight:800;color:#315b46;z-index:1">N</span></div><h3 style="text-align:center;color:#315b46;margin:0">'+(Number.isFinite(deg)?deg.toFixed(1)+'° from true north':'Bearing unavailable')+'</h3><p style="text-align:center;margin:5px 0;color:#7b887f">Geographic bearing to the Kaaba. Compass heading depends on device sensors and calibration.</p><div class="pip-actions" style="justify-content:center"><button type="button" onclick="MIMBAR_DAILY.open(\'qibla\')">Open full Qibla tools</button></div>';
    const rose=body.querySelector('#featurePipCompass');if(rose&&Number.isFinite(deg))rose.style.setProperty('--bearing',deg+'deg');
   }
  };
