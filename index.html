@@ -2469,12 +2469,12 @@ renderNotes();
    const recorder=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
    const note=document.getElementById('liveCompatibilityNote');
    if(note){
-     if(speech) note.textContent='Detected '+detectedPlatform+' · '+detectedBrowser+'. Live speech recognition is available. Keep this page open while listening.';
+     if(speech) note.textContent='Detected '+detectedPlatform+' · '+detectedBrowser+'. MIMBAR uses local recording and on-device transcription; stop recording to process the audio.';
      else if(recorder) note.textContent='Detected '+detectedPlatform+' · '+detectedBrowser+'. Audio recording fallback is ready; stop the recording to transcribe it.';
      else note.textContent='Detected '+detectedPlatform+' · '+detectedBrowser+'. This browser does not expose compatible microphone capture. Use an audio/video upload instead.';
    }
    const status=document.getElementById('micStatus');
-   if(status&&!speech&&recorder)status.textContent='Compatibility mode ready: record the khutbah, then MIMBAR will transcribe the recording in this browser.';
+   if(status&&recorder)status.textContent='Privacy-first mode ready: record the khutbah, then stop to transcribe it locally on this device.';
    return {platform:detectedPlatform,browser:detectedBrowser,speech,recorder};
  };
  window.MIMBAR_COMPATIBILITY=detectClientEnvironment();
@@ -2582,94 +2582,18 @@ renderNotes();
    }
  }
 
- window.toggleMic=function(){
-   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ window.toggleMic=async function(){
+   // Privacy-first mode: never use browser SpeechRecognition here because its
+   // audio may be processed by a browser vendor's online service.
    if(fallbackRecording){
      try{fallbackRecorder?.stop();}catch(e){}
      return;
    }
-   if(listening||(captureRequested&&!restartingRecognition)){
-     captureRequested=false;
-     if(recognitionRestartTimer){clearTimeout(recognitionRestartTimer);recognitionRestartTimer=null;}
-     try{recognition?.stop();}catch(e){}
+   if(listening){
      listening=false;
-     if(micBtn)micBtn.textContent='🎙 Resume Capture';
-     setMicStatus('Capture paused by you. Your transcript remains on this page.');
-     setCaptureState('Paused');
-     return;
+     setCaptureState('Ready');
    }
-   if(!SR){
-     if(fallbackRecording){try{fallbackRecorder?.stop();}catch(e){}return;}
-     startFallbackRecording();
-     return;
-   }
-   try{
-     captureRequested=true;
-     recognitionRestartAttempts=0;
-     if(recognitionRestartTimer){clearTimeout(recognitionRestartTimer);recognitionRestartTimer=null;}
-     recognition=new SR();
-     recognition.lang=document.getElementById('speechLanguage')?.value||'ms-MY';
-     recognition.continuous=true;
-     recognition.interimResults=true;
-     recognition.maxAlternatives=1;
-     recognition.onstart=()=>{
-       recognitionRestartAttempts=0;
-       listening=true;
-       if(micBtn)micBtn.textContent='■ End Capture';
-       setMicStatus('Listening in '+(document.getElementById('speechLanguage')?.selectedOptions[0]?.textContent||'selected language')+'. Keep Chrome open and the screen awake.');
-       setCaptureState('Listening');
-       const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='LIVE';
-     };
-     recognition.onerror=e=>{
-       setMicStatus('Speech recognition issue: '+e.error+'. '+(['network','no-speech','aborted'].includes(e.error)?'MIMBAR will attempt to resume listening.':'Check microphone permission and browser settings.'));
-       if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){
-         captureRequested=false;listening=false;
-         if(recognitionRestartTimer){clearTimeout(recognitionRestartTimer);recognitionRestartTimer=null;}
-         setCaptureState(e.error==='audio-capture'?'Microphone unavailable':'Permission needed');
-       }
-     };
-     recognition.onend=()=>{
-       listening=false;
-       if(!captureRequested){
-         if(micBtn)micBtn.textContent='🎙 Resume Capture';
-         if(document.getElementById('captureState')?.textContent==='Listening')setCaptureState('Paused');
-         return;
-       }
-       recognitionRestartAttempts++;
-       if(recognitionRestartAttempts>12){
-         captureRequested=false;
-         if(micBtn)micBtn.textContent='🎙 Resume Capture';
-         setCaptureState('Paused');
-         setMicStatus('Speech recognition stopped repeatedly. Your captured notes are preserved; tap Resume Capture to continue.');
-         return;
-       }
-       const delay=Math.min(1200+recognitionRestartAttempts*500,6000);
-       setCaptureState('Reconnecting');
-       setMicStatus('Speech recognition session ended. Reconnecting automatically… your captured notes are preserved.');
-       recognitionRestartTimer=setTimeout(()=>{
-         recognitionRestartTimer=null;
-         if(!captureRequested)return;
-         try{restartingRecognition=true;window.toggleMic();}catch(err){
-           captureRequested=false;
-           if(micBtn)micBtn.textContent='🎙 Resume Capture';
-           setCaptureState('Paused');
-           setMicStatus('Could not resume speech recognition: '+(err.message||err)+'. Your notes are preserved.');
-         }finally{restartingRecognition=false;}
-       },delay);
-     };
-     recognition.onresult=e=>{
-       let interim='';
-       for(let i=e.resultIndex;i<e.results.length;i++){
-         const text=e.results[i][0].transcript||'';
-         if(e.results[i].isFinal)appendFinalSpeech(text);
-         else interim+=text;
-       }
-       if(interimEl)interimEl.textContent=interim?'Hearing: '+interim:'';
-     };
-     recognition.start();
-   }catch(err){
-     setMicStatus('Could not start capture: '+err.message+'. Please retry.');
-   }
+   await startFallbackRecording();
  };
  window.saveLiveSession=async function(){
    const cloud=document.getElementById('cloudSaveState');
