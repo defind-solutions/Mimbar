@@ -2409,7 +2409,7 @@ renderNotes();
    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=83',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
- let recognition=null, listening=false, captureRequested=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
+ let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
  let fallbackRecorder=null, fallbackStream=null, fallbackChunks=[], fallbackRecording=false;
  let detectedPlatform='unknown', detectedBrowser='browser';
  const micStatus=document.getElementById('micStatus');
@@ -2548,7 +2548,7 @@ renderNotes();
      try{fallbackRecorder?.stop();}catch(e){}
      return;
    }
-   if(listening||captureRequested){
+   if(listening||(captureRequested&&!restartingRecognition)){
      captureRequested=false;
      if(recognitionRestartTimer){clearTimeout(recognitionRestartTimer);recognitionRestartTimer=null;}
      try{recognition?.stop();}catch(e){}
@@ -2608,12 +2608,12 @@ renderNotes();
        recognitionRestartTimer=setTimeout(()=>{
          recognitionRestartTimer=null;
          if(!captureRequested)return;
-         try{window.toggleMic();}catch(err){
+         try{restartingRecognition=true;window.toggleMic();}catch(err){
            captureRequested=false;
            if(micBtn)micBtn.textContent='🎙 Resume Capture';
            setCaptureState('Paused');
            setMicStatus('Could not resume speech recognition: '+(err.message||err)+'. Your notes are preserved.');
-         }
+         }finally{restartingRecognition=false;}
        },delay);
      };
      recognition.onresult=e=>{
