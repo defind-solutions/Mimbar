@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v53-mora-prayer-source">
+<meta name="mimbar-build" content="v54-nearby-scroll-fix">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1266,7 +1266,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=53',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=54',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
@@ -2150,9 +2150,9 @@ console.info("MIMBAR Firebase connected", {
 
 
 <style id="mimbar-daily-live-styles">
-#mdOverlay{position:fixed;inset:0;z-index:10050;background:#14251dcc;display:none;align-items:flex-end;justify-content:center;padding:12px}
+#mdOverlay{position:fixed;inset:0;z-index:10050;background:#14251dcc;display:none;align-items:center;justify-content:center;padding:12px;overflow:hidden;overscroll-behavior:contain}
 #mdOverlay.open{display:flex}
-#mdPanel{width:min(760px,100%);max-height:min(90dvh,900px);overflow:auto;background:#fffefa;color:#203b31;border:1px solid #e2e9df;border-radius:24px;padding:20px;box-shadow:0 25px 80px #0004;overscroll-behavior:contain}
+#mdPanel{width:min(760px,100%);height:min(90dvh,900px);max-height:calc(100dvh - 24px);min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;background:#fffefa;color:#203b31;border:1px solid #e2e9df;border-radius:24px;padding:20px;box-shadow:0 25px 80px #0004;scrollbar-gutter:stable}
 #mdPanel h2{margin:0 0 5px;font-size:22px}
 #mdPanel .md-muted{color:#74847a;font-size:12px;line-height:1.5}
 #mdPanel .md-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -2171,7 +2171,7 @@ console.info("MIMBAR Firebase connected", {
 #mdNeedle{width:6px;height:75px;background:#285440;position:absolute;top:22px;left:calc(50% - 3px);transform-origin:50% 73px;border-radius:6px}
 #mdNeedle:after{content:"";position:absolute;top:-3px;left:-7px;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:19px solid #b67d43}
 #mdCompass span{font-weight:900;font-size:18px}
-@media(max-width:600px){#mdOverlay{padding:0;align-items:flex-end}#mdPanel{border-radius:22px 22px 0 0;max-height:92dvh;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}#mdPanel .md-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){#mdOverlay{padding:0;align-items:flex-end}#mdPanel{width:100%;height:92dvh;max-height:92dvh;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior-y:contain}#mdPanel .md-grid{grid-template-columns:1fr 1fr}}
 </style>
 <div id="mdOverlay" role="dialog" aria-modal="true" aria-label="Prayer times and location">
  <section id="mdPanel">
@@ -2212,7 +2212,14 @@ console.info("MIMBAR Firebase connected", {
   <div class="md-card" id="mdNearbySection">
    <b>Masjid nearby</b>
    <p class="md-muted">Searches OpenStreetMap community map data around your shared location. Listings are not an official MORA directory.</p>
-   <div id="mdNearbyList" class="md-muted">Location required. Select “Use my location” then “Find nearby masjid”.</div>
+   <div class="md-row" style="margin:8px 0">
+    <input id="mdNearbySearch" type="search" placeholder="Search masjid, surau, musollah or kampong…" aria-label="Search nearby prayer places" style="flex:1;min-width:180px;border:1px solid #dce5da;border-radius:10px;padding:10px;background:white;color:#203b31">
+    <select id="mdNearbyDistrict" aria-label="Filter by district" style="max-width:190px">
+     <option value="All">All districts</option><option>Brunei-Muara</option><option>Tutong</option><option>Belait</option><option>Temburong</option>
+    </select>
+   </div>
+   <div id="mdNearbyCount" class="md-muted" aria-live="polite">Directory is ready to browse.</div>
+   <div id="mdNearbyList" class="md-muted">Opening directory…</div>
    <a id="mdMapsLink" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Open map ↗</a>
   </div>
   <div class="md-muted">MIMBAR requests location only after you tap “Use my location”. Coordinates are held in this page session and are not sent to MIMBAR Firebase. Sharing location is a separate action you control.</div>
@@ -2228,7 +2235,11 @@ console.info("MIMBAR Firebase connected", {
   const p1=rad(lat),p2=rad(kaaba.lat),dl=rad(kaaba.lon-lon);
   return (Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl))*180/Math.PI+360)%360;
  }
- function distKm(lat,lon){const R=6371,p1=rad(lat),p2=rad(kaaba.lat),dp=p2-p1,dl=rad(kaaba.lon-lon);const a=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(a));}
+ function distKm(lat1,lon1,lat2=kaaba.lat,lon2=kaaba.lon){
+  const R=6371,p1=rad(lat1),p2=rad(lat2),dp=p2-p1,dl=rad(lon2-lon1);
+  const a=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a));
+ }
  function fmtDate(d){return [String(d.getDate()).padStart(2,'0'),String(d.getMonth()+1).padStart(2,'0'),d.getFullYear()].join('-');}
  function showSection(which){
   $('mdPrayerSection').style.display=which==='qibla'?'none':'block';
@@ -2246,6 +2257,7 @@ console.info("MIMBAR Firebase connected", {
   }else if(!coords){
    $('mdLocationStatus').textContent='Location has not been requested. Use “Use my location” for Qibla and nearby places.';
   }else if(which!=='qibla')refreshPrayer();
+  if(which==='nearby')nearby();
  }
  function close(){$('mdOverlay').classList.remove('open');document.body.style.overflow='';if(countTimer)clearInterval(countTimer);if(compassHandler){window.removeEventListener('deviceorientationabsolute',compassHandler);window.removeEventListener('deviceorientation',compassHandler);compassHandler=null;}}
  function locate(){
@@ -2403,12 +2415,21 @@ console.info("MIMBAR Firebase connected", {
   const pad=0.08, left=coords.lon-pad,right=coords.lon+pad,top=coords.lat+pad,bottom=coords.lat-pad;
   box.innerHTML='<iframe title="Nearby mosque map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:250px;border:0;border-radius:14px" src="https://www.openstreetmap.org/export/embed.html?bbox='+left+'%2C'+bottom+'%2C'+right+'%2C'+top+'&layer=mapnik&marker='+coords.lat+'%2C'+coords.lon+'"></iframe>';
  }
+ function renderNearbyDirectory(items,message=''){
+  const q=($('mdNearbySearch')?.value||'').trim().toLowerCase();
+  const d=$('mdNearbyDistrict')?.value||'All';
+  const filtered=items.filter(x=>(d==='All'||x.district===d)&&(!q||[x.name,x.kampong,x.district].join(' ').toLowerCase().includes(q)));
+  const count=$('mdNearbyCount');if(count)count.textContent=filtered.length+' places shown'+(coords?' · sorted by distance':' · distance requires location');
+  $('mdNearbyList').innerHTML=(message?'<p class="md-muted">'+escapeHtml(message)+'</p>':'')+
+   (filtered.length?filtered.slice(0,50).map(x=>'<div class="md-prayer"><span><b>'+escapeHtml(x.name)+'</b><br><small>'+escapeHtml(x.kampong||x.district||'Brunei')+' · '+(Number.isFinite(x.distance)?x.distance.toFixed(1)+' km away':'Distance unavailable')+(x.phone?' · Tel '+escapeHtml(x.phone):'')+'</small><br><small class="md-muted">Source: '+escapeHtml(x.source||'OpenStreetMap community data')+'</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lon+'">Directions ↗</a></div>').join(''):'<p class="md-muted">No matching places. Try another search or district.</p>')+
+   '<p class="md-muted">Directory coverage is partial. Map/community listings are not an official MORA directory; verify details before travelling.</p>';
+ }
  async function nearby(){
   const base=BRUNEI_MASJID_FALLBACK.map(m=>({...m,distance:coords?distKm(coords.lat,coords.lon,m.lat,m.lon):null}));
   const showFallback=(message)=>{
    liveMosques=base.slice().sort((a,b)=>Number.isFinite(a.distance)&&Number.isFinite(b.distance)?a.distance-b.distance:0);
    filterMosques();mapDirectoryResults(base);
-   $('mdNearbyList').innerHTML='<p>'+escapeHtml(message)+'</p>'+liveMosques.map(x=>'<div class="md-prayer"><span><b>'+escapeHtml(x.name)+'</b><br><small>'+escapeHtml(x.kampong)+' · '+(Number.isFinite(x.distance)?x.distance.toFixed(1)+' km away':'Distance unavailable')+(x.phone?' · Tel '+escapeHtml(x.phone):'')+'</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lon+'">Directions ↗</a></div>').join('')+'<p class="md-muted">Fallback listings use the MORA published mosque contact list and a published Brunei spatial dataset. Coverage is partial.</p>';
+   renderNearbyDirectory(liveMosques,message);
   };
   if(!coords){showFallback('Showing known Brunei mosque locations. Allow location access to sort by distance.');locate();return;}
   $('mdNearbyList').textContent='Searching nearby mapped mosques and surau…';
@@ -2424,7 +2445,7 @@ console.info("MIMBAR Firebase connected", {
    }).filter(Boolean);
    for(const f of base){if(!items.some(x=>x.name.toLowerCase()===f.name.toLowerCase()||distKm(x.lat,x.lon,f.lat,f.lon)<0.15))items.push(f);}
    items.sort((a,b)=>a.distance-b.distance);liveMosques=items;filterMosques();mapDirectoryResults(items);
-   $('mdNearbyList').innerHTML=items.slice(0,25).map(x=>'<div class="md-prayer"><span><b>'+escapeHtml(x.name)+'</b><br><small>'+x.distance.toFixed(1)+' km away · '+escapeHtml(x.kampong||x.district||'Brunei')+'</small>'+(x.phone?'<br><small>Tel '+escapeHtml(x.phone)+'</small>':'')+'</span><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lon+'">Directions ↗</a></div>').join('')+'<p class="md-muted">Live OpenStreetMap results plus fallback listings. Verify details before travelling.</p>';
+   renderNearbyDirectory(items,'Live OpenStreetMap results plus known fallback listings.');
   }catch(e){showFallback('Live nearby search unavailable ('+(e.name==='AbortError'?'timed out':e.message)+'). Showing fallback listings instead.');}
  }
  function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -2443,6 +2464,8 @@ console.info("MIMBAR Firebase connected", {
   try{if(navigator.share)await navigator.share({title:'My location',text,url:'https://www.google.com/maps?q='+coords.lat+','+coords.lon});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);$('mdLocationStatus').textContent='Location link copied to clipboard.';}else $('mdLocationStatus').textContent=text;}
   catch(e){if(e.name!=='AbortError')$('mdLocationStatus').textContent='Could not share location: '+e.message;}
  }
+ $('mdNearbySearch')?.addEventListener('input',()=>renderNearbyDirectory(liveMosques));
+ $('mdNearbyDistrict')?.addEventListener('change',()=>renderNearbyDirectory(liveMosques));
  window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,loadHomePrayer,enableCompass,toggleMap};
  // Populate the Home prayer countdown on first load without requesting GPS permission.
  loadHomePrayer();
@@ -2490,7 +2513,7 @@ console.info("MIMBAR Firebase connected", {
 </script>
 
 
-<script id="mimbar-v51-file-transcription">
+<script id="mimbar-v54-nearby-scroll-fix">
 (()=>{
  let selectedFile=null, whisperPipeline=null, modelLoading=null, mediaUrl=null, busy=false;
  const $=id=>document.getElementById(id);
