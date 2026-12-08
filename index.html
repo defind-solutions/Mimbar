@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v56-home-prayer-radio-nearest">
+<meta name="mimbar-build" content="v57-home-layout-reorganisation">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -787,6 +787,68 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 @media(prefers-reduced-motion:reduce){.home-nearest-card,.home-nearest-pulse{animation:none}}
 </style>
 
+
+<style id="mimbar-v57-home-reorganisation">
+/* Shorter Home composition: keep the key actions visible sooner. */
+.home-compact-hero{padding:clamp(14px,2.5vw,24px)!important;gap:12px!important}
+.home-compact-copy h1{font-size:clamp(25px,4vw,38px)!important;line-height:1.08!important;margin:8px 0!important}
+.home-compact-copy p{font-size:13px!important;line-height:1.45!important;margin:7px 0 10px!important}
+.home-compact-copy .actions{gap:7px!important;flex-wrap:wrap}
+.home-compact-copy .actions .btn{padding:9px 12px!important;font-size:11px!important}
+.home-compact-art{max-height:150px!important;overflow:hidden;border-radius:18px!important}
+.home-compact-art img{width:100%;height:150px!important;object-fit:cover!important;object-position:center 55%}
+.home-info-row{gap:9px!important;margin-top:10px!important}
+.prayer-count-card{padding:11px 13px!important;margin:0!important}
+.prayer-count-right strong{font-size:21px!important}
+.home-shortcuts{margin:8px 0 0!important;gap:7px!important}
+.home-shortcuts button{padding:8px 10px!important}
+.home-nearest-launch{display:flex;align-items:center;gap:10px;width:100%;min-width:0;text-align:left;margin:8px 0 0;padding:10px 12px;border:1px solid #dce7dc;border-radius:15px;background:linear-gradient(110deg,#f0f6ed,#fffefa);color:#244638;box-shadow:0 4px 14px #244d370c}
+.home-nearest-launch-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#e1eee2;font-size:18px;flex:0 0 auto}
+.home-nearest-launch-copy{display:grid;gap:2px;min-width:0;flex:1}
+.home-nearest-launch-copy b{font-size:12px}
+.home-nearest-launch-copy small{font-size:10px;color:#718278;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-nearest-launch-arrow{font-size:17px;color:#527664}
+.home-quran-radio-compact{padding:8px 10px!important;margin:8px 0 12px!important;gap:9px!important;border-radius:14px!important;box-shadow:none!important}
+.home-quran-radio-compact .home-radio-art{width:32px;height:32px;border-radius:10px;font-size:19px}
+.home-quran-radio-compact .home-radio-copy .eyebrow{font-size:8px;letter-spacing:1px}
+.home-quran-radio-compact .home-radio-copy b{font-size:11px}
+.home-quran-radio-compact .home-radio-copy small{font-size:9px}
+.home-quran-radio-compact #homeRadioPlay{width:32px;height:32px;font-size:12px}
+.home-quran-radio-compact .home-radio-source{right:10px;bottom:-13px;font-size:8px}
+.home-events{padding:12px 13px!important;margin-bottom:12px!important}
+.home-events .home-section-heading h2{font-size:15px!important}
+.home-discover-compact{margin-top:10px!important}
+.home-discover-compact .home-section-heading{margin-bottom:9px!important}
+.home-discover-compact .home-section-heading h2{font-size:16px!important}
+.home-space-grid{gap:8px!important}
+.home-space{padding:10px!important;min-height:92px!important}
+.home-space b{font-size:10px!important}
+.home-space small{font-size:9px!important;line-height:1.3!important}
+.home-nearest-modal[hidden]{display:none!important}
+.home-nearest-modal{position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;padding:14px}
+.home-nearest-backdrop{position:absolute;inset:0;background:#14251dcc;backdrop-filter:blur(3px)}
+.home-nearest-dialog{position:relative;width:min(560px,100%);max-height:min(82dvh,760px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fffefa;border:1px solid #e2e9df;border-radius:22px;padding:16px;box-shadow:0 24px 70px #0004}
+.home-nearest-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.home-nearest-dialog-head h2{font-size:21px;margin:4px 0 0;color:#203b31}
+.home-nearest-close{width:36px;height:36px;border:1px solid #dce7dc;border-radius:11px;background:#edf3eb;color:#315f4b;font-size:24px}
+.home-nearest-modal-intro{font-size:12px;color:#718278;margin:8px 0 12px}
+.home-nearest-card-modal{margin:0!important;padding:12px!important;box-shadow:none!important}
+.home-nearest-card-modal .home-nearest-top{display:none}
+.home-nearest-card-modal .home-nearest-main{margin:0 0 10px}
+.home-nearest-card-modal .home-nearest-actions button{font-size:11px}
+.home-nearest-card-modal .home-nearest-map iframe{height:210px}
+@media(max-width:700px){
+ .home-compact-hero{padding:12px!important}
+ .home-compact-art,.home-compact-art img{height:112px!important;max-height:112px!important}
+ .home-compact-copy h1{font-size:25px!important}
+ .home-compact-copy p{font-size:11px!important}
+ .home-compact-copy .actions .btn{padding:8px 10px!important;font-size:10px!important}
+ .prayer-count-card{padding:9px 10px!important}
+ .prayer-count-right strong{font-size:18px!important}
+ .home-nearest-dialog{max-height:86dvh;padding:13px}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -843,23 +905,16 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
    </div>
    <div class="prayer-count-right"><small id="homePrayerCountdownLabel">COUNTDOWN</small><strong id="homePrayerCountdown">— — : — — : — —</strong><span id="homePrayerStatus">Tap to load local prayer times</span></div>
   </article>
-  <section class="home-nearest-card" id="homeNearestCard" aria-label="Nearest masjid spotlight">
-   <div class="home-nearest-top"><span class="home-nearest-kicker">NEAR YOUR AREA</span><span class="home-nearest-pulse" aria-hidden="true"></span></div>
-   <div class="home-nearest-main"><span class="home-nearest-icon">🕌</span><div class="home-nearest-copy"><b id="homeNearestName">Find your nearest masjid</b><small id="homeNearestMeta">Allow location access to calculate the closest prayer place.</small></div></div>
-   <div class="home-nearest-actions">
-    <button type="button" id="homeNearestFind" onclick="MIMBAR_DAILY.findHomeNearest()">Find nearest masjid</button>
-    <button type="button" id="homeNearestMapToggle" onclick="MIMBAR_DAILY.toggleHomeNearestMap()" disabled>Map PIP</button>
-   </div>
-   <div id="homeNearestMapWrap" class="home-nearest-map" hidden>
-    <iframe id="homeNearestMap" title="Map preview of nearest masjid" loading="lazy"></iframe>
-    <a id="homeNearestDirections" href="#" target="_blank" rel="noopener">Directions ↗</a>
-   </div>
-  </section>
+  <button type="button" class="home-nearest-launch" id="homeNearestLaunch" onclick="MIMBAR_DAILY.openHomeNearest()" aria-haspopup="dialog" aria-controls="homeNearestModal">
+   <span class="home-nearest-launch-icon">🕌</span>
+   <span class="home-nearest-launch-copy"><b>Nearest Masjid</b><small id="homeNearestLaunchMeta">Find a nearby prayer place</small></span>
+   <span class="home-nearest-launch-arrow">↗</span>
+  </button>
   <div class="home-shortcuts">
    <button onclick="MIMBAR_DAILY.open('qibla')"><span class="quick-icon blue">⌖</span><span><b>Qibla</b><small>Direction</small></span></button>
    <button onclick="go('local')"><span class="quick-icon lilac">⌖</span><span><b>Find a Masjid</b><small>Brunei directory</small></span></button>
   </div>
-  <section class="home-quran-radio" aria-label="Al Quran Radio">
+  <section class="home-quran-radio home-quran-radio-compact" aria-label="Al Quran Radio">
    <div class="home-radio-art"><span>۞</span></div>
    <div class="home-radio-copy"><div class="eyebrow">LISTEN & REFLECT</div><b>Al-Quran Radio</b><small id="homeRadioStatus">Quran recitation · Saudi Arabia</small></div>
    <button type="button" id="homeRadioPlay" aria-label="Play Quran radio" onclick="MIMBAR_RADIO.toggle()">▶</button>
@@ -891,6 +946,29 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   </div>
  </section>
 
+ 
+ <div class="home-nearest-modal" id="homeNearestModal" role="dialog" aria-modal="true" aria-labelledby="homeNearestModalTitle" hidden>
+  <div class="home-nearest-backdrop" data-nearest-close></div>
+  <div class="home-nearest-dialog">
+   <div class="home-nearest-dialog-head">
+    <div><div class="eyebrow">MIMBAR · MASJID & COMMUNITY</div><h2 id="homeNearestModalTitle">Nearest Masjid</h2></div>
+    <button type="button" class="home-nearest-close" data-nearest-close aria-label="Close nearest masjid">×</button>
+   </div>
+   <p class="home-nearest-modal-intro">Find the closest available mosque or prayer place and preview its location.</p>
+  <section class="home-nearest-card home-nearest-card-modal" id="homeNearestCard" aria-label="Nearest masjid spotlight">
+   <div class="home-nearest-top"><span class="home-nearest-kicker">NEAR YOUR AREA</span><span class="home-nearest-pulse" aria-hidden="true"></span></div>
+   <div class="home-nearest-main"><span class="home-nearest-icon">🕌</span><div class="home-nearest-copy"><b id="homeNearestName">Find your nearest masjid</b><small id="homeNearestMeta">Allow location access to calculate the closest prayer place.</small></div></div>
+   <div class="home-nearest-actions">
+    <button type="button" id="homeNearestFind" onclick="MIMBAR_DAILY.findHomeNearest()">Find nearest masjid</button>
+    <button type="button" id="homeNearestMapToggle" onclick="MIMBAR_DAILY.toggleHomeNearestMap()" disabled>Map PIP</button>
+   </div>
+   <div id="homeNearestMapWrap" class="home-nearest-map" hidden>
+    <iframe id="homeNearestMap" title="Map preview of nearest masjid" loading="lazy"></iframe>
+    <a id="homeNearestDirections" href="#" target="_blank" rel="noopener">Directions ↗</a>
+   </div>
+  </section>
+  </div>
+ </div>
 </section>
 
 <section class="page" id="live">
@@ -1305,7 +1383,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=56',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=57',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
@@ -2557,10 +2635,11 @@ console.info("MIMBAR Firebase connected", {
  function renderHomeNearest(item,message){
   const n=$('homeNearestName'),m=$('homeNearestMeta'),btn=$('homeNearestMapToggle');
   if(!n||!m)return;
-  if(!item){n.textContent="Find your nearest masjid";m.textContent=message||"Allow location access to calculate the closest prayer place.";if(btn)btn.disabled=true;return;}
+  if(!item){n.textContent="Find your nearest masjid";m.textContent=message||"Allow location access to calculate the closest prayer place.";if(btn)btn.disabled=true;const launch=$('homeNearestLaunchMeta');if(launch)launch.textContent="Find a nearby prayer place";return;}
   homeNearestItem=item;n.textContent=item.name;
   m.textContent=(Number.isFinite(item.distance)?item.distance.toFixed(1)+" km away":"Distance unavailable")+" · "+(item.kampong||item.district||"Brunei");
   if(btn)btn.disabled=false;
+  const launch=$('homeNearestLaunchMeta');if(launch)launch.textContent=(Number.isFinite(item.distance)?item.distance.toFixed(1)+' km · ':'')+item.name;
   const wrap=$('homeNearestMapWrap'),frame=$('homeNearestMap'),dir=$('homeNearestDirections');
   if(frame){const pad=.012;const lat=item.lat,lon=item.lon;frame.src="https://www.openstreetmap.org/export/embed.html?bbox="+(lon-pad)+"%2C"+(lat-pad)+"%2C"+(lon+pad)+"%2C"+(lat+pad)+"&layer=mapnik&marker="+lat+"%2C"+lon;}
   if(dir)dir.href="https://www.google.com/maps/dir/?api=1&destination="+item.lat+","+item.lon;
@@ -2591,6 +2670,18 @@ console.info("MIMBAR Firebase connected", {
   const wrap=$('homeNearestMapWrap');if(!wrap||!homeNearestItem)return;
   wrap.hidden=!wrap.hidden;
  }
+ function openHomeNearest(){
+  const modal=$('homeNearestModal');if(!modal)return;
+  modal.hidden=false;document.body.style.overflow='hidden';
+  if(homeNearestItem)renderHomeNearest(homeNearestItem);
+ }
+ function closeHomeNearest(){
+  const modal=$('homeNearestModal');if(!modal)return;
+  modal.hidden=true;document.body.style.overflow='';
+ }
+ document.addEventListener('click',e=>{if(e.target.closest('[data-nearest-close]'))closeHomeNearest();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('homeNearestModal')?.hidden)closeHomeNearest();});
+ 
  $('mdNearbySearch')?.addEventListener('input',()=>renderNearbyDirectory(liveMosques));
  $('mdNearbyDistrict')?.addEventListener('change',()=>renderNearbyDirectory(liveMosques));
  $('mdNearbyList')?.addEventListener('click',e=>{
@@ -2606,7 +2697,7 @@ console.info("MIMBAR Firebase connected", {
   const box=$('mdNearbyPip');box.classList.toggle('expanded');
   $('mdNearbyPipExpand').textContent=box.classList.contains('expanded')?'Compact map':'Expand map ↗';
  });
- window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,loadHomePrayer,enableCompass,toggleMap,findHomeNearest,toggleHomeNearestMap};
+ window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,loadHomePrayer,enableCompass,toggleMap,findHomeNearest,toggleHomeNearestMap,openHomeNearest,closeHomeNearest};
  // Populate the Home prayer countdown on first load without requesting GPS permission.
  loadHomePrayer();
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
