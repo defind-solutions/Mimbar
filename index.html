@@ -2031,6 +2031,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <b id="liveReferenceHeading">Quran & Hadith Recognition</b>
   <p id="liveReferenceStatus" class="muted" style="font-size:12px;margin:7px 0 0">Possible references will be searched against the Quran and Hadith records currently loaded from your Firestore database. Candidate matches require manual confirmation.</p>
   <div id="liveReferenceMatches" style="margin-top:10px"></div>
+  <div class="actions" style="margin-top:10px"><button class="btn light" type="button" onclick="searchBruneiSources('live')">Search MORA · UNISSA · KUPU SB for this khutbah</button></div>
+
  </section>
  <div class="sectionhead"><div><h2>Reference Status Guide</h2><p>Only confirmed source records should receive a grading label.</p></div></div>
  <div class="chips"><span class="chip" style="background:#e0edf3">Quran reference</span><span class="chip" style="background:#dff0e2">Sahih · source stated</span><span class="chip" style="background:#fff0d6">Hasan · source stated</span><span class="chip" style="background:#fbe3e3">Da'if · source stated</span><span class="chip">Unverified / candidate</span></div>
@@ -2069,6 +2071,18 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <section class="page" id="verify">
  <div class="eyebrow">Quran-first verification</div><h1>Quran & Hadith</h1><p class="lead">Check Quran quotations first, then compare possible Hadith references. MIMBAR shows traceable source evidence; it does not issue fatwas or religious rulings.</p>
  <div class="panel" style="margin-top:20px"><h2>Quran & Hadith Reference Checker</h2><p class="muted" style="font-size:13px">Paste an Arabic verse or a Malay, Indonesian or English quotation. MIMBAR searches available Quran and Hadith indexes, separates exact phrase matches from possible matches, and shows the source edition where supplied.</p><div id="quoteLanguageStatus" class="muted" style="font-size:12px;margin:10px 0 6px">Detected language: waiting for text</div><textarea class="notearea" id="quoteInput" placeholder="Paste a quotation in Arabic, Malay, Indonesian or English…"></textarea><div class="actions"><button class="btn" onclick="checkQuote()">Identify Source</button><button class="btn light" onclick="document.getElementById('quoteInput').value='';document.getElementById('quoteLanguageStatus').textContent='Detected language: waiting for text';document.getElementById('checkResult').innerHTML=''">Clear</button></div><div id="checkResult" style="margin-top:15px"></div></div>
+ <section class="panel" id="bruneiSourceSearch" style="margin-top:16px">
+  <div class="eyebrow">BRUNEI VERIFIED SOURCE NETWORK</div>
+  <h2 style="margin:6px 0">Search MORA · UNISSA · KUPU SB</h2>
+  <p class="muted" style="font-size:12px">Search links open the institutions' public resources or a targeted web search. These links are discovery tools, not proof that a source has confirmed the quotation. MIMBAR only labels a result institution-verified after an indexed document and its evidence are checked.</p>
+  <div id="bruneiSourceSearchLinks" class="quickgrid" style="margin-top:12px">
+   <a class="quick" href="https://www.mora.gov.bn/SitePages/Senarai%20Bahan%20Terbitan%20Yang%20Lulus.aspx" target="_blank" rel="noopener"><div class="qicon">🏛️</div><b>MORA approved publications</b><small>Official publication screening and Quran materials</small></a>
+   <a class="quick" href="https://unissa.edu.bn/journal" target="_blank" rel="noopener"><div class="qicon">🎓</div><b>UNISSA journals</b><small>Peer-reviewed Islamic studies, Usuluddin and Hadith research</small></a>
+   <a class="quick" href="https://unissa.edu.bn/offices/library/unissa-library-online-resources/" target="_blank" rel="noopener"><div class="qicon">📚</div><b>UNISSA / KUPU SB library access</b><small>Institutional repository and linked KUPU SB library catalogue</small></a>
+  </div>
+  <div class="actions" style="margin-top:12px"><button class="btn light" type="button" onclick="searchBruneiSources('verify')">Search these sources for my quotation</button></div>
+  <p class="muted" id="bruneiSourceSearchStatus" style="font-size:11px;margin:8px 0 0">No institutional document has been indexed or confirmed by this search panel yet.</p>
+ </section>
  <div class="sectionhead"><div><h2>How verification is presented</h2><p>Clear labels, never guesswork.</p></div></div><div class="quickgrid">
   <div class="quick" style="--wash:#dcebf0"><div class="qicon">📘</div><b>Exact match</b><small>Wording matched to an identified source.</small></div>
   <div class="quick" style="--wash:#e3eee2"><div class="qicon">🔎</div><b>Candidate match</b><small>Possible source; requires confirmation.</small></div>
@@ -2202,6 +2216,23 @@ function detectQuoteLanguage(text){
  const update=()=>{status.textContent='Detected language: '+detectQuoteLanguage(input.value).label;};
  input.addEventListener('input',update);input.addEventListener('paste',()=>setTimeout(update,0));
 })();
+// Brunei institutional source discovery. Search is user-initiated and opens institution-targeted web queries.
+function searchBruneiSources(context='verify'){
+ const input=context==='live'?document.getElementById('transcriptText'):document.getElementById('quoteInput');
+ const phrase=String(input?.value||input?.textContent||'').trim();
+ if(!phrase){toast('Enter or capture a quotation before searching institutional sources.');return;}
+ const compact=phrase.slice(0,420);
+ const q=encodeURIComponent('"'+compact+'"');
+ const targets=[
+  {name:'MORA',url:'https://www.google.com/search?q='+encodeURIComponent('site:mora.gov.bn '+q)},
+  {name:'UNISSA',url:'https://www.google.com/search?q='+encodeURIComponent('site:unissa.edu.bn '+q)},
+  {name:'KUPU SB',url:'https://www.google.com/search?q='+encodeURIComponent('(site:kupusb.edu.bn OR site:library.unissa.edu.bn) '+q)}
+ ];
+ const status=document.getElementById('bruneiSourceSearchStatus');
+ if(status)status.textContent='Opened targeted discovery searches. Review each result and confirm the document, author, edition and page; search snippets are not verification.';
+ targets.forEach(t=>window.open(t.url,'_blank','noopener'));
+}
+window.searchBruneiSources=searchBruneiSources;
 async function checkQuote(){
  const q=document.getElementById('quoteInput').value.trim(),out=document.getElementById('checkResult');
  if(!q){toast('Paste a text first.');return}
@@ -2446,7 +2477,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=101',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=102',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
