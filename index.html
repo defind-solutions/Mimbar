@@ -985,6 +985,125 @@ body.home-lock .site-footer,body.home-lock main>footer{display:none!important}
 @media(prefers-reduced-motion:reduce){body.home-lock *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 
+
+<style id="mimbar-v62-responsive-home-experience">
+/* Shared responsive foundation */
+#home{box-sizing:border-box}
+#home *{box-sizing:border-box}
+#home .home-compact-hero{min-width:0}
+#home .home-info-row{min-width:0}
+#home .home-quran-radio{min-width:0}
+#home .home-nearest-launch{min-width:0}
+
+/* DESKTOP: a wider editorial dashboard, not a tiny centred mobile card */
+@media (min-width:1100px){
+ body.home-lock .app{max-width:1800px!important;grid-template-columns:260px minmax(0,1fr)!important}
+ body.home-lock main{height:100vh!important;min-height:0!important;padding:22px clamp(28px,4vw,72px) 28px!important;overflow:hidden!important}
+ body.home-lock .topbar{margin:0 auto 18px!important;width:100%;max-width:1500px!important;min-height:36px!important}
+ body.home-lock #home{
+  width:100%!important;max-width:1500px!important;margin:0 auto!important;
+  display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr)!important;
+  grid-template-rows:minmax(190px,auto) auto auto!important;
+  grid-template-areas:"hero hero" "prayer radio" "nearest shortcuts";
+  align-content:center!important;align-items:stretch!important;gap:14px 18px!important;
+  height:calc(100vh - 105px)!important;min-height:0!important;overflow:hidden!important;
+ }
+ body.home-lock #home>.home-compact-hero{grid-area:hero!important;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr)!important;max-height:none!important;min-height:190px!important;padding:clamp(22px,2.5vw,38px)!important;gap:24px!important;margin:0!important;border-radius:24px!important}
+ body.home-lock #home .home-compact-copy h1{font-size:clamp(32px,3.2vw,48px)!important;line-height:1.06!important;margin:10px 0!important}
+ body.home-lock #home .home-compact-copy p{display:block!important;font-size:14px!important;max-width:620px!important;margin:0 0 18px!important}
+ body.home-lock #home .home-compact-copy .actions{gap:9px!important}
+ body.home-lock #home .home-compact-copy .actions .btn{font-size:11px!important;padding:11px 15px!important}
+ body.home-lock #home .home-compact-art,body.home-lock #home .home-compact-art img{height:155px!important;max-height:155px!important}
+ body.home-lock #home>.home-info-row{grid-area:prayer!important;display:flex!important;flex-direction:column!important;gap:12px!important;margin:0!important}
+ body.home-lock #home .prayer-count-card{min-height:92px!important;padding:17px 19px!important}
+ body.home-lock #home .prayer-count-left b{font-size:16px!important}
+ body.home-lock #home .prayer-count-left small{font-size:11px!important}
+ body.home-lock #home .prayer-count-right strong{font-size:26px!important}
+ body.home-lock #home .home-nearest-launch{margin:0!important;min-height:76px!important;padding:13px 16px!important}
+ body.home-lock #home .home-nearest-launch-icon{width:43px!important;height:43px!important;font-size:22px!important}
+ body.home-lock #home .home-nearest-launch-copy b{font-size:14px!important}
+ body.home-lock #home .home-nearest-launch-copy small{font-size:11px!important}
+ body.home-lock #home .home-shortcuts{justify-content:flex-start!important;gap:10px!important;margin:0!important}
+ body.home-lock #home .home-shortcuts button{padding:12px 15px!important;font-size:11px!important}
+ body.home-lock #home .home-quran-radio{grid-area:radio!important;align-self:stretch!important;display:flex!important;min-height:96px!important;margin:0!important;padding:18px!important;gap:13px!important;border-radius:18px!important}
+ body.home-lock #home .home-radio-art{width:48px!important;height:48px!important;font-size:25px!important}
+ body.home-lock #home .home-radio-copy .eyebrow{font-size:9px!important}
+ body.home-lock #home .home-radio-copy b{font-size:15px!important}
+ body.home-lock #home .home-radio-copy small{font-size:11px!important}
+ body.home-lock #home .mimbar-radio-inline{gap:8px!important}
+ body.home-lock #home .mimbar-radio-play{width:40px!important;height:40px!important;flex-basis:40px!important}
+ body.home-lock #home .mimbar-radio-status{display:block!important;font-size:10px!important}
+ body.home-lock #home .mimbar-radio-volume{display:flex!important}
+ body.home-lock #home>.home-events{display:none!important}
+ body.home-lock #home>.home-discover-compact{grid-area:shortcuts!important;align-self:center!important;display:block!important;margin:0!important}
+ body.home-lock #home .home-explore-launch{padding:13px 16px!important}
+}
+
+/* TABLET: balanced two-column workspace, larger touch targets */
+@media (min-width:701px) and (max-width:1099px){
+ body.home-lock .app{grid-template-columns:210px minmax(0,1fr)!important}
+ body.home-lock main{height:100vh!important;padding:18px 22px 88px!important;overflow:auto!important}
+ body.home-lock #home{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr)!important;grid-template-areas:"hero hero" "prayer radio" "nearest nearest" "shortcuts shortcuts";gap:12px!important;align-content:start!important;overflow:visible!important;height:auto!important}
+ body.home-lock #home>.home-compact-hero{grid-area:hero!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(160px,.65fr)!important;min-height:155px!important;max-height:none!important;padding:20px!important;margin:0!important;gap:14px!important}
+ body.home-lock #home .home-compact-copy h1{font-size:clamp(26px,3.4vw,36px)!important}
+ body.home-lock #home .home-compact-copy p{display:block!important;font-size:12px!important}
+ body.home-lock #home .home-compact-art,body.home-lock #home .home-compact-art img{height:120px!important;max-height:120px!important}
+ body.home-lock #home>.home-info-row{grid-area:prayer!important;display:flex!important;flex-direction:column!important;gap:10px!important;margin:0!important}
+ body.home-lock #home .prayer-count-card{min-height:76px!important}
+ body.home-lock #home .home-nearest-launch{min-height:62px!important;margin:0!important}
+ body.home-lock #home .home-shortcuts{justify-content:flex-start!important;margin:0!important;gap:8px!important}
+ body.home-lock #home .home-shortcuts button{padding:10px 12px!important}
+ body.home-lock #home .home-quran-radio{grid-area:radio!important;display:flex!important;align-self:start!important;margin:0!important;padding:14px!important}
+ body.home-lock #home .mimbar-radio-status{display:block!important}
+ body.home-lock #home>.home-events{display:none!important}
+ body.home-lock #home>.home-discover-compact{grid-area:shortcuts!important;display:block!important;margin:0!important}
+}
+
+/* PHONE: intentional single-column app dashboard with bottom navigation */
+@media (max-width:700px){
+ body.home-lock .app{height:100svh!important;min-height:0!important;grid-template-columns:minmax(0,1fr)!important}
+ body.home-lock main{height:100svh!important;min-height:0!important;padding:8px 12px calc(76px + env(safe-area-inset-bottom))!important;overflow:hidden!important}
+ body.home-lock .topbar{margin:0 0 8px!important;min-height:34px!important}
+ body.home-lock #home{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:8px!important;height:100%!important;min-height:0!important;overflow:hidden!important}
+ body.home-lock #home>.home-compact-hero{display:grid!important;grid-template-columns:minmax(0,1fr) 96px!important;gap:8px!important;padding:11px!important;margin:0!important;min-height:0!important;max-height:128px!important;border-radius:18px!important}
+ body.home-lock #home .home-compact-copy h1{font-size:clamp(18px,5.1vw,25px)!important;line-height:1.08!important;margin:5px 0!important}
+ body.home-lock #home .home-compact-copy p{display:none!important}
+ body.home-lock #home .home-compact-copy .eyebrow{font-size:7px!important;letter-spacing:1px!important}
+ body.home-lock #home .home-compact-copy .actions{gap:5px!important;flex-wrap:wrap!important}
+ body.home-lock #home .home-compact-copy .actions .btn{font-size:8px!important;padding:6px 7px!important;min-height:0!important}
+ body.home-lock #home .home-compact-art,body.home-lock #home .home-compact-art img{height:76px!important;max-height:76px!important;border-radius:12px!important}
+ body.home-lock #home>.home-info-row{display:flex!important;flex-direction:column!important;gap:7px!important;margin:0!important}
+ body.home-lock #home .prayer-count-card{min-height:52px!important;padding:8px 10px!important;margin:0!important}
+ body.home-lock #home .prayer-count-left .eyebrow{font-size:7px!important}
+ body.home-lock #home .prayer-count-left b{font-size:11px!important}
+ body.home-lock #home .prayer-count-left small{font-size:8px!important}
+ body.home-lock #home .prayer-count-right strong{font-size:16px!important}
+ body.home-lock #home .prayer-count-right small,body.home-lock #home .prayer-count-right span{font-size:7px!important}
+ body.home-lock #home .home-nearest-launch{min-height:42px!important;margin:0!important;padding:7px 9px!important}
+ body.home-lock #home .home-nearest-launch-icon{width:29px!important;height:29px!important;font-size:16px!important}
+ body.home-lock #home .home-nearest-launch-copy b{font-size:10px!important}
+ body.home-lock #home .home-nearest-launch-copy small{font-size:8px!important}
+ body.home-lock #home .home-shortcuts{display:flex!important;justify-content:center!important;gap:6px!important;margin:0!important}
+ body.home-lock #home .home-shortcuts button{padding:6px 8px!important;font-size:8px!important}
+ body.home-lock #home .home-shortcuts button .quick-icon{width:26px!important;height:26px!important}
+ body.home-lock #home .home-quran-radio{display:flex!important;min-height:40px!important;margin:0!important;padding:7px 9px!important;gap:7px!important}
+ body.home-lock #home .home-radio-art{width:29px!important;height:29px!important;font-size:16px!important}
+ body.home-lock #home .home-radio-copy .eyebrow{font-size:7px!important}
+ body.home-lock #home .home-radio-copy b{font-size:10px!important}
+ body.home-lock #home .home-radio-copy small{font-size:8px!important}
+ body.home-lock #home .mimbar-radio-play{width:30px!important;height:30px!important;flex-basis:30px!important}
+ body.home-lock #home .mimbar-radio-status,body.home-lock #home .mimbar-radio-volume{display:none!important}
+ body.home-lock #home>.home-events,body.home-lock #home>.home-discover-compact{display:none!important}
+}
+
+/* Avoid desktop-specific home-lock rules shrinking the content on short landscape screens */
+@media (min-width:701px) and (max-height:650px){
+ body.home-lock #home{height:auto!important;min-height:0!important;align-content:start!important}
+ body.home-lock #home>.home-compact-hero{min-height:130px!important}
+ body.home-lock #home .home-compact-art,body.home-lock #home .home-compact-art img{height:100px!important;max-height:100px!important}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -1530,7 +1649,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=61',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=62',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
