@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v93</title>
+<title>MIMBAR — Islamic Knowledge Companion · v94</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -2150,7 +2150,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <script>
 const labels={home:'Your Islamic knowledge companion',live:'MIMBAR Live · Khutbah Companion',local:'Masjid & Community',verify:'Quran & Hadith',library:'Ilm Library',explore:'Discover Deen',saved:'My Notes & Bookmarks',help:'Guidance & Help'};
 function mimbarOpenLiveSection(id){const el=document.getElementById(id);if(!el)return;el.open=true;requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}));}
-function go(page){document.body.classList.toggle('home-lock',page==='home');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumb').textContent=labels[page]||'MIMBAR';window.scrollTo({top:0,behavior:'smooth'});if(page==='saved')renderNotes()}
+function go(page){document.body.classList.toggle('home-lock',page==='home');document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumb').textContent=labels[page]||'MIMBAR';window.scrollTo({top:0,left:0,behavior:'auto'});if(page==='saved')renderNotes()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 function openPip(type){const pip=document.getElementById('pip');if(type==='quran'){document.getElementById('pipTitle').textContent='Quran reference · Preview';document.getElementById('pipBody').innerHTML='<div class="arabic">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</div><p style="text-align:center;margin:10px 0">For indeed, with hardship comes ease.</p><b>Surah Ash-Sharh · 94:5</b><p class="muted" style="font-size:11px;margin-top:9px">Illustrative reference preview. Confirm against the selected Mushaf text and translation edition.</p>'}else{document.getElementById('pipTitle').textContent='Hadith reference · Preview';document.getElementById('pipBody').innerHTML='<div class="arabic">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</div><p style="text-align:center;margin:10px 0">Actions are judged by intentions.</p><div style="display:flex;justify-content:space-between;gap:8px"><b>Sahih al-Bukhari · Hadith 1</b><span class="tag">Sahih</span></div><p class="muted" style="font-size:11px;margin-top:9px">Illustrative reference preview. Production version must show edition and grading evidence.</p>'}pip.classList.add('show')}
@@ -2421,7 +2421,7 @@ renderNotes();
    window.go=function(page){
      originalGo(page);
      navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-     window.scrollTo({top:0,behavior:'smooth'});
+     window.scrollTo({top:0,left:0,behavior:'auto'});
    };
  }
  // Install prompt (Android/Chromium); iOS users can use Share > Add to Home Screen.
@@ -4899,6 +4899,67 @@ body.home-lock .bottomnav,body.home-lock .mobile-bottom-nav{position:fixed!impor
  body:not(.home-lock) .app{display:block!important;height:auto!important;min-height:100dvh!important;overflow:visible!important}
  body:not(.home-lock) main{display:block!important;height:auto!important;min-height:calc(100dvh - 72px)!important;overflow:visible!important;overflow-y:visible!important;touch-action:pan-y!important;padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
  body:not(.home-lock) .page.active{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;min-height:0!important}
+}
+</style>
+
+
+<style id="mimbar-v94-native-scroll-stability">
+/* v94: use one native document scroller across desktop, mobile web and installed PWA. */
+html{
+  scroll-behavior:auto!important;
+  scroll-snap-type:none!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+body{
+  height:auto!important;
+  min-height:100%!important;
+  max-height:none!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y pinch-zoom!important;
+}
+body:not(.home-lock) .app{
+  height:auto!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body:not(.home-lock) main{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-y:visible!important;
+  overscroll-behavior: auto!important;
+  touch-action:pan-y!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+body:not(.home-lock) .page,
+body:not(.home-lock) .page.active{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overscroll-behavior: auto!important;
+  touch-action:pan-y!important;
+}
+body:not(.home-lock) .live-organizer,
+body:not(.home-lock) .live-organizer-content{
+  overflow:visible!important;
+}
+@media(max-width:900px){
+ html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+ body:not(.home-lock) .app,body:not(.home-lock) main,body:not(.home-lock) .page.active{
+   height:auto!important;max-height:none!important;overflow:visible!important;
+ }
+ body:not(.home-lock) main{
+   padding-bottom:calc(112px + env(safe-area-inset-bottom))!important;
+ }
 }
 </style>
 
