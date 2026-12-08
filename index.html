@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v85</title>
+<title>MIMBAR — Islamic Knowledge Companion · v86</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -2860,6 +2860,8 @@ function renderHomePrayer(records){
   const countEl=document.getElementById("homePrayerCountdown");
   const statusEl=document.getElementById("homePrayerStatus");
   if(!nameEl||!timeEl||!countEl||!statusEl)return;
+  // v82 is the single owner of the Home countdown. Firebase refreshes must not start a competing 1-second timer.
+  if(window.__mimbarV82PrayerTimer)return;
   const data=Array.isArray(records)?records:[];
   const readRow=(date)=>{
     const official=window.MIMBAR_DAILY?.officialPrayer?window.MIMBAR_DAILY.officialPrayer(date,0):(typeof moraOfficialRow==="function"?moraOfficialRow(date,0):null);
@@ -4652,4 +4654,10 @@ console.info("MIMBAR Firebase connected", {
 }
 </style>
 
-</body></html>
+
+<style id="mimbar-v86-prayer-countdown-single-owner">
+/* v86: keep the countdown text stable while only the numeric seconds change. */
+#homePrayerCountdown{font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1!important;white-space:nowrap!important;display:inline-block!important;min-width:9.2ch!important;text-align:right!important;contain:layout style!important}
+#homePrayerStatus{white-space:nowrap!important}
+</style>
+\n</body></html>
