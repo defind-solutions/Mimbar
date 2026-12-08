@@ -2256,8 +2256,27 @@ async function checkQuote(){
  const phraseWindows=(words)=>{const out=[];for(let n=Math.min(4,words.length);n>=2;n--){for(let i=0;i<=words.length-n;i++)out.push(words.slice(i,i+n).join(' '));}for(const w of words)if(w.length>=5)out.push(w);return [...new Set(out)].slice(0,12)};
  const searchQuran=async()=>{
   const queryTokens=tokens(q);if(isArabic){
-   const j=await get('https://api.alquran.cloud/v1/search/'+encodeURIComponent(q)+'/all/quran-uthmani');
-   return (j?.data?.matches||[]).map(r=>({...r,_edition:'quran-uthmani',_match:similarity(q,r.text),_exactPhrase:exactPhraseMatch(q,r.text)}));
+   // Long Arabic ayat often fail as one search string (diacritics, pause marks and
+   // orthographic variants). Search several short contiguous phrases, then score
+   // the returned complete ayat against the original quotation.
+   const arabicTerms=[q,...phraseWindows(queryTokens).filter(t=>t.split(' ').length>=2).slice(0,10)];
+   const groups=await Promise.all([...new Set(arabicTerms)].map(term=>
+     get('https://api.alquran.cloud/v1/search/'+encodeURIComponent(term)+'/all/quran-uthmani',11000)
+       .then(j=>j?.data?.matches||[]).catch(()=>[])
+   ));
+   const map=new Map();
+   for(const r of groups.flat()){
+     const key=(r.surah?.number||'')+':'+(r.numberInSurah||'');
+     if(key===':')continue;
+     const exact=exactPhraseMatch(q,r.text);
+     const score=similarity(q,r.text);
+     const previous=map.get(key);
+     if(!previous||score.score>previous._match.score||exact&&!previous._exactPhrase)
+       map.set(key,{...r,_edition:'Quran Arabic text index (Uthmani)',_match:score,_exactPhrase:exact});
+   }
+   return [...map.values()]
+     .filter(r=>r._exactPhrase||(r._match.hits>=Math.min(5,queryTokens.length)&&r._match.score>=0.72))
+     .sort((a,b)=>(Number(b._exactPhrase)-Number(a._exactPhrase))||b._match.score-a._match.score).slice(0,5);
   }
   const terms=phraseWindows(queryTokens);
   if(!terms.length)return [];
@@ -2477,7 +2496,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=102',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=103',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
