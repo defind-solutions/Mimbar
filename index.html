@@ -4177,4 +4177,154 @@ console.info("MIMBAR Firebase connected", {
  body.home-lock .home-discover-compact{display:none!important}
 }
 </style>
+
+<style id="mimbar-v78-layout-and-home-controls">
+/* v78: repair responsive feature layout and ensure controls are visible/clickable */
+@media(min-width:1100px){
+  #home.page.active{
+    display:grid!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"hero" "essentials" "features" "events"!important;
+    align-content:start!important;justify-items:stretch!important;
+    gap:18px!important;
+  }
+  #home>.home-compact-hero,#home>.home-info-row,#home>.home-desktop-feature-grid,#home>.home-events{
+    width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;
+  }
+  #home>.home-desktop-feature-grid{display:block!important;grid-area:features!important}
+  #home .home-desktop-feature-cards{
+    display:grid!important;width:100%!important;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr))!important;
+    gap:14px!important;
+  }
+  #home .home-desktop-feature-cards button{
+    display:grid!important;grid-template-columns:48px minmax(0,1fr) 18px!important;
+    width:100%!important;min-width:0!important;min-height:112px!important;
+    padding:18px!important;box-sizing:border-box!important;overflow:hidden!important;
+    align-items:center!important;text-align:left!important;
+  }
+  #home .home-desktop-feature-cards button b,
+  #home .home-desktop-feature-cards button small{min-width:0!important;overflow-wrap:anywhere!important;white-space:normal!important}
+}
+@media(max-width:1099px){
+  #home.page.active{display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    justify-content:flex-start!important;height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;gap:11px!important;width:100%!important}
+  #home>.home-compact-hero,#home>.home-info-row,#home>.home-events,#home>.home-discover-compact{
+    display:block!important;flex:0 0 auto!important;width:100%!important;max-width:none!important;
+    min-width:0!important;box-sizing:border-box!important;margin:0!important;
+  }
+  #home>.home-info-row{display:flex!important;flex-direction:column!important;gap:9px!important}
+  #home>.home-desktop-feature-grid{display:none!important}
+  #home>.home-discover-compact{display:block!important;visibility:visible!important;opacity:1!important}
+  #home .home-explore-launch{display:flex!important;visibility:visible!important;opacity:1!important;
+    width:100%!important;min-height:68px!important;box-sizing:border-box!important;
+    align-items:center!important;gap:12px!important;padding:12px 14px!important}
+  #home .home-explore-icon{display:grid!important;place-items:center!important;flex:0 0 42px!important;
+    width:42px!important;height:42px!important}
+  #home .home-explore-launch>span:nth-child(2){display:flex!important;flex-direction:column!important;
+    flex:1 1 auto!important;min-width:0!important}
+  #home .home-explore-launch b{font-size:14px!important}
+  #home .home-explore-launch small{font-size:11px!important}
+  #home .home-events{display:block!important}
+  #home .home-events-list{max-height:180px!important;overflow:auto!important}
+}
+.home-nearest-modal{z-index:20000!important}
+.home-nearest-dialog{width:min(440px,calc(100vw - 28px))!important;max-height: min(78dvh,620px)!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;touch-action:pan-y!important}
+.home-nearest-close,.home-nearest-dialog button,.home-explore-close,.home-explore-dialog button{
+  position:relative!important;z-index:2!important;pointer-events:auto!important;touch-action:manipulation!important}
+.home-explore-modal{z-index:20001!important}
+.home-explore-dialog{max-height:min(82dvh,680px)!important;overflow-y:auto!important;touch-action:pan-y!important}
+.bottomnav{z-index:1500!important}
+.home-nearest-launch,.home-explore-launch,.home-shortcuts button,.mimbar-radio-play{
+  pointer-events:auto!important;touch-action:manipulation!important;position:relative!important;z-index:3!important}
+</style>
+<script id="mimbar-v78-safe-home-interactions">
+(function(){
+  function bind(){
+    const nearest=document.getElementById('homeNearestLaunch');
+    if(nearest&&!nearest.dataset.v78Bound){
+      nearest.dataset.v78Bound='1';
+      nearest.addEventListener('click',function(e){
+        e.preventDefault();
+        if(window.MIMBAR_DAILY&&typeof window.MIMBAR_DAILY.openHomeNearest==='function'){
+          window.MIMBAR_DAILY.openHomeNearest();
+        }else{
+          const modal=document.getElementById('homeNearestModal');
+          if(modal){modal.hidden=false;document.body.style.overflow='hidden';}
+        }
+      });
+    }
+    const explore=document.getElementById('homeExploreLaunch');
+    if(explore&&!explore.dataset.v78Bound){
+      explore.dataset.v78Bound='1';
+      explore.addEventListener('click',function(e){
+        e.preventDefault();
+        const modal=document.getElementById('homeExploreModal');
+        if(modal){modal.hidden=false;document.body.style.overflow='hidden';}
+      });
+    }
+    document.querySelectorAll('[data-explore-close]').forEach(el=>{
+      if(!el.dataset.v78Bound){el.dataset.v78Bound='1';el.addEventListener('click',()=>{
+        const modal=document.getElementById('homeExploreModal');if(modal)modal.hidden=true;
+        document.body.style.overflow='';
+      });}
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+  window.addEventListener('load',bind,{once:true});
+  setTimeout(bind,500);
+})();
+</script>
+
+<script id="mimbar-v79-brunei-prayer-clock">
+(function(){
+ const TZ='Asia/Brunei';
+ function parts(date){
+  const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);
+  const o={};p.forEach(x=>{if(x.type!=='literal')o[x.type]=Number(x.value)});return o;
+ }
+ function run(){
+  const api=window.MIMBAR_DAILY;
+  const name=document.getElementById('homeNextPrayer'),time=document.getElementById('homePrayerTime'),
+        count=document.getElementById('homePrayerCountdown'),status=document.getElementById('homePrayerStatus');
+  if(!api||typeof api.officialPrayer!=='function'||!name||!time||!count||!status)return false;
+  function update(){
+   const now=new Date(),p=parts(now);
+   const dayDate=new Date(p.year,p.month-1,p.day,12,0,0);
+   const row=api.officialPrayer(dayDate,0);
+   if(!row){name.textContent='Prayer timetable';time.textContent='Official MORA timetable unavailable for this date';count.textContent='— — : — — : — —';status.textContent='Check MORA timetable';return;}
+   const ordered=[['Subuh',row.Subuh],['Zohor',row.Zohor],['Asar',row.Asar],['Maghrib',row.Maghrib],['Isyak',row.Isyak]];
+   const nowSec=p.hour*3600+p.minute*60+p.second;
+   let chosen=null;
+   for(const [n,t] of ordered){
+    const m=String(t||'').match(/^(\d{1,2}):(\d{2})$/);if(!m)continue;
+    const target=Number(m[1])*3600+Number(m[2])*60;
+    if(target>nowSec){chosen={name:n,time:t,seconds:target-nowSec,tomorrow:false};break;}
+   }
+   if(!chosen){
+    const tomorrow=new Date(p.year,p.month-1,p.day+1,12,0,0);
+    const nextRow=api.officialPrayer(tomorrow,0);
+    const t=nextRow&&nextRow.Subuh;
+    const m=String(t||'').match(/^(\d{1,2}):(\d{2})$/);
+    if(m){const target=Number(m[1])*3600+Number(m[2])*60;chosen={name:'Subuh',time:t,seconds:86400-nowSec+target,tomorrow:true};}
+   }
+   if(!chosen){name.textContent='Prayer timetable';time.textContent='Official MORA timing unavailable';count.textContent='— — : — — : — —';status.textContent='Check MORA timetable';return;}
+   const s=Math.max(0,chosen.seconds),hh=String(Math.floor(s/3600)).padStart(2,'0'),mm=String(Math.floor(s%3600/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');
+   name.textContent=chosen.name;
+   time.textContent=(chosen.tomorrow?'Tomorrow':'Today')+' · '+chosen.time+' · Official MORA Taqwim 2026';
+   count.textContent=hh+':'+mm+':'+ss;
+   status.textContent='Official MORA Taqwim 2026 · Brunei time';
+  }
+  update();
+  if(window.__mimbarHomePrayerBruneiTimer)clearInterval(window.__mimbarHomePrayerBruneiTimer);
+  window.__mimbarHomePrayerBruneiTimer=setInterval(update,1000);
+  return true;
+ }
+ function init(){if(!run())setTimeout(init,500);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body></html>
