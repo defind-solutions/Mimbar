@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v57-home-layout-reorganisation">
+<meta name="mimbar-build" content="v59-compact-nearest-popup">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -825,18 +825,18 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 .home-space b{font-size:10px!important}
 .home-space small{font-size:9px!important;line-height:1.3!important}
 .home-nearest-modal[hidden]{display:none!important}
-.home-nearest-modal{position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;padding:14px}
+.home-nearest-modal{position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;padding:12px}
 .home-nearest-backdrop{position:absolute;inset:0;background:#14251dcc;backdrop-filter:blur(3px)}
-.home-nearest-dialog{position:relative;width:min(560px,100%);max-height:min(82dvh,760px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fffefa;border:1px solid #e2e9df;border-radius:22px;padding:16px;box-shadow:0 24px 70px #0004}
+.home-nearest-dialog{position:relative;width:min(440px,calc(100vw - 28px));max-height:min(70dvh,560px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fffefa;border:1px solid #e2e9df;border-radius:20px;padding:13px;box-shadow:0 18px 54px #0003}
 .home-nearest-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.home-nearest-dialog-head h2{font-size:21px;margin:4px 0 0;color:#203b31}
+.home-nearest-dialog-head h2{font-size:18px;margin:3px 0 0;color:#203b31}
 .home-nearest-close{width:36px;height:36px;border:1px solid #dce7dc;border-radius:11px;background:#edf3eb;color:#315f4b;font-size:24px}
-.home-nearest-modal-intro{font-size:12px;color:#718278;margin:8px 0 12px}
-.home-nearest-card-modal{margin:0!important;padding:12px!important;box-shadow:none!important}
+.home-nearest-modal-intro{font-size:11px;color:#718278;margin:6px 0 9px;line-height:1.4}
+.home-nearest-card-modal{margin:0!important;padding:9px!important;box-shadow:none!important;border-radius:14px!important}
 .home-nearest-card-modal .home-nearest-top{display:none}
 .home-nearest-card-modal .home-nearest-main{margin:0 0 10px}
 .home-nearest-card-modal .home-nearest-actions button{font-size:11px}
-.home-nearest-card-modal .home-nearest-map iframe{height:210px}
+.home-nearest-card-modal .home-nearest-map iframe{height:155px}
 @media(max-width:700px){
  .home-compact-hero{padding:12px!important}
  .home-compact-art,.home-compact-art img{height:112px!important;max-height:112px!important}
@@ -846,6 +846,56 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  .prayer-count-card{padding:9px 10px!important}
  .prayer-count-right strong{font-size:18px!important}
  .home-nearest-dialog{max-height:86dvh;padding:13px}
+}
+</style>
+
+
+<style id="mimbar-v58-compact-explore-kristal-radio">
+.home-discover-compact{margin:10px 0 14px!important}
+.home-explore-launch{width:100%;display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid #dce7dc;border-radius:15px;background:#fffefa;color:#244638;text-align:left;box-shadow:0 3px 12px #244d3708}
+.home-explore-icon{width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto;border-radius:11px;background:#e7f0e5;color:#38664f;font-size:19px}
+.home-explore-launch>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}
+.home-explore-launch b{font-size:12px}.home-explore-launch small{font-size:10px;color:#77867d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-explore-arrow{font-size:17px;color:#6c8174}
+.home-explore-modal[hidden]{display:none!important}
+.home-explore-modal{position:fixed;inset:0;z-index:12500;display:flex;align-items:center;justify-content:center;padding:14px}
+.home-explore-backdrop{position:absolute;inset:0;background:#14251dcc;backdrop-filter:blur(3px)}
+.home-explore-dialog{position:relative;width:min(480px,100%);max-height:80dvh;overflow:auto;-webkit-overflow-scrolling:touch;background:#fffefa;border:1px solid #e2e9df;border-radius:21px;padding:16px;box-shadow:0 24px 70px #0004}
+.home-explore-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.home-explore-head h2{font-size:20px;margin:4px 0;color:#203b31}
+.home-explore-close{width:36px;height:36px;border:1px solid #dce7dc;border-radius:11px;background:#edf3eb;color:#315f4b;font-size:24px}
+.home-explore-list{display:grid;gap:8px}
+.home-explore-list button{display:flex;align-items:center;gap:11px;width:100%;padding:12px;border:1px solid #e1e9df;border-radius:14px;background:#fff;text-align:left;color:#244638}
+.home-explore-item-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#e8f0e6;flex:0 0 auto;font-size:18px}
+.home-explore-list button:nth-child(2) .home-explore-item-icon{background:#e2eff2}
+.home-explore-list button:nth-child(3) .home-explore-item-icon{background:#eee8f3}
+.home-explore-list button:nth-child(4) .home-explore-item-icon{background:#f4eadc}
+.home-explore-list button>span:nth-child(2){display:grid;gap:3px;flex:1}
+.home-explore-list b{font-size:13px}.home-explore-list small{font-size:10px;color:#7b8980}
+.home-radio-listen{display:flex;align-items:center;gap:5px;padding:9px 11px;border-radius:22px;background:#315f4b;color:#fff!important;text-decoration:none!important;font-size:12px;font-weight:800;white-space:nowrap}
+.home-quran-radio-compact .home-radio-copy small{white-space:normal!important}
+.home-quran-radio-compact .home-radio-source{right:10px;bottom:-13px;font-size:8px}
+@media(max-width:700px){.home-explore-dialog{max-height:84dvh;padding:14px}.home-radio-listen{padding:8px 10px;font-size:11px}}
+</style>
+
+
+<style id="mimbar-v59-compact-nearest-popup">
+.home-nearest-dialog .home-nearest-card-modal .home-nearest-main{gap:8px;margin:0 0 8px}
+.home-nearest-dialog .home-nearest-card-modal .home-nearest-icon{width:38px;height:38px;font-size:19px;border-radius:11px}
+.home-nearest-dialog .home-nearest-card-modal .home-nearest-copy b{font-size:13px}
+.home-nearest-dialog .home-nearest-card-modal .home-nearest-copy small{font-size:10px;line-height:1.35}
+.home-nearest-dialog .home-nearest-card-modal .home-nearest-actions{gap:7px}
+.home-nearest-dialog .home-nearest-card-modal .home-nearest-actions button{padding:7px 10px;font-size:10px;border-radius:10px}
+.home-nearest-dialog .home-nearest-card-modal .home-nearest-map{padding:7px;margin-top:8px}
+.home-nearest-dialog .home-nearest-card-modal .home-nearest-map iframe{height:145px}
+@media(min-width:900px){
+ .home-nearest-dialog{width:min(410px,calc(100vw - 36px));max-height:62dvh}
+}
+@media(max-width:700px){
+ .home-nearest-modal{padding:10px}
+ .home-nearest-dialog{width:min(390px,calc(100vw - 24px));max-height:68dvh;padding:12px;border-radius:18px}
+ .home-nearest-dialog-head h2{font-size:17px}
+ .home-nearest-modal-intro{font-size:10px;margin:5px 0 8px}
 }
 </style>
 
@@ -914,12 +964,11 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
    <button onclick="MIMBAR_DAILY.open('qibla')"><span class="quick-icon blue">⌖</span><span><b>Qibla</b><small>Direction</small></span></button>
    <button onclick="go('local')"><span class="quick-icon lilac">⌖</span><span><b>Find a Masjid</b><small>Brunei directory</small></span></button>
   </div>
-  <section class="home-quran-radio home-quran-radio-compact" aria-label="Al Quran Radio">
+  <section class="home-quran-radio home-quran-radio-compact" aria-label="Al-QURAN FM Brunei">
    <div class="home-radio-art"><span>۞</span></div>
-   <div class="home-radio-copy"><div class="eyebrow">LISTEN & REFLECT</div><b>Al-Quran Radio</b><small id="homeRadioStatus">Quran recitation · Saudi Arabia</small></div>
-   <button type="button" id="homeRadioPlay" aria-label="Play Quran radio" onclick="MIMBAR_RADIO.toggle()">▶</button>
-   <audio id="homeQuranAudio" preload="none" playsinline></audio>
-   <a class="home-radio-source" href="https://radioplus.sba.sa/ar/live/4" target="_blank" rel="noopener">Official station ↗</a>
+   <div class="home-radio-copy"><div class="eyebrow">LISTEN & REFLECT · BRUNEI</div><b>Al-QURAN FM</b><small>89.1 / 99.7 FM · Kristal Media</small></div>
+   <a class="home-radio-listen" href="https://kristal.media/alquranfm/" target="_blank" rel="noopener" aria-label="Listen to Al-QURAN FM live">▶ <span>Listen live</span></a>
+   <a class="home-radio-source" href="https://kristal.media/alquranfm/" target="_blank" rel="noopener">Kristal Media ↗</a>
   </section>
  </section>
 
@@ -934,17 +983,24 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  </section>
 
  <section class="home-discover-compact">
-  <div class="home-section-heading">
-   <div><div class="eyebrow">EXPLORE WHEN YOU NEED IT</div><h2>Your MIMBAR spaces</h2></div>
-   <span class="muted">Choose a space for your learning</span>
-  </div>
-  <div class="home-space-grid">
-   <button class="home-space live-space" onclick="go('live')"><span class="space-symbol">◉</span><b>MIMBAR Live · Khutbah Companion</b><small>Khutbah transcript and translation</small><span class="space-arrow">↗</span></button>
-   <button class="home-space quran-space" onclick="go('verify')"><span class="space-symbol">✧</span><b>Quran & Hadith</b><small>Trace quotations and sources</small><span class="space-arrow">↗</span></button>
-   <button class="home-space local-space" onclick="go('local')"><span class="space-symbol">⌖</span><b>Masjid & Community</b><small>Masjid and surau directory</small><span class="space-arrow">↗</span></button>
-   <button class="home-space library-space" onclick="go('library')"><span class="space-symbol">▤</span><b>Ilm Library</b><small>Khutbahs and learning resources</small><span class="space-arrow">↗</span></button>
-  </div>
+  <button type="button" class="home-explore-launch" id="homeExploreLaunch" aria-haspopup="dialog" aria-controls="homeExploreModal">
+   <span class="home-explore-icon">☷</span>
+   <span><b>Explore MIMBAR features</b><small>Live · Quran & Hadith · Masjid · Ilm Library</small></span>
+   <span class="home-explore-arrow">↗</span>
+  </button>
  </section>
+ <div class="home-explore-modal" id="homeExploreModal" role="dialog" aria-modal="true" aria-labelledby="homeExploreTitle" hidden>
+  <div class="home-explore-backdrop" data-explore-close></div>
+  <div class="home-explore-dialog">
+   <div class="home-explore-head"><div><div class="eyebrow">EXPLORE WHEN YOU NEED IT</div><h2 id="homeExploreTitle">MIMBAR features</h2></div><button type="button" class="home-explore-close" data-explore-close aria-label="Close features">×</button></div>
+   <div class="home-explore-list">
+    <button type="button" onclick="closeHomeExplore();go('live')"><span class="home-explore-item-icon">◉</span><span><b>MIMBAR Live</b><small>Khutbah capture and translation</small></span><span>↗</span></button>
+    <button type="button" onclick="closeHomeExplore();go('verify')"><span class="home-explore-item-icon">✧</span><span><b>Quran & Hadith</b><small>Trace quotations and references</small></span><span>↗</span></button>
+    <button type="button" onclick="closeHomeExplore();go('local')"><span class="home-explore-item-icon">⌖</span><span><b>Masjid & Community</b><small>Masjid and surau directory</small></span><span>↗</span></button>
+    <button type="button" onclick="closeHomeExplore();go('library')"><span class="home-explore-item-icon">▤</span><span><b>Ilm Library</b><small>Khutbahs and learning resources</small></span><span>↗</span></button>
+   </div>
+  </div>
+ </div>
 
  
  <div class="home-nearest-modal" id="homeNearestModal" role="dialog" aria-modal="true" aria-labelledby="homeNearestModalTitle" hidden>
@@ -1383,7 +1439,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=57',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=59',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
@@ -2669,10 +2725,13 @@ console.info("MIMBAR Firebase connected", {
  function toggleHomeNearestMap(){
   const wrap=$('homeNearestMapWrap');if(!wrap||!homeNearestItem)return;
   wrap.hidden=!wrap.hidden;
+  const toggle=$('homeNearestMapToggle');if(toggle)toggle.textContent=wrap.hidden?'Map PIP':'Hide map';
  }
  function openHomeNearest(){
   const modal=$('homeNearestModal');if(!modal)return;
   modal.hidden=false;document.body.style.overflow='hidden';
+  const mapWrap=$('homeNearestMapWrap');if(mapWrap)mapWrap.hidden=true;
+  const mapToggle=$('homeNearestMapToggle');if(mapToggle)mapToggle.textContent='Map PIP';
   if(homeNearestItem)renderHomeNearest(homeNearestItem);
  }
  function closeHomeNearest(){
@@ -2848,29 +2907,23 @@ console.info("MIMBAR Firebase connected", {
 })();
 </script>
 
-<script id="mimbar-quran-radio-controller">
+
+
+<script id="mimbar-v58-explore-modal">
 (()=>{
- const audio=document.getElementById("homeQuranAudio"),btn=document.getElementById("homeRadioPlay"),status=document.getElementById("homeRadioStatus");
- if(!audio||!btn)return;
- const stream="https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8";
- let hls=null;
- function say(t){if(status)status.textContent=t;}
- function stop(){audio.pause();audio.removeAttribute("src");audio.load();if(hls){hls.destroy();hls=null;}btn.textContent="▶";btn.setAttribute("aria-label","Play Quran radio");say("Quran recitation · stopped");}
- async function play(){
-  try{
-   if(audio.canPlayType("application/vnd.apple.mpegurl")){audio.src=stream;}
-   else{
-    if(!window.Hls){await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js";s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});}
-    if(!window.Hls.isSupported())throw new Error("This browser cannot play this stream format.");
-    hls=new Hls({enableWorker:true});hls.loadSource(stream);hls.attachMedia(audio);
-   }
-   await audio.play();btn.textContent="Ⅱ";btn.setAttribute("aria-label","Pause Quran radio");say("LIVE · Saudi Holy Quran Radio");
-  }catch(e){say("Stream unavailable here · open official station");btn.textContent="▶";}
- }
- audio.addEventListener("ended",()=>{btn.textContent="▶";say("Stream ended");});
- audio.addEventListener("error",()=>{btn.textContent="▶";say("Stream unavailable · open official station");});
- btn.addEventListener("click",()=>{if(!audio.paused){audio.pause();btn.textContent="▶";btn.setAttribute("aria-label","Play Quran radio");say("Paused");}else play();});
- window.MIMBAR_RADIO={play,stop,toggle:()=>audio.paused?play():(audio.pause(),btn.textContent="▶",say("Paused"))};
+ const modal=document.getElementById("homeExploreModal");
+ const launch=document.getElementById("homeExploreLaunch");
+ if(!modal||!launch)return;
+ let previousOverflow="";
+ window.closeHomeExplore=()=>{
+  modal.hidden=true;document.body.style.overflow=previousOverflow;
+ };
+ launch.addEventListener("click",()=>{
+  previousOverflow=document.body.style.overflow;
+  modal.hidden=false;document.body.style.overflow="hidden";
+ });
+ modal.addEventListener("click",e=>{if(e.target.closest("[data-explore-close]"))window.closeHomeExplore();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)window.closeHomeExplore();});
 })();
 </script>
 
