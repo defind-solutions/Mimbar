@@ -1181,6 +1181,73 @@ main{min-height:0!important}
 }
 </style>
 
+
+<style id="mimbar-v66-home-active-and-pip-restoration">
+/* Critical: the responsive Home layout must never override page visibility */
+#home.page:not(.active){display:none!important}
+@media(min-width:1100px){
+ #home.page.active{display:grid!important}
+}
+@media(min-width:701px) and (max-width:1099px){
+ #home.page.active{display:grid!important}
+}
+@media(max-width:700px){
+ #home.page.active{display:flex!important}
+}
+
+/* Home hero: make both actions fit without clipping */
+@media(max-width:700px){
+ #home.page.active>.home-compact-hero{grid-template-columns:minmax(0,1fr) 104px!important;min-height:0!important;max-height:none!important;height:auto!important;overflow:visible!important;align-items:center!important;padding:12px!important}
+ #home .home-compact-copy .actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important}
+ #home .home-compact-copy .actions .btn{width:auto!important;max-width:100%!important;white-space:normal!important;min-height:30px!important;font-size:8.5px!important;padding:7px 9px!important}
+ #home .home-compact-art,#home .home-compact-art img{height:88px!important;max-height:88px!important}
+}
+
+/* Let the Home quick actions use the full card width rather than floating in the centre */
+#home .home-shortcuts{width:100%!important;display:flex!important;align-items:stretch!important}
+#home .home-shortcuts button{flex:1 1 0!important;min-width:0!important;justify-content:center!important}
+@media(min-width:1100px){
+ #home .home-shortcuts button{max-width:240px!important}
+}
+
+/* Restore a clear, discoverable Map PiP action in the nearest-masjid popup */
+.home-nearest-map{border:1px solid #dce7dc!important;border-radius:14px!important;padding:10px!important;background:#f5f8f2!important}
+#homeNearestMapToggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important}
+#homeNearestMapToggle:not(:disabled){background:#e5f0e5!important;color:#28543f!important;border:1px solid #cddfce!important}
+#homeNearestMapToggle:disabled{opacity:.48!important;cursor:not-allowed!important}
+.home-nearest-dialog{max-height:min(82dvh,720px)!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+@media(max-width:700px){
+ .home-nearest-dialog{width:calc(100vw - 24px)!important;max-height:78dvh!important}
+ .home-nearest-map iframe{width:100%!important;height:220px!important;border:0!important;border-radius:10px!important}
+}
+
+/* Keep reference PiP above navigation and within safe screen edges */
+.pip{z-index:120!important;max-height:min(72dvh,600px)!important;overflow:auto!important}
+@media(max-width:700px){
+ .pip{right:12px!important;left:12px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;width:auto!important;max-height:62dvh!important}
+}
+</style>
+
+
+<style id="mimbar-v67-complete-feature-launcher">
+.home-explore-modal[hidden]{display:none!important}
+.home-explore-modal{position:fixed!important;inset:0!important;z-index:13000!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:18px!important}
+.home-explore-backdrop{position:absolute!important;inset:0!important;background:#14251d99!important;backdrop-filter:blur(3px)!important}
+.home-explore-dialog{position:relative!important;width:min(480px,calc(100vw - 28px))!important;max-height:min(78dvh,640px)!important;overflow:auto!important;border-radius:20px!important;background:#fffefa!important;box-shadow:0 24px 70px #14291e40!important;padding:16px!important}
+.home-explore-list{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+.home-explore-list button{min-width:0!important;display:flex!important;align-items:center!important;gap:9px!important;padding:11px!important;border:1px solid #e0e9df!important;border-radius:13px!important;background:#f9fbf7!important;text-align:left!important}
+.home-explore-list button>span:nth-child(2){min-width:0!important;flex:1!important}
+.home-explore-list button b{display:block!important;font-size:11px!important;line-height:1.3!important}
+.home-explore-list button small{display:block!important;font-size:9px!important;line-height:1.35!important;color:#75857a!important;margin-top:3px!important}
+.home-explore-item-icon{width:30px!important;height:30px!important;flex:0 0 30px!important;display:grid!important;place-items:center!important;border-radius:10px!important;background:#e8f0e7!important;color:#315b46!important}
+@media(max-width:520px){
+ .home-explore-modal{align-items:flex-end!important;padding:8px!important}
+ .home-explore-dialog{width:100%!important;max-height:70dvh!important;border-radius:20px 20px 12px 12px!important;padding:14px!important}
+ .home-explore-list{grid-template-columns:1fr!important;gap:7px!important}
+ .home-explore-list button{padding:9px!important}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -1285,6 +1352,9 @@ main{min-height:0!important}
     <button type="button" onclick="closeHomeExplore();go('verify')"><span class="home-explore-item-icon">✧</span><span><b>Quran & Hadith</b><small>Trace quotations and references</small></span><span>↗</span></button>
     <button type="button" onclick="closeHomeExplore();go('local')"><span class="home-explore-item-icon">⌖</span><span><b>Masjid & Community</b><small>Masjid and surau directory</small></span><span>↗</span></button>
     <button type="button" onclick="closeHomeExplore();go('library')"><span class="home-explore-item-icon">▤</span><span><b>Ilm Library</b><small>Khutbahs and learning resources</small></span><span>↗</span></button>
+    <button type="button" onclick="closeHomeExplore();go('explore')"><span class="home-explore-item-icon">✺</span><span><b>Discover Deen</b><small>Explore Islamic learning topics</small></span><span>↗</span></button>
+    <button type="button" onclick="closeHomeExplore();go('saved')"><span class="home-explore-item-icon">♡</span><span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small></span><span>↗</span></button>
+    <button type="button" onclick="closeHomeExplore();go('help')"><span class="home-explore-item-icon">ⓘ</span><span><b>Guidance & Help</b><small>App guidance and frequently asked questions</small></span><span>↗</span></button>
    </div>
   </div>
  </div>
@@ -1726,7 +1796,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=65',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=67',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
