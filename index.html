@@ -1430,6 +1430,214 @@ main{min-height:0!important}
 }
 </style>
 
+
+<style id="mimbar-v71-feature-pip">
+#featurePip{position:fixed;z-index:15000;right:18px;bottom:92px;width:min(360px,calc(100vw - 24px));max-height:min(62dvh,520px);display:none;flex-direction:column;overflow:hidden;background:#fffefa;border:1px solid #dce7dc;border-radius:18px;box-shadow:0 22px 65px #203b3150}
+#featurePip.show{display:flex}
+#featurePipHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;background:#eaf1e8;color:#244c3d;touch-action:none;cursor:move}
+#featurePipHead strong{font-size:12px}
+#featurePipHead button{border:0;border-radius:9px;background:#fff;color:#315b46;width:28px;height:28px;font-size:17px}
+#featurePipBody{padding:12px;overflow:auto;min-height:90px;color:#52645a;font-size:12px}
+#featurePipBody iframe{display:block;width:100%;height:210px;border:0;border-radius:12px;background:#eef2eb}
+#featurePipBody .pip-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+#featurePipBody .pip-actions a,#featurePipBody .pip-actions button{display:inline-flex;padding:8px 10px;border-radius:10px;background:#e8f0e7;color:#315b46;text-decoration:none;font-weight:750;font-size:11px;border:0}
+#featurePipBubble{position:fixed;z-index:15001;right:16px;bottom:92px;display:none;border:0;border-radius:99px;padding:11px 15px;background:#244c3d;color:white;font-weight:800;box-shadow:0 10px 28px #203b3140}
+#featurePipBubble.show{display:block}
+#featurePipCompass{width:118px;height:118px;margin:8px auto 12px;border:8px solid #e6efe5;border-radius:50%;display:grid;place-items:center;background:#fff;position:relative}
+#featurePipCompass:before{content:"";position:absolute;width:4px;height:43px;background:#315b46;top:19px;border-radius:4px}
+#featurePipCompass:after{content:"";position:absolute;top:10px;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:15px solid #bd8b50}
+@media(max-width:700px){#featurePip{left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));width:auto;max-height:56dvh}#featurePipBody iframe{height:180px}}
+</style>
+
+
+<style id="mimbar-v72-responsive-app-shell">
+:root{--mimbar-mobile-nav-h:66px}
+html.mimbar-phone,html.mimbar-tablet{background:#f5f4ec}
+@media(max-width:700px){
+ html,body{width:100%;min-height:100%;overflow-x:hidden!important;background:#f5f4ec}
+ body{font-size:14px;-webkit-tap-highlight-color:transparent}
+ .app{display:block!important;width:100%;max-width:none;min-height:100dvh;height:auto;overflow:visible}
+ .sidebar{display:none!important}
+ main{width:100%;max-width:760px;margin:0 auto;padding:calc(9px + env(safe-area-inset-top)) 13px calc(var(--mimbar-mobile-nav-h) + 26px + env(safe-area-inset-bottom))!important}
+ .topbar{min-height:38px;margin:0 2px 12px!important;padding:0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .topbar .crumb{font-size:11px;max-width:48%;line-height:1.25}
+ .topright{gap:5px!important;display:flex;align-items:center}
+ .topright .help-trigger,.topright .install-btn{display:none!important}
+ .topright .langopt{min-height:34px;padding:6px 9px}
+ .hero{display:grid!important;grid-template-columns:minmax(0,1fr) 112px!important;gap:8px!important;align-items:center;min-height:0!important;padding:16px 15px!important;margin:0 0 10px!important;border-radius:21px!important}
+ .hero h1{font-size:clamp(23px,6vw,31px)!important;line-height:1.08!important;margin:4px 0 7px!important;letter-spacing:-1px}
+ .hero p{font-size:11px!important;line-height:1.45!important;margin:0 0 9px!important}
+ .heroart{width:112px!important;height:105px!important;min-height:105px!important;margin:0!important;align-self:center;border-radius:15px!important;overflow:hidden}
+ .heroart img{width:100%;height:100%!important;object-fit:cover}
+ .hero .btn,.hero button{min-height:38px;padding:8px 10px;font-size:11px}
+ .hero .hero-actions,.hero .actions{display:flex;flex-wrap:wrap;gap:6px}
+ #home .prayer-panel,#home .home-prayer-card,#home .prayer-card{margin:9px 0!important;padding:12px 13px!important;border-radius:17px!important}
+ #home .home-nearest-card{margin:9px 0!important;padding:12px 13px!important;border-radius:17px!important}
+ #home .daily-tools{gap:8px!important;margin:9px 0!important}
+ #home .quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #home .quick{min-height:88px!important;padding:11px!important;border-radius:15px!important}
+ #home .quick .ico{font-size:19px!important}
+ #home .sectionhead{margin:13px 0 8px!important}
+ #home .home-secondary{margin:10px 0!important}
+ #home .radio-card,#home .radio-player{margin:9px 0!important;padding:11px 13px!important}
+ .bottomnav,.mobile-bottom-nav{position:fixed!important;display:flex!important;z-index:1200!important;left:8px!important;right:8px!important;bottom:calc(6px + env(safe-area-inset-bottom))!important;min-height:58px!important;justify-content:space-around!important;align-items:center!important;padding:6px 3px!important;border:1px solid #dfe8dd!important;border-radius:19px!important;background:#fffefaee!important;backdrop-filter:blur(20px)!important;box-shadow:0 8px 28px #244d371c!important}
+ .bottomnav button,.mobile-bottom-nav button{min-width:0!important;flex:1!important;min-height:46px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;font-size:9px!important;padding:3px 1px!important;border-radius:12px!important}
+ .bottomnav button span,.mobile-bottom-nav button span{font-size:18px!important;line-height:1.1}
+ .page{scroll-margin-top:8px}
+ .page.active{padding-bottom:10px!important}
+ .panel,.transcript,.modal-card{border-radius:18px}
+ .pip{left:10px!important;right:10px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important;max-height:55dvh!important}
+ #featurePip{left:10px!important;right:10px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;width:auto!important;max-height:55dvh!important}
+ #featurePipBubble{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+}
+@media(min-width:701px) and (max-width:1024px){
+ .app{display:block!important;min-height:100dvh}
+ .sidebar{display:none!important}
+ main{max-width:980px;margin:0 auto;padding:18px 24px 100px!important}
+ .topbar{margin-bottom:16px}
+ .bottomnav,.mobile-bottom-nav{position:fixed!important;display:flex!important;z-index:1200!important;left:50%!important;transform:translateX(-50%);bottom:12px!important;width:min(620px,calc(100% - 32px));justify-content:space-around!important;padding:8px 12px!important;border:1px solid #dfe8dd!important;border-radius:20px!important;background:#fffefaed!important;backdrop-filter:blur(18px)!important;box-shadow:0 8px 28px #244d371c!important}
+ #home .quickgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #featurePip{right:18px;bottom:88px}
+}
+@media(min-width:1100px){
+ .app{max-width:1680px}
+ main{min-width:0}
+ #home .quickgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:700px){
+ .page.active{animation:mimbarMobilePageIn .18s ease-out}
+ @keyframes mimbarMobilePageIn{from{opacity:.75;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+</style>
+
+
+<style id="mimbar-v73-home-platform-redesign">
+/* Desktop: restore the welcome hero and make the dashboard use the available canvas. */
+@media(min-width:1100px){
+  .app{width:100%!important;max-width:none!important;grid-template-columns:250px minmax(0,1fr)!important}
+  main{width:auto!important;min-width:0!important;padding:22px clamp(28px,3.2vw,64px) 42px!important}
+  #home.page.active{
+    display:grid!important;width:100%!important;max-width:1660px!important;margin:0 auto!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"welcome" "essentials" "events" "features"!important;
+    align-content:start!important;gap:15px!important
+  }
+  #home>.home-compact-hero{
+    grid-area:welcome!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(280px,34%)!important;
+    align-items:center!important;min-height:190px!important;max-height:none!important;
+    padding:28px 34px!important;margin:0!important;border-radius:25px!important
+  }
+  #home .home-compact-copy h1{font-size:clamp(30px,3vw,44px)!important;line-height:1.08!important;margin:7px 0 10px!important}
+  #home .home-compact-copy p{font-size:14px!important;max-width:680px!important}
+  #home .home-compact-art,#home .home-compact-art img{width:100%!important;height:150px!important;max-height:150px!important;border-radius:18px!important}
+  #home>.home-info-row{
+    grid-area:essentials!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-areas:"prayer nearest radio" "shortcuts shortcuts radio"!important;
+    gap:12px!important;margin:0!important;align-items:stretch!important
+  }
+  #home .prayer-count-card{grid-area:prayer!important;min-height:94px!important;padding:17px 18px!important}
+  #home .home-nearest-launch{grid-area:nearest!important;min-height:94px!important;margin:0!important;padding:17px!important}
+  #home .home-shortcuts{grid-area:shortcuts!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:0!important}
+  #home .home-shortcuts button{min-height:68px!important;justify-content:center!important;padding:12px 16px!important}
+  #home .home-quran-radio{
+    grid-area:radio!important;display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;align-content:center!important;gap:8px 13px!important;
+    min-height:174px!important;margin:0!important;padding:20px!important;border-radius:20px!important
+  }
+  #home .home-radio-art{grid-row:1/3!important;width:48px!important;height:48px!important}
+  #home .home-radio-copy{min-width:0!important}
+  #home .mimbar-radio-inline{grid-column:1/-1!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px!important}
+  #home .mimbar-radio-play{width:46px!important;height:46px!important}
+  #home .mimbar-radio-status{display:block!important;max-width:none!important;font-size:11px!important}
+  #home .mimbar-radio-volume{display:flex!important}
+  #home .home-radio-source{justify-self:end!important;position:static!important;grid-column:1/-1!important}
+  #home>.home-events{grid-area:events!important;display:block!important;margin:0!important;padding:18px 20px!important}
+  #home .home-events-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #home>.home-desktop-feature-grid{
+    grid-area:features!important;display:block!important;background:#fffefa!important;
+    border:1px solid #dce6da!important;border-radius:22px!important;padding:20px 22px!important;margin:0!important
+  }
+  #home .home-desktop-feature-heading{display:flex!important;justify-content:space-between!important;align-items:end!important;margin-bottom:15px!important}
+  #home .home-desktop-feature-heading h2{font-size:22px!important;margin:4px 0 0!important}
+  #home .home-desktop-feature-cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+  #home .home-desktop-feature-cards button{
+    display:grid!important;grid-template-columns:44px minmax(0,1fr) 18px!important;
+    grid-template-rows:auto auto!important;align-items:center!important;column-gap:12px!important;
+    min-height:92px!important;padding:16px!important;border:1px solid #dce7dc!important;
+    border-radius:17px!important;background:#f8faf6!important;text-align:left!important;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important
+  }
+  #home .home-desktop-feature-cards button:hover{transform:translateY(-3px)!important;border-color:#b9d0bc!important;box-shadow:0 10px 24px #244d3715!important}
+  #home .desk-feature-icon{grid-row:1/3!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border-radius:13px!important;font-size:20px!important}
+  #home .home-desktop-feature-cards button b{font-size:13px!important;align-self:end!important}
+  #home .home-desktop-feature-cards button small{font-size:10px!important;line-height:1.4!important;align-self:start!important}
+  #home .desk-feature-arrow{grid-column:3!important;grid-row:1/3!important}
+  #home>.home-discover-compact{display:none!important}
+  #home .home-nearest-modal[hidden],#home .home-explore-modal[hidden]{display:none!important}
+}
+/* Tablet: wider touch cards, useful two-column layout and app-like navigation. */
+@media(min-width:701px) and (max-width:1099px){
+  .app{display:block!important;width:100%!important;max-width:none!important}
+  .sidebar{display:none!important}
+  main{max-width:1050px!important;margin:0 auto!important;padding:18px 22px 104px!important}
+  #home.page.active{display:flex!important;flex-direction:column!important;gap:13px!important}
+  #home>.home-compact-hero{display:grid!important;grid-template-columns:minmax(0,1fr) 30%!important;min-height:170px!important;padding:22px!important}
+  #home .home-compact-art,#home .home-compact-art img{height:125px!important;max-height:125px!important}
+  #home>.home-info-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0!important}
+  #home .home-quran-radio{grid-column:1/-1!important;min-height:88px!important;padding:15px!important}
+  #home .home-desktop-feature-grid{display:block!important;padding:17px!important}
+  #home .home-desktop-feature-cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+  #home .home-desktop-feature-cards button{min-height:100px!important;padding:13px!important}
+  #home>.home-events{display:block!important;margin:0!important}
+  #home>.home-discover-compact{display:none!important}
+}
+/* Phone: full-width app canvas, concise welcome, radio visible near the top, touch-first tiles. */
+@media(max-width:700px){
+  .app{display:block!important;width:100%!important;max-width:none!important;min-height:100dvh!important}
+  main{width:100%!important;max-width:none!important;margin:0!important;padding:calc(8px + env(safe-area-inset-top)) 12px calc(84px + env(safe-area-inset-bottom))!important}
+  .topbar{margin:0 2px 9px!important;min-height:36px!important}
+  #home.page.active{display:flex!important;flex-direction:column!important;gap:9px!important;width:100%!important}
+  #home>.home-compact-hero{display:grid!important;grid-template-columns:minmax(0,1fr) 104px!important;gap:8px!important;align-items:center!important;min-height:0!important;max-height:none!important;padding:14px!important;margin:0!important;border-radius:19px!important}
+  #home .home-compact-copy h1{font-size:clamp(22px,6vw,29px)!important;line-height:1.06!important;margin:5px 0 6px!important}
+  #home .home-compact-copy p{font-size:10px!important;line-height:1.4!important;margin:0 0 7px!important}
+  #home .home-compact-copy .actions{display:flex!important;flex-wrap:wrap!important;gap:5px!important}
+  #home .home-compact-copy .actions .btn{font-size:9px!important;min-height:33px!important;padding:7px 8px!important}
+  #home .home-compact-art,#home .home-compact-art img{width:104px!important;height:100px!important;max-height:100px!important;border-radius:13px!important}
+  #home>.home-info-row{display:flex!important;flex-direction:column!important;gap:7px!important;margin:0!important}
+  #home .prayer-count-card{min-height:65px!important;padding:10px 11px!important;border-radius:15px!important}
+  #home .prayer-count-left .quick-icon{width:34px!important;height:34px!important}
+  #home .prayer-count-left b{font-size:13px!important}
+  #home .prayer-count-left small{font-size:9px!important}
+  #home .prayer-count-right strong{font-size:18px!important}
+  #home .home-nearest-launch{min-height:58px!important;margin:0!important;padding:10px 12px!important;border-radius:15px!important}
+  #home .home-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:0!important}
+  #home .home-shortcuts button{min-height:58px!important;padding:9px!important;justify-content:center!important;border-radius:15px!important}
+  #home .home-quran-radio{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;min-height:67px!important;margin:0!important;padding:10px!important;border-radius:16px!important}
+  #home .home-radio-art{width:35px!important;height:35px!important;font-size:17px!important}
+  #home .home-radio-copy .eyebrow{font-size:7px!important}
+  #home .home-radio-copy b{font-size:12px!important}
+  #home .home-radio-copy small{font-size:9px!important;white-space:normal!important}
+  #home .mimbar-radio-inline{display:block!important;min-width:0!important}
+  #home .mimbar-radio-play{width:39px!important;height:39px!important}
+  #home .mimbar-radio-status,#home .mimbar-radio-volume{display:none!important}
+  #home .home-radio-source{display:none!important}
+  #home>.home-events{display:block!important;margin:0!important;padding:12px!important;border-radius:15px!important}
+  #home .home-events .home-section-heading h2{font-size:14px!important}
+  #home .home-events-list{grid-template-columns:1fr!important}
+  #home>.home-desktop-feature-grid{display:none!important}
+  #home>.home-discover-compact{display:block!important;margin:0!important}
+  #home .home-explore-launch{width:100%!important;min-height:55px!important;padding:10px 12px!important;border-radius:15px!important}
+  .bottomnav,.mobile-bottom-nav{left:7px!important;right:7px!important;bottom:calc(5px + env(safe-area-inset-bottom))!important;min-height:58px!important}
+}
+/* Avoid forcing the desktop dashboard into a fixed-height viewport. */
+body.home-lock{overflow:auto!important}
+body.home-lock .app{height:auto!important;min-height:100dvh!important;overflow:visible!important}
+body.home-lock main{height:auto!important;min-height:100dvh!important;overflow:visible!important}
+body.home-lock #home{height:auto!important;min-height:0!important;overflow:visible!important}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -1993,7 +2201,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=70',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=71',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
@@ -3031,7 +3239,7 @@ console.info("MIMBAR Firebase connected", {
    <a href="https://www.mora.gov.bn/SitePages/WaktuSembahyang.aspx" target="_blank" rel="noopener">Open official MORA Waktu Sembahyang ↗</a>
   </div>
   <div class="md-card" id="mdQiblaSection">
-   <div class="md-row" style="justify-content:space-between"><b>Arah Kiblat · Qibla direction</b><button class="md-btn secondary" onclick="MIMBAR_DAILY.toggleMap()">Full map view ↗</button></div>
+   <div class="md-row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Arah Kiblat · Qibla direction</b><span><button class="md-btn secondary" onclick="MIMBAR_DAILY.openQiblaPip()">Qibla PiP</button> <button class="md-btn secondary" onclick="MIMBAR_DAILY.toggleMap()">Full map view ↗</button></span></div>
    <div id="mdCompass"><span>N</span><div id="mdNeedle"></div></div>
    <div style="text-align:center;font-size:24px;font-weight:850" id="mdBearing">—°</div>
    <p class="md-muted" id="mdCompassStatus" style="text-align:center">Allow location access to calculate Qibla bearing.</p>
@@ -3360,9 +3568,18 @@ console.info("MIMBAR Firebase connected", {
   },{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
  }
  function toggleHomeNearestMap(){
-  const wrap=$('homeNearestMapWrap');if(!wrap||!homeNearestItem)return;
-  wrap.hidden=!wrap.hidden;
-  const toggle=$('homeNearestMapToggle');if(toggle)toggle.textContent=wrap.hidden?'Map PIP':'Hide map';
+  if(!homeNearestItem){toast('Find your nearest masjid first to open the map preview.');return;}
+  if(typeof window.openMimbarFeaturePip==='function'){
+   window.openMimbarFeaturePip('masjid',homeNearestItem);
+  }
+  const toggle=$('homeNearestMapToggle');if(toggle)toggle.textContent='Map PiP open';
+ }
+ function openQiblaPip(){
+  if(!coords){open('qibla');$('mdLocationStatus').textContent='Use my location to calculate your Qibla bearing.';return;}
+  const deg=bearing(coords.lat,coords.lon);
+  if(typeof window.openMimbarFeaturePip==='function'){
+   window.openMimbarFeaturePip('qibla',{bearing:deg,lat:coords.lat,lon:coords.lon});
+  }
  }
  function openHomeNearest(){
   const modal=$('homeNearestModal');if(!modal)return;
@@ -3382,7 +3599,11 @@ console.info("MIMBAR Firebase connected", {
  $('mdNearbyDistrict')?.addEventListener('change',()=>renderNearbyDirectory(liveMosques));
  $('mdNearbyList')?.addEventListener('click',e=>{
   const b=e.target.closest('[data-nearby-preview]');if(!b)return;
-  const item=liveMosques.find(x=>x.name===b.getAttribute('data-nearby-preview'));if(item)updateNearbyPip(item);
+  const item=liveMosques.find(x=>x.name===b.getAttribute('data-nearby-preview'));
+  if(item){
+   updateNearbyPip(item);
+   if(typeof window.openMimbarFeaturePip==='function')window.openMimbarFeaturePip('masjid',item);
+  }
  });
  $('mdNearbyPipToggle')?.addEventListener('click',()=>{
   const box=$('mdNearbyPip');const opening=box.style.display==='none';
@@ -3393,7 +3614,7 @@ console.info("MIMBAR Firebase connected", {
   const box=$('mdNearbyPip');box.classList.toggle('expanded');
   $('mdNearbyPipExpand').textContent=box.classList.contains('expanded')?'Compact map':'Expand map ↗';
  });
- window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,loadHomePrayer,enableCompass,toggleMap,findHomeNearest,toggleHomeNearestMap,openHomeNearest,closeHomeNearest};
+ window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,loadHomePrayer,enableCompass,toggleMap,findHomeNearest,toggleHomeNearestMap,openHomeNearest,closeHomeNearest,openQiblaPip};
  // Populate the Home prayer countdown on first load without requesting GPS permission.
  loadHomePrayer();
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
@@ -3619,4 +3840,85 @@ console.info("MIMBAR Firebase connected", {
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&audio.paused===false){/* keep playback active */}});
 })();
 </script>
+
+<section id="featurePip" aria-label="MIMBAR floating feature window" aria-live="polite">
+ <header id="featurePipHead"><strong id="featurePipTitle">MIMBAR preview</strong><span>
+  <button type="button" onclick="minimiseMimbarFeaturePip()" aria-label="Minimise">−</button>
+  <button type="button" onclick="closeMimbarFeaturePip()" aria-label="Close">×</button>
+ </span></header>
+ <div id="featurePipBody"></div>
+</section>
+<button id="featurePipBubble" type="button" onclick="restoreMimbarFeaturePip()">◉ MIMBAR PiP · Expand</button>
+
+
+<script id="mimbar-v71-feature-pip-logic">
+(function(){
+ const panel=document.getElementById('featurePip'),title=document.getElementById('featurePipTitle'),body=document.getElementById('featurePipBody'),bubble=document.getElementById('featurePipBubble'),head=document.getElementById('featurePipHead');
+ if(!panel||!title||!body||!bubble)return;
+ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ window.openMimbarFeaturePip=function(kind,data){
+  panel.classList.add('show');bubble.classList.remove('show');panel.style.left='';panel.style.top='';panel.style.right='18px';panel.style.bottom='92px';
+  if(kind==='masjid'){
+   const lat=Number(data?.lat),lon=Number(data?.lon),name=data?.name||'Nearby masjid';
+   if(!Number.isFinite(lat)||!Number.isFinite(lon)){body.textContent='Map coordinates are not available for this listing.';title.textContent='Masjid map preview';return;}
+   const pad=.018,bbox=[lon-pad,lat-pad,lon+pad,lat+pad].join('%2C');
+   const url='https://www.openstreetmap.org/export/embed.html?bbox='+bbox+'&layer=mapnik&marker='+lat+'%2C'+lon;
+   title.textContent='Masjid nearby · Map PiP';
+   body.innerHTML='<b>'+esc(name)+'</b><p style="margin:4px 0 8px;color:#7b887f">'+esc(data.kampong||data.district||'Brunei')+(Number.isFinite(data.distance)?' · '+data.distance.toFixed(1)+' km away':'')+'</p><iframe title="Map preview of '+esc(name)+'" loading="lazy" referrerpolicy="no-referrer" src="'+url+'"></iframe><div class="pip-actions"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+lat+','+lon+'">Directions ↗</a><button type="button" onclick="MIMBAR_DAILY.openHomeNearest()">Open masjid finder</button></div>';
+  }else if(kind==='qibla'){
+   const deg=Number(data?.bearing);
+   title.textContent='Qibla direction · PiP';
+   body.innerHTML='<div id="featurePipCompass" style="transform:rotate(0deg)"><span style="font-size:12px;font-weight:800;color:#315b46;z-index:1">N</span></div><h3 style="text-align:center;color:#315b46;margin:0">'+(Number.isFinite(deg)?deg.toFixed(1)+'° from true north':'Bearing unavailable')+'</h3><p style="text-align:center;margin:5px 0;color:#7b887f">Geographic bearing to the Kaaba. Compass heading depends on device sensors and calibration.</p><div class="pip-actions" style="justify-content:center"><button type="button" onclick="MIMBAR_DAILY.open(\\'qibla\\')">Open full Qibla tools</button></div>';
+   const rose=body.querySelector('#featurePipCompass');if(rose&&Number.isFinite(deg))rose.style.setProperty('--bearing',deg+'deg');
+  }
+ };
+ window.closeMimbarFeaturePip=function(){panel.classList.remove('show');bubble.classList.remove('show');};
+ window.minimiseMimbarFeaturePip=function(){panel.classList.remove('show');bubble.classList.add('show');};
+ window.restoreMimbarFeaturePip=function(){bubble.classList.remove('show');panel.classList.add('show');};
+ let drag=null;
+ head.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=panel.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};head.setPointerCapture(e.pointerId);});
+ head.addEventListener('pointermove',e=>{if(!drag)return;panel.style.left=Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,e.clientX-drag.x))+'px';panel.style.top=Math.max(6,Math.min(innerHeight-panel.offsetHeight-6,e.clientY-drag.y))+'px';panel.style.right='auto';panel.style.bottom='auto';});
+ head.addEventListener('pointerup',()=>drag=null);head.addEventListener('pointercancel',()=>drag=null);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')window.closeMimbarFeaturePip();});
+})();
+</script>
+
+
+<script id="mimbar-v72-device-adaptation">
+(function(){
+ const root=document.documentElement;
+ function classify(){
+  const w=window.innerWidth;
+  const coarse=window.matchMedia('(pointer:coarse)').matches;
+  const phone=w<=700;
+  const tablet=w>700&&w<=1024;
+  root.classList.toggle('mimbar-phone',phone);
+  root.classList.toggle('mimbar-tablet',tablet);
+  root.classList.toggle('mimbar-desktop',!phone&&!tablet);
+  root.dataset.deviceClass=phone?'phone':tablet?'tablet':'desktop';
+  root.dataset.displayMode=(window.matchMedia('(display-mode:standalone)').matches||window.navigator.standalone)?'installed':'browser';
+ }
+ classify();
+ window.addEventListener('resize',classify,{passive:true});
+ window.addEventListener('orientationchange',classify,{passive:true});
+})();
+</script>
+
+
+<script id="mimbar-v73-platform-detection">
+(function(){
+ const el=document.documentElement;
+ function update(){
+  const w=window.innerWidth;
+  const phone=w<=700, tablet=w>700&&w<=1099;
+  el.dataset.mimbarPlatform=phone?'mobile':tablet?'tablet':'web';
+  el.classList.toggle('mimbar-mobile-app',phone);
+  el.classList.toggle('mimbar-tablet-app',tablet);
+  el.classList.toggle('mimbar-desktop-web',!phone&&!tablet);
+ }
+ update();window.addEventListener('resize',update,{passive:true});
+ window.addEventListener('orientationchange',update,{passive:true});
+})();
+</script>
+
 </body></html>
