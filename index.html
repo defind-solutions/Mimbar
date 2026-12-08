@@ -1377,6 +1377,59 @@ main{min-height:0!important}
 }
 </style>
 
+
+<style id="mimbar-v70-restore-welcome-hero">
+/* Restore the full welcome banner; keep its original artwork and clear hierarchy. */
+#home>.home-compact-hero{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;overflow:hidden!important;
+ background:linear-gradient(112deg,#e5efe4 0%,#edf2e9 56%,#e2edf0 100%)!important;
+ border:1px solid #e0e9df!important;border-radius:26px!important;
+}
+#home .home-compact-copy{display:flex!important;visibility:visible!important;opacity:1!important;
+ flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+ min-width:0!important;position:relative!important;z-index:2!important}
+#home .home-compact-copy .eyebrow{display:block!important;visibility:visible!important;
+ color:#527764!important;font-size:11px!important;letter-spacing:2px!important;font-weight:800!important}
+#home .home-compact-copy h1{display:block!important;visibility:visible!important;opacity:1!important;
+ color:#244c3d!important;font-size:clamp(30px,3vw,48px)!important;line-height:1.08!important;
+ letter-spacing:-1.4px!important;margin:12px 0 10px!important}
+#home .home-compact-copy h1 span{display:inline!important;color:#4b735f!important}
+#home .home-compact-copy p{display:block!important;visibility:visible!important;opacity:1!important;
+ color:#78877d!important;font-size:15px!important;line-height:1.55!important;margin:0 0 14px!important}
+#home .home-compact-copy .actions{display:flex!important;visibility:visible!important;opacity:1!important;
+ flex-direction:row!important;flex-wrap:wrap!important;gap:10px!important;margin-top:2px!important}
+#home .home-compact-copy .actions .btn{display:inline-flex!important;visibility:visible!important;
+ min-height:40px!important;padding:10px 15px!important;font-size:12px!important;border-radius:14px!important}
+#home .home-compact-art{display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;z-index:1!important;min-width:0!important;overflow:hidden!important;
+ border-radius:19px!important;background:#f3f5e9!important}
+#home .home-compact-art img{display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;height:100%!important;object-fit:cover!important;border-radius:19px!important}
+@media(min-width:1100px){
+ #home>.home-compact-hero{grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr)!important;
+  min-height:230px!important;max-height:none!important;height:auto!important;padding:30px 38px!important;
+  gap:34px!important;margin:0!important}
+ #home .home-compact-copy h1{font-size:clamp(38px,2.8vw,52px)!important}
+ #home .home-compact-art{height:170px!important;max-height:170px!important}
+}
+@media(min-width:701px) and (max-width:1099px){
+ #home>.home-compact-hero{grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr)!important;
+  min-height:190px!important;max-height:none!important;height:auto!important;padding:22px!important;gap:20px!important}
+ #home .home-compact-copy h1{font-size:34px!important}
+ #home .home-compact-art{height:135px!important}
+}
+@media(max-width:700px){
+ #home>.home-compact-hero{grid-template-columns:minmax(0,1fr) 112px!important;
+  min-height:0!important;max-height:none!important;height:auto!important;padding:15px!important;gap:10px!important}
+ #home .home-compact-copy h1{font-size:clamp(23px,6vw,30px)!important;line-height:1.08!important;margin:8px 0!important}
+ #home .home-compact-copy p{display:none!important}
+ #home .home-compact-copy .actions{flex-direction:column!important;align-items:flex-start!important;gap:7px!important}
+ #home .home-compact-copy .actions .btn{min-height:34px!important;padding:8px 10px!important;font-size:10px!important}
+ #home .home-compact-art{height:100px!important;max-height:100px!important}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -1940,7 +1993,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=69',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=70',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
