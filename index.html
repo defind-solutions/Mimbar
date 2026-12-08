@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v86</title>
+<title>MIMBAR — Islamic Knowledge Companion · v87</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -4167,6 +4167,8 @@ console.info("MIMBAR Firebase connected", {
 <script id="mimbar-v77-prayer-bridge-and-mobile-feature-access">
 (function(){
  function refreshHomePrayerBridge(){
+  // v82 owns the Home countdown; never restart the legacy v77 timer after it is active.
+  if(window.__mimbarV82PrayerTimer)return;
   const api=window.MIMBAR_DAILY;
   if(!api||typeof api.officialPrayer!=="function")return;
   const ids={name:document.getElementById("homeNextPrayer"),time:document.getElementById("homePrayerTime"),count:document.getElementById("homePrayerCountdown"),status:document.getElementById("homePrayerStatus")};
@@ -4325,6 +4327,8 @@ console.info("MIMBAR Firebase connected", {
   const o={};p.forEach(x=>{if(x.type!=='literal')o[x.type]=Number(x.value)});return o;
  }
  function run(){
+  // v82 is the sole Home countdown owner; return success to stop the legacy retry loop.
+  if(window.__mimbarV82PrayerTimer)return true;
   const api=window.MIMBAR_DAILY;
   const name=document.getElementById('homeNextPrayer'),time=document.getElementById('homePrayerTime'),
         count=document.getElementById('homePrayerCountdown'),status=document.getElementById('homePrayerStatus');
@@ -4453,6 +4457,8 @@ console.info("MIMBAR Firebase connected", {
     status.textContent="Official MORA Taqwim 2026";
   }
   function start(){
+    // Mark v82 as sole owner before stopping legacy controllers; delayed callbacks must not restart them.
+    window.__mimbarPrayerOwner="v82";
     // Stop the previous Home-card controllers so they cannot overwrite this display.
     ["__mimbarPrayerTimer","__mimbarHomePrayerBridge","__mimbarHomePrayerBruneiTimer"].forEach(k=>{
       if(window[k]){clearInterval(window[k]);window[k]=null;}
@@ -4659,5 +4665,12 @@ console.info("MIMBAR Firebase connected", {
 /* v86: keep the countdown text stable while only the numeric seconds change. */
 #homePrayerCountdown{font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1!important;white-space:nowrap!important;display:inline-block!important;min-width:9.2ch!important;text-align:right!important;contain:layout style!important}
 #homePrayerStatus{white-space:nowrap!important}
+</style>
+\n
+<style id="mimbar-v87-prayer-timer-ownership">
+/* v87: keep the prayer strip's geometry stable while its countdown changes. */
+#home .prayer-count-card{backface-visibility:hidden!important;transform:translateZ(0)!important}
+#home .prayer-count-right{min-width:0!important}
+#home .prayer-count-right strong{font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1!important;letter-spacing:.015em!important}
 </style>
 \n</body></html>
