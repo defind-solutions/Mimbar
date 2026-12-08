@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v83-mobile-home-radio-prayer-fix">
+<meta name="mimbar-build" content="v84-single-explore-launcher">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v83</title>
+<title>MIMBAR — Islamic Knowledge Companion · v84</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -1931,11 +1931,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <button type="button" onclick="go('help')"><span class="desk-feature-icon blue">ⓘ</span><b>Guidance & Help</b><small>Guides, FAQs and app information</small><span class="desk-feature-arrow">↗</span></button>
   </div>
 </section>
-<section class="home-discover-compact">
+<section class="home-discover-compact" id="homeExploreSection" aria-label="Explore MIMBAR">
+  <div class="home-explore-intro">
+   <div class="eyebrow">EXPLORE MIMBAR</div>
+   <h2>Your Islamic spaces</h2>
+   <p>Everything you need, in one place.</p>
+  </div>
   <button type="button" class="home-explore-launch" id="homeExploreLaunch" aria-haspopup="dialog" aria-controls="homeExploreModal">
-   <span class="home-explore-icon">☷</span>
-   <span><b>Explore MIMBAR features</b><small>Live · Quran & Hadith · Masjid · Ilm Library</small></span>
-   <span class="home-explore-arrow">↗</span>
+   <span class="home-explore-icon" aria-hidden="true">▦</span>
+   <span><b>Explore all features</b><small>7 Islamic spaces available</small></span>
+   <span class="home-explore-arrow" aria-hidden="true">↗</span>
   </button>
  </section>
  <div class="home-explore-modal" id="homeExploreModal" role="dialog" aria-modal="true" aria-labelledby="homeExploreTitle" hidden>
@@ -4462,6 +4467,93 @@ console.info("MIMBAR Firebase connected", {
   body.home-lock #home .home-desktop-feature-cards{grid-template-columns:minmax(0,1fr)!important}
   body.home-lock #home .home-desktop-feature-cards button{min-height:118px!important}
 }
+</style>
+
+
+<style id="mimbar-v84-single-explore-launcher">
+/* v84: one full-width Explore launcher replaces the seven homepage feature cards. */
+#home>.home-desktop-feature-grid{display:none!important}
+#home>.home-discover-compact{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ box-sizing:border-box!important;margin:4px 0 18px!important;padding:clamp(18px,3vw,28px)!important;
+ border:1px solid #dce6da!important;border-radius:27px!important;
+ background:#f8f9f5!important;box-shadow:0 10px 30px #294c3809!important;
+}
+#home .home-explore-intro{display:block!important;margin:0 0 20px!important}
+#home .home-explore-intro .eyebrow{font-size:11px!important;letter-spacing:2px!important;color:#527764!important;font-weight:900!important}
+#home .home-explore-intro h2{font-size:clamp(24px,3vw,32px)!important;line-height:1.15!important;letter-spacing:-1px!important;color:#263d32!important;margin:7px 0 8px!important}
+#home .home-explore-intro p{font-size:clamp(14px,1.6vw,17px)!important;color:#718078!important;line-height:1.5!important;margin:0!important}
+#home .home-explore-launch{
+ display:flex!important;align-items:center!important;gap:18px!important;
+ width:100%!important;min-width:0!important;min-height:104px!important;
+ box-sizing:border-box!important;padding:18px 20px!important;
+ border:1px solid #dce5dc!important;border-radius:23px!important;
+ background:#fff!important;color:#203b31!important;text-align:left!important;
+ box-shadow:0 3px 12px #244d3708!important;transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#home .home-explore-launch:active{transform:scale(.99)!important}
+#home .home-explore-icon{
+ display:grid!important;place-items:center!important;flex:0 0 64px!important;
+ width:64px!important;height:64px!important;border-radius:19px!important;
+ background:#eaf1ff!important;color:#3987f9!important;font-size:34px!important;line-height:1!important;
+}
+#home .home-explore-launch>span:nth-child(2){display:grid!important;gap:5px!important;flex:1 1 auto!important;min-width:0!important}
+#home .home-explore-launch b{display:block!important;font-size:clamp(17px,2vw,21px)!important;line-height:1.25!important;font-weight:800!important;color:#203b31!important}
+#home .home-explore-launch small{display:block!important;font-size:clamp(12px,1.5vw,15px)!important;line-height:1.4!important;color:#7b8980!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+#home .home-explore-arrow{display:block!important;flex:0 0 auto!important;color:#3987f9!important;font-size:29px!important;line-height:1!important}
+.home-explore-modal{align-items:center!important;justify-content:center!important;padding:16px!important}
+.home-explore-dialog{
+ width:min(640px,100%)!important;max-height:min(84dvh,760px)!important;
+ overflow-y:auto!important;overscroll-behavior:contain!important;
+ padding:22px!important;border-radius:25px!important;
+}
+.home-explore-head{margin-bottom:17px!important}
+.home-explore-head h2{font-size:23px!important}
+.home-explore-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+.home-explore-list button{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:flex-start!important;justify-content:flex-start!important;gap:10px!important;
+ min-width:0!important;min-height:116px!important;padding:15px!important;
+ border:1px solid #dfe8dd!important;border-radius:17px!important;background:#f9faf7!important;
+}
+.home-explore-list button>span:nth-child(2){display:grid!important;gap:4px!important;width:100%!important;min-width:0!important}
+.home-explore-list .home-explore-item-icon{width:40px!important;height:40px!important;border-radius:13px!important;font-size:20px!important}
+.home-explore-list b{font-size:13px!important;line-height:1.3!important}
+.home-explore-list small{font-size:10px!important;line-height:1.4!important;white-space:normal!important}
+.home-explore-list button>span:last-child{position:absolute!important;right:13px!important;top:13px!important;color:#3987f9!important;font-size:16px!important}
+.home-explore-list button:last-child{grid-column:1/-1!important;min-height:76px!important;flex-direction:row!important;align-items:center!important}
+.home-explore-list button:last-child>span:nth-child(2){flex:1!important}
+@media(max-width:700px){
+ #home>.home-discover-compact{margin:2px 0 16px!important;padding:19px!important;border-radius:23px!important}
+ #home .home-explore-intro{margin-bottom:17px!important}
+ #home .home-explore-intro h2{font-size:25px!important}
+ #home .home-explore-intro p{font-size:14px!important}
+ #home .home-explore-launch{min-height:94px!important;padding:15px!important;gap:14px!important;border-radius:19px!important}
+ #home .home-explore-icon{width:56px!important;height:56px!important;flex-basis:56px!important;border-radius:16px!important;font-size:30px!important}
+ #home .home-explore-launch b{font-size:17px!important}
+ #home .home-explore-launch small{font-size:12px!important}
+ #home .home-explore-arrow{font-size:26px!important}
+ .home-explore-modal{align-items:flex-end!important;justify-content:center!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important}
+ .home-explore-dialog{
+  width:100%!important;max-width:none!important;max-height:86dvh!important;
+  padding:18px!important;border-radius:23px 23px 14px 14px!important;
+ }
+ .home-explore-head h2{font-size:21px!important}
+ .home-explore-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .home-explore-list button{min-height:112px!important;padding:12px!important;gap:8px!important}
+ .home-explore-list .home-explore-item-icon{width:36px!important;height:36px!important}
+}
+@media(max-width:360px){
+ #home .home-explore-launch{gap:10px!important;padding:12px!important}
+ #home .home-explore-icon{width:48px!important;height:48px!important;flex-basis:48px!important}
+ #home .home-explore-launch b{font-size:15px!important}
+ .home-explore-dialog{padding:14px!important}
+ .home-explore-list{gap:7px!important}
+ .home-explore-list button{padding:10px!important;min-height:108px!important}
+ .home-explore-list b{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){#home .home-explore-launch{transition:none!important}}
 </style>
 
 </body></html>
