@@ -2582,16 +2582,69 @@ renderNotes();
    }
  }
 
+ // Reliable live captions on Android Chrome use the browser's streaming speech engine.
+ // Browser speech recognition may send audio to the browser provider; disclose this clearly.
+ let mimbarRecognition=null, mimbarSpeechActive=false, mimbarRestartTimer=null;
+ function mimbarSpeechStatus(message,state){
+   const status=document.getElementById('micStatus');if(status)status.textContent=message;
+   const stateEl=document.getElementById('captureState');if(stateEl)stateEl.textContent=state||'Ready';
+   const quick=document.getElementById('liveCaptureQuickStatus');if(quick)quick.textContent=state==='Listening'?'Listening · live captions':state||message;
+   const btn=document.getElementById('micBtn');const strong=btn?.querySelector('.live-capture-button-copy strong');if(strong)strong.textContent=mimbarSpeechActive?'End Live Capture':'Begin Khutbah Capture';
+   const small=btn?.querySelector('.live-capture-button-copy small');if(small)small.textContent=mimbarSpeechActive?'Tap to stop live listening':'Tap once to start live listening';
+   const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent=mimbarSpeechActive?'LIVE CAPTIONS':'READY';
+ }
+ function mimbarStopSpeech(){
+   mimbarSpeechActive=false;clearTimeout(mimbarRestartTimer);
+   try{mimbarRecognition?.stop();}catch(e){}
+   mimbarRecognition=null;
+   const interim=document.getElementById('interimText');if(interim)interim.textContent='';
+   mimbarSpeechStatus('Live capture stopped. Your recognised notes remain on this page.','Ready');
+ }
+ function mimbarStartSpeech(){
+   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!SR)return false;
+   const recognition=new SR();mimbarRecognition=recognition;
+   recognition.continuous=true;recognition.interimResults=true;recognition.maxAlternatives=1;
+   const lang=document.getElementById('speechLanguage')?.value||'ms-MY';
+   recognition.lang=lang;
+   recognition.onstart=()=>mimbarSpeechStatus('Microphone is active. Speak normally; captions will appear as speech is recognised. Browser speech recognition may process audio using its provider.','Listening');
+   recognition.onresult=e=>{
+     let interim='';
+     for(let i=e.resultIndex;i<e.results.length;i++){
+       const phrase=e.results[i][0]?.transcript||'';
+       if(e.results[i].isFinal){
+         if(phrase.trim()&&typeof window.appendFinalSpeech==='function')window.appendFinalSpeech(phrase.trim());
+       }else interim+=phrase;
+     }
+     const el=document.getElementById('interimText');if(el)el.textContent=interim?'Hearing: '+interim:'';
+   };
+   recognition.onerror=e=>{
+     const msg=e.error==='not-allowed'?'Microphone permission was denied. Allow microphone access for this site in Chrome settings.':
+       e.error==='service-not-allowed'?'The browser speech service is unavailable. Check your internet connection or browser permissions.':
+       e.error==='network'?'Live speech service connection failed. Check your internet connection.':
+       'Speech recognition error: '+e.error+'.';
+     mimbarSpeechStatus(msg,'Error');
+     if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error))mimbarStopSpeech();
+   };
+   recognition.onend=()=>{
+     if(!mimbarSpeechActive)return;
+     mimbarSpeechStatus('Reconnecting live speech recognition…','Reconnecting');
+     clearTimeout(mimbarRestartTimer);
+     mimbarRestartTimer=setTimeout(()=>{
+       if(!mimbarSpeechActive)return;
+       try{recognition.start();}catch(e){mimbarSpeechStatus('Could not resume live recognition: '+(e.message||e),'Error');mimbarStopSpeech();}
+     },350);
+   };
+   try{recognition.start();mimbarSpeechActive=true;return true;}
+   catch(e){mimbarRecognition=null;mimbarSpeechStatus('Could not start browser live captions: '+(e.message||e),'Error');return false;}
+ }
  window.toggleMic=async function(){
-   if(window.MIMBAR_LIVE_LOCAL?.active){
-     await window.MIMBAR_LIVE_LOCAL.stop();
-     return;
-   }
-   if(typeof window.MIMBAR_LIVE_LOCAL?.start!=='function'){
-     setMicStatus('Live local transcription engine is still loading. Refresh the page and try again.');
-     return;
-   }
-   await window.MIMBAR_LIVE_LOCAL.start();
+   if(mimbarSpeechActive){mimbarStopSpeech();return;}
+   mimbarSpeechStatus('Starting live microphone…','Starting');
+   if(mimbarStartSpeech())return;
+   // If browser streaming recognition is unavailable, use the local recorder fallback.
+   if(typeof startFallbackRecording==='function'){await startFallbackRecording();return;}
+   mimbarSpeechStatus('This browser does not support live speech recognition. Try the latest Chrome on Android.','Error');
  };
  window.saveLiveSession=async function(){
    const cloud=document.getElementById('cloudSaveState');
@@ -3255,23 +3308,7 @@ console.info("MIMBAR Firebase connected", {
  body:not(.home-lock) .sidebar{position:sticky!important;top:0!important;height:100vh!important;align-self:start!important}
 }
 </style>
-<script id="mimbar-v34-wheel-fallback">
-(function(){
- if(window.__mimbarV34WheelFix)return;
- window.__mimbarV34WheelFix=true;
- function isHome(){return document.body.classList.contains('home-lock')||document.querySelector('#home.page.active')!==null;}
- window.addEventListener('wheel',function(e){
-   if(isHome()||Math.abs(e.deltaY)<1)return;
-   const t=e.target;
-   if(t&&t.closest&&t.closest('textarea,input,select,[contenteditable="true"],.modal,.pip,.scrollable,.no-page-wheel'))return;
-   const root=document.scrollingElement||document.documentElement;
-   if(root&&root.scrollHeight>root.clientHeight+2){
-     e.preventDefault();
-     window.scrollBy({top:e.deltaY,left:e.deltaX,behavior:'auto'});
-   }
- },{passive:false,capture:true});
-})();
-</script>
+<script id="mimbar-v34-wheel-fallback"></script>
 
 
 <style id="mimbar-mobile-zoom-lock">
@@ -3286,26 +3323,10 @@ console.info("MIMBAR Firebase connected", {
 </style>
 <script id="mimbar-mobile-zoom-lock-script">
 (function(){
-  const phoneLike = () => window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
-  // Prevent pinch zoom and double-tap zoom on phones only. Normal one-finger scrolling remains enabled.
-  document.addEventListener('touchmove', function(e){
-    if(phoneLike() && e.touches && e.touches.length > 1) e.preventDefault();
-  }, {passive:false});
-  ['gesturestart','gesturechange','gestureend'].forEach(type=>{
-    document.addEventListener(type, function(e){
-      if(phoneLike()) e.preventDefault();
-    }, {passive:false});
-  });
-  let lastTouchEnd=0;
-  document.addEventListener('touchend',function(e){
-    if(!phoneLike()) return;
-    const now=Date.now();
-    if(now-lastTouchEnd<=300) e.preventDefault();
-    lastTouchEnd=now;
-  },{passive:false});
-  document.addEventListener('wheel',function(e){
-    if(phoneLike() && (e.ctrlKey || e.metaKey)) e.preventDefault();
-  },{passive:false});
+ const phoneLike=()=>window.matchMedia('(max-width:900px), (pointer:coarse)').matches;
+ document.addEventListener('touchmove',e=>{if(phoneLike()&&e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+ ['gesturestart','gesturechange','gestureend'].forEach(type=>document.addEventListener(type,e=>{if(phoneLike())e.preventDefault();},{passive:false}));
+ document.addEventListener('wheel',e=>{if(phoneLike()&&(e.ctrlKey||e.metaKey))e.preventDefault();},{passive:false});
 })();
 </script>
 
@@ -5006,3 +5027,14 @@ body:not(.home-lock) .live-organizer-content{
 </style>
 
 </body></html>
+<style id="mimbar-v100-mobile-performance">
+@media(max-width:900px),(pointer:coarse){
+ html,body{scroll-behavior:auto!important;overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}
+ body,main,.app{transform:none!important;filter:none!important}
+ .page:not(.active){display:none!important}
+ .live-organizer:not([open])>.live-organizer-content{display:none!important}
+ .live-organizer,.live-reading-pane,.panel,.card{content-visibility:auto;contain-intrinsic-size:auto 220px}
+ .live-organizer,.live-reading-pane,.panel{box-shadow:none!important}
+ .live-organizer-chevron{transition:none!important}
+}
+</style>
