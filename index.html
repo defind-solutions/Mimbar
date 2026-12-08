@@ -911,6 +911,80 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 @media(max-width:600px){.mimbar-radio-inline{gap:7px}.mimbar-radio-status{font-size:10px}.mimbar-radio-volume input{width:55px}}
 </style>
 
+
+<style id="mimbar-v61-universal-live-one-screen-home">
+/* Platform-aware capture: live dictation where supported, recorded-audio transcription otherwise. */
+#live .livehero{display:flex;align-items:center;gap:12px;padding:clamp(14px,2.2vw,22px);min-height:0}
+#live .livehero h2{font-size:clamp(20px,2.4vw,27px)!important;line-height:1.2}
+#live .livehero p{font-size:12px!important;line-height:1.45}
+/* Compact one-screen Home between the top header and fixed bottom navigation. */
+body.home-lock{overflow:hidden!important}
+body.home-lock .app{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+body.home-lock main{height:calc(100dvh - var(--nav-height,0px))!important;min-height:0!important;overflow:hidden!important;padding-top:8px!important;padding-bottom:8px!important;display:flex!important;flex-direction:column!important}
+body.home-lock .topbar{margin-bottom:6px!important;min-height:34px!important;flex:0 0 auto}
+body.home-lock #home{flex:1 1 auto!important;min-height:0!important;display:grid!important;grid-template-rows:auto auto auto auto auto;align-content:center;gap:7px!important;overflow:hidden!important}
+body.home-lock #home .home-compact-hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(105px,28%)!important;gap:10px!important;align-items:center!important;min-height:0!important;height:auto!important;max-height:150px!important;padding:12px!important;margin:0!important;border-radius:17px!important}
+body.home-lock #home .home-compact-copy .eyebrow{font-size:8px!important;letter-spacing:1.2px!important}
+body.home-lock #home .home-compact-copy h1{font-size:clamp(19px,3vw,27px)!important;line-height:1.06!important;margin:5px 0!important;letter-spacing:-.7px!important}
+body.home-lock #home .home-compact-copy p{font-size:10px!important;line-height:1.35!important;margin:4px 0 7px!important}
+body.home-lock #home .home-compact-copy .actions{display:flex!important;flex-wrap:wrap!important;gap:5px!important}
+body.home-lock #home .home-compact-copy .actions .btn{font-size:9px!important;padding:7px 9px!important;min-height:0!important}
+body.home-lock #home .home-compact-art{height:88px!important;max-height:88px!important;border-radius:12px!important}
+body.home-lock #home .home-compact-art img{height:88px!important;max-height:88px!important;object-fit:cover!important}
+body.home-lock #home .home-info-row{display:contents!important}
+body.home-lock #home .prayer-count-card{padding:8px 10px!important;margin:0!important;border-radius:14px!important;min-height:54px!important}
+body.home-lock #home .prayer-count-left{gap:8px!important}
+body.home-lock #home .prayer-count-left .quick-icon{width:30px!important;height:30px!important}
+body.home-lock #home .prayer-count-left .eyebrow{font-size:8px!important}
+body.home-lock #home .prayer-count-left b{font-size:12px!important}
+body.home-lock #home .prayer-count-left small{font-size:9px!important}
+body.home-lock #home .prayer-count-right small{font-size:8px!important}
+body.home-lock #home .prayer-count-right strong{font-size:17px!important}
+body.home-lock #home .prayer-count-right span{font-size:8px!important}
+body.home-lock #home .home-nearest-launch{margin:0!important;padding:7px 9px!important;border-radius:13px!important;min-height:44px!important}
+body.home-lock #home .home-nearest-launch-icon{width:29px!important;height:29px!important;font-size:16px!important}
+body.home-lock #home .home-nearest-launch-copy b{font-size:10px!important}
+body.home-lock #home .home-nearest-launch-copy small{font-size:8px!important}
+body.home-lock #home .home-shortcuts{display:flex!important;justify-content:center!important;gap:6px!important;margin:0!important}
+body.home-lock #home .home-shortcuts button{padding:6px 9px!important;font-size:9px!important}
+body.home-lock #home .home-shortcuts button .quick-icon{width:27px!important;height:27px!important}
+body.home-lock #home .home-quran-radio{margin:0!important;padding:6px 9px!important;min-height:42px!important;border-radius:13px!important;gap:7px!important}
+body.home-lock #home .home-radio-art{width:28px!important;height:28px!important;font-size:16px!important}
+body.home-lock #home .home-radio-copy .eyebrow{font-size:7px!important}
+body.home-lock #home .home-radio-copy b{font-size:10px!important}
+body.home-lock #home .home-radio-copy small{font-size:8px!important}
+body.home-lock #home .mimbar-radio-inline{margin:0!important;gap:5px!important;flex:0 0 auto}
+body.home-lock #home .mimbar-radio-play{width:29px!important;height:29px!important;flex-basis:29px!important;font-size:11px!important}
+body.home-lock #home .mimbar-radio-status,body.home-lock #home .mimbar-radio-volume{display:none!important}
+body.home-lock #home .home-events,body.home-lock #home .home-discover-compact{display:none!important}
+body.home-lock .site-footer,body.home-lock main>footer{display:none!important}
+@media(max-width:700px){
+ body.home-lock .app{height:100dvh!important}
+ body.home-lock main{height:calc(100dvh - env(safe-area-inset-bottom))!important;padding:6px 10px calc(68px + env(safe-area-inset-bottom))!important}
+ body.home-lock .topbar{margin-bottom:5px!important;min-height:32px!important}
+ body.home-lock .topright .help-trigger,body.home-lock .topright .roundbtn{display:none!important}
+ body.home-lock #home{gap:6px!important;grid-template-rows:auto auto auto auto auto!important}
+ body.home-lock #home .home-compact-hero{grid-template-columns:minmax(0,1fr) 96px!important;padding:10px!important;max-height:122px!important}
+ body.home-lock #home .home-compact-art,body.home-lock #home .home-compact-art img{height:76px!important;max-height:76px!important}
+ body.home-lock #home .home-compact-copy h1{font-size:clamp(17px,5vw,23px)!important}
+ body.home-lock #home .home-compact-copy p{display:none!important}
+ body.home-lock #home .home-compact-copy .actions .btn{font-size:8px!important;padding:6px 7px!important}
+ body.home-lock #home .prayer-count-card{min-height:49px!important}
+ body.home-lock #home .prayer-count-right strong{font-size:15px!important}
+ body.home-lock #home .home-nearest-launch{min-height:40px!important}
+ body.home-lock #home .home-shortcuts button{padding:5px 7px!important;font-size:8px!important}
+ body.home-lock #home .home-quran-radio{min-height:38px!important}
+}
+@media(max-height:720px){
+ body.home-lock #home{gap:4px!important}
+ body.home-lock #home .home-compact-hero{max-height:100px!important;padding:7px!important}
+ body.home-lock #home .home-compact-art,body.home-lock #home .home-compact-art img{height:60px!important;max-height:60px!important}
+ body.home-lock #home .home-compact-copy p{display:none!important}
+ body.home-lock #home .home-quran-radio{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){body.home-lock *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -1047,7 +1121,7 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 <section class="page" id="live">
  <div class="eyebrow">Listen · Capture · Verify</div><h1>MIMBAR Live · Khutbah Companion</h1>
  <p class="lead">Capture a khutbah or ceramah in Bahasa Melayu, keep a live transcript and check possible Quran and Hadith references.</p>
- <div class="livehero"><div><div class="eyebrow">LIVE SERMON CAPTURE</div><h2 style="font-size:27px;margin:10px 0">Listen to the khutbah.<br>Preserve every important word.</h2><p class="muted" style="margin:0;font-size:13px">Designed for Android Chrome. Keep this page open while listening.</p></div><div class="pulse">◉</div></div>
+ <div class="livehero"><div><div class="eyebrow">LIVE SERMON CAPTURE</div><h2 style="font-size:27px;margin:10px 0">Listen to the khutbah.<br>Preserve every important word.</h2><p class="muted" id="liveCompatibilityNote" style="margin:0;font-size:13px">Checking your browser capabilities…</p></div><div class="pulse">◉</div></div>
  <div class="panel" style="margin-top:16px">
   <div class="controlrow"><button class="btn" id="micBtn" onclick="toggleMic()">🎙 Begin Khutbah Capture</button><button class="btn light" id="quickVideoCaptureBtn" onclick="document.getElementById('quickVideoInput').click()">🎬 Capture from video</button><input id="quickVideoInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" style="display:none" onchange="mimbarQuickVideoCapture(event)"><button class="btn light" id="saveSessionBtn" onclick="saveLiveSession()">☁ Save Khutbah Notes</button><button class="btn ghost" onclick="exportLiveTranscript()">↓ Export TXT</button><button class="btn ghost" onclick="startNewLiveSession()">＋ New Majlis</button><button class="btn ghost" onclick="deleteLastLiveTranscript()">✕ Delete Last Saved Notes</button></div>
   <div class="toolbar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:15px">
@@ -1456,10 +1530,12 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=59',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=61',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
+ let fallbackRecorder=null, fallbackStream=null, fallbackChunks=[], fallbackRecording=false;
+ let detectedPlatform='unknown', detectedBrowser='browser';
  const micStatus=document.getElementById('micStatus');
  const micBtn=document.getElementById('micBtn');
  const transcript=document.getElementById('transcriptText');
@@ -1467,6 +1543,26 @@ renderNotes();
  let liveFinalText="", lastCloudTranscriptId=null;
  const interimEl=document.getElementById('interimText');
  const setCaptureState=msg=>{const el=document.getElementById('captureState');if(el)el.textContent=msg;};
+ const detectClientEnvironment=()=>{
+   const ua=navigator.userAgent||'';
+   const platform=navigator.userAgentData?.platform||navigator.platform||'';
+   const p=(platform+' '+ua).toLowerCase();
+   detectedPlatform=/iphone|ipad|ipod/.test(p)?'iOS':/android/.test(p)?'Android':/win/.test(p)?'Windows':/mac/.test(p)?'macOS':/linux/.test(p)?'Linux':'other';
+   detectedBrowser=/edg\//i.test(ua)?'Edge':/chrome|crios/i.test(ua)?'Chrome':/safari/i.test(ua)&&!/chrome|crios/i.test(ua)?'Safari':/firefox/i.test(ua)?'Firefox':'browser';
+   const speech=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+   const recorder=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
+   const note=document.getElementById('liveCompatibilityNote');
+   if(note){
+     if(speech) note.textContent='Detected '+detectedPlatform+' · '+detectedBrowser+'. Live speech recognition is available. Keep this page open while listening.';
+     else if(recorder) note.textContent='Detected '+detectedPlatform+' · '+detectedBrowser+'. Audio recording fallback is ready; stop the recording to transcribe it.';
+     else note.textContent='Detected '+detectedPlatform+' · '+detectedBrowser+'. This browser does not expose compatible microphone capture. Use an audio/video upload instead.';
+   }
+   const status=document.getElementById('micStatus');
+   if(status&&!speech&&recorder)status.textContent='Compatibility mode ready: record the khutbah, then MIMBAR will transcribe the recording in this browser.';
+   return {platform:detectedPlatform,browser:detectedBrowser,speech,recorder};
+ };
+ window.MIMBAR_COMPATIBILITY=detectClientEnvironment();
+
  function renderLiveCandidates(text){
    const root=document.getElementById('liveReferenceMatches');
    const status=document.getElementById('liveReferenceStatus');
@@ -1513,8 +1609,69 @@ renderNotes();
  }
  // Shared entry point: microphone and uploaded-file transcripts use the same notes and reference workflow.
  window.appendFinalSpeech=appendFinalSpeech;
+ 
+ async function startFallbackRecording(){
+   if(fallbackRecording){
+     try{fallbackRecorder?.stop();}catch(e){}
+     return;
+   }
+   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+     setMicStatus('This browser cannot record microphone audio. Please use Capture from video or upload an audio file.');
+     toast('Microphone recording is not supported in this browser.');
+     return;
+   }
+   try{
+     fallbackStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+     const candidates=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
+     const mime=candidates.find(t=>MediaRecorder.isTypeSupported?.(t))||'';
+     fallbackRecorder=new MediaRecorder(fallbackStream,mime?{mimeType:mime}:undefined);
+     fallbackChunks=[];
+     fallbackRecorder.ondataavailable=e=>{if(e.data&&e.data.size)fallbackChunks.push(e.data);};
+     fallbackRecorder.onerror=e=>{
+       setMicStatus('Recording error: '+(e.error?.message||'Please retry.'));
+       setCaptureState('Error');
+     };
+     fallbackRecorder.onstop=async()=>{
+       fallbackRecording=false;
+       fallbackStream?.getTracks().forEach(t=>t.stop());fallbackStream=null;
+       if(micBtn)micBtn.textContent='🎙 Begin Khutbah Capture';
+       setCaptureState('Transcribing recording');
+       const type=fallbackRecorder?.mimeType||fallbackChunks[0]?.type||'audio/webm';
+       const blob=new Blob(fallbackChunks,{type});
+       fallbackChunks=[];
+       if(!blob.size){setMicStatus('No audio was recorded. Please try again.');setCaptureState('Ready');return;}
+       const ext=type.includes('mp4')?'m4a':type.includes('ogg')?'ogg':'webm';
+       const file=new File([blob],'mimbar-live-recording.'+ext,{type});
+       setMicStatus('Recording complete ('+(blob.size/1024/1024).toFixed(1)+' MB). Loading the local transcription engine…');
+       try{
+         if(typeof window.mimbarTranscribeBlob!=='function')throw new Error('The in-browser transcription workflow is unavailable in this build.');
+         await window.mimbarTranscribeBlob(file);
+         setCaptureState('Transcription complete');
+       }catch(err){
+         console.error('MIMBAR fallback transcription:',err);
+         setMicStatus('Recording saved in memory, but transcription failed: '+(err.message||err)+'. Try the audio/video upload option.');
+         setCaptureState('Transcription failed');
+       }
+     };
+     fallbackRecorder.start(1000);
+     fallbackRecording=true;
+     if(micBtn)micBtn.textContent='■ Stop & Transcribe';
+     setMicStatus('Recording khutbah audio on '+detectedPlatform+'. Tap Stop & Transcribe when finished. Keep this page open.');
+     setCaptureState('Recording');
+     const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='RECORDING';
+   }catch(err){
+     fallbackStream?.getTracks().forEach(t=>t.stop());fallbackStream=null;
+     setMicStatus('Could not access the microphone: '+(err.message||err)+'. Check site permissions and try an audio/video upload.');
+     setCaptureState('Permission needed');
+   }
+ }
+
  window.toggleMic=function(){
    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(fallbackRecording){
+     try{fallbackRecorder?.stop();}catch(e){}
+     return;
+   }
    if(listening){
      try{recognition?.stop();}catch(e){}
      listening=false;
@@ -1524,8 +1681,8 @@ renderNotes();
      return;
    }
    if(!SR){
-     setMicStatus('Speech recognition is unavailable in this Chrome build. Update Chrome or use a supported browser. You can still paste a sermon transcript into the checker.');
-     toast('Speech recognition is not available on this device/browser.');
+     if(fallbackRecording){try{fallbackRecorder?.stop();}catch(e){}return;}
+     startFallbackRecording();
      return;
    }
    try{
@@ -2901,6 +3058,23 @@ console.info("MIMBAR Firebase connected", {
   const l=join(left),r=join(right);if(!l.length)throw new Error('No audio was captured from the video. Check that the video has an audio track.');
   return {audio:mixAndResample([l,r],ctx.sampleRate),ctx};
  }
+ 
+ window.mimbarTranscribeBlob=async function(file){
+   if(!(file instanceof Blob))throw new Error('No recorded audio file was provided.');
+   selectedFile=file;
+   const meta=$('sermonFileMeta');if(meta)meta.textContent=(file.name||'Live microphone recording')+' · '+(file.size/1024/1024).toFixed(1)+' MB · recorded audio';
+   const audio=$('sermonAudioPreview'),video=$('sermonVideoPreview');
+   if(mediaUrl)URL.revokeObjectURL(mediaUrl);
+   mediaUrl=URL.createObjectURL(file);
+   video.pause();video.removeAttribute('src');video.style.display='none';
+   audio.pause();audio.src=mediaUrl;audio.style.display='block';
+   const btn=$('transcribeFileBtn');if(btn)btn.disabled=false;
+   await window.mimbarTranscribeFile();
+   const statusText=$('uploadTranscribeStatus')?.textContent||$('transcribeStatus')?.textContent||$('sermonFileMeta')?.textContent||'';
+   if(/Could not transcribe|No speech was recognised/i.test(statusText))throw new Error(statusText);
+   return true;
+ };
+
  window.mimbarTranscribeFile=async function(){
   if(busy||!selectedFile)return;busy=true;$('transcribeFileBtn').disabled=true;progress(3);
   let ctx=null;
