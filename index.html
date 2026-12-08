@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v87</title>
+<title>MIMBAR — Islamic Knowledge Companion · v88</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -1997,13 +1997,22 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <p class="muted" id="micStatus" role="status" style="font-size:12px;margin:10px 0 0">Choose Begin Khutbah Capture for live microphone speech, or Capture from video to select a recorded video and add its speech to these same notes. Keep this page open during processing.</p>
   <div class="chips" style="margin-top:12px"><span class="chip" id="captureState">Not recording</span><span class="chip" id="languageState">Input: Bahasa Melayu → Output: Bahasa Melayu</span><span class="chip" id="cloudSaveState">Cloud save not tested</span></div>
  </div>
- <div class="transcript" style="margin-top:14px">
-  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Live Khutbah Notes · Bahasa Melayu</b><span class="tag" id="transcriptModeTag">READY</span></div>
-  <p id="transcriptText" style="white-space:pre-wrap;line-height:1.8;min-height:120px;margin:13px 0">Your captured khutbah or ceramah will appear here. Tap “Begin Khutbah Capture” to begin.</p>
-  <div id="interimText" style="color:var(--muted);font-style:italic;font-size:12px;min-height:20px"></div>
-  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Translation</b><p id="translationText" class="muted" style="margin:7px 0 0;font-size:12px">Translation is not connected in this build yet. Your selected language is saved as a preference; no automatic translation is claimed.</p></div>
-  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Quran & Hadith Recognition</b><p id="liveReferenceStatus" class="muted" style="font-size:12px;margin:7px 0 0">Possible references will be searched against the Quran and Hadith records currently loaded from your Firestore database. Candidate matches require manual confirmation.</p><div id="liveReferenceMatches" style="margin-top:10px"></div></div>
+ <div class="live-reading-grid" style="margin-top:14px">
+  <section class="transcript live-reading-pane" id="liveTranscriptPane" aria-labelledby="liveTranscriptHeading">
+   <div class="live-reading-heading"><b id="liveTranscriptHeading">Live Khutbah Notes · Bahasa Melayu</b><span class="tag" id="transcriptModeTag">READY</span></div>
+   <p id="transcriptText" style="white-space:pre-wrap;line-height:1.8;min-height:180px;margin:13px 0">Your captured khutbah or ceramah will appear here. Tap “Begin Khutbah Capture” to begin.</p>
+   <div id="interimText" style="color:var(--muted);font-style:italic;font-size:12px;min-height:20px"></div>
+  </section>
+  <section class="transcript live-reading-pane live-translation-pane" id="liveTranslationPane" aria-labelledby="liveTranslationHeading">
+   <div class="live-reading-heading"><b id="liveTranslationHeading">Translation · <span id="liveTranslationLanguage">Bahasa Melayu</span></b><span class="tag">TRANSLATION</span></div>
+   <p id="translationText" class="muted live-translation-copy">Translation is not connected in this build yet. Your selected language is saved as a preference; no automatic translation is claimed.</p>
+  </section>
  </div>
+ <section class="transcript live-reference-pane" id="liveReferencePane" style="margin-top:14px" aria-labelledby="liveReferenceHeading">
+  <b id="liveReferenceHeading">Quran & Hadith Recognition</b>
+  <p id="liveReferenceStatus" class="muted" style="font-size:12px;margin:7px 0 0">Possible references will be searched against the Quran and Hadith records currently loaded from your Firestore database. Candidate matches require manual confirmation.</p>
+  <div id="liveReferenceMatches" style="margin-top:10px"></div>
+ </section>
  <div class="panel" id="uploadTranscribePanel" style="margin-top:16px">
   <div class="eyebrow">NEW · FILE-BASED CAPTURE</div>
   <h2 style="margin:6px 0 5px">Upload & Transcribe</h2>
@@ -4672,5 +4681,44 @@ console.info("MIMBAR Firebase connected", {
 #home .prayer-count-card{backface-visibility:hidden!important;transform:translateZ(0)!important}
 #home .prayer-count-right{min-width:0!important}
 #home .prayer-count-right strong{font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1!important;letter-spacing:.015em!important}
+</style>
+\n
+<style id="mimbar-v88-live-reading-columns">
+/* MIMBAR Live: transcript and translation are readable in parallel on wide screens. */
+.live-reading-grid{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ gap:14px!important;
+ align-items:stretch!important;
+}
+.live-reading-pane{
+ min-width:0!important;
+ margin:0!important;
+ padding:20px!important;
+ border:1px solid var(--line)!important;
+ border-radius:20px!important;
+ background:var(--card,#fff)!important;
+ box-shadow:0 8px 24px rgba(31,55,43,.045)!important;
+}
+.live-reading-heading{
+ display:flex!important;justify-content:space-between!important;
+ align-items:center!important;gap:10px!important;flex-wrap:wrap!important;
+}
+.live-reading-pane #transcriptText{overflow-wrap:anywhere!important}
+.live-translation-copy{
+ margin:14px 0 0!important;
+ min-height:180px!important;
+ padding:14px!important;
+ border-radius:14px!important;
+ background:rgba(112,145,121,.07)!important;
+ line-height:1.8!important;
+ font-size:14px!important;
+}
+.live-reference-pane{padding:18px!important}
+@media(max-width:760px){
+ .live-reading-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .live-reading-pane{padding:16px!important;border-radius:16px!important}
+ .live-reading-pane #transcriptText,.live-translation-copy{min-height:110px!important}
+}
 </style>
 \n</body></html>
