@@ -2067,8 +2067,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </section>
 
 <section class="page" id="verify">
- <div class="eyebrow">Trace the Reference</div><h1>Quran & Hadith</h1><p class="lead">Explore quotations with source transparency. MIMBAR identifies references; it does not issue fatwas or religious rulings.</p>
- <div class="panel" style="margin-top:20px"><h2>Quran & Hadith Reference Checker</h2><p class="muted" style="font-size:13px">Paste an Arabic verse, Hadith narration, translation or Islamic saying. MIMBAR searches available sources and shows possible references.</p><div id="quoteLanguageStatus" class="muted" style="font-size:12px;margin:10px 0 6px">Detected language: waiting for text</div><textarea class="notearea" id="quoteInput" placeholder="Paste a quotation in Arabic, Malay, Indonesian or English…"></textarea><div class="actions"><button class="btn" onclick="checkQuote()">Identify Source</button><button class="btn light" onclick="document.getElementById('quoteInput').value='';document.getElementById('quoteLanguageStatus').textContent='Detected language: waiting for text';document.getElementById('checkResult').innerHTML=''">Clear</button></div><div id="checkResult" style="margin-top:15px"></div></div>
+ <div class="eyebrow">Quran-first verification</div><h1>Quran & Hadith</h1><p class="lead">Check Quran quotations first, then compare possible Hadith references. MIMBAR shows traceable source evidence; it does not issue fatwas or religious rulings.</p>
+ <div class="panel" style="margin-top:20px"><h2>Quran & Hadith Reference Checker</h2><p class="muted" style="font-size:13px">Paste an Arabic verse or a Malay, Indonesian or English quotation. MIMBAR searches available Quran and Hadith indexes, separates exact phrase matches from possible matches, and shows the source edition where supplied.</p><div id="quoteLanguageStatus" class="muted" style="font-size:12px;margin:10px 0 6px">Detected language: waiting for text</div><textarea class="notearea" id="quoteInput" placeholder="Paste a quotation in Arabic, Malay, Indonesian or English…"></textarea><div class="actions"><button class="btn" onclick="checkQuote()">Identify Source</button><button class="btn light" onclick="document.getElementById('quoteInput').value='';document.getElementById('quoteLanguageStatus').textContent='Detected language: waiting for text';document.getElementById('checkResult').innerHTML=''">Clear</button></div><div id="checkResult" style="margin-top:15px"></div></div>
  <div class="sectionhead"><div><h2>How verification is presented</h2><p>Clear labels, never guesswork.</p></div></div><div class="quickgrid">
   <div class="quick" style="--wash:#dcebf0"><div class="qicon">📘</div><b>Exact match</b><small>Wording matched to an identified source.</small></div>
   <div class="quick" style="--wash:#e3eee2"><div class="qicon">🔎</div><b>Candidate match</b><small>Possible source; requires confirmation.</small></div>
@@ -2219,11 +2219,14 @@ async function checkQuote(){
   const hits=a.filter(w=>b.has(w)).length;
   return {score:hits/a.length,hits,total:a.length};
  };
+ // Exact phrase means the complete supplied phrase appears in a returned source text.
+ // It is wording evidence only; it does not authenticate an interpretation or translation.
+ const exactPhraseMatch=(query,...texts)=>{const needle=norm(query);return needle.length>=12&&texts.some(t=>{const hay=norm(t);return hay===needle||hay.includes(needle)});};
  const phraseWindows=(words)=>{const out=[];for(let n=Math.min(4,words.length);n>=2;n--){for(let i=0;i<=words.length-n;i++)out.push(words.slice(i,i+n).join(' '));}return out.slice(0,7)};
  const searchQuran=async()=>{
   const queryTokens=tokens(q);if(isArabic){
    const j=await get('https://api.alquran.cloud/v1/search/'+encodeURIComponent(q)+'/all/quran-uthmani');
-   return (j?.data?.matches||[]).map(r=>({...r,_edition:'quran-uthmani',_match:similarity(q,r.text)}));
+   return (j?.data?.matches||[]).map(r=>({...r,_edition:'quran-uthmani',_match:similarity(q,r.text),_exactPhrase:exactPhraseMatch(q,r.text)}));
   }
   const terms=phraseWindows(queryTokens);
   if(!terms.length)return [];
@@ -2243,12 +2246,14 @@ async function checkQuote(){
   const groups=await Promise.all(jobs),map=new Map();
   for(const r of [...groups.flat(),...secondary.flat()]){
    const key=(r.surah?.number||'')+':'+(r.numberInSurah||'');if(key===':')continue;
-   const candidate=similarity(q,r.text||'');const old=map.get(key);
-   if(!old||candidate.score>old._match.score)map.set(key,{...r,_match:candidate});
+   const sourceText=r.text||r.translation||r.englishTranslation||r.malayTranslation||r.indonesianTranslation||'';
+   const candidate=similarity(q,sourceText),exact=exactPhraseMatch(q,sourceText,r.arabic||r.text_uthmani||r.arabicText||'');
+   const old=map.get(key);
+   if(!old||candidate.score>old._match.score||exact&&!old._exactPhrase)map.set(key,{...r,_match:candidate,_exactPhrase:exact});
   }
   // Require at least 60% of meaningful input words and at least 3 content-word hits.
-  return [...map.values()].filter(r=>r._match.hits>=3&&r._match.score>=0.60)
-   .sort((a,b)=>b._match.score-a._match.score).slice(0,5);
+  return [...map.values()].filter(r=>r._exactPhrase||(r._match.hits>=3&&r._match.score>=0.60))
+   .sort((a,b)=>(Number(b._exactPhrase)-Number(a._exactPhrase))||b._match.score-a._match.score).slice(0,5);
  };
  const searchHadith=async()=>{
   const english=isArabic||isEnglish?q:await translate(q,isIndonesian?'id':'ms');
@@ -2290,7 +2295,7 @@ async function checkQuote(){
   const qScore=bestQ?bestQ._match.score:0,hScore=bestH?bestH._match.score:0;
   // Only classify when a strong textual match exists and clearly outranks the competing source.
   let type='unknown',winner=null;
-  if(bestQ&&qScore>=0.72&&(!bestH||qScore>=hScore+0.12)){type='quran';winner=bestQ}
+  if(bestQ&&(bestQ._exactPhrase||qScore>=0.72)&&(!bestH||qScore>=hScore+0.12||bestQ._exactPhrase)){type='quran';winner=bestQ}
   else if(bestH&&hScore>=0.82&&bestH._match.hits>=3&&(!bestQ||hScore>=qScore+0.12)){type='hadith';winner=bestH}
   else if(bestQ||bestH){type='ambiguous'}
   let html='<div class="muted" style="font-size:12px;margin-bottom:8px">Detected language: <b>'+esc(detected.label)+'</b></div>';
@@ -2299,8 +2304,11 @@ async function checkQuote(){
    html+='<div class="panel" style="margin:10px 0"><div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.05em">SOURCE IDENTIFICATION</div><div style="font-size:22px;font-weight:800;margin:4px 0">Likely Hadith</div><p class="muted" style="font-size:12px">A close wording match was found in a Hadith index. This is a source candidate, not a ruling on authenticity.</p><b>'+esc(coll)+(num?' · '+esc(num):'')+'</b>'+(r._arab?'<details style="margin-top:8px"><summary>Show original Arabic</summary><div class="arabic" style="margin:8px 0">'+esc(r._arab)+'</div></details>':'')+(r._eng?'<p style="font-size:13px;margin:8px 0">'+esc(r._eng.length>360?r._eng.slice(0,360)+'…':r._eng)+'</p>':'')+'<div style="display:flex;align-items:center;gap:8px;margin-top:9px">Hadith grade: '+gradeBadge(g,gradeSource)+'</div><small class="muted" style="display:block;margin-top:5px">'+(gradeSource?'Grading source: '+esc(gradeSource):'Grading authority not identified; grade not independently verified.')+'</small>'+(link?'<p><a href="'+esc(link)+'" target="_blank" rel="noopener">Open original record ↗</a></p>':'')+'<small class="muted">Text match: '+Math.round(hScore*100)+'% of meaningful words</small></div>';
    if(hRows.length>1)html+='<details class="panel"><summary>Other possible Hadith references ('+(hRows.length-1)+')</summary>'+hRows.slice(1,5).map(x=>'<p>'+esc(x.collection?.name||x.collection||x.book?.name||x.book||'Hadith')+' · '+esc(x.hadith_number||x.number||x.reference||'Reference not supplied')+'</p>').join('')+'</details>';
   }else if(type==='quran'){
-   const r=winner,surah=r.surah?.englishName||r.surah_name||r.surahName||r.surah?.name||'Surah reference',num=r.numberInSurah||r.ayahNumber||r.ayah||r.verse_number||'',arab=r.text_uthmani||r.arabic||r.arabicText||'',trans=r.text||r.translation||'';
-   html+='<div class="panel" style="margin:10px 0"><div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.05em">SOURCE IDENTIFICATION</div><div style="font-size:22px;font-weight:800;margin:4px 0">Likely Quran verse</div><b>'+esc(surah)+(num?' · '+esc(num):'')+'</b><p class="muted" style="font-size:12px">Strong wording overlap found in a Quran translation index. Confirm against the Arabic verse and the named translation edition.</p>'+(arab?'<details style="margin-top:8px"><summary>Show original Arabic</summary><div class="arabic" style="margin:8px 0">'+esc(arab)+'</div></details>':'')+(trans?'<p style="font-size:13px;margin-top:8px">'+esc(trans.length>360?trans.slice(0,360)+'…':trans)+'</p>':'')+'<small class="muted">Translation edition: '+esc(r._edition||'Not supplied')+' · Text match: '+Math.round(qScore*100)+'% of meaningful words</small></div>';
+   const r=winner,surahNo=r.surah?.number||r.surah_number||r.surahNumber||'',surah=r.surah?.englishName||r.surah_name||r.surahName||r.surah?.name||'Surah reference',num=r.numberInSurah||r.ayahNumber||r.ayah||r.verse_number||'',trans=r.text||r.translation||r.englishTranslation||r.malayTranslation||'';
+   let arab=r.text_uthmani||r.arabic||r.arabicText||'';
+   if(surahNo&&num){try{const canonical=await get('https://api.alquran.cloud/v1/ayah/'+surahNo+':'+num+'/quran-uthmani',10000);arab=canonical?.data?.text||arab;}catch(e){}}
+   const phraseLabel=r._exactPhrase?'Exact phrase located in returned verse text':'Strong candidate wording match';
+   html+='<div class="panel" style="margin:10px 0"><div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.05em">QURAN SOURCE CANDIDATE</div><div style="font-size:22px;font-weight:800;margin:4px 0">'+(r._exactPhrase?'Exact phrase match':'Possible Quran match')+'</div><b>'+esc(surah)+(num?' · Ayah '+esc(num):'')+'</b><p class="muted" style="font-size:12px">'+phraseLabel+'. This is a text-search result, not a religious ruling. Check the complete Arabic verse and translation edition before confirming the quotation.</p>'+(arab?'<details style="margin-top:8px" open><summary>Original Arabic · Quran text</summary><div class="arabic" style="margin:8px 0">'+esc(arab)+'</div></details>':'<p class="muted">Original Arabic could not be retrieved in this response.</p>')+(trans?'<p style="font-size:13px;margin-top:8px">'+esc(trans.length>360?trans.slice(0,360)+'…':trans)+'</p>':'')+'<small class="muted">Translation edition: '+esc(r._edition||r.edition?.name||'Not supplied')+' · Word overlap: '+Math.round(qScore*100)+'% · Source: AlQuran Cloud / searchable index</small></div>';
   }else if(type==='ambiguous'){
    html+='<div class="panel" style="margin:10px 0"><div style="font-size:11px;font-weight:800;letter-spacing:.05em" class="muted">SOURCE IDENTIFICATION</div><div style="font-size:21px;font-weight:800;margin:4px 0">Possible match — not confirmed</div><p class="muted" style="font-size:12px">Search indexes returned candidates, but the wording does not match strongly enough to identify this as Quran or Hadith. MIMBAR will not guess.</p></div>';
    if(bestQ)html+='<details class="panel"><summary>Possible Quran candidate · '+esc(bestQ.surah?.englishName||bestQ.surah_name||'Reference')+' '+esc(bestQ.numberInSurah||'')+'</summary><p>'+esc((bestQ.text||'').slice(0,320))+'</p></details>';
