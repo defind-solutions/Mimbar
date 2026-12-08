@@ -1772,6 +1772,17 @@ body.home-lock #home{height:auto!important;min-height:0!important;overflow:visib
 #home>.home-info-row{overflow:visible!important}
 </style>
 
+
+<style id="mimbar-v75-public-ui-cleanup">
+#firebaseStatus,#firebaseStatusBanner,.firebase-status,.firebase-status-pill,.firebase-connection-status,
+[data-firebase-status], [data-status="firebase"]{display:none!important}
+@media(min-width:1100px){
+ #home .home-quran-radio{position:relative!important;inset:auto!important;float:none!important;transform:none!important}
+ #home>.home-info-row{display:grid!important}
+ #home .home-shortcuts{display:grid!important}
+ #home .mimbar-radio-inline{position:relative!important;inset:auto!important;transform:none!important}
+}
+</style>
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -2335,7 +2346,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=71',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=75',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
