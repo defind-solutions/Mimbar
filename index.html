@@ -2573,6 +2573,7 @@ renderNotes();
      recognition.interimResults=true;
      recognition.maxAlternatives=1;
      recognition.onstart=()=>{
+       recognitionRestartAttempts=0;
        listening=true;
        if(micBtn)micBtn.textContent='■ End Capture';
        setMicStatus('Listening in '+(document.getElementById('speechLanguage')?.selectedOptions[0]?.textContent||'selected language')+'. Keep Chrome open and the screen awake.');
