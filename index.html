@@ -2185,11 +2185,11 @@ function detectQuoteLanguage(text){
  if(/[\u0600-\u06FF]/.test(t))return {code:'ar',label:'Arabic'};
  const lower=t.toLowerCase();
  const count=words=>words.reduce((n,w)=>n+(new RegExp('(^|[^a-z])'+w+'([^a-z]|$)','i').test(lower)?1:0),0);
- const msStrong=count(['selepas','kerana','walaupun','boleh','tidurnya','akalnya','mencela','melainkan','sahaja','hendaklah','tidaklah']);
+ const msStrong=count(['selepas','kerana','walaupun','boleh','tidurnya','akalnya','mencela','melainkan','sahaja','hendaklah','tidaklah','bersama','kesukaran','kemudahan','sesungguhnya','kesusahan','kelegaan']);
  const idStrong=count(['setelah','karena','meskipun','bisa','tidurnya','akalnya','menyalahkan','melainkan','saja','hendaknya','tidaklah']);
- const msCommon=count(['yang','dan','dengan','untuk','dalam','maka','siapa','sesiapa']);
- const idCommon=count(['yang','dan','dengan','untuk','dalam','maka','siapa','sesiapa']);
- const en=count(['the','and','is','are','with','for','actions','judged','intentions','indeed','hardship','whoever']);
+ const msCommon=count(['yang','dan','dengan','untuk','dalam','maka','siapa','sesiapa','bersama','kesukaran','kemudahan','sesungguhnya']);
+ const idCommon=count(['yang','dan','dengan','untuk','dalam','maka','siapa','sesiapa','bersama','kesukaran','kemudahan','sesungguhnya']);
+ const en=count(['the','and','is','are','with','for','actions','judged','intentions','indeed','hardship','whoever','ease','difficulty','relief']);
  if(msStrong>=1&&msStrong>idStrong)return {code:'ms',label:'Malay (Bahasa Melayu)'};
  if(idStrong>=1&&idStrong>msStrong)return {code:'id',label:'Indonesian'};
  if(en>=2)return {code:'en',label:'English'};
@@ -2222,7 +2222,7 @@ async function checkQuote(){
  // Exact phrase means the complete supplied phrase appears in a returned source text.
  // It is wording evidence only; it does not authenticate an interpretation or translation.
  const exactPhraseMatch=(query,...texts)=>{const needle=norm(query);return needle.length>=12&&texts.some(t=>{const hay=norm(t);return hay===needle||hay.includes(needle)});};
- const phraseWindows=(words)=>{const out=[];for(let n=Math.min(4,words.length);n>=2;n--){for(let i=0;i<=words.length-n;i++)out.push(words.slice(i,i+n).join(' '));}return out.slice(0,7)};
+ const phraseWindows=(words)=>{const out=[];for(let n=Math.min(4,words.length);n>=2;n--){for(let i=0;i<=words.length-n;i++)out.push(words.slice(i,i+n).join(' '));}for(const w of words)if(w.length>=5)out.push(w);return [...new Set(out)].slice(0,12)};
  const searchQuran=async()=>{
   const queryTokens=tokens(q);if(isArabic){
    const j=await get('https://api.alquran.cloud/v1/search/'+encodeURIComponent(q)+'/all/quran-uthmani');
@@ -2236,7 +2236,7 @@ async function checkQuote(){
    jobs.push(get('https://api.alquran.cloud/v1/search/'+encodeURIComponent(term)+'/all/'+encodeURIComponent(edition),10000)
     .then(j=>(j?.data?.matches||[]).map(r=>({...r,_edition:edition}))).catch(()=>[]));
   }
-  // Secondary Quran index: UmmahAPI supports searchable Malay, Indonesian and English translations.
+  // Secondary Quran index: UmmahAPI supports searchable Malay, Indonesian and English translations. Brunei Mushaf content is not yet imported; do not label these external results as MORA-verified.
   const secondaryTerms=[q,...terms.slice(0,4)].filter(Boolean);
   const secondaryJobs=secondaryTerms.map(term=>get('https://ummahapi.com/api/quran/search?q='+encodeURIComponent(term)+'&translation='+(isIndonesian?'indonesian':isMalay?'malay':'sahih_international')+'&limit=10',11000).then(j=>{
    let d=j?.data??j?.results??j?.matches??[];if(!Array.isArray(d))d=Array.isArray(d.matches)?d.matches:Array.isArray(d.ayahs)?d.ayahs:[];
@@ -2318,7 +2318,7 @@ async function checkQuote(){
   }
   if(localMatches.length)html+='<details class="panel" style="margin-top:8px"><summary>MIMBAR curated records ('+localMatches.length+')</summary>'+localMatches.slice(0,4).map(r=>'<p>'+esc(r.title||r.reference||r.collection||'Saved reference')+'</p>').join('')+'</details>';
   html+='<section class="panel" style="margin-top:12px"><b>Related reference sources</b><p class="muted" style="font-size:11px">Live searchable indexes and official publication portals are kept distinct. A linked portal is not claimed to have been automatically searched.</p><div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px"><a target="_blank" rel="noopener" href="https://www.mufti.gov.bn/">Jabatan Mufti Brunei ↗</a><a target="_blank" rel="noopener" href="https://www.mora.gov.bn/">MORA / KHEU ↗</a><a target="_blank" rel="noopener" href="https://unissa.edu.bn/journal">UNISSA Journal ↗</a><a target="_blank" rel="noopener" href="https://www.islam.gov.my/en/quran-hadith/myhadith-portal">JAKIM myHadith ↗</a><a target="_blank" rel="noopener" href="https://www.islam.gov.my/en/quran-hadith/smart-hadith">JAKIM Smart Hadith ↗</a><a target="_blank" rel="noopener" href="https://www.muis.gov.sg/resources/">MUIS Resources ↗</a></div><p class="muted" style="font-size:10px;margin-top:8px">Automatic text search: AlQuran Cloud, UmmahAPI and MIMBAR Firebase records. JAKIM, MUIS, MORA, Jabatan Mufti and UNISSA are provided as primary-source portals for manual source confirmation unless their records are separately indexed into MIMBAR.</p></section>';
-  html+='<p class="muted" style="font-size:10px;margin:8px 2px">Search status: Quran '+(qAvailable?'AlQuran Cloud + UmmahAPI attempted':'external indexes unavailable')+' · Hadith '+(hAvailable?'UmmahAPI responded':'unavailable')+' · Firebase curated records '+local.length+'. Identification is based on wording evidence, not AI religious judgement.</p>';
+  html+='<p class="muted" style="font-size:10px;margin:8px 2px">Search status: Quran '+(qAvailable?'AlQuran Cloud + UmmahAPI attempted':'external indexes unavailable')+' · Hadith '+(hAvailable?'UmmahAPI responded':'unavailable')+' · Firebase curated records '+local.length+'. Identification is based on wording evidence, not AI religious judgement.</p><p class="muted" style="font-size:10px;margin:8px 2px"><b>Brunei source status:</b> MORA-approved Mushaf Brunei is the intended primary reference. Its verified digital text and tafsir have not yet been imported into MIMBAR. UNISSA Mushaf Digital is a secondary candidate source pending edition and text verification. External search results are not labelled MORA-approved.</p>';
   out.innerHTML=html;
  }catch(e){out.innerHTML='<div class="panel"><b>Search could not be completed</b><p class="muted" style="font-size:12px">'+esc(e.name==='AbortError'?'A source search timed out. Please try a shorter phrase.':e.message)+' No verification result has been produced.</p></div>';}
  finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.originalText||'Identify Source';}}
