@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v82-mora-prayer-api-cache-sync">
+<meta name="mimbar-build" content="v83-mobile-home-radio-prayer-fix">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v82</title>
+<title>MIMBAR — Islamic Knowledge Companion · v83</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -2391,7 +2391,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=82',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=83',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
@@ -4018,9 +4018,15 @@ console.info("MIMBAR Firebase connected", {
  };
  btn.addEventListener('click',async()=>{
    if(!audio.paused){audio.pause();return;}
+   btn.disabled=true;
    set(false,'Connecting to Kristal Media…');
-   try{await audio.play();set(true,'Live · AL-QURAN FM by Kristal Media');}
-   catch(e){set(false,'Unable to play stream. Please try again.');}
+   try{
+     audio.load();
+     await audio.play();
+     // The "playing" event confirms playback; do not show a false live state here.
+   }catch(e){
+     set(false,e&&e.name==='NotAllowedError'?'Tap play again to allow audio.':'Unable to connect. Check your connection and try again.');
+   }finally{btn.disabled=false;}
  });
  audio.addEventListener('playing',()=>set(true,'Live · AL-QURAN FM by Kristal Media'));
  audio.addEventListener('pause',()=>set(false,'Paused · Kristal Media'));
@@ -4358,7 +4364,7 @@ console.info("MIMBAR Firebase connected", {
     try {
       const row=api.officialPrayer(date,0);
       if(!row) return null;
-      const valid=names.every(name=>/^\\d{1,2}:\\d{2}$/.test(String(row[name]||"")));
+      const valid=names.every(name=>/^\d{1,2}:\d{2}$/.test(String(row[name]||"")));
       return valid ? row : null;
     } catch(error) {
       console.warn("MIMBAR: MORA prayer lookup failed",error);
@@ -4430,5 +4436,32 @@ console.info("MIMBAR Firebase connected", {
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)paint();});
 })();
 </script>
+
+
+<style id="mimbar-v83-mobile-home-feature-layout">
+/* v83: show the complete feature collection on mobile; use the available page width. */
+@media(max-width:1099px){
+  body.home-lock #home{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:14px!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+  body.home-lock #home>.home-desktop-feature-grid{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:4px 0 16px!important;padding:18px!important;border:1px solid #dce6da!important;border-radius:22px!important;background:#fffefa!important}
+  body.home-lock #home>.home-discover-compact{display:none!important}
+  body.home-lock #home .home-desktop-feature-heading{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;margin-bottom:14px!important}
+  body.home-lock #home .home-desktop-feature-heading h2{font-size:21px!important;line-height:1.2!important}
+  body.home-lock #home .home-desktop-feature-heading>span{font-size:12px!important}
+  body.home-lock #home .home-desktop-feature-cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;width:100%!important}
+  body.home-lock #home .home-desktop-feature-cards button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;position:relative!important;gap:9px!important;width:100%!important;min-width:0!important;min-height:142px!important;padding:15px!important;box-sizing:border-box!important;border:1px solid #dce6da!important;border-radius:18px!important;background:#f8faf6!important;text-align:left!important;white-space:normal!important;overflow:visible!important}
+  body.home-lock #home .home-desktop-feature-cards .desk-feature-icon{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:13px!important;font-size:20px!important}
+  body.home-lock #home .home-desktop-feature-cards b{display:block!important;width:100%!important;font-size:13px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+  body.home-lock #home .home-desktop-feature-cards small{display:block!important;width:100%!important;font-size:10.5px!important;line-height:1.4!important;color:#718278!important;overflow-wrap:anywhere!important}
+  body.home-lock #home .home-desktop-feature-cards .desk-feature-arrow{position:absolute!important;right:12px!important;top:12px!important;font-size:17px!important}
+  body.home-lock #home>.home-events{display:block!important;width:100%!important}
+  body.home-lock #home .home-events-list{max-height:none!important;overflow:visible!important}
+  body.home-lock #home .mimbar-radio-play{width:46px!important;height:46px!important;flex-basis:46px!important;font-size:16px!important}
+  body.home-lock #home .mimbar-radio-status{font-size:11px!important;line-height:1.35!important}
+}
+@media(max-width:360px){
+  body.home-lock #home .home-desktop-feature-cards{grid-template-columns:minmax(0,1fr)!important}
+  body.home-lock #home .home-desktop-feature-cards button{min-height:118px!important}
+}
+</style>
 
 </body></html>
