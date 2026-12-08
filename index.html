@@ -2857,7 +2857,7 @@ function renderHomePrayer(records){
   if(!nameEl||!timeEl||!countEl||!statusEl)return;
   const data=Array.isArray(records)?records:[];
   const readRow=(date)=>{
-    const official=typeof moraOfficialRow==="function"?moraOfficialRow(date,0):null;
+    const official=window.MIMBAR_DAILY?.officialPrayer?window.MIMBAR_DAILY.officialPrayer(date,0):(typeof moraOfficialRow==="function"?moraOfficialRow(date,0):null);
     if(official)return {prayers:{Subuh:official.Subuh,Zohor:official.Zohor,Asar:official.Asar,Maghrib:official.Maghrib,Isyak:official.Isyak},source:"Official MORA Taqwim 2026"};
     const key=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
     return data.find(x=>x.contentType==="prayer-times"&&x.date===key&&x.prayers&&typeof x.prayers==="object")||null;
@@ -3804,7 +3804,7 @@ console.info("MIMBAR Firebase connected", {
   const box=$('mdNearbyPip');box.classList.toggle('expanded');
   $('mdNearbyPipExpand').textContent=box.classList.contains('expanded')?'Compact map':'Expand map ↗';
  });
- window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,loadHomePrayer,enableCompass,toggleMap,findHomeNearest,toggleHomeNearestMap,openHomeNearest,closeHomeNearest,openQiblaPip};
+ window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,loadHomePrayer,enableCompass,toggleMap,findHomeNearest,toggleHomeNearestMap,openHomeNearest,closeHomeNearest,openQiblaPip,officialPrayer:(date,district=0)=>moraOfficialRow(date||new Date(),district)};
  // Populate the Home prayer countdown on first load without requesting GPS permission.
  loadHomePrayer();
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
@@ -4125,4 +4125,56 @@ console.info("MIMBAR Firebase connected", {
 })();
 </script>
 
+
+<script id="mimbar-v77-prayer-bridge-and-mobile-feature-access">
+(function(){
+ function refreshHomePrayerBridge(){
+  const api=window.MIMBAR_DAILY;
+  if(!api||typeof api.officialPrayer!=="function")return;
+  const ids={name:document.getElementById("homeNextPrayer"),time:document.getElementById("homePrayerTime"),count:document.getElementById("homePrayerCountdown"),status:document.getElementById("homePrayerStatus")};
+  if(!ids.name||!ids.time||!ids.count||!ids.status)return;
+  const fmt=(d)=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  function update(){
+   const now=new Date(),district=0;
+   const row=api.officialPrayer(now,district);
+   if(!row){ids.name.textContent="Prayer timetable";ids.time.textContent="Official MORA timetable not available for this date";ids.count.textContent="— — : — — : — —";ids.status.textContent="Check MORA timetable";return;}
+   const names=[["Subuh",row.Subuh],["Zohor",row.Zohor],["Asar",row.Asar],["Maghrib",row.Maghrib],["Isyak",row.Isyak]];
+   let next=null;
+   for(const [name,t] of names){if(!/^\d{1,2}:\d{2}$/.test(String(t||"")))continue;const [h,m]=t.split(":").map(Number);const d=new Date(now);d.setHours(h,m,0,0);if(d>now){next={name,time:t,date:d};break;}}
+   if(!next){const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);const r=api.officialPrayer(tomorrow,district);if(r&&r.Subuh){const [h,m]=r.Subuh.split(":").map(Number);const d=new Date(tomorrow);d.setHours(h,m,0,0);next={name:"Subuh",time:r.Subuh,date:d,tomorrow:true};}}
+   if(!next){ids.name.textContent="Prayer timetable";ids.time.textContent="Check the official MORA timetable";ids.count.textContent="— — : — — : — —";ids.status.textContent="No verified timing for this date";return;}
+   const secs=Math.max(0,Math.floor((next.date-now)/1000));
+   ids.name.textContent=next.name;
+   ids.time.textContent=(next.tomorrow?"Tomorrow":"Today")+" · "+next.time+" · Official MORA Taqwim 2026";
+   ids.count.textContent=[Math.floor(secs/3600),Math.floor(secs%3600/60),secs%60].map(x=>String(x).padStart(2,"0")).join(":");
+   ids.status.textContent="Official MORA Taqwim 2026";
+  }
+  update();if(window.__mimbarHomePrayerBridge)clearInterval(window.__mimbarHomePrayerBridge);window.__mimbarHomePrayerBridge=setInterval(update,1000);
+ }
+ function init(){
+  refreshHomePrayerBridge();
+  const launch=document.getElementById("homeExploreLaunch");
+  if(launch){launch.setAttribute("aria-label","Explore all MIMBAR features");}
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+ window.addEventListener("load",init,{once:true});
+})();
+</script>
+<style id="mimbar-v77-mobile-feature-discovery">
+@media(max-width:700px){
+ body.home-lock .home-events{display:block!important;margin:12px 0!important}
+ body.home-lock .home-desktop-feature-grid{display:none!important}
+ body.home-lock .home-discover-compact{display:block!important;width:100%!important;margin:10px 0 14px!important}
+ body.home-lock .home-explore-launch{display:flex!important;align-items:center!important;width:100%!important;min-height:64px!important;padding:12px 14px!important;box-sizing:border-box!important;border-radius:16px!important}
+ body.home-lock .home-explore-launch b{font-size:14px!important}
+ body.home-lock .home-explore-launch small{font-size:11px!important}
+ body.home-lock #home{gap:12px!important;padding-bottom:12px!important}
+ body.home-lock .home-info-row{gap:10px!important}
+ body.home-lock .home-quran-radio{margin-bottom:0!important}
+}
+@media(min-width:701px){
+ body.home-lock .home-desktop-feature-grid{display:block!important}
+ body.home-lock .home-discover-compact{display:none!important}
+}
+</style>
 </body></html>
