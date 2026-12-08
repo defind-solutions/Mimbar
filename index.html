@@ -2864,6 +2864,8 @@ function renderHomePrayerAndEvents(){
   renderHomeEvents(data);
 }
 function renderHomePrayer(records){
+  // v88: v82 is the only Home countdown renderer; retire legacy Firebase timer renderer.
+  return;
   const nameEl=document.getElementById("homeNextPrayer");
   const timeEl=document.getElementById("homePrayerTime");
   const countEl=document.getElementById("homePrayerCountdown");
@@ -3646,8 +3648,7 @@ console.info("MIMBAR Firebase connected", {
    $('mdNextPrayer').textContent=next.label+' · '+next.time;
    const sec=Math.max(0,Math.floor((next.date-now)/1000)),h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');
    $('mdCountdown').textContent=h+':'+m+':'+ss;
-   const homeN=$('homeNextPrayer'),homeT=$('homePrayerTime'),homeC=$('homePrayerCountdown'),homeS=$('homePrayerStatus');
-   if(homeN)homeN.textContent=next.label;if(homeT)homeT.textContent=(coords?.source==='Brunei-Muara reference location'?'Brunei-Muara estimate · ':'Calculated estimate · ')+next.time;if(homeC)homeC.textContent=h+':'+m+':'+ss;if(homeS)homeS.textContent='Calculated · verify with MORA';
+   // v88: directory countdown must never write to the Home prayer strip; v82 owns that display.
   };
   update();countTimer=setInterval(update,1000);
  }
@@ -4176,8 +4177,8 @@ console.info("MIMBAR Firebase connected", {
 <script id="mimbar-v77-prayer-bridge-and-mobile-feature-access">
 (function(){
  function refreshHomePrayerBridge(){
-  // v82 owns the Home countdown; never restart the legacy v77 timer after it is active.
-  if(window.__mimbarV82PrayerTimer)return;
+  // v88: permanently retire the legacy v77 Home countdown writer.
+  return;
   const api=window.MIMBAR_DAILY;
   if(!api||typeof api.officialPrayer!=="function")return;
   const ids={name:document.getElementById("homeNextPrayer"),time:document.getElementById("homePrayerTime"),count:document.getElementById("homePrayerCountdown"),status:document.getElementById("homePrayerStatus")};
@@ -4336,8 +4337,8 @@ console.info("MIMBAR Firebase connected", {
   const o={};p.forEach(x=>{if(x.type!=='literal')o[x.type]=Number(x.value)});return o;
  }
  function run(){
-  // v82 is the sole Home countdown owner; return success to stop the legacy retry loop.
-  if(window.__mimbarV82PrayerTimer)return true;
+  // v88: permanently retire the legacy v79 Home countdown writer.
+  return true;
   const api=window.MIMBAR_DAILY;
   const name=document.getElementById('homeNextPrayer'),time=document.getElementById('homePrayerTime'),
         count=document.getElementById('homePrayerCountdown'),status=document.getElementById('homePrayerStatus');
@@ -4446,12 +4447,13 @@ console.info("MIMBAR Firebase connected", {
     const count=document.getElementById(ids.count);
     const status=document.getElementById(ids.status);
     if(!name||!time||!count||!status) return;
+    const setIfChanged=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
     const next=getNextPrayer();
     if(next.unavailable){
-      name.textContent="Prayer timetable";
-      time.textContent="Official MORA timing is not available for this date";
-      count.textContent="— — : — — : — —";
-      status.textContent="Please check the official MORA timetable";
+      setIfChanged(name,"Prayer timetable");
+      setIfChanged(time,"Official MORA timing is not available for this date");
+      setIfChanged(count,"— — : — — : — —");
+      setIfChanged(status,"Please check the official MORA timetable");
       return;
     }
     const now=bruneiNow();
@@ -4460,10 +4462,10 @@ console.info("MIMBAR Firebase connected", {
     const hh=String(Math.floor(seconds/3600)).padStart(2,"0");
     const mm=String(Math.floor(seconds%3600/60)).padStart(2,"0");
     const ss=String(seconds%60).padStart(2,"0");
-    name.textContent=next.name;
-    time.textContent=(next.tomorrow?"Tomorrow":"Today")+" · "+next.time+" · Official MORA Taqwim 2026 · Brunei time";
-    count.textContent=hh+":"+mm+":"+ss;
-    status.textContent="Official MORA Taqwim 2026";
+    setIfChanged(name,next.name);
+    setIfChanged(time,(next.tomorrow?"Tomorrow":"Today")+" · "+next.time+" · Official MORA Taqwim 2026 · Brunei time");
+    setIfChanged(count,hh+":"+mm+":"+ss);
+    setIfChanged(status,"Official MORA Taqwim 2026");
   }
   function start(){
     // Mark v82 as sole owner before stopping legacy controllers; delayed callbacks must not restart them.
@@ -4721,4 +4723,19 @@ console.info("MIMBAR Firebase connected", {
  .live-reading-pane #transcriptText,.live-translation-copy{min-height:110px!important}
 }
 </style>
-\n</body></html>
+\n
+<style id="mimbar-v88-single-prayer-writer-and-scroll">
+/* v88: one Home countdown writer and reliable document scrolling on web + mobile. */
+html,body{height:auto!important;min-height:100%!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
+body.home-lock{position:relative!important;inset:auto!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important}
+body.home-lock .app{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important}
+body.home-lock main{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;overflow-y:visible!important;padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+body.home-lock #home.page.active{display:flex!important;position:relative!important;inset:auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;gap:12px!important;animation:none!important}
+body:not(.home-lock) .app{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important}
+body:not(.home-lock) main{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;overflow-y:visible!important}
+body:not(.home-lock) .page.active{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+body.home-lock .bottomnav,body.home-lock .mobile-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:1200!important}
+#homePrayerCountdown{display:inline-block!important;min-width:9ch!important;width:9ch!important;text-align:right!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;font-feature-settings:"tnum" 1!important;contain:layout!important}
+#homePrayerTime,#homePrayerStatus{min-height:1.2em!important}
+@media(prefers-reduced-motion:reduce){.page.active,#home.page.active{animation:none!important;transition:none!important}}
+</style>\n</body></html>
