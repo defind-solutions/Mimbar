@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v91</title>
+<title>MIMBAR — Islamic Knowledge Companion · v92</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -1987,6 +1987,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <section class="page" id="live">
  <div class="eyebrow">Listen · Capture · Verify</div><h1>MIMBAR Live · Khutbah Companion</h1>
  <p class="lead">Capture a khutbah or ceramah in Bahasa Melayu, keep a live transcript and check possible Quran and Hadith references.</p>
+ <div class="live-capture-top-action">
+  <button class="live-capture-primary" id="micBtn" onclick="toggleMic()"><span class="live-capture-icon">◉</span><span class="live-capture-button-copy"><strong>Begin Khutbah Capture</strong><small>Tap once to start live listening</small></span><span class="live-capture-arrow">→</span></button>
+  <span class="live-capture-status" id="liveCaptureQuickStatus">Ready when you are</span>
+ </div>
  <div class="live-reading-grid" style="margin-top:14px">
   <section class="transcript live-reading-pane" id="liveTranscriptPane" aria-labelledby="liveTranscriptHeading">
    <div class="live-reading-heading"><b id="liveTranscriptHeading">Live Khutbah Notes · Bahasa Melayu</b><span class="tag" id="transcriptModeTag">READY</span></div>
@@ -2001,7 +2005,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
  <div class="livehero"><div><div class="eyebrow">LIVE SERMON CAPTURE</div><h2 style="font-size:27px;margin:10px 0">Listen to the khutbah.<br>Preserve every important word.</h2><p class="muted" id="liveCompatibilityNote" style="margin:0;font-size:13px">Checking your browser capabilities…</p></div><div class="pulse">◉</div></div>
  <div class="panel" style="margin-top:16px">
-  <div class="controlrow"><button class="btn" id="micBtn" onclick="toggleMic()">🎙 Begin Khutbah Capture</button><button class="btn light" id="quickVideoCaptureBtn" onclick="document.getElementById('quickVideoInput').click()">🎬 Capture from video</button><input id="quickVideoInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" style="display:none" onchange="mimbarQuickVideoCapture(event)"><button class="btn light" id="saveSessionBtn" onclick="saveLiveSession()">☁ Save Khutbah Notes</button><button class="btn ghost" onclick="exportLiveTranscript()">↓ Export TXT</button><button class="btn ghost" onclick="startNewLiveSession()">＋ New Majlis</button><button class="btn ghost" onclick="deleteLastLiveTranscript()">✕ Delete Last Saved Notes</button></div>
+  <div class="controlrow"><button class="btn light" id="quickVideoCaptureBtn" onclick="document.getElementById('quickVideoInput').click()">🎬 Capture from video</button><input id="quickVideoInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" style="display:none" onchange="mimbarQuickVideoCapture(event)"><button class="btn light" id="saveSessionBtn" onclick="saveLiveSession()">☁ Save Khutbah Notes</button><button class="btn ghost" onclick="exportLiveTranscript()">↓ Export TXT</button><button class="btn ghost" onclick="startNewLiveSession()">＋ New Majlis</button><button class="btn ghost" onclick="deleteLastLiveTranscript()">✕ Delete Last Saved Notes</button></div>
   <div class="toolbar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:15px">
    <label class="panel" style="padding:12px;margin:0"><span style="display:block;font-size:11px;font-weight:700;margin-bottom:7px">SPEECH LANGUAGE (INPUT)</span><select id="speechLanguage" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)"><option value="ms-MY" selected>Bahasa Melayu</option><option value="en-US">English</option><option value="id-ID">Bahasa Indonesia</option><option value="ur-PK">Urdu</option><option value="ar-SA">Arabic</option></select></label>
    <label class="panel" style="padding:12px;margin:0"><span style="display:block;font-size:11px;font-weight:700;margin-bottom:7px">PREFERRED TRANSLATION LANGUAGE</span><select id="targetLanguage" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)"><option value="ms" selected>Bahasa Melayu</option><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="ur">Urdu</option></select></label>
@@ -2135,6 +2139,12 @@ let demoTimer=null;function toggleDemo(){if(demoTimer){clearInterval(demoTimer);
 let micStream=null;async function toggleMic(){const s=document.getElementById('micStatus');if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;s.textContent='Microphone stopped';document.getElementById('micBtn').textContent='🎙 Test microphone';return}try{micStream=await navigator.mediaDevices.getUserMedia({audio:true});s.textContent='Microphone permission granted · audio test only';document.getElementById('micBtn').textContent='■ Stop microphone';toast('Microphone connected. Transcription is not connected.')}catch(e){s.textContent='Microphone unavailable or permission denied';toast('Please allow microphone access in your browser.')}}
 let district='All';function escapeMosqueText(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 const BRUNEI_MASJID_FALLBACK=[
+{name:"Masjid Kampong Kilanas",kampong:"Kampong Kilanas",district:"Brunei-Muara",lat:4.8702933,lon:114.8628471,phone:"2661957",source:"MORA mosque list · OpenStreetMap coordinates"},
+{name:"Masjid Duli Raja Isteri Pengiran Anak Damit",kampong:"Bebatik Kilanas",district:"Brunei-Muara",lat:4.8609757,lon:114.8631,phone:"",source:"MORA mosque list · OpenStreetMap coordinates"},
+{name:"Masjid Pengiran Muda Abdul Mateen",kampong:"Kampong Mulaut",district:"Brunei-Muara",lat:4.86384,lon:114.84526,phone:"",source:"MORA mosque list · OpenStreetMap coordinates"},
+{name:"Masjid Jubli Perak Sultan Haji Hassanal Bolkiah",kampong:"Kampong Jangsak",district:"Brunei-Muara",lat:4.88146,lon:114.87568,phone:"2654472",source:"MORA mosque list · OpenStreetMap coordinates"},
+{name:"Masjid Kampong Bengkurong",kampong:"Kampong Bengkurong",district:"Brunei-Muara",lat:4.84744,lon:114.871,phone:"2652020",source:"MORA mosque list · OpenStreetMap coordinates"},
+{name:"Masjid Kampong Bunut",kampong:"Kampong Bunut",district:"Brunei-Muara",lat:4.8611,lon:114.848,phone:"2650705",source:"MORA mosque list · approximate map coordinates"},
 {name:"Masjid Omar Ali Saifuddien",kampong:"Pusat Bandar",district:"Brunei-Muara",lat:4.8894609,lon:114.939305,phone:"2222623",source:"MORA contact list · published map dataset"},
 {name:"Jame' Asr Hassanil Bolkiah",kampong:"Kampong Kiarong",district:"Brunei-Muara",lat:4.8982084,lon:114.9219206,phone:"2238741/2",source:"MORA contact list · published map dataset"},
 {name:"Masjid Ash-Shaliheen",kampong:"Jalan Perdana Menteri",district:"Brunei-Muara",lat:4.9181022,lon:114.9360125,phone:"",source:"Published map dataset"},
@@ -2418,7 +2428,7 @@ renderNotes();
  function setMicStatus(msg){if(micStatus)micStatus.textContent=msg;}
  let liveFinalText="", lastCloudTranscriptId=null;
  const interimEl=document.getElementById('interimText');
- const setCaptureState=msg=>{const el=document.getElementById('captureState');if(el)el.textContent=msg;};
+ const setCaptureState=msg=>{const el=document.getElementById('captureState');if(el)el.textContent=msg;const quick=document.getElementById('liveCaptureQuickStatus');if(quick)quick.textContent=msg==='Listening'?'Listening · live capture active':msg==='Reconnecting'?'Reconnecting microphone…':msg==='Recording'?'Recording audio · tap to stop':msg==='Paused'?'Capture paused · tap to resume':msg==='Permission needed'?'Microphone permission needed':msg==='Ready'?'Ready when you are':msg;};
  const detectClientEnvironment=()=>{
    const ua=navigator.userAgent||'';
    const platform=navigator.userAgentData?.platform||navigator.platform||'';
@@ -3811,15 +3821,13 @@ console.info("MIMBAR Firebase connected", {
    if(m)m.textContent='GPS acquired · accuracy ±'+Math.round(coords.accuracy)+' m · searching nearby prayer places…';
    try{
     await nearby();
-    const mapped=liveMosques.filter(x=>x.source==='OpenStreetMap'&&Number.isFinite(x.distance)).sort((a,b)=>a.distance-b.distance);
-    const closestMapped=mapped[0];
-    const reference=liveMosques.filter(x=>x.source!=='OpenStreetMap'&&Number.isFinite(x.distance)).sort((a,b)=>a.distance-b.distance)[0];
-    if(closestMapped){
-     renderHomeNearest(closestMapped);
+    // Compare every nearby result together. Previously, any OSM result won over a closer
+    // Brunei reference listing, which could incorrectly show a distant landmark mosque.
+    const nearest=liveMosques.filter(x=>Number.isFinite(x.distance)).sort((a,b)=>a.distance-b.distance)[0];
+    if(nearest&&nearest.distance<=10){
+     renderHomeNearest(nearest);
+     if(m&&nearest.source!=='OpenStreetMap')m.textContent+=' · Brunei directory fallback; please verify details before travelling.';
      if(m&&coords.accuracy>500)m.textContent+=' · GPS signal is approximate; refresh outdoors for better accuracy.';
-    }else if(reference&&reference.distance<=2){
-     renderHomeNearest(reference);
-     if(m)m.textContent+=' · No live map result; please verify this reference listing.';
     }else{
      homeNearestItem=null;
      if(n)n.textContent='No nearby mapped prayer place found';
@@ -4804,18 +4812,25 @@ body.home-lock .bottomnav,body.home-lock .mobile-bottom-nav{position:fixed!impor
 </style>
 
 
-<style id="mimbar-v91-mobile-capture-dock">
+<style id="mimbar-v92-nearby-and-top-capture">
+/* v92: make the live action the first control users see, not a floating bottom dock. */
+.live-capture-top-action{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:18px 0 8px}
+.live-capture-primary{display:flex!important;align-items:center;gap:13px!important;min-height:68px!important;padding:10px 20px 10px 12px!important;border:0!important;border-radius:19px!important;background:linear-gradient(115deg,#285a46,#477b61)!important;color:#fff!important;box-shadow:0 9px 24px rgba(37,83,62,.18)!important;text-align:left!important;cursor:pointer!important;transition:transform .18s ease,box-shadow .18s ease!important}
+.live-capture-primary:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(37,83,62,.24)!important}
+.live-capture-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#ffffff20;color:#fff;font-size:25px;flex:none}
+.live-capture-button-copy{display:grid;gap:3px}
+.live-capture-button-copy strong{font-size:15px;font-weight:850}
+.live-capture-button-copy small{font-size:11px;color:#e2eee6;font-weight:500}
+.live-capture-arrow{font-size:22px;margin-left:10px}
+.live-capture-status{font-size:12px;color:var(--muted);font-weight:650}
+#live .controlrow #micBtn{display:none!important}
 @media(max-width:760px){
- #live{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
- #live #micBtn{
-   position:fixed!important;z-index:10050!important;
-   left:14px!important;right:14px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;
-   width:calc(100% - 28px)!important;max-width:none!important;
-   min-height:56px!important;border-radius:17px!important;
-   box-shadow:0 8px 28px rgba(28,55,43,.22)!important;
-   font-size:16px!important;font-weight:800!important;
- }
- #live #micBtn:focus-visible{outline:3px solid rgba(66,112,87,.35)!important;outline-offset:3px!important}
+ #live{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+ .live-capture-top-action{margin:14px 0 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+ .live-capture-primary{width:100%!important;min-height:62px!important;border-radius:17px!important;padding:9px 15px 9px 10px!important}
+ .live-capture-icon{width:43px;height:43px}
+ .live-capture-button-copy strong{font-size:14px}
+ .live-capture-status{padding-left:4px}
 }
 </style>
 
