@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v55-nearby-pip-touch-scroll">
+<meta name="mimbar-build" content="v56-home-prayer-radio-nearest">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion</title>
+<title>MIMBAR — Islamic Knowledge Companion · v56</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -767,6 +767,26 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 .grade-unknown{background:#edf0ed;color:#59645d;border-color:#d9dfd9}
 </style>
 
+<style id="mimbar-v56-home-spotlights">
+.home-nearest-card{margin:16px 0 18px;padding:16px 18px;border:1px solid #dce7dc;border-radius:22px;background:linear-gradient(120deg,#f0f6ed,#fbfcf8);box-shadow:0 8px 24px #244d3710;animation:mimbarSpotlightIn .65s ease both;position:relative;overflow:hidden}
+.home-nearest-card:before{content:"";position:absolute;inset:-60% auto auto -20%;width:170px;height:170px;border-radius:50%;background:#dcebdc66;pointer-events:none}
+.home-nearest-top,.home-nearest-main,.home-nearest-actions{display:flex;align-items:center;gap:10px;position:relative}
+.home-nearest-top{justify-content:space-between}.home-nearest-kicker{font-size:10px;letter-spacing:1.7px;font-weight:850;color:#527664}
+.home-nearest-pulse{width:9px;height:9px;border-radius:50%;background:#4c9470;box-shadow:0 0 0 0 #4c947055;animation:mimbarPulse 2.1s infinite}
+.home-nearest-main{margin:10px 0 12px}.home-nearest-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#e1eee2;font-size:23px;flex:0 0 auto}
+.home-nearest-copy{min-width:0;display:grid;gap:3px}.home-nearest-copy b{font-size:16px;color:#203b31}.home-nearest-copy small{font-size:12px;color:#75857c;line-height:1.45}
+.home-nearest-actions{flex-wrap:wrap}.home-nearest-actions button{border:1px solid #d7e3d8;border-radius:12px;padding:9px 12px;background:#fff;color:#315d49;font-weight:750;font-size:12px}.home-nearest-actions button:first-child{background:#315f4b;color:white;border-color:#315f4b}.home-nearest-actions button:disabled{opacity:.45}
+.home-nearest-map{margin-top:12px;padding:8px;background:#fff;border:1px solid #e0e8df;border-radius:14px}.home-nearest-map iframe{width:100%;height:150px;border:0;border-radius:9px;display:block}.home-nearest-map a{display:inline-block;margin:8px 2px 2px;color:#356c55;font-weight:750;font-size:12px}
+.home-quran-radio{margin:14px 0 20px;padding:13px 15px;display:flex;align-items:center;gap:12px;border:1px solid #e1e8dd;border-radius:19px;background:#fffefa;box-shadow:0 7px 20px #244d370c;position:relative}
+.home-radio-art{width:43px;height:43px;flex:0 0 auto;border-radius:14px;background:#e8f0e6;display:grid;place-items:center;color:#3b6d55;font-size:25px}
+.home-radio-copy{flex:1;min-width:0;display:grid;gap:2px}.home-radio-copy b{font-size:14px;color:#233e33}.home-radio-copy small{font-size:11px;color:#7d8b82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#homeRadioPlay{width:40px;height:40px;border:0;border-radius:50%;background:#315f4b;color:white;font-size:15px;flex:0 0 auto}
+.home-radio-source{position:absolute;right:15px;bottom:-17px;font-size:9px;color:#688274}
+@keyframes mimbarPulse{0%{box-shadow:0 0 0 0 #4c947055}70%{box-shadow:0 0 0 9px #4c947500}100%{box-shadow:0 0 0 0 #4c947500}}
+@keyframes mimbarSpotlightIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.home-nearest-card,.home-nearest-pulse{animation:none}}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -823,10 +843,29 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
    </div>
    <div class="prayer-count-right"><small id="homePrayerCountdownLabel">COUNTDOWN</small><strong id="homePrayerCountdown">— — : — — : — —</strong><span id="homePrayerStatus">Tap to load local prayer times</span></div>
   </article>
+  <section class="home-nearest-card" id="homeNearestCard" aria-label="Nearest masjid spotlight">
+   <div class="home-nearest-top"><span class="home-nearest-kicker">NEAR YOUR AREA</span><span class="home-nearest-pulse" aria-hidden="true"></span></div>
+   <div class="home-nearest-main"><span class="home-nearest-icon">🕌</span><div class="home-nearest-copy"><b id="homeNearestName">Find your nearest masjid</b><small id="homeNearestMeta">Allow location access to calculate the closest prayer place.</small></div></div>
+   <div class="home-nearest-actions">
+    <button type="button" id="homeNearestFind" onclick="MIMBAR_DAILY.findHomeNearest()">Find nearest masjid</button>
+    <button type="button" id="homeNearestMapToggle" onclick="MIMBAR_DAILY.toggleHomeNearestMap()" disabled>Map PIP</button>
+   </div>
+   <div id="homeNearestMapWrap" class="home-nearest-map" hidden>
+    <iframe id="homeNearestMap" title="Map preview of nearest masjid" loading="lazy"></iframe>
+    <a id="homeNearestDirections" href="#" target="_blank" rel="noopener">Directions ↗</a>
+   </div>
+  </section>
   <div class="home-shortcuts">
    <button onclick="MIMBAR_DAILY.open('qibla')"><span class="quick-icon blue">⌖</span><span><b>Qibla</b><small>Direction</small></span></button>
    <button onclick="go('local')"><span class="quick-icon lilac">⌖</span><span><b>Find a Masjid</b><small>Brunei directory</small></span></button>
   </div>
+  <section class="home-quran-radio" aria-label="Al Quran Radio">
+   <div class="home-radio-art"><span>۞</span></div>
+   <div class="home-radio-copy"><div class="eyebrow">LISTEN & REFLECT</div><b>Al-Quran Radio</b><small id="homeRadioStatus">Quran recitation · Saudi Arabia</small></div>
+   <button type="button" id="homeRadioPlay" aria-label="Play Quran radio" onclick="MIMBAR_RADIO.toggle()">▶</button>
+   <audio id="homeQuranAudio" preload="none" playsinline></audio>
+   <a class="home-radio-source" href="https://radioplus.sba.sa/ar/live/4" target="_blank" rel="noopener">Official station ↗</a>
+  </section>
  </section>
 
  <section class="home-events">
@@ -1266,7 +1305,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=55',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=56',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
@@ -1647,36 +1686,53 @@ function renderHomePrayer(records){
   const countEl=document.getElementById("homePrayerCountdown");
   const statusEl=document.getElementById("homePrayerStatus");
   if(!nameEl||!timeEl||!countEl||!statusEl)return;
-  const today=new Date();
-  const dateKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
-  const official=moraOfficialRow(today,0);
-  const row=official?{prayers:{Subuh:official.Subuh,Zohor:official.Zohor,Asar:official.Asar,Maghrib:official.Maghrib,Isyak:official.Isyak},source:'MORA Taqwim 2026'}:records.find(x=>x.contentType==="prayer-times" && x.date===dateKey && x.prayers && typeof x.prayers==="object");
-  if(!row){
-    nameEl.textContent="Timetable syncing";
-    timeEl.textContent="Brunei-Muara · MORA source";
-    countEl.textContent="— — : — — : — —";
-    statusEl.textContent="Verified timings not yet available";
-    return;
-  }
-  const order=["Subuh","Zohor","Asar","Maghrib","Isyak"];
-  const now=new Date();
-  const candidates=order.map(n=>{
-    const t=row.prayers[n]; if(!t || !/^\d{1,2}:\d{2}$/.test(t))return null;
-    const [hh,mm]=t.split(":").map(Number); const d=new Date(now); d.setHours(hh,mm,0,0);
-    return {name:n,time:t,date:d};
-  }).filter(Boolean);
-  let next=candidates.find(x=>x.date>now);
-  if(!next){nameEl.textContent="Next prayer";timeEl.textContent="Today's prayers complete";countEl.textContent="— — : — — : — —";statusEl.textContent="Awaiting tomorrow's verified timetable";return;}
-  nameEl.textContent=next.name;
-  timeEl.textContent=`Today · ${next.time} · ${row.source||"MORA verified record"}`;
+  const data=Array.isArray(records)?records:[];
+  const readRow=(date)=>{
+    const official=typeof moraOfficialRow==="function"?moraOfficialRow(date,0):null;
+    if(official)return {prayers:{Subuh:official.Subuh,Zohor:official.Zohor,Asar:official.Asar,Maghrib:official.Maghrib,Isyak:official.Isyak},source:"Official MORA Taqwim 2026"};
+    const key=[date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+    return data.find(x=>x.contentType==="prayer-times"&&x.date===key&&x.prayers&&typeof x.prayers==="object")||null;
+  };
+  const fmt=(d)=>d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false});
   const update=()=>{
-    const ms=Math.max(0,next.date-Date.now());
-    const total=Math.floor(ms/1000);
+    const now=new Date();
+    const todayRow=readRow(now);
+    const order=["Subuh","Zohor","Asar","Maghrib","Isyak"];
+    let next=null,source=todayRow?.source||"";
+    if(todayRow){
+      for(const n of order){
+        const t=todayRow.prayers[n];
+        if(!t||!/^\d{1,2}:\d{2}$/.test(t))continue;
+        const [hh,mm]=t.split(":").map(Number);
+        const d=new Date(now);d.setHours(hh,mm,0,0);
+        if(d>now){next={name:n,date:d,time:t};break;}
+      }
+    }
+    if(!next){
+      const tomorrow=new Date(now);tomorrow.setDate(tomorrow.getDate()+1);
+      const nextRow=readRow(tomorrow);
+      const t=nextRow?.prayers?.Subuh;
+      if(t&&/^\d{1,2}:\d{2}$/.test(t)){
+        const [hh,mm]=t.split(":").map(Number);
+        const d=new Date(tomorrow);d.setHours(hh,mm,0,0);
+        next={name:"Subuh",date:d,time:t,tomorrow:true};source=nextRow.source||source;
+      }
+    }
+    if(!next){
+      nameEl.textContent="Prayer timetable";
+      timeEl.textContent="Official MORA timing not available for this date";
+      countEl.textContent="— — : — — : — —";
+      statusEl.textContent="Check the official MORA timetable";
+      return;
+    }
+    const total=Math.max(0,Math.floor((next.date-now)/1000));
     const hh=String(Math.floor(total/3600)).padStart(2,"0");
-    const mm=String(Math.floor((total%3600)/60)).padStart(2,"0");
+    const mm=String(Math.floor(total%3600/60)).padStart(2,"0");
     const ss=String(total%60).padStart(2,"0");
-    countEl.textContent=`${hh}:${mm}:${ss}`;
-    statusEl.textContent=row.source||"Verified prayer timetable";
+    nameEl.textContent=next.name;
+    timeEl.textContent=(next.tomorrow?"Tomorrow":"Today")+" · "+next.time+" · "+(source||"MORA timetable");
+    countEl.textContent=hh+":"+mm+":"+ss;
+    statusEl.textContent=source||"Verified timetable record";
   };
   update();
   if(window.__mimbarPrayerTimer)clearInterval(window.__mimbarPrayerTimer);
@@ -2497,6 +2553,44 @@ console.info("MIMBAR Firebase connected", {
   try{if(navigator.share)await navigator.share({title:'My location',text,url:'https://www.google.com/maps?q='+coords.lat+','+coords.lon});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);$('mdLocationStatus').textContent='Location link copied to clipboard.';}else $('mdLocationStatus').textContent=text;}
   catch(e){if(e.name!=='AbortError')$('mdLocationStatus').textContent='Could not share location: '+e.message;}
  }
+ let homeNearestItem=null;
+ function renderHomeNearest(item,message){
+  const n=$('homeNearestName'),m=$('homeNearestMeta'),btn=$('homeNearestMapToggle');
+  if(!n||!m)return;
+  if(!item){n.textContent="Find your nearest masjid";m.textContent=message||"Allow location access to calculate the closest prayer place.";if(btn)btn.disabled=true;return;}
+  homeNearestItem=item;n.textContent=item.name;
+  m.textContent=(Number.isFinite(item.distance)?item.distance.toFixed(1)+" km away":"Distance unavailable")+" · "+(item.kampong||item.district||"Brunei");
+  if(btn)btn.disabled=false;
+  const wrap=$('homeNearestMapWrap'),frame=$('homeNearestMap'),dir=$('homeNearestDirections');
+  if(frame){const pad=.012;const lat=item.lat,lon=item.lon;frame.src="https://www.openstreetmap.org/export/embed.html?bbox="+(lon-pad)+"%2C"+(lat-pad)+"%2C"+(lon+pad)+"%2C"+(lat+pad)+"&layer=mapnik&marker="+lat+"%2C"+lon;}
+  if(dir)dir.href="https://www.google.com/maps/dir/?api=1&destination="+item.lat+","+item.lon;
+ }
+ function findHomeNearest(){
+  const n=$('homeNearestName'),m=$('homeNearestMeta'),b=$('homeNearestFind');
+  if(n)n.textContent="Finding nearby prayer places…";if(m)m.textContent="Waiting for location permission.";
+  if(b){b.disabled=true;b.textContent="Locating…";}
+  if(!navigator.geolocation){renderHomeNearest(null,"Location is not supported by this browser.");if(b){b.disabled=false;b.textContent="Try again";}return;}
+  navigator.geolocation.getCurrentPosition(async pos=>{
+   coords={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy};
+   updateQibla();
+   const items=BRUNEI_MASJID_FALLBACK.map(x=>({...x,distance:distKm(coords.lat,coords.lon,x.lat,x.lon)})).sort((a,b)=>a.distance-b.distance);
+   liveMosques=items;
+   renderHomeNearest(items[0]);
+   if(b){b.disabled=false;b.textContent="Refresh nearest";}
+   // Load broader OpenStreetMap coverage, then refresh the Home spotlight with the nearest returned place.
+   nearby().then(()=>{
+    const nearest=liveMosques.slice().sort((a,b)=>(Number.isFinite(a.distance)?a.distance:Infinity)-(Number.isFinite(b.distance)?b.distance:Infinity))[0];
+    if(nearest)renderHomeNearest(nearest);
+   }).catch(()=>{});
+  },err=>{
+   renderHomeNearest(null,err.code===1?"Location permission denied. Enable it in browser settings to find the nearest place.":"Location timed out. Try again outdoors or check GPS.");
+   if(b){b.disabled=false;b.textContent="Try again";}
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
+ }
+ function toggleHomeNearestMap(){
+  const wrap=$('homeNearestMapWrap');if(!wrap||!homeNearestItem)return;
+  wrap.hidden=!wrap.hidden;
+ }
  $('mdNearbySearch')?.addEventListener('input',()=>renderNearbyDirectory(liveMosques));
  $('mdNearbyDistrict')?.addEventListener('change',()=>renderNearbyDirectory(liveMosques));
  $('mdNearbyList')?.addEventListener('click',e=>{
@@ -2512,7 +2606,7 @@ console.info("MIMBAR Firebase connected", {
   const box=$('mdNearbyPip');box.classList.toggle('expanded');
   $('mdNearbyPipExpand').textContent=box.classList.contains('expanded')?'Compact map':'Expand map ↗';
  });
- window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,loadHomePrayer,enableCompass,toggleMap};
+ window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,loadHomePrayer,enableCompass,toggleMap,findHomeNearest,toggleHomeNearestMap};
  // Populate the Home prayer countdown on first load without requesting GPS permission.
  loadHomePrayer();
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
@@ -2660,6 +2754,32 @@ console.info("MIMBAR Firebase connected", {
   }catch(e){console.error('MIMBAR file transcription:',e);status('Could not transcribe this file: '+(e.message||e)+'. Try a supported format, a shorter file or Chrome on Android.');progress(0);}
   finally{if(ctx)try{await ctx.close();}catch(e){}busy=false;$('transcribeFileBtn').disabled=!selectedFile;}
  };
+})();
+</script>
+
+<script id="mimbar-quran-radio-controller">
+(()=>{
+ const audio=document.getElementById("homeQuranAudio"),btn=document.getElementById("homeRadioPlay"),status=document.getElementById("homeRadioStatus");
+ if(!audio||!btn)return;
+ const stream="https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8";
+ let hls=null;
+ function say(t){if(status)status.textContent=t;}
+ function stop(){audio.pause();audio.removeAttribute("src");audio.load();if(hls){hls.destroy();hls=null;}btn.textContent="▶";btn.setAttribute("aria-label","Play Quran radio");say("Quran recitation · stopped");}
+ async function play(){
+  try{
+   if(audio.canPlayType("application/vnd.apple.mpegurl")){audio.src=stream;}
+   else{
+    if(!window.Hls){await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js";s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});}
+    if(!window.Hls.isSupported())throw new Error("This browser cannot play this stream format.");
+    hls=new Hls({enableWorker:true});hls.loadSource(stream);hls.attachMedia(audio);
+   }
+   await audio.play();btn.textContent="Ⅱ";btn.setAttribute("aria-label","Pause Quran radio");say("LIVE · Saudi Holy Quran Radio");
+  }catch(e){say("Stream unavailable here · open official station");btn.textContent="▶";}
+ }
+ audio.addEventListener("ended",()=>{btn.textContent="▶";say("Stream ended");});
+ audio.addEventListener("error",()=>{btn.textContent="▶";say("Stream unavailable · open official station");});
+ btn.addEventListener("click",()=>{if(!audio.paused){audio.pause();btn.textContent="▶";btn.setAttribute("aria-label","Play Quran radio");say("Paused");}else play();});
+ window.MIMBAR_RADIO={play,stop,toggle:()=>audio.paused?play():(audio.pause(),btn.textContent="▶",say("Paused"))};
 })();
 </script>
 
