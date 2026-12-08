@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v90</title>
+<title>MIMBAR — Islamic Knowledge Companion · v91</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -2409,7 +2409,7 @@ renderNotes();
    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=83',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
- let recognition=null, listening=false;
+ let recognition=null, listening=false, captureRequested=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
  let fallbackRecorder=null, fallbackStream=null, fallbackChunks=[], fallbackRecording=false;
  let detectedPlatform='unknown', detectedBrowser='browser';
  const micStatus=document.getElementById('micStatus');
@@ -2548,11 +2548,13 @@ renderNotes();
      try{fallbackRecorder?.stop();}catch(e){}
      return;
    }
-   if(listening){
+   if(listening||captureRequested){
+     captureRequested=false;
+     if(recognitionRestartTimer){clearTimeout(recognitionRestartTimer);recognitionRestartTimer=null;}
      try{recognition?.stop();}catch(e){}
      listening=false;
      if(micBtn)micBtn.textContent='🎙 Resume Capture';
-     setMicStatus('Capture paused. Your transcript remains on this page.');
+     setMicStatus('Capture paused by you. Your transcript remains on this page.');
      setCaptureState('Paused');
      return;
    }
@@ -2562,6 +2564,9 @@ renderNotes();
      return;
    }
    try{
+     captureRequested=true;
+     recognitionRestartAttempts=0;
+     if(recognitionRestartTimer){clearTimeout(recognitionRestartTimer);recognitionRestartTimer=null;}
      recognition=new SR();
      recognition.lang=document.getElementById('speechLanguage')?.value||'ms-MY';
      recognition.continuous=true;
@@ -2575,13 +2580,41 @@ renderNotes();
        const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='LIVE';
      };
      recognition.onerror=e=>{
-       setMicStatus('Speech recognition issue: '+e.error+'. Check microphone permission, internet connection and Chrome settings.');
-       if(e.error==='not-allowed'||e.error==='service-not-allowed'){listening=false;setCaptureState('Permission needed');}
+       setMicStatus('Speech recognition issue: '+e.error+'. '+(['network','no-speech','aborted'].includes(e.error)?'MIMBAR will attempt to resume listening.':'Check microphone permission and browser settings.'));
+       if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){
+         captureRequested=false;listening=false;
+         if(recognitionRestartTimer){clearTimeout(recognitionRestartTimer);recognitionRestartTimer=null;}
+         setCaptureState(e.error==='audio-capture'?'Microphone unavailable':'Permission needed');
+       }
      };
      recognition.onend=()=>{
        listening=false;
-       if(micBtn)micBtn.textContent='🎙 Resume Capture';
-       if(document.getElementById('captureState')?.textContent==='Listening')setCaptureState('Paused');
+       if(!captureRequested){
+         if(micBtn)micBtn.textContent='🎙 Resume Capture';
+         if(document.getElementById('captureState')?.textContent==='Listening')setCaptureState('Paused');
+         return;
+       }
+       recognitionRestartAttempts++;
+       if(recognitionRestartAttempts>12){
+         captureRequested=false;
+         if(micBtn)micBtn.textContent='🎙 Resume Capture';
+         setCaptureState('Paused');
+         setMicStatus('Speech recognition stopped repeatedly. Your captured notes are preserved; tap Resume Capture to continue.');
+         return;
+       }
+       const delay=Math.min(1200+recognitionRestartAttempts*500,6000);
+       setCaptureState('Reconnecting');
+       setMicStatus('Speech recognition session ended. Reconnecting automatically… your captured notes are preserved.');
+       recognitionRestartTimer=setTimeout(()=>{
+         recognitionRestartTimer=null;
+         if(!captureRequested)return;
+         try{window.toggleMic();}catch(err){
+           captureRequested=false;
+           if(micBtn)micBtn.textContent='🎙 Resume Capture';
+           setCaptureState('Paused');
+           setMicStatus('Could not resume speech recognition: '+(err.message||err)+'. Your notes are preserved.');
+         }
+       },delay);
      };
      recognition.onresult=e=>{
        let interim='';
@@ -2621,6 +2654,7 @@ renderNotes();
  };
  window.startNewLiveSession=function(){
    if(!confirm('Start a new session? The current transcript will be cleared from this screen. Saved copies will remain.'))return;
+   captureRequested=false;if(recognitionRestartTimer){clearTimeout(recognitionRestartTimer);recognitionRestartTimer=null;}
    if(listening){try{recognition?.stop()}catch(e){} listening=false;}
    liveFinalText='';
    if(transcript)transcript.textContent='New Majlis ready. Tap “Begin Khutbah Capture” to begin.';
@@ -4765,6 +4799,22 @@ body.home-lock .bottomnav,body.home-lock .mobile-bottom-nav{position:fixed!impor
  #live>.live-reading-grid .live-reading-pane{min-height:150px!important;padding:14px!important}
  #live>.live-reading-grid #transcriptText,
  #live>.live-reading-grid .live-translation-copy{max-height:190px!important;min-height:72px!important}
+}
+</style>
+
+
+<style id="mimbar-v91-mobile-capture-dock">
+@media(max-width:760px){
+ #live{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+ #live #micBtn{
+   position:fixed!important;z-index:10050!important;
+   left:14px!important;right:14px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;
+   width:calc(100% - 28px)!important;max-width:none!important;
+   min-height:56px!important;border-radius:17px!important;
+   box-shadow:0 8px 28px rgba(28,55,43,.22)!important;
+   font-size:16px!important;font-weight:800!important;
+ }
+ #live #micBtn:focus-visible{outline:3px solid rgba(66,112,87,.35)!important;outline-offset:3px!important}
 }
 </style>
 
