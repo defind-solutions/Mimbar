@@ -899,6 +899,18 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
 }
 </style>
 
+
+<style id="mimbar-v60-kristal-inline-player">
+.mimbar-radio-inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:8px;min-width:0}
+.mimbar-radio-play{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:50%;background:#285a48;color:#fff;display:grid;place-items:center;font-size:14px;cursor:pointer;box-shadow:0 3px 10px #244d3b20}
+.mimbar-radio-play:disabled{opacity:.55;cursor:wait}
+.mimbar-radio-status{font-size:11px;color:#718278;flex:1 1 120px;min-width:0}
+.mimbar-radio-volume{display:flex;align-items:center;gap:6px;color:#527464;font-size:13px}
+.mimbar-radio-volume input{width:68px;accent-color:#285a48}
+.mimbar-radio-inline audio{display:none}
+@media(max-width:600px){.mimbar-radio-inline{gap:7px}.mimbar-radio-status{font-size:10px}.mimbar-radio-volume input{width:55px}}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -967,7 +979,12 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
   <section class="home-quran-radio home-quran-radio-compact" aria-label="Al-QURAN FM Brunei">
    <div class="home-radio-art"><span>۞</span></div>
    <div class="home-radio-copy"><div class="eyebrow">LISTEN & REFLECT · BRUNEI</div><b>Al-QURAN FM</b><small>89.1 / 99.7 FM · Kristal Media</small></div>
-   <a class="home-radio-listen" href="https://kristal.media/alquranfm/" target="_blank" rel="noopener" aria-label="Listen to Al-QURAN FM live">▶ <span>Listen live</span></a>
+   <div class="mimbar-radio-inline" id="mimbarRadioInline">
+  <audio id="mimbarKristalAudio" preload="none" playsinline src="https://play.thestreamtech.com:7067/stream"></audio>
+  <button type="button" id="mimbarKristalPlay" class="mimbar-radio-play" aria-label="Play AL-QURAN FM" title="Play"><span aria-hidden="true">▶</span></button>
+  <span id="mimbarKristalStatus" class="mimbar-radio-status" role="status">Ready to listen · Kristal Media</span>
+  <label class="mimbar-radio-volume" aria-label="Volume"><span aria-hidden="true">♪</span><input id="mimbarKristalVolume" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+</div>
    <a class="home-radio-source" href="https://kristal.media/alquranfm/" target="_blank" rel="noopener">Kristal Media ↗</a>
   </section>
  </section>
@@ -2924,6 +2941,37 @@ console.info("MIMBAR Firebase connected", {
  });
  modal.addEventListener("click",e=>{if(e.target.closest("[data-explore-close]"))window.closeHomeExplore();});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)window.closeHomeExplore();});
+})();
+</script>
+
+
+<script id="mimbar-v60-kristal-player-js">
+(()=>{
+ const audio=document.getElementById('mimbarKristalAudio');
+ const btn=document.getElementById('mimbarKristalPlay');
+ const status=document.getElementById('mimbarKristalStatus');
+ const volume=document.getElementById('mimbarKristalVolume');
+ if(!audio||!btn||!status||!volume||btn.dataset.bound==='1') return;
+ btn.dataset.bound='1';
+ audio.volume=Number(volume.value);
+ const set=(playing,label)=>{
+   btn.innerHTML=playing?'<span aria-hidden="true">Ⅱ</span>':'<span aria-hidden="true">▶</span>';
+   btn.setAttribute('aria-label',playing?'Pause AL-QURAN FM':'Play AL-QURAN FM');
+   btn.title=playing?'Pause':'Play';
+   status.textContent=label;
+ };
+ btn.addEventListener('click',async()=>{
+   if(!audio.paused){audio.pause();return;}
+   set(false,'Connecting to Kristal Media…');
+   try{await audio.play();set(true,'Live · AL-QURAN FM by Kristal Media');}
+   catch(e){set(false,'Unable to play stream. Please try again.');}
+ });
+ audio.addEventListener('playing',()=>set(true,'Live · AL-QURAN FM by Kristal Media'));
+ audio.addEventListener('pause',()=>set(false,'Paused · Kristal Media'));
+ audio.addEventListener('waiting',()=>{status.textContent='Buffering live audio…';});
+ audio.addEventListener('error',()=>set(false,'Stream unavailable. Try again later.'));
+ volume.addEventListener('input',()=>{audio.volume=Number(volume.value);});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&audio.paused===false){/* keep playback active */}});
 })();
 </script>
 
