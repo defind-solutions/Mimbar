@@ -1091,6 +1091,96 @@ body.home-lock .site-footer,body.home-lock main>footer{display:none!important}
 }
 </style>
 
+
+<style id="mimbar-v65-all-device-ui-correction">
+/* Reset home canvas sizing so content determines height instead of leaving a dead viewport */
+#home{box-sizing:border-box;width:100%;max-width:none;height:auto!important;min-height:0!important;overflow:visible!important;margin:0 auto!important;align-content:start!important}
+#home>*{min-width:0}
+main{min-height:0!important}
+.home-compact-hero,.home-info-row,.home-events,.home-discover-compact{min-width:0}
+
+/* Desktop: fill the actual content canvas with a readable, balanced dashboard */
+@media(min-width:1100px){
+ .app{width:100%!important;max-width:none!important;grid-template-columns:250px minmax(0,1fr)!important}
+ main{min-width:0!important;width:auto!important;max-width:none!important;padding:24px clamp(28px,3.4vw,64px) 38px!important;overflow:auto!important}
+ #home{max-width:1600px!important;margin:0 auto!important;display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(390px,.88fr)!important;grid-template-areas:"hero hero" "essentials events" "essentials explore"!important;gap:18px 22px!important;align-items:start!important}
+ #home>.home-compact-hero{grid-area:hero!important;display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr)!important;align-items:center!important;gap:32px!important;padding:34px 40px!important;min-height:230px!important;max-height:none!important;margin:0!important}
+ #home .home-compact-copy h1{font-size:clamp(36px,3vw,50px)!important;line-height:1.06!important}
+ #home .home-compact-copy p{display:block!important;max-width:650px!important;font-size:15px!important;line-height:1.55!important}
+ #home .home-compact-copy .actions{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+ #home .home-compact-art,#home .home-compact-art img{width:100%!important;height:180px!important;max-height:180px!important;object-fit:cover!important}
+ #home>.home-info-row{grid-area:essentials!important;display:grid!important;grid-template-columns:1fr!important;gap:12px!important;margin:0!important}
+ #home .prayer-count-card{min-height:92px!important;padding:18px 20px!important}
+ #home .home-nearest-launch{min-height:76px!important;padding:14px 18px!important}
+ #home .home-shortcuts{justify-content:flex-start!important;gap:10px!important}
+ #home .home-quran-radio{min-height:94px!important;padding:17px 19px!important;gap:14px!important}
+ #home>.home-events{grid-area:events!important;display:block!important;margin:0!important;padding:20px!important}
+ #home>.home-discover-compact{grid-area:explore!important;display:block!important;margin:0!important}
+ #home .home-explore-launch{width:100%!important;min-height:72px!important;padding:16px 18px!important}
+}
+
+/* Tablet: use width efficiently and keep every home section in normal flow */
+@media(min-width:701px) and (max-width:1099px){
+ .app{width:100%!important;max-width:none!important}
+ main{padding:18px 22px 100px!important;overflow:auto!important}
+ #home{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(250px,.85fr)!important;grid-template-areas:"hero hero" "essentials essentials" "events events" "explore explore"!important;gap:14px!important}
+ #home>.home-compact-hero{grid-area:hero!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(190px,.65fr)!important;gap:18px!important;min-height:170px!important;max-height:none!important;margin:0!important;padding:22px!important}
+ #home .home-compact-copy h1{font-size:clamp(27px,4vw,40px)!important}
+ #home .home-compact-copy p{display:block!important;font-size:13px!important}
+ #home .home-compact-art,#home .home-compact-art img{height:125px!important;max-height:125px!important;width:100%!important;object-fit:cover!important}
+ #home>.home-info-row{grid-area:essentials!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin:0!important}
+ #home .prayer-count-card,#home .home-nearest-launch{min-height:76px!important}
+ #home .home-shortcuts{grid-column:1/-1!important;justify-content:center!important}
+ #home .home-quran-radio{grid-column:1/-1!important;min-height:76px!important}
+ #home>.home-events{grid-area:events!important;display:block!important;margin:0!important}
+ #home>.home-discover-compact{grid-area:explore!important;display:block!important;margin:0!important}
+ #home .home-explore-launch{width:100%!important}
+}
+
+/* Phones: no clipped hero buttons, no artificial blank area, compact feature access */
+@media(max-width:700px){
+ .app{width:100%!important;max-width:none!important;min-height:100dvh!important;grid-template-columns:minmax(0,1fr)!important}
+ main{width:100%!important;max-width:none!important;min-height:0!important;height:auto!important;overflow-y:auto!important;padding:8px 12px calc(82px + env(safe-area-inset-bottom))!important}
+ #home{display:flex!important;flex-direction:column!important;gap:8px!important;height:auto!important;min-height:0!important;overflow:visible!important;padding-bottom:8px!important}
+ #home>.home-compact-hero{display:grid!important;grid-template-columns:minmax(0,1fr) 92px!important;align-items:center!important;gap:8px!important;padding:12px!important;margin:0!important;min-height:0!important;height:auto!important;max-height:none!important;border-radius:18px!important}
+ #home .home-compact-copy{min-width:0!important}
+ #home .home-compact-copy h1{font-size:clamp(19px,5.2vw,25px)!important;line-height:1.08!important;margin:6px 0 8px!important}
+ #home .home-compact-copy p{display:none!important}
+ #home .home-compact-copy .eyebrow{font-size:7px!important;letter-spacing:1px!important}
+ #home .home-compact-copy .actions{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
+ #home .home-compact-copy .actions .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:normal!important;text-align:left!important;max-width:100%!important;width:auto!important;min-height:30px!important;font-size:8px!important;line-height:1.2!important;padding:7px 9px!important;margin:0!important}
+ #home .home-compact-art,#home .home-compact-art img{display:block!important;width:100%!important;height:82px!important;max-height:82px!important;object-fit:cover!important;border-radius:11px!important}
+ #home>.home-info-row{display:flex!important;flex-direction:column!important;gap:7px!important;margin:0!important}
+ #home .prayer-count-card{display:flex!important;min-height:58px!important;padding:8px 10px!important;margin:0!important;border-radius:14px!important}
+ #home .prayer-count-left .eyebrow{font-size:7px!important}
+ #home .prayer-count-left b{font-size:11px!important}
+ #home .prayer-count-left small{font-size:8px!important}
+ #home .prayer-count-right strong{font-size:16px!important}
+ #home .prayer-count-right small,#home .prayer-count-right span{font-size:7px!important}
+ #home .home-nearest-launch{display:flex!important;min-height:46px!important;margin:0!important;padding:7px 9px!important;border-radius:14px!important}
+ #home .home-nearest-launch-icon{width:30px!important;height:30px!important;font-size:16px!important}
+ #home .home-nearest-launch-copy b{font-size:10px!important}
+ #home .home-nearest-launch-copy small{font-size:8px!important}
+ #home .home-shortcuts{display:flex!important;justify-content:center!important;gap:7px!important;margin:0!important}
+ #home .home-shortcuts button{min-height:42px!important;padding:6px 9px!important;font-size:9px!important}
+ #home .home-shortcuts button .quick-icon{width:27px!important;height:27px!important}
+ #home .home-quran-radio{display:flex!important;align-items:center!important;min-height:48px!important;margin:0!important;padding:7px 9px!important;gap:7px!important;flex-wrap:nowrap!important;border-radius:14px!important}
+ #home .home-radio-art{width:30px!important;height:30px!important;font-size:16px!important;flex:0 0 30px!important}
+ #home .home-radio-copy{min-width:0!important;flex:1!important}
+ #home .home-radio-copy .eyebrow{font-size:7px!important}
+ #home .home-radio-copy b{font-size:10px!important}
+ #home .home-radio-copy small{font-size:8px!important}
+ #home .mimbar-radio-inline{display:flex!important;gap:5px!important}
+ #home .mimbar-radio-play{width:31px!important;height:31px!important;flex:0 0 31px!important}
+ #home .mimbar-radio-status,#home .mimbar-radio-volume{display:none!important}
+ #home>.home-events{display:block!important;margin:0!important;padding:10px 12px!important;border-radius:14px!important}
+ #home .home-section-heading{margin-bottom:6px!important}
+ #home .home-events-list{font-size:9px!important}
+ #home>.home-discover-compact{display:block!important;margin:0!important}
+ #home .home-explore-launch{width:100%!important;min-height:40px!important;padding:8px 10px!important;font-size:10px!important}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -1636,7 +1726,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=64',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=65',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
