@@ -4327,4 +4327,99 @@ console.info("MIMBAR Firebase connected", {
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<script id="mimbar-v80-single-brunei-prayer-controller">
+(function(){
+  "use strict";
+  const TZ="Asia/Brunei";
+  const ids={
+    name:"homeNextPrayer", time:"homePrayerTime",
+    count:"homePrayerCountdown", status:"homePrayerStatus"
+  };
+  const names=["Subuh","Zohor","Asar","Maghrib","Isyak"];
+  let timer=null;
+
+  function bruneiNow(){
+    const parts=new Intl.DateTimeFormat("en-GB",{
+      timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",
+      hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
+    }).formatToParts(new Date()).reduce((o,p)=>(o[p.type]=p.value,o),{});
+    return {
+      y:+parts.year, mo:+parts.month, d:+parts.day,
+      h:+parts.hour, mi:+parts.minute, s:+parts.second
+    };
+  }
+  function rowFor(y,mo,d){
+    const date=new Date(y,mo-1,d,12,0,0,0);
+    const api=window.MIMBAR_DAILY;
+    if(api && typeof api.officialPrayer==="function") return api.officialPrayer(date,0);
+    if(typeof window.moraOfficialRow==="function") return window.moraOfficialRow(date,0);
+    try { return moraOfficialRow(date,0); } catch(e) { return null; }
+  }
+  function parseTime(value){
+    const m=String(value||"").match(/^(\d{1,2}):(\d{2})$/);
+    if(!m) return null;
+    const h=+m[1], mi=+m[2];
+    return h<24 && mi<60 ? {h,mi} : null;
+  }
+  function getNextPrayer(){
+    const n=bruneiNow();
+    const nowMs=Date.UTC(n.y,n.mo-1,n.d,n.h,n.mi,n.s);
+    const today=rowFor(n.y,n.mo,n.d);
+    if(!today) return {unavailable:true};
+    for(const name of names){
+      const t=parseTime(today[name]);
+      if(!t) continue;
+      const at=Date.UTC(n.y,n.mo-1,n.d,t.h,t.mi,0);
+      if(at>nowMs) return {name,time:today[name],at,source:"Official MORA Taqwim 2026"};
+    }
+    const tomorrow=new Date(Date.UTC(n.y,n.mo-1,n.d+1));
+    const y=tomorrow.getUTCFullYear(), mo=tomorrow.getUTCMonth()+1, d=tomorrow.getUTCDate();
+    const nextRow=rowFor(y,mo,d);
+    const t=parseTime(nextRow&&nextRow.Subuh);
+    if(t) return {name:"Subuh",time:nextRow.Subuh,at:Date.UTC(y,mo-1,d,t.h,t.mi,0),tomorrow:true,source:"Official MORA Taqwim 2026"};
+    return {unavailable:true};
+  }
+  function paint(){
+    const name=document.getElementById(ids.name);
+    const time=document.getElementById(ids.time);
+    const count=document.getElementById(ids.count);
+    const status=document.getElementById(ids.status);
+    if(!name||!time||!count||!status) return;
+    const next=getNextPrayer();
+    if(next.unavailable){
+      name.textContent="Prayer timetable";
+      time.textContent="Official MORA timing is not available for this date";
+      count.textContent="— — : — — : — —";
+      status.textContent="Please check the official MORA timetable";
+      return;
+    }
+    const now=bruneiNow();
+    const nowMs=Date.UTC(now.y,now.mo-1,now.d,now.h,now.mi,now.s);
+    const seconds=Math.max(0,Math.floor((next.at-nowMs)/1000));
+    const hh=String(Math.floor(seconds/3600)).padStart(2,"0");
+    const mm=String(Math.floor(seconds%3600/60)).padStart(2,"0");
+    const ss=String(seconds%60).padStart(2,"0");
+    name.textContent=next.name;
+    time.textContent=(next.tomorrow?"Tomorrow":"Today")+" · "+next.time+" · Official MORA Taqwim 2026 · Brunei time";
+    count.textContent=hh+":"+mm+":"+ss;
+    status.textContent="Official MORA Taqwim 2026";
+  }
+  function start(){
+    // Stop the previous Home-card controllers so they cannot overwrite this display.
+    ["__mimbarPrayerTimer","__mimbarHomePrayerBridge","__mimbarHomePrayerBruneiTimer"].forEach(k=>{
+      if(window[k]){clearInterval(window[k]);window[k]=null;}
+    });
+    if(timer) clearInterval(timer);
+    paint();
+    timer=setInterval(paint,1000);
+    window.__mimbarV80PrayerTimer=timer;
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start,{once:true});
+  else start();
+  window.addEventListener("pageshow",start);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)paint();});
+})();
+</script>
+
 </body></html>
