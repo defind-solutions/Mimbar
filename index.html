@@ -2256,26 +2256,35 @@ async function checkQuote(){
  const phraseWindows=(words)=>{const out=[];for(let n=Math.min(4,words.length);n>=2;n--){for(let i=0;i<=words.length-n;i++)out.push(words.slice(i,i+n).join(' '));}for(const w of words)if(w.length>=5)out.push(w);return [...new Set(out)].slice(0,12)};
  const searchQuran=async()=>{
   const queryTokens=tokens(q);if(isArabic){
-   // Long Arabic ayat often fail as one search string (diacritics, pause marks and
-   // orthographic variants). Search several short contiguous phrases, then score
-   // the returned complete ayat against the original quotation.
-   const arabicTerms=[q,...phraseWindows(queryTokens).filter(t=>t.split(' ').length>=2).slice(0,10)];
-   const groups=await Promise.all([...new Set(arabicTerms)].map(term=>
-     get('https://api.alquran.cloud/v1/search/'+encodeURIComponent(term)+'/all/quran-uthmani',11000)
+   // AlQuran Cloud search accepts a KEYWORD, not a multi-word sentence.
+   // Search distinctive Arabic content words separately, then rank full ayah
+   // results against the whole input. Normalize common Uthmani/Arabic variants.
+   const arabicNorm=v=>String(v||'').toLocaleLowerCase().normalize('NFKC')
+     .replace(/[\\u064B-\\u065F\\u0670\\u0640\\u06D6-\\u06ED]/g,'')
+     .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+     .replace(/[ـ۞۩]/g,' ').replace(/[^\\p{L}\\p{N}]+/gu,' ').replace(/\\s+/g,' ').trim();
+   const arabicStop=new Set('يا ايها الناس من في على الى الذي التي الذين الله ان انما ما لا لم لن قد هو هي هم به بها لكم كم كن كان كانت كل او ثم اذا اذ عن مع رب ربكم اتقوا'.split(' '));
+   const qWords=arabicNorm(q).split(' ').filter(w=>w.length>=3&&!arabicStop.has(w));
+   const distinctive=[...new Set(qWords)].sort((a,b)=>b.length-a.length).slice(0,7);
+   if(!distinctive.length)return [];
+   const groups=await Promise.all(distinctive.map(word=>
+     get('https://api.alquran.cloud/v1/search/'+encodeURIComponent(word)+'/all/quran-uthmani',12000)
        .then(j=>j?.data?.matches||[]).catch(()=>[])
    ));
    const map=new Map();
    for(const r of groups.flat()){
      const key=(r.surah?.number||'')+':'+(r.numberInSurah||'');
      if(key===':')continue;
-     const exact=exactPhraseMatch(q,r.text);
-     const score=similarity(q,r.text);
+     const ayahWords=new Set(arabicNorm(r.text).split(' '));
+     const hits=qWords.filter(w=>ayahWords.has(w)).length;
+     const score=hits/Math.max(1,qWords.length);
+     const exact=arabicNorm(r.text).includes(arabicNorm(q))||arabicNorm(q).includes(arabicNorm(r.text));
      const previous=map.get(key);
-     if(!previous||score.score>previous._match.score||exact&&!previous._exactPhrase)
-       map.set(key,{...r,_edition:'Quran Arabic text index (Uthmani)',_match:score,_exactPhrase:exact});
+     if(!previous||score>previous._match.score||exact&&!previous._exactPhrase)
+       map.set(key,{...r,_edition:'AlQuran Cloud · Uthmani Arabic keyword index',_match:{score,hits,total:qWords.length},_exactPhrase:exact});
    }
    return [...map.values()]
-     .filter(r=>r._exactPhrase||(r._match.hits>=Math.min(5,queryTokens.length)&&r._match.score>=0.72))
+     .filter(r=>r._exactPhrase||(r._match.hits>=Math.min(5,qWords.length)&&r._match.score>=0.68))
      .sort((a,b)=>(Number(b._exactPhrase)-Number(a._exactPhrase))||b._match.score-a._match.score).slice(0,5);
   }
   const terms=phraseWindows(queryTokens);
@@ -2496,7 +2505,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=103',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=104',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
