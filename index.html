@@ -2482,38 +2482,64 @@ renderNotes();
  function renderLiveCandidates(text){
    const root=document.getElementById('liveReferenceMatches');
    const status=document.getElementById('liveReferenceStatus');
+   if(!root||!status)return;
    const fb=window.MIMBAR_FIREBASE;
-   if(!root||!status||!fb?.data)return;
-   const normal=s=>String(s||'').toLocaleLowerCase().normalize('NFKC')
-     .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
-     .replace(/[\s\p{P}\p{S}]+/gu,' ').trim();
-   const words=normal(text).split(' ').filter(Boolean);
-   if(words.length<5)return;
    const records=[
-     ...(fb.data.quranReferences||[]).map(r=>({...r,_kind:'Quran'})),
-     ...(fb.data.hadithReferences||[]).map(r=>({...r,_kind:'Hadith'}))
+     ...(fb?.data?.quranReferences||[]).filter(r=>!r.setup).map(r=>({...r,_kind:'Quran'})),
+     ...(fb?.data?.hadithReferences||[]).filter(r=>!r.setup).map(r=>({...r,_kind:'Hadith'}))
    ];
-   const fields=['arabicText','englishTranslation','malayTranslation','text','translation','content'];
+   if(!records.length){
+     status.textContent=fb?'No Quran or Hadith reference records are loaded. Add reviewed source records to Firebase before relying on detection.':'Reference database is not connected yet. Quran/Hadith verification is unavailable.';
+     root.replaceChildren();return;
+   }
+   const normalize=v=>String(v||'').toLocaleLowerCase().normalize('NFKC')
+     .replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+   const tokens=v=>normalize(v).split(' ').filter(w=>w.length>1);
+   const input=tokens(text);
+   if(input.length<4){status.textContent='Listening for a longer quotation…';return;}
+   // Compare recent spoken phrases rather than requiring the entire khutbah to equal a verse.
+   const recent=input.slice(-180),recentText=recent.join(' ');
+   const fields=['arabicText','malayTranslation','englishTranslation','text','translation','content'];
    const found=[];
    for(const r of records){
-     for(const f of fields){
-       const candidate=normal(r[f]);
-       if(candidate && candidate.length>15 && (normal(text).includes(candidate) || candidate.includes(normal(text).slice(-Math.min(normal(text).length,90))))){
-         found.push({r,matched:r[f]});break;
+     let best=null;
+     for(const field of fields){
+       const source=tokens(r[field]);if(source.length<4)continue;
+       const sourceText=source.join(' ');
+       const windowSize=Math.min(source.length,24);
+       let score=0,matched='';
+       if(source.length>=5&&recentText.includes(sourceText)){
+         score=1;matched=r[field];
+       }else{
+         // Find consecutive shared phrases; short generic words alone never count.
+         for(let i=0;i<=source.length-4;i++){
+           const n=Math.min(9,source.length-i),phrase=source.slice(i,i+n).join(' ');
+           if(phrase.length>=23&&recentText.includes(phrase)){
+             const candidate=Math.min(.92,.52+.045*n);
+             if(candidate>score){score=candidate;matched=source.slice(i,i+n).join(' ');}
+           }
+         }
        }
+       if(score>.50&&(!best||score>best.score))best={r,score,matched,field};
      }
+     if(best)found.push(best);
    }
-   if(found.length){
-     status.textContent='Possible source wording found. Please inspect the source details; this is not an automatic authenticity verdict.';
-     root.innerHTML=found.slice(0,3).map(({r,matched})=>{
-       const title=r.title||r.reference||r.surahName||r.collection||r._kind+' reference';
-       const grade=r.grade||r.hadithGrade||'Not supplied';
-       const source=r.gradingSource||r.sourceName||r.source||r.collection||'Source details not supplied';
-       return `<div class="panel"><b>${escapeHtml(r._kind)} · ${escapeHtml(title)}</b><p style="font-size:12px;margin:7px 0">${escapeHtml(String(matched).slice(0,360))}</p><small class="muted">Source: ${escapeHtml(source)} · Grade: ${escapeHtml(grade)}</small><p class="muted" style="font-size:10px;margin:6px 0 0">Candidate match only — verify edition and reference before relying on it.</p></div>`;
-     }).join('');
-   }else{
-     status.textContent='No close text match detected in the currently loaded records. This does not mean the quotation is fabricated.';
+   found.sort((x,y)=>y.score-x.score);
+   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+   if(!found.length){
+     status.textContent='No candidate match in '+records.length+' loaded records. This does not mean a quotation is fabricated or inauthentic.';
+     root.replaceChildren();return;
    }
+   status.textContent=found.length+' possible reference(s) in '+records.length+' loaded records. Matches are candidates, not authenticated verdicts.';
+   root.innerHTML=found.slice(0,4).map(({r,score,matched})=>{
+     const title=r.title||r.reference||r.verseKey||r.surahName||r.collection||'Reference not specified';
+     const source=r.sourceName||r.source||r.collection||'Source not specified';
+     const grade=r.grade||r.hadithGrade;
+     const gradingSource=r.gradingSource||r.gradeSource;
+     const gradeText=r._kind==='Hadith'?(grade&&gradingSource?'Reported grade: '+grade+' · Grading source: '+gradingSource:'Hadith grade: unverified — grading source missing'):'Quran candidate · edition confirmation required';
+     const label=score===1?'Wording match in stored record':'Partial wording candidate';
+     return '<article class="panel" style="padding:12px;margin:8px 0"><b>'+esc(r._kind+' · '+title)+'</b><p style="font-size:12px;margin:6px 0">'+esc(label)+'</p><p style="font-size:12px;margin:6px 0">'+esc(String(matched).slice(0,280))+'</p><small class="muted">Source: '+esc(source)+' · '+esc(gradeText)+'</small><p class="muted" style="font-size:11px;margin:6px 0 0">Candidate only. Check original source, edition and attribution before relying on it.</p></article>';
+   }).join('');
  }
  function appendFinalSpeech(text){
    if(!text.trim())return;
@@ -2523,6 +2549,7 @@ renderNotes();
    const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='CAPTURED NOTES';
    renderLiveCandidates(liveFinalText);
  }
+ window.MIMBAR_REFRESH_LIVE_REFERENCES=()=>renderLiveCandidates(liveFinalText);
  // Shared entry point: microphone and uploaded-file transcripts use the same notes and reference workflow.
  window.appendFinalSpeech=appendFinalSpeech;
  
@@ -2896,6 +2923,7 @@ try {
       data.quranReferences=[...toRecords(qr),...toRecords(ql)];
       data.hadithReferences=[...toRecords(hr),...toRecords(h)];
       data.publicContent=toRecords(c);
+      if(typeof window.MIMBAR_REFRESH_LIVE_REFERENCES==='function')window.MIMBAR_REFRESH_LIVE_REFERENCES();
       if(typeof renderFirestoreLibrary==="function") renderFirestoreLibrary();
       if(typeof renderHomePrayerAndEvents==="function") renderHomePrayerAndEvents();
       setFirebaseStatus("Reference database ready","connected");
@@ -2903,6 +2931,7 @@ try {
     }
   };
   setFirebaseStatus("Reference database ready","connected");
+  if(typeof window.MIMBAR_REFRESH_LIVE_REFERENCES==='function')window.MIMBAR_REFRESH_LIVE_REFERENCES();
   if(typeof renderFirestoreLibrary==="function") renderFirestoreLibrary();
   
 // MIMBAR v20: prayer countdown and verified event cards.
