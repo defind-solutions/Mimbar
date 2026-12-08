@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v54-nearby-scroll-fix">
+<meta name="mimbar-build" content="v55-nearby-pip-touch-scroll">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1266,7 +1266,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=54',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=55',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
@@ -2152,7 +2152,10 @@ console.info("MIMBAR Firebase connected", {
 <style id="mimbar-daily-live-styles">
 #mdOverlay{position:fixed;inset:0;z-index:10050;background:#14251dcc;display:none;align-items:center;justify-content:center;padding:12px;overflow:hidden;overscroll-behavior:contain}
 #mdOverlay.open{display:flex}
-#mdPanel{width:min(760px,100%);height:min(90dvh,900px);max-height:calc(100dvh - 24px);min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;background:#fffefa;color:#203b31;border:1px solid #e2e9df;border-radius:24px;padding:20px;box-shadow:0 25px 80px #0004;scrollbar-gutter:stable}
+#mdPanel{width:min(760px,100%);height:min(90dvh,900px);max-height:calc(100dvh - 24px);min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#fffefa;color:#203b31;border:1px solid #e2e9df;border-radius:24px;padding:0;box-shadow:0 25px 80px #0004}
+#mdPanelScroll{flex:1 1 auto;min-height:0;width:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y!important;overscroll-behavior-y:contain;padding:20px;scrollbar-width:thin;}
+#mdPanelScroll>*{touch-action:pan-y}
+#mdPanelScroll input,#mdPanelScroll select,#mdPanelScroll button,#mdPanelScroll a{touch-action:manipulation}
 #mdPanel h2{margin:0 0 5px;font-size:22px}
 #mdPanel .md-muted{color:#74847a;font-size:12px;line-height:1.5}
 #mdPanel .md-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -2164,6 +2167,11 @@ console.info("MIMBAR Firebase connected", {
 #mdPanel .md-prayer strong{font-variant-numeric:tabular-nums}
 #mdPanel select{border:1px solid #dce5da;border-radius:10px;padding:9px;background:white;color:#203b31}
 #mdPanel a{color:#356c55;font-weight:700}
+#mdNearbyPip{position:relative;background:#f7f8f2;border:1px solid #dce7dc;border-radius:14px;padding:10px;margin:8px 0 12px}
+#mdNearbyPip iframe{display:block;width:100%;height:150px;border:0;border-radius:10px;margin-top:8px}
+#mdNearbyPip.expanded iframe{height: min(52vh,420px)}
+#mdNearbyPip .md-btn{padding:8px 10px;font-size:12px}
+
 #mdQiblaSection #mdCompass{width:154px;height:154px;margin:10px auto}
 #mdQiblaSection #mdNeedle{height:61px;top:17px;transform-origin:50% 59px}
 #mdQiblaSection #mdBearing{font-size:22px}
@@ -2171,10 +2179,11 @@ console.info("MIMBAR Firebase connected", {
 #mdNeedle{width:6px;height:75px;background:#285440;position:absolute;top:22px;left:calc(50% - 3px);transform-origin:50% 73px;border-radius:6px}
 #mdNeedle:after{content:"";position:absolute;top:-3px;left:-7px;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:19px solid #b67d43}
 #mdCompass span{font-weight:900;font-size:18px}
-@media(max-width:600px){#mdOverlay{padding:0;align-items:flex-end}#mdPanel{width:100%;height:92dvh;max-height:92dvh;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior-y:contain}#mdPanel .md-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){#mdOverlay{padding:0;align-items:flex-end}#mdPanel{width:100%;height:92dvh;max-height:92dvh;border-radius:22px 22px 0 0}#mdPanelScroll{padding:18px 16px calc(18px + env(safe-area-inset-bottom));}#mdPanel .md-grid{grid-template-columns:1fr 1fr}}
 </style>
 <div id="mdOverlay" role="dialog" aria-modal="true" aria-label="Prayer times and location">
  <section id="mdPanel">
+<div id="mdPanelScroll" tabindex="0">
   <div class="md-row" style="justify-content:space-between">
    <div><div class="eyebrow">MIMBAR · DAILY ESSENTIALS</div><h2 id="mdTitle">Prayer times & location</h2><div class="md-muted" id="mdLocationStatus">Location has not been requested.</div></div>
    <button class="md-btn secondary" onclick="MIMBAR_DAILY.close()">Close ✕</button>
@@ -2218,12 +2227,22 @@ console.info("MIMBAR Firebase connected", {
      <option value="All">All districts</option><option>Brunei-Muara</option><option>Tutong</option><option>Belait</option><option>Temburong</option>
     </select>
    </div>
-   <div id="mdNearbyCount" class="md-muted" aria-live="polite">Directory is ready to browse.</div>
+   <div class="md-row" style="justify-content:space-between;align-items:center;margin:8px 0">
+    <div id="mdNearbyCount" class="md-muted" aria-live="polite">Directory is ready to browse.</div>
+    <button class="md-btn secondary" id="mdNearbyPipToggle" type="button">Map PIP</button>
+   </div>
+   <div id="mdNearbyPip" class="md-nearby-pip" style="display:none">
+    <div class="md-row" style="justify-content:space-between;align-items:center"><b id="mdNearbyPipTitle">Nearby map</b><button class="md-btn secondary" id="mdNearbyPipExpand" type="button">Expand map ↗</button></div>
+    <iframe id="mdNearbyPipFrame" title="Map preview of nearby prayer places" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="md-muted" id="mdNearbyPipNote">Select a place to preview its map.</div>
+   </div>
    <div id="mdNearbyList" class="md-muted">Opening directory…</div>
    <a id="mdMapsLink" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Open map ↗</a>
   </div>
   <div class="md-muted">MIMBAR requests location only after you tap “Use my location”. Coordinates are held in this page session and are not sent to MIMBAR Firebase. Sharing location is a separate action you control.</div>
- </section>
+ 
+</div>
+</section>
 </div>
 <script id="mimbar-daily-live-functions">
 (function(){
@@ -2415,19 +2434,33 @@ console.info("MIMBAR Firebase connected", {
   const pad=0.08, left=coords.lon-pad,right=coords.lon+pad,top=coords.lat+pad,bottom=coords.lat-pad;
   box.innerHTML='<iframe title="Nearby mosque map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:250px;border:0;border-radius:14px" src="https://www.openstreetmap.org/export/embed.html?bbox='+left+'%2C'+bottom+'%2C'+right+'%2C'+top+'&layer=mapnik&marker='+coords.lat+'%2C'+coords.lon+'"></iframe>';
  }
+ let nearbySelected=null;
+ function updateNearbyPip(item){
+  if(!item)return;
+  nearbySelected=item;
+  const box=$('mdNearbyPip'),frame=$('mdNearbyPipFrame');
+  if(!box||!frame)return;
+  $('mdNearbyPipTitle').textContent=item.name;
+  const pad=0.025,left=Math.min(item.lon,coords?.lon??item.lon)-pad,right=Math.max(item.lon,coords?.lon??item.lon)+pad;
+  const bottom=Math.min(item.lat,coords?.lat??item.lat)-pad,top=Math.max(item.lat,coords?.lat??item.lat)+pad;
+  const markers='&marker='+item.lat+'%2C'+item.lon+(coords?'&marker='+coords.lat+'%2C'+coords.lon:'');
+  frame.src='https://www.openstreetmap.org/export/embed.html?bbox='+left+'%2C'+bottom+'%2C'+right+'%2C'+top+'&layer=mapnik'+markers;
+  $('mdNearbyPipNote').textContent=(Number.isFinite(item.distance)?item.distance.toFixed(1)+' km from your location · ':'')+item.name;
+  box.style.display='block';
+ }
  function renderNearbyDirectory(items,message=''){
   const q=($('mdNearbySearch')?.value||'').trim().toLowerCase();
   const d=$('mdNearbyDistrict')?.value||'All';
-  const filtered=items.filter(x=>(d==='All'||x.district===d)&&(!q||[x.name,x.kampong,x.district].join(' ').toLowerCase().includes(q)));
+  const filtered=items.filter(x=>(d==='All'||x.district===d)&&(!q||[x.name,x.kampong,x.district].join(' ').toLowerCase().includes(q))).slice().sort((a,b)=>(Number.isFinite(a.distance)?a.distance:Infinity)-(Number.isFinite(b.distance)?b.distance:Infinity));
   const count=$('mdNearbyCount');if(count)count.textContent=filtered.length+' places shown'+(coords?' · sorted by distance':' · distance requires location');
   $('mdNearbyList').innerHTML=(message?'<p class="md-muted">'+escapeHtml(message)+'</p>':'')+
-   (filtered.length?filtered.slice(0,50).map(x=>'<div class="md-prayer"><span><b>'+escapeHtml(x.name)+'</b><br><small>'+escapeHtml(x.kampong||x.district||'Brunei')+' · '+(Number.isFinite(x.distance)?x.distance.toFixed(1)+' km away':'Distance unavailable')+(x.phone?' · Tel '+escapeHtml(x.phone):'')+'</small><br><small class="md-muted">Source: '+escapeHtml(x.source||'OpenStreetMap community data')+'</small></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lon+'">Directions ↗</a></div>').join(''):'<p class="md-muted">No matching places. Try another search or district.</p>')+
+   (filtered.length?filtered.slice(0,50).map(x=>'<div class="md-prayer"><span><b>'+escapeHtml(x.name)+'</b><br><small>'+escapeHtml(x.kampong||x.district||'Brunei')+' · '+(Number.isFinite(x.distance)?x.distance.toFixed(1)+' km away':'Distance unavailable')+(x.phone?' · Tel '+escapeHtml(x.phone):'')+'</small><br><small class="md-muted">Source: '+escapeHtml(x.source||'OpenStreetMap community data')+'</small><br><button class="md-btn secondary" type="button" data-nearby-preview="'+escapeHtml(x.name)+'">Preview map</button></span><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+x.lat+','+x.lon+'">Directions ↗</a></div>').join(''):'<p class="md-muted">No matching places. Try another search or district.</p>')+
    '<p class="md-muted">Directory coverage is partial. Map/community listings are not an official MORA directory; verify details before travelling.</p>';
  }
  async function nearby(){
   const base=BRUNEI_MASJID_FALLBACK.map(m=>({...m,distance:coords?distKm(coords.lat,coords.lon,m.lat,m.lon):null}));
   const showFallback=(message)=>{
-   liveMosques=base.slice().sort((a,b)=>Number.isFinite(a.distance)&&Number.isFinite(b.distance)?a.distance-b.distance:0);
+   liveMosques=base.slice().sort((a,b)=>(Number.isFinite(a.distance)?a.distance:Infinity)-(Number.isFinite(b.distance)?b.distance:Infinity));
    filterMosques();mapDirectoryResults(base);
    renderNearbyDirectory(liveMosques,message);
   };
@@ -2444,7 +2477,7 @@ console.info("MIMBAR Firebase connected", {
     return {name,lat,lon,distance:d,district:/belait/i.test(t['addr:district']||'')?'Belait':/tutong/i.test(t['addr:district']||'')?'Tutong':/temburong/i.test(t['addr:district']||'')?'Temburong':'Brunei-Muara',kampong:t['addr:place']||t['addr:suburb']||'',source:'OpenStreetMap'};
    }).filter(Boolean);
    for(const f of base){if(!items.some(x=>x.name.toLowerCase()===f.name.toLowerCase()||distKm(x.lat,x.lon,f.lat,f.lon)<0.15))items.push(f);}
-   items.sort((a,b)=>a.distance-b.distance);liveMosques=items;filterMosques();mapDirectoryResults(items);
+   items.sort((a,b)=>(Number.isFinite(a.distance)?a.distance:Infinity)-(Number.isFinite(b.distance)?b.distance:Infinity));liveMosques=items;filterMosques();mapDirectoryResults(items);
    renderNearbyDirectory(items,'Live OpenStreetMap results plus known fallback listings.');
   }catch(e){showFallback('Live nearby search unavailable ('+(e.name==='AbortError'?'timed out':e.message)+'). Showing fallback listings instead.');}
  }
@@ -2466,6 +2499,19 @@ console.info("MIMBAR Firebase connected", {
  }
  $('mdNearbySearch')?.addEventListener('input',()=>renderNearbyDirectory(liveMosques));
  $('mdNearbyDistrict')?.addEventListener('change',()=>renderNearbyDirectory(liveMosques));
+ $('mdNearbyList')?.addEventListener('click',e=>{
+  const b=e.target.closest('[data-nearby-preview]');if(!b)return;
+  const item=liveMosques.find(x=>x.name===b.getAttribute('data-nearby-preview'));if(item)updateNearbyPip(item);
+ });
+ $('mdNearbyPipToggle')?.addEventListener('click',()=>{
+  const box=$('mdNearbyPip');const opening=box.style.display==='none';
+  if(opening){updateNearbyPip(nearbySelected||liveMosques[0]);box.style.display='block';}
+  else box.style.display='none';
+ });
+ $('mdNearbyPipExpand')?.addEventListener('click',()=>{
+  const box=$('mdNearbyPip');box.classList.toggle('expanded');
+  $('mdNearbyPipExpand').textContent=box.classList.contains('expanded')?'Compact map':'Expand map ↗';
+ });
  window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,loadHomePrayer,enableCompass,toggleMap};
  // Populate the Home prayer countdown on first load without requesting GPS permission.
  loadHomePrayer();
