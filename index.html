@@ -2446,7 +2446,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=100',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=101',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
@@ -2833,7 +2833,7 @@ document.getElementById('footerYear').textContent=new Date().getFullYear();
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
-  getFirestore, collection, doc, getDoc, getDocs, query, limit, addDoc, deleteDoc, serverTimestamp
+  getFirestore, collection, doc, getDoc, getDocs, query, limit, startAfter, addDoc, deleteDoc, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -2870,21 +2870,34 @@ try {
     hadith: hadithSetupSnap.exists() ? hadithSetupSnap.data() : null
   };
 
+  // Load a bounded, paginated reference corpus instead of silently stopping at 100 records.
+  // Keep a safety ceiling for mobile data use and free Firestore quotas.
+  async function readReferenceCollection(name){
+    const all=[];let cursor=null;
+    for(let page=0;page<10;page++){
+      const q=cursor?query(collection(db,name),limit(100),startAfter(cursor)):query(collection(db,name),limit(100));
+      const snap=await getDocs(q);
+      all.push(...snap.docs.map(d=>({id:d.id,...d.data()})));
+      if(snap.size<100)break;
+      cursor=snap.docs[snap.docs.length-1];
+    }
+    return all;
+  }
   // Fetch published records. Empty collections are valid during initial setup.
-  const [quranRefSnap, quranLegacySnap, hadithRefSnap, hadithSnap, contentSnap] = await Promise.all([
-    getDocs(query(collection(db, "quranReferences"), limit(100))),
-    getDocs(query(collection(db, "quranRecords"), limit(100))),
-    getDocs(query(collection(db, "hadithReferences"), limit(100))),
-    getDocs(query(collection(db, "hadithRecords"), limit(100))),
-    getDocs(query(collection(db, "publicContent"), limit(100)))
+  const [quranRefs,quranLegacy,hadithRefs,hadithLegacy,contentSnap]=await Promise.all([
+    readReferenceCollection('quranReferences'),
+    readReferenceCollection('quranRecords'),
+    readReferenceCollection('hadithReferences'),
+    readReferenceCollection('hadithRecords'),
+    getDocs(query(collection(db,'publicContent'),limit(100)))
   ]);
-  const toRecords = snap => snap.docs.map(d => ({ id:d.id, ...d.data() }));
-  const data = {
+  const toRecords=snap=>snap.docs.map(d=>({id:d.id,...d.data()}));
+  const data={
     setup,
-    quranReferences: [...toRecords(quranRefSnap), ...toRecords(quranLegacySnap)],
-    hadithReferences: [...toRecords(hadithRefSnap), ...toRecords(hadithSnap)],
-    publicContent: toRecords(contentSnap),
-    connectedAt: new Date().toISOString()
+    quranReferences:[...quranRefs,...quranLegacy],
+    hadithReferences:[...hadithRefs,...hadithLegacy],
+    publicContent:toRecords(contentSnap),
+    connectedAt:new Date().toISOString()
   };
 
   // Public read-only data interface for MIMBAR screens and future features.
@@ -2913,15 +2926,15 @@ try {
     },
     refresh: async () => {
       setFirebaseStatus("Refreshing Firestore…");
-      const [qr,ql,hr,h,c] = await Promise.all([
-        getDocs(query(collection(db,"quranReferences"),limit(100))),
-        getDocs(query(collection(db,"quranRecords"),limit(100))),
-        getDocs(query(collection(db,"hadithReferences"),limit(100))),
-        getDocs(query(collection(db,"hadithRecords"),limit(100))),
-        getDocs(query(collection(db,"publicContent"),limit(100)))
+      const [qr,ql,hr,h,c]=await Promise.all([
+        readReferenceCollection('quranReferences'),
+        readReferenceCollection('quranRecords'),
+        readReferenceCollection('hadithReferences'),
+        readReferenceCollection('hadithRecords'),
+        getDocs(query(collection(db,'publicContent'),limit(100)))
       ]);
-      data.quranReferences=[...toRecords(qr),...toRecords(ql)];
-      data.hadithReferences=[...toRecords(hr),...toRecords(h)];
+      data.quranReferences=[...qr,...ql];
+      data.hadithReferences=[...hr,...h];
       data.publicContent=toRecords(c);
       if(typeof window.MIMBAR_REFRESH_LIVE_REFERENCES==='function')window.MIMBAR_REFRESH_LIVE_REFERENCES();
       if(typeof renderFirestoreLibrary==="function") renderFirestoreLibrary();
