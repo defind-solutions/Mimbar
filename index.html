@@ -2583,17 +2583,15 @@ renderNotes();
  }
 
  window.toggleMic=async function(){
-   // Privacy-first mode: never use browser SpeechRecognition here because its
-   // audio may be processed by a browser vendor's online service.
-   if(fallbackRecording){
-     try{fallbackRecorder?.stop();}catch(e){}
+   if(window.MIMBAR_LIVE_LOCAL?.active){
+     await window.MIMBAR_LIVE_LOCAL.stop();
      return;
    }
-   if(listening){
-     listening=false;
-     setCaptureState('Ready');
+   if(typeof window.MIMBAR_LIVE_LOCAL?.start!=='function'){
+     setMicStatus('Live local transcription engine is still loading. Refresh the page and try again.');
+     return;
    }
-   await startFallbackRecording();
+   await window.MIMBAR_LIVE_LOCAL.start();
  };
  window.saveLiveSession=async function(){
    const cloud=document.getElementById('cloudSaveState');
@@ -3969,6 +3967,118 @@ console.info("MIMBAR Firebase connected", {
   return {audio:mixAndResample([l,r],ctx.sampleRate),ctx};
  }
  
+ // Local streaming microphone transcription. Audio is processed in short overlapping
+ // windows on-device; no browser SpeechRecognition or paid speech API is used.
+ const liveLocal={active:false,stream:null,ctx:null,source:null,processor:null,silent:null,
+   samples:[],sampleCount:0,processing:false,stopRequested:false,lastWords:[]};
+ function liveStatus(message,state){
+   const el=$('micStatus');if(el)el.textContent=message;
+   const stateEl=$('captureState');if(stateEl)stateEl.textContent=state||'Listening';
+   const quick=$('liveCaptureQuickStatus');if(quick)quick.textContent=state==='Listening'?'Listening · local live captions':state||message;
+   const btn=$('micBtn');if(btn){const copy=btn.querySelector('.live-capture-button-copy strong');if(copy)copy.textContent=liveLocal.active?'End Live Capture':'Begin Live Capture';}
+   const tag=$('transcriptModeTag');if(tag)tag.textContent=liveLocal.active?'LIVE · LOCAL':'READY';
+ }
+ function liveAppend(text){
+   const words=String(text||'').trim().split(/\s+/).filter(Boolean);
+   if(!words.length)return;
+   // Remove repeated leading words caused by the overlapping audio window.
+   const prev=liveLocal.lastWords;
+   let overlap=0;
+   for(let n=Math.min(10,prev.length,words.length);n>0;n--){
+     const x=prev.slice(-n).join(' ').toLocaleLowerCase();
+     const y=words.slice(0,n).join(' ').toLocaleLowerCase();
+     if(x===y){overlap=n;break;}
+   }
+   const fresh=words.slice(overlap);
+   if(!fresh.length)return;
+   liveLocal.lastWords=words.slice(-12);
+   if(typeof window.appendFinalSpeech==='function')window.appendFinalSpeech(fresh.join(' '));
+   else {const el=$('transcriptText');if(el)el.textContent=(el.textContent||'')+' '+fresh.join(' ');}
+ }
+ async function liveProcessChunk(floatSamples,finalChunk=false){
+   if(!floatSamples||floatSamples.length<16000)return;
+   const transcriber=await loadWhisper();
+   const langMap={'ms-MY':'malay','en-US':'english','id-ID':'indonesian','ur-PK':'urdu','ar-SA':'arabic'};
+   const inputLang=$('speechLanguage')?.value||'ms-MY';
+   const result=await transcriber(floatSamples,{language:langMap[inputLang]||'malay',task:'transcribe'});
+   const spoken=String(result?.text||'').trim();
+   if(spoken)liveAppend(spoken);
+   liveStatus(spoken?'Live caption updated. Keep speaking…':'Listening; no clear speech in the latest segment yet.', 'Listening');
+ }
+ async function liveDrain(finalChunk=false){
+   if(liveLocal.processing)return;
+   liveLocal.processing=true;
+   try{
+     while(liveLocal.samples.length){
+       const pieces=liveLocal.samples.splice(0);
+       const count=pieces.reduce((n,x)=>n+x.length,0);
+       const mono=new Float32Array(count);let offset=0;
+       for(const piece of pieces){mono.set(piece,offset);offset+=piece.length;}
+       const audio=liveLocal.ctx?mixAndResample([mono],liveLocal.ctx.sampleRate):mono;
+       await liveProcessChunk(audio,finalChunk);
+       if(!liveLocal.stopRequested)liveStatus('Transcribing recent audio locally…', 'Processing');
+     }
+   }catch(e){
+     console.error('MIMBAR live local transcription:',e);
+     liveStatus('Live transcription error: '+(e.message||e)+'. Try a shorter session or reload the page.','Error');
+     liveLocal.stopRequested=true;
+   }finally{
+     liveLocal.processing=false;
+     if(liveLocal.stopRequested)await liveCleanup();
+   }
+ }
+ async function liveCleanup(){
+   liveLocal.active=false;
+   try{liveLocal.processor?.disconnect();liveLocal.source?.disconnect();liveLocal.silent?.disconnect();}catch(e){}
+   liveLocal.stream?.getTracks().forEach(t=>t.stop());
+   try{if(liveLocal.ctx)await liveLocal.ctx.close();}catch(e){}
+   liveLocal.stream=null;liveLocal.ctx=null;liveLocal.source=null;liveLocal.processor=null;liveLocal.silent=null;
+   liveLocal.samples=[];liveLocal.sampleCount=0;liveStatus('Live capture stopped. Your transcript remains on this page.','Ready');
+   const btn=$('micBtn');if(btn){const copy=btn.querySelector('.live-capture-button-copy strong');if(copy)copy.textContent='Begin Live Capture';}
+ }
+ liveLocal.start=async function(){
+   if(liveLocal.active)return;
+   if(!navigator.mediaDevices?.getUserMedia){liveStatus('Microphone access requires HTTPS and a supported browser.','Error');return;}
+   try{
+     liveStatus('Requesting microphone permission…','Starting');
+     liveLocal.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+     liveStatus('Loading local Whisper model. First use downloads approximately 75–150 MB…','Loading model');
+     await loadWhisper();
+     const Ctx=window.AudioContext||window.webkitAudioContext;
+     if(!Ctx)throw new Error('Web Audio is not supported by this browser.');
+     liveLocal.ctx=new Ctx();await liveLocal.ctx.resume();
+     liveLocal.source=liveLocal.ctx.createMediaStreamSource(liveLocal.stream);
+     liveLocal.processor=liveLocal.ctx.createScriptProcessor(4096,1,1);
+     liveLocal.silent=liveLocal.ctx.createGain();liveLocal.silent.gain.value=0;
+     liveLocal.processor.onaudioprocess=e=>{
+       if(!liveLocal.active)return;
+       liveLocal.samples.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+       liveLocal.sampleCount+=e.inputBuffer.length;
+       // 8-second windows; inference is serial to avoid overloading mobile devices.
+       if(liveLocal.sampleCount>=liveLocal.ctx.sampleRate*8&&!liveLocal.processing){
+         liveLocal.sampleCount=0;liveDrain(false);
+       }
+     };
+     liveLocal.source.connect(liveLocal.processor);liveLocal.processor.connect(liveLocal.silent);liveLocal.silent.connect(liveLocal.ctx.destination);
+     liveLocal.active=true;liveLocal.stopRequested=false;liveLocal.lastWords=[];
+     liveStatus('Listening. Captions will appear as each short audio segment is processed on this device.','Listening');
+   }catch(e){
+     console.error('MIMBAR live capture start:',e);
+     liveStatus('Could not start live capture: '+(e.message||e)+'. Check site microphone permission and use HTTPS.','Error');
+     await liveCleanup();
+   }
+ };
+ liveLocal.stop=async function(){
+   if(!liveLocal.active)return;
+   liveLocal.active=false;liveLocal.stopRequested=true;
+   try{liveLocal.processor?.disconnect();liveLocal.source?.disconnect();liveLocal.silent?.disconnect();}catch(e){}
+   liveLocal.stream?.getTracks().forEach(t=>t.stop());
+   if(liveLocal.samples.length&&!liveLocal.processing){await liveDrain(true);return;}
+   if(liveLocal.processing)return;
+   await liveCleanup();
+ };
+ window.MIMBAR_LIVE_LOCAL=liveLocal;
+
  window.mimbarTranscribeBlob=async function(file){
    if(!(file instanceof Blob))throw new Error('No recorded audio file was provided.');
    selectedFile=file;
