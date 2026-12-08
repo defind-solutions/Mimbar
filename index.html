@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v44-nearby-masjid-fix">
+<meta name="mimbar-build" content="v53-mora-prayer-source">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -859,20 +859,34 @@ body,button,input,textarea,select{font-family:"Plus Jakarta Sans",-apple-system,
  <p class="lead">Capture a khutbah or ceramah in Bahasa Melayu, keep a live transcript and check possible Quran and Hadith references.</p>
  <div class="livehero"><div><div class="eyebrow">LIVE SERMON CAPTURE</div><h2 style="font-size:27px;margin:10px 0">Listen to the khutbah.<br>Preserve every important word.</h2><p class="muted" style="margin:0;font-size:13px">Designed for Android Chrome. Keep this page open while listening.</p></div><div class="pulse">◉</div></div>
  <div class="panel" style="margin-top:16px">
-  <div class="controlrow"><button class="btn" id="micBtn" onclick="toggleMic()">🎙 Begin Khutbah Capture</button><button class="btn light" id="saveSessionBtn" onclick="saveLiveSession()">☁ Save Khutbah Notes</button><button class="btn ghost" onclick="exportLiveTranscript()">↓ Export TXT</button><button class="btn ghost" onclick="startNewLiveSession()">＋ New Majlis</button><button class="btn ghost" onclick="deleteLastLiveTranscript()">✕ Delete Last Saved Notes</button></div>
+  <div class="controlrow"><button class="btn" id="micBtn" onclick="toggleMic()">🎙 Begin Khutbah Capture</button><button class="btn light" id="quickVideoCaptureBtn" onclick="document.getElementById('quickVideoInput').click()">🎬 Capture from video</button><input id="quickVideoInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" style="display:none" onchange="mimbarQuickVideoCapture(event)"><button class="btn light" id="saveSessionBtn" onclick="saveLiveSession()">☁ Save Khutbah Notes</button><button class="btn ghost" onclick="exportLiveTranscript()">↓ Export TXT</button><button class="btn ghost" onclick="startNewLiveSession()">＋ New Majlis</button><button class="btn ghost" onclick="deleteLastLiveTranscript()">✕ Delete Last Saved Notes</button></div>
   <div class="toolbar" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:15px">
    <label class="panel" style="padding:12px;margin:0"><span style="display:block;font-size:11px;font-weight:700;margin-bottom:7px">SPEECH LANGUAGE (INPUT)</span><select id="speechLanguage" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)"><option value="ms-MY" selected>Bahasa Melayu</option><option value="en-US">English</option><option value="id-ID">Bahasa Indonesia</option><option value="ur-PK">Urdu</option><option value="ar-SA">Arabic</option></select></label>
-   <label class="panel" style="padding:12px;margin:0"><span style="display:block;font-size:11px;font-weight:700;margin-bottom:7px">TRANSLATE INTO (OUTPUT)</span><select id="targetLanguage" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)"><option value="ms" selected>Bahasa Melayu</option><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="ur">Urdu</option></select></label>
+   <label class="panel" style="padding:12px;margin:0"><span style="display:block;font-size:11px;font-weight:700;margin-bottom:7px">PREFERRED TRANSLATION LANGUAGE</span><select id="targetLanguage" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)"><option value="ms" selected>Bahasa Melayu</option><option value="en">English</option><option value="id">Bahasa Indonesia</option><option value="ur">Urdu</option></select></label>
   </div>
-  <p class="muted" id="micStatus" role="status" style="font-size:12px;margin:10px 0 0">Ready. Allow microphone access when Chrome asks. Speech recognition availability depends on your Android Chrome version and network.</p>
+  <p class="muted" id="micStatus" role="status" style="font-size:12px;margin:10px 0 0">Choose Begin Khutbah Capture for live microphone speech, or Capture from video to select a recorded video and add its speech to these same notes. Keep this page open during processing.</p>
   <div class="chips" style="margin-top:12px"><span class="chip" id="captureState">Not recording</span><span class="chip" id="languageState">Input: Bahasa Melayu → Output: Bahasa Melayu</span><span class="chip" id="cloudSaveState">Cloud save not tested</span></div>
  </div>
  <div class="transcript" style="margin-top:14px">
   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Live Khutbah Notes · Bahasa Melayu</b><span class="tag" id="transcriptModeTag">READY</span></div>
   <p id="transcriptText" style="white-space:pre-wrap;line-height:1.8;min-height:120px;margin:13px 0">Your captured khutbah or ceramah will appear here. Tap “Begin Khutbah Capture” to begin.</p>
   <div id="interimText" style="color:var(--muted);font-style:italic;font-size:12px;min-height:20px"></div>
-  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Translation</b><p id="translationText" class="muted" style="margin:7px 0 0;font-size:12px">Choose your target language above. A translation engine is not connected yet, so MIMBAR will not fabricate translated text.</p></div>
+  <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Translation</b><p id="translationText" class="muted" style="margin:7px 0 0;font-size:12px">Translation is not connected in this build yet. Your selected language is saved as a preference; no automatic translation is claimed.</p></div>
   <div style="border-top:1px solid var(--line);padding-top:13px;margin-top:12px"><b>Quran & Hadith Recognition</b><p id="liveReferenceStatus" class="muted" style="font-size:12px;margin:7px 0 0">Possible references will be searched against the Quran and Hadith records currently loaded from your Firestore database. Candidate matches require manual confirmation.</p><div id="liveReferenceMatches" style="margin-top:10px"></div></div>
+ </div>
+ <div class="panel" id="uploadTranscribePanel" style="margin-top:16px">
+  <div class="eyebrow">NEW · FILE-BASED CAPTURE</div>
+  <h2 style="margin:6px 0 5px">Upload & Transcribe</h2>
+  <p class="muted" style="font-size:12px;margin:0 0 12px">Transcribe a recorded khutbah, ceramah, lecture or learning video without using the microphone. Audio and video files are processed in your browser after the speech model is downloaded. Video is played inside MIMBAR so its audio can be extracted.</p>
+  <label for="sermonFileInput" class="btn light" style="display:inline-flex;align-items:center;cursor:pointer">＋ Choose audio or video file</label>
+  <input id="sermonFileInput" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,video/x-m4v" style="display:none" onchange="mimbarSelectMediaFile(event)">
+  <div id="sermonFileMeta" class="muted" style="font-size:11px;margin:10px 0">No file selected. Supported formats depend on your browser; MP3, WAV, M4A, MP4 and WebM are recommended.</div>
+  <video id="sermonVideoPreview" controls playsinline style="display:none;width:100%;max-height:240px;border-radius:14px;background:#18231d;margin:10px 0"></video>
+  <audio id="sermonAudioPreview" controls style="display:none;width:100%;margin:10px 0"></audio>
+  <div class="controlrow" style="margin-top:10px"><button class="btn" id="transcribeFileBtn" onclick="mimbarTranscribeFile()" disabled>Transcribe selected file</button><button class="btn ghost" onclick="mimbarClearMediaFile()">Clear file</button></div>
+  <div style="height:8px;background:#e9eee8;border-radius:20px;overflow:hidden;margin-top:14px"><div id="fileTranscribeProgress" style="height:100%;width:0;background:#5d8a6b;transition:width .25s"></div></div>
+  <p id="fileTranscribeStatus" role="status" class="muted" style="font-size:11px;margin:8px 0 0">Choose a file to begin. The first transcription downloads a multilingual Whisper Tiny model (approximately 75–150 MB, depending on browser/model files).</p>
+  <p class="muted" style="font-size:10px;margin:10px 0 0">Privacy: the selected media is processed locally in this browser using an open-source speech model. The model itself is downloaded from Hugging Face. Your media is not uploaded to MIMBAR by this feature. Keep this page open until processing finishes. Video files are played from start to finish during extraction. Translation is not included in this transcription step.</p>
  </div>
  <div class="sectionhead"><div><h2>Reference Status Guide</h2><p>Only confirmed source records should receive a grading label.</p></div></div>
  <div class="chips"><span class="chip" style="background:#e0edf3">Quran reference</span><span class="chip" style="background:#dff0e2">Sahih · source stated</span><span class="chip" style="background:#fff0d6">Hasan · source stated</span><span class="chip" style="background:#fbe3e3">Da'if · source stated</span><span class="chip">Unverified / candidate</span></div>
@@ -1252,7 +1266,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=48',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=53',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false;
@@ -1301,12 +1315,14 @@ renderNotes();
  }
  function appendFinalSpeech(text){
    if(!text.trim())return;
-   liveFinalText=(liveFinalText?liveFinalText+' ':'')+text.trim();
+   liveFinalText=(liveFinalText?liveFinalText+'\n':'')+text.trim();
    if(transcript)transcript.textContent=liveFinalText;
    if(interimEl)interimEl.textContent='';
-   const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='LIVE CAPTURE';
+   const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='CAPTURED NOTES';
    renderLiveCandidates(liveFinalText);
  }
+ // Shared entry point: microphone and uploaded-file transcripts use the same notes and reference workflow.
+ window.appendFinalSpeech=appendFinalSpeech;
  window.toggleMic=function(){
    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
    if(listening){
@@ -1463,7 +1479,7 @@ renderNotes();
 // Help Centre: standard modal + draggable floating PiP.
 const helpContent={
  about:{title:"About MIMBAR",html:"<h3>A space for Ilm, reflection and sharing</h3><p>MIMBAR is an independent knowledge companion designed to make Islamic learning easier to explore, with references users can trace.</p><p>It is not a religious authority and does not issue fatwas or religious rulings.</p><p>Official publications and institutions may be identified as information sources. MIMBAR is not affiliated with or endorsed by them.</p>"},
- faq:{title:"Frequently Asked Questions",html:"<details open><summary>Is MIMBAR a religious authority?</summary><p>No. MIMBAR is a knowledge-sharing platform. It does not issue fatwas or replace qualified religious guidance.</p></details><details><summary>How are Quran and Hadith references shown?</summary><p>References should identify the source, edition or collection and relevant details. Candidate matches must be labelled as candidates until checked.</p></details><details><summary>Does MIMBAR provide live translation?</summary><p>The current preview can demonstrate microphone access and sample content. Full live transcription and translation require connected speech and translation services.</p></details><details><summary>Are mosque listings live?</summary><p>The directory is a preview until a verified and maintained mosque dataset is connected.</p></details><details><summary>Are prayer times official?</summary><p>The prayer-time area is prepared for an official MORA timetable connection. Until that connection is available, MIMBAR does not display or estimate prayer times.</p></details><details><summary>How accurate is the Qibla compass?</summary><p>The preview shows an approximate Brunei reference bearing. A calibrated device compass and precise location service are needed for a more accurate direction.</p></details>"},
+ faq:{title:"Frequently Asked Questions",html:"<details open><summary>Is MIMBAR a religious authority?</summary><p>No. MIMBAR is a knowledge-sharing platform. It does not issue fatwas or replace qualified religious guidance.</p></details><details><summary>How are Quran and Hadith references shown?</summary><p>References should identify the source, edition or collection and relevant details. Candidate matches must be labelled as candidates until checked.</p></details><details><summary>Does MIMBAR provide live transcription and translation?</summary><p>Live speech-to-text uses the browser's SpeechRecognition capability where supported. Uploaded audio and video use an in-browser Whisper model. Translation is not yet connected in this build, so the app does not claim to provide automatic translated text.</p></details><details><summary>Are mosque listings live?</summary><p>The directory is a preview until a verified and maintained mosque dataset is connected.</p></details><details><summary>Are prayer times official?</summary><p>Prayer-time information in this build may be calculated or loaded from configured records. It is not presented as an official MORA timetable unless the displayed record explicitly identifies a verified MORA source and date. Please confirm timings against the current MORA timetable.</p></details><details><summary>How accurate is the Qibla compass?</summary><p>The preview shows an approximate Brunei reference bearing. A calibrated device compass and precise location service are needed for a more accurate direction.</p></details>"},
  terms:{title:"Terms & Conditions",html:"<h3>Using MIMBAR</h3><p>Use MIMBAR for personal learning and knowledge sharing. Do not treat its content as a substitute for professional, legal or qualified religious advice.</p><p>Check important quotations against the original publication and cited edition. Report errors or unclear references through the feedback area.</p><p>Content availability, features and source coverage may change as the service develops. Do not misuse the app, interfere with its operation or redistribute material without permission.</p><p><b>Preview status:</b> These are concise preview terms, not a final legal agreement. They should be reviewed before public production release.</p>"},
  privacy:{title:"Privacy",html:"<h3>What this preview does</h3><p>Some preferences, notes and saved references may be stored locally in your browser on this device.</p><p>Microphone access is requested only when you choose a listening feature. Your browser controls that permission. In this preview, microphone access does not mean audio is being sent to a MIMBAR server.</p><p>Cloud accounts, server-side storage, analytics and feedback delivery are not connected in this build.</p><p><b>Before production:</b> a complete privacy notice must describe any connected providers, retention periods, data transfers and user controls.</p>"},
  sources:{title:"Sources & References",html:"<h3>Traceable information</h3><p>MIMBAR aims to show where a quotation or learning resource comes from, including publication or collection details and links where available.</p><p>Exact matches, candidate matches, translations and paraphrases should be clearly distinguished. A result not found in an indexed source does not prove that it is fabricated.</p><p>Hadith grading should be attributed to an identifiable recognised reference. If sources differ, the difference should be shown rather than hidden.</p><p>Institutions named as sources are not necessarily reviewers, partners or endorsers of MIMBAR.</p>"},
@@ -1633,7 +1649,8 @@ function renderHomePrayer(records){
   if(!nameEl||!timeEl||!countEl||!statusEl)return;
   const today=new Date();
   const dateKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
-  const row=records.find(x=>x.contentType==="prayer-times" && x.date===dateKey && x.prayers && typeof x.prayers==="object");
+  const official=moraOfficialRow(today,0);
+  const row=official?{prayers:{Subuh:official.Subuh,Zohor:official.Zohor,Asar:official.Asar,Maghrib:official.Maghrib,Isyak:official.Isyak},source:'MORA Taqwim 2026'}:records.find(x=>x.contentType==="prayer-times" && x.date===dateKey && x.prayers && typeof x.prayers==="object");
   if(!row){
     nameEl.textContent="Timetable syncing";
     timeEl.textContent="Brunei-Muara · MORA source";
@@ -1651,7 +1668,7 @@ function renderHomePrayer(records){
   let next=candidates.find(x=>x.date>now);
   if(!next){nameEl.textContent="Next prayer";timeEl.textContent="Today's prayers complete";countEl.textContent="— — : — — : — —";statusEl.textContent="Awaiting tomorrow's verified timetable";return;}
   nameEl.textContent=next.name;
-  timeEl.textContent=`Today · ${next.time}`;
+  timeEl.textContent=`Today · ${next.time} · ${row.source||"MORA verified record"}`;
   const update=()=>{
     const ms=Math.max(0,next.date-Date.now());
     const total=Math.floor(ms/1000);
@@ -1659,7 +1676,7 @@ function renderHomePrayer(records){
     const mm=String(Math.floor((total%3600)/60)).padStart(2,"0");
     const ss=String(total%60).padStart(2,"0");
     countEl.textContent=`${hh}:${mm}:${ss}`;
-    statusEl.textContent="Time remaining";
+    statusEl.textContent=row.source||"Verified prayer timetable";
   };
   update();
   if(window.__mimbarPrayerTimer)clearInterval(window.__mimbarPrayerTimer);
@@ -2169,12 +2186,12 @@ console.info("MIMBAR Firebase connected", {
   </div>
   <div class="md-card" id="mdPrayerSection">
    <b>Waktu Solat · Prayer timetable</b>
-   <p class="md-muted">Calculated estimate for your device location. Compare with the official MORA timetable before relying on it.</p>
+   <p class="md-muted">Calculated estimate for Brunei-Muara by default. GPS is optional; use your location for a more precise local calculation. Compare with the official MORA timetable before relying on it.</p>
    <div class="md-row"><label class="md-muted" for="mdDistrict">District adjustment</label><select id="mdDistrict" onchange="MIMBAR_DAILY.refreshPrayer()"><option value="0">Brunei-Muara / Temburong · +0 min</option><option value="1">Tutong · +1 min</option><option value="3">Belait · +3 min</option></select></div>
-   <div class="md-muted" id="mdPrayerDate" style="margin-top:8px">Waiting for location…</div>
-   <div id="mdPrayerList" style="margin-top:7px"><div class="md-prayer"><span>Status</span><strong>Location required</strong></div></div>
+   <div class="md-muted" id="mdPrayerDate" style="margin-top:8px">Prayer times can load without location access.</div>
+   <div id="mdPrayerList" style="margin-top:7px"><div class="md-prayer"><span>Status</span><strong>Ready to calculate</strong></div></div>
    <div class="md-card" style="margin-bottom:0"><div class="md-muted">NEXT PRAYER</div><b id="mdNextPrayer">—</b><div id="mdCountdown" style="font-size:25px;font-weight:850;font-variant-numeric:tabular-nums">— — : — — : — —</div></div>
-   <p class="md-muted">Calculated estimate using AlAdhan (20° Fajr / 18° Isha, Shafi Asr). For the authoritative Brunei timetable, compare with <a href="https://www.mora.gov.bn/Lists/WaktuSolat/WaktuSolat.aspx" target="_blank" rel="noopener">MORA Waktu Sembahyang ↗</a>. MORA notes district adjustments: Belait +3 minutes and Tutong +1 minute.</p>
+   <p class="md-muted" id="mdPrayerSourceNote">Prayer times are sourced from the official MORA/KHEU timetable where included. <a href="https://www.mora.gov.bn/SitePages/WaktuSembahyang.aspx" target="_blank" rel="noopener">Open MORA Waktu Sembahyang ↗</a>.</p>
    <a href="https://www.mora.gov.bn/SitePages/WaktuSembahyang.aspx" target="_blank" rel="noopener">Open official MORA Waktu Sembahyang ↗</a>
   </div>
   <div class="md-card" id="mdQiblaSection">
@@ -2219,7 +2236,17 @@ console.info("MIMBAR Firebase connected", {
   $('mdNearbySection').style.display=which==='prayer'||which==='qibla'?'none':'block';
   $('mdTitle').textContent=which==='prayer'?'Waktu Solat':which==='qibla'?'Arah Kiblat':which==='nearby'?'Masjid nearby':'Prayer times & location';
  }
- function open(which='all'){$('mdOverlay').classList.add('open');document.body.style.overflow='hidden';showSection(which);if(!coords)locate();else if(which!=='qibla')refreshPrayer();}
+ function open(which='all'){
+  $('mdOverlay').classList.add('open');document.body.style.overflow='hidden';showSection(which);
+  if(which==='prayer'){
+   // Prayer times do not require GPS. Use a Brunei-Muara reference point unless the user has shared device location.
+   if(!coords)coords={lat:4.9031,lon:114.9398,accuracy:null,source:'Brunei-Muara reference location'};
+   $('mdLocationStatus').textContent=coords.source==='Brunei-Muara reference location'?'Using Brunei-Muara reference location · GPS not required for prayer times':'Using your device location · accuracy ±'+Math.round(coords.accuracy||0)+' m';
+   refreshPrayer();
+  }else if(!coords){
+   $('mdLocationStatus').textContent='Location has not been requested. Use “Use my location” for Qibla and nearby places.';
+  }else if(which!=='qibla')refreshPrayer();
+ }
  function close(){$('mdOverlay').classList.remove('open');document.body.style.overflow='';if(countTimer)clearInterval(countTimer);if(compassHandler){window.removeEventListener('deviceorientationabsolute',compassHandler);window.removeEventListener('deviceorientation',compassHandler);compassHandler=null;}}
  function locate(){
   $('mdLocationStatus').textContent='Requesting permission from your device…';
@@ -2230,8 +2257,9 @@ console.info("MIMBAR Firebase connected", {
    updateQibla();$('mdMapsLink').href='https://www.openstreetmap.org/?mlat='+coords.lat+'&mlon='+coords.lon+'#map=15/'+coords.lat+'/'+coords.lon;
    await refreshPrayer();if($('mdOverlay').classList.contains('open')&&$('mdTitle').textContent==='Masjid nearby')nearby();
   },err=>{
-   const messages={1:'Location permission denied. Allow location in browser settings and try again.',2:'Your device could not determine its location. Check GPS and network.',3:'Location request timed out. Try again outdoors.'};
+   const messages={1:'Location permission denied. Prayer times can still use the Brunei-Muara reference location; GPS is only needed for personalised Qibla and nearby places.',2:'Your device could not determine its location. Prayer times can still use the Brunei-Muara reference location.',3:'Location request timed out. Prayer times can still use the Brunei-Muara reference location.'};
    $('mdLocationStatus').textContent=messages[err.code]||err.message;
+   if($('mdOverlay').classList.contains('open')&&$('mdTitle').textContent==='Waktu Solat'&&!coords){coords={lat:4.9031,lon:114.9398,accuracy:null,source:'Brunei-Muara reference location'};refreshPrayer();}
   },{enableHighAccuracy:true,timeout:20000,maximumAge:120000});
  }
  function updateQibla(){
@@ -2260,29 +2288,76 @@ console.info("MIMBAR Firebase connected", {
    $('mdCompassStatus').textContent='Waiting for compass sensor…';
   }catch(e){$('mdCompassStatus').textContent=e.message+' You can still use the numeric bearing.';}
  }
+ async function loadHomePrayer(){
+  if(coords)return;
+  const fallback={lat:4.9031,lon:114.9398,accuracy:null,source:'Brunei-Muara reference location'};
+  coords=fallback;
+  try{await refreshPrayer();}
+  finally{if(coords===fallback)coords=null;}
+ }
+
+ // Official source: KHEU/MORA Taqwim 2026, December prayer timetable.
+ // Published base timings apply to Brunei-Muara and Temburong.
+ // MORA instructs +1 minute for Tutong and +3 minutes for Belait.
+ const MORA_TAQWIM_2026_DEC = [
+  ['4:51', '6:13', '12:10', '3:32', '6:05', '7:19'],
+  ['4:51', '6:14', '12:11', '3:32', '6:05', '7:19'],
+  ['4:51', '6:14', '12:11', '3:33', '6:06', '7:20'],
+  ['4:52', '6:15', '12:11', '3:33', '6:06', '7:20'],
+  ['4:52', '6:15', '12:12', '3:34', '6:06', '7:21'],
+  ['4:53', '6:16', '12:12', '3:34', '6:07', '7:21'],
+  ['4:53', '6:16', '12:13', '3:34', '6:07', '7:21'],
+  ['4:53', '6:16', '12:13', '3:35', '6:07', '7:22'],
+  ['4:54', '6:17', '12:13', '3:35', '6:08', '7:22'],
+  ['4:54', '6:17', '12:14', '3:36', '6:08', '7:23'],
+  ['4:55', '6:18', '12:14', '3:36', '6:09', '7:23'],
+  ['4:55', '6:18', '12:15', '3:37', '6:09', '7:24'],
+  ['4:55', '6:19', '12:15', '3:37', '6:09', '7:24'],
+  ['4:56', '6:19', '12:16', '3:38', '6:10', '7:25'],
+  ['4:56', '6:20', '12:16', '3:38', '6:10', '7:25'],
+  ['4:57', '6:20', '12:17', '3:39', '6:11', '7:26'],
+  ['4:57', '6:21', '12:17', '3:39', '6:11', '7:26'],
+  ['4:58', '6:21', '12:18', '3:39', '6:12', '7:27'],
+  ['4:58', '6:22', '12:18', '3:40', '6:12', '7:27'],
+  ['4:59', '6:22', '12:19', '3:40', '6:13', '7:28'],
+  ['4:59', '6:23', '12:19', '3:41', '6:13', '7:28'],
+  ['5:00', '6:23', '12:20', '3:41', '6:14', '7:29'],
+  ['5:00', '6:24', '12:20', '3:42', '6:14', '7:29'],
+  ['5:01', '6:24', '12:21', '3:42', '6:15', '7:30'],
+  ['5:01', '6:25', '12:21', '3:43', '6:15', '7:30'],
+  ['5:02', '6:25', '12:22', '3:43', '6:16', '7:31'],
+  ['5:02', '6:26', '12:22', '3:44', '6:16', '7:31'],
+  ['5:03', '6:26', '12:23', '3:44', '6:17', '7:32'],
+  ['5:03', '6:27', '12:23', '3:45', '6:17', '7:32'],
+  ['5:04', '6:27', '12:24', '3:45', '6:18', '7:33'],
+  ['5:04', '6:28', '12:24', '3:46', '6:18', '7:33']
+ ];
+ const MORA_PRAYER_SOURCE = 'https://www.mora.gov.bn/Muat%20Turun%20Library/PDI/TAQWIM%202026%20%C2%A9PDI2025.pdf';
+ function moraOfficialRow(date, districtOffset=0){
+  if(date.getFullYear()!==2026 || date.getMonth()!==11)return null;
+  const r=MORA_TAQWIM_2026_DEC[date.getDate()-1];if(!r)return null;
+  const add=(s)=>{let [h,m]=s.split(':').map(Number);let d=new Date(2000,0,1,h,m+districtOffset);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+  return {Subuh:add(r[0]),Syuruk:add(r[1]),Zohor:add(r[2]),Asar:add(r[3]),Maghrib:add(r[4]),Isyak:add(r[5])};
+ }
+
  async function refreshPrayer(){
   if(!coords)return;
   const district=Number($('mdDistrict').value||0);
-  $('mdPrayerList').innerHTML='<div class="md-prayer"><span>Status</span><strong>Loading timings…</strong></div>';
-  const now=new Date(),url='https://api.aladhan.com/v1/timings/'+fmtDate(now)+'?latitude='+coords.lat+'&longitude='+coords.lon+'&method=99&methodSettings=20,null,18&school=0&timezonestring=Asia%2FBrunei';
-  try{
-   const res=await fetch(url,{headers:{Accept:'application/json'}});
-   if(!res.ok)throw new Error('Prayer API HTTP '+res.status);
-   const j=await res.json();if(j.code!==200||!j.data?.timings)throw new Error('Prayer service did not return timings.');
-   prayers=j.data.timings;
-   $('mdPrayerDate').textContent=(j.data.date?.readable||now.toDateString())+' · '+(j.data.meta?.timezone||'Asia/Brunei');
-   const fields=[['Subuh','Fajr'],['Syuruk','Sunrise'],['Zohor','Dhuhr'],['Asar','Asr'],['Maghrib','Maghrib'],['Isyak','Isha']];
-   $('mdPrayerList').innerHTML=fields.map(([label,key])=>{
-    let value=String(prayers[key]||'').match(/\d{1,2}:\d{2}/)?.[0]||'—';
-    if(value!=='—'&&key!=='Sunrise'&&district){let [h,m]=value.split(':').map(Number);let d=new Date(2000,0,1,h,m+district);value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
-    return '<div class="md-prayer"><span>'+label+'</span><strong>'+value+'</strong></div>';
-   }).join('');
-   updateCountdown(district);
-  }catch(e){
-   $('mdPrayerList').innerHTML='<div class="md-prayer"><span>Unavailable</span><strong>Could not load</strong></div>';
-   $('mdPrayerDate').textContent='Prayer calculation service unavailable: '+e.message;
-   $('mdNextPrayer').textContent='No live timing available';$('mdCountdown').textContent='— — : — — : — —';
+  const now=new Date();
+  const official=moraOfficialRow(now,district);
+  const fields=[['Subuh','Subuh'],['Syuruk','Syuruk'],['Zohor','Zohor'],['Asar','Asar'],['Maghrib','Maghrib'],['Isyak','Isyak']];
+  if(official){
+   prayers={Fajr:official.Subuh,Sunrise:official.Syuruk,Dhuhr:official.Zohor,Asr:official.Asar,Maghrib:official.Maghrib,Isha:official.Isyak};
+   $('mdPrayerDate').textContent=now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+' · Official MORA Taqwim 2026 · '+(district===3?'Belait':district===1?'Tutong':district===0?'Brunei-Muara / Temburong':'District');
+   $('mdPrayerList').innerHTML=fields.map(([label,key])=>'<div class="md-prayer"><span>'+label+'</span><strong>'+official[key]+'</strong></div>').join('');
+   const note=document.getElementById('mdPrayerSourceNote');if(note)note.innerHTML='Source: <a href="'+MORA_PRAYER_SOURCE+'" target="_blank" rel="noopener">MORA / KHEU Taqwim 2026 PDF ↗</a>. Published base timings for Brunei-Muara and Temburong; district adjustments applied as instructed by MORA.';
+   updateCountdown(0);return;
   }
+  $('mdPrayerList').innerHTML='<div class="md-prayer"><span>Official timetable</span><strong>Not loaded for this date</strong></div>';
+  $('mdPrayerDate').textContent='MORA official timetable data for this date has not yet been added to this build.';
+  $('mdNextPrayer').textContent='Check MORA timetable';
+  $('mdCountdown').textContent='— — : — — : — —';
+  const note=document.getElementById('mdPrayerSourceNote');if(note)note.innerHTML='Please consult <a href="https://www.mora.gov.bn/SitePages/WaktuSembahyang.aspx" target="_blank" rel="noopener">MORA Waktu Sembahyang ↗</a>. MIMBAR will not substitute an estimated timetable for missing official data.';
  }
  function updateCountdown(offset){
   if(countTimer)clearInterval(countTimer);
@@ -2300,7 +2375,7 @@ console.info("MIMBAR Firebase connected", {
    const sec=Math.max(0,Math.floor((next.date-now)/1000)),h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');
    $('mdCountdown').textContent=h+':'+m+':'+ss;
    const homeN=$('homeNextPrayer'),homeT=$('homePrayerTime'),homeC=$('homePrayerCountdown'),homeS=$('homePrayerStatus');
-   if(homeN)homeN.textContent=next.label;if(homeT)homeT.textContent='Calculated estimate · '+next.time;if(homeC)homeC.textContent=h+':'+m+':'+ss;if(homeS)homeS.textContent='Calculated · verify with MORA';
+   if(homeN)homeN.textContent=next.label;if(homeT)homeT.textContent=(coords?.source==='Brunei-Muara reference location'?'Brunei-Muara estimate · ':'Calculated estimate · ')+next.time;if(homeC)homeC.textContent=h+':'+m+':'+ss;if(homeS)homeS.textContent='Calculated · verify with MORA';
   };
   update();countTimer=setInterval(update,1000);
  }
@@ -2368,7 +2443,9 @@ console.info("MIMBAR Firebase connected", {
   try{if(navigator.share)await navigator.share({title:'My location',text,url:'https://www.google.com/maps?q='+coords.lat+','+coords.lon});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);$('mdLocationStatus').textContent='Location link copied to clipboard.';}else $('mdLocationStatus').textContent=text;}
   catch(e){if(e.name!=='AbortError')$('mdLocationStatus').textContent='Could not share location: '+e.message;}
  }
- window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,enableCompass,toggleMap};
+ window.MIMBAR_DAILY={open,close,locate,share,nearby,refreshPrayer,loadHomePrayer,enableCompass,toggleMap};
+ // Populate the Home prayer countdown on first load without requesting GPS permission.
+ loadHomePrayer();
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();
 </script>
@@ -2409,6 +2486,111 @@ console.info("MIMBAR Firebase connected", {
  }
  window.addEventListener('pageshow',normalizeHome);
  window.addEventListener('orientationchange',()=>setTimeout(normalizeHome,100));
+})();
+</script>
+
+
+<script id="mimbar-v51-file-transcription">
+(()=>{
+ let selectedFile=null, whisperPipeline=null, modelLoading=null, mediaUrl=null, busy=false;
+ const $=id=>document.getElementById(id);
+ const status=t=>{const e=$('fileTranscribeStatus');if(e)e.textContent=t;};
+ const progress=n=>{const e=$('fileTranscribeProgress');if(e)e.style.width=Math.max(0,Math.min(100,n))+'%';};
+ const supportedVideo=f=>/^video\//i.test(f.type)||/\.(mp4|mov|webm|m4v)$/i.test(f.name);
+ window.mimbarQuickVideoCapture=function(ev){
+  const f=ev.target.files&&ev.target.files[0];
+  if(!f)return;
+  if(!supportedVideo(f)){status('Please choose a supported video file (MP4, MOV or WebM).');ev.target.value='';return;}
+  const input=$('sermonFileInput');
+  if(typeof DataTransfer==='undefined'){
+   status('This browser cannot pass the selected video into the shared file workflow. Use Choose audio or video file below instead.');
+   const panel=$('uploadTranscribePanel');if(panel)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+   ev.target.value='';return;
+  }
+  const dt=new DataTransfer();
+  dt.items.add(f);
+  input.files=dt.files;
+  window.mimbarSelectMediaFile({target:input});
+  const panel=$('uploadTranscribePanel');
+  if(panel)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  status('Video selected from Live Capture. Starting speech extraction and transcription…');
+  window.mimbarTranscribeFile();
+  ev.target.value='';
+ };
+ window.mimbarSelectMediaFile=function(ev){
+  const f=ev.target.files&&ev.target.files[0]; if(!f)return;
+  if(f.size>200*1024*1024){status('This file is larger than 200 MB. Please choose a smaller file.');ev.target.value='';return;}
+  selectedFile=f;
+  if(mediaUrl)URL.revokeObjectURL(mediaUrl); mediaUrl=URL.createObjectURL(f);
+  const video=$('sermonVideoPreview'),audio=$('sermonAudioPreview');
+  video.pause();audio.pause();video.removeAttribute('src');audio.removeAttribute('src');video.style.display='none';audio.style.display='none';
+  if(supportedVideo(f)){video.src=mediaUrl;video.style.display='block';}
+  else {audio.src=mediaUrl;audio.style.display='block';}
+  $('sermonFileMeta').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB · '+(f.type||'file type not identified');
+  $('transcribeFileBtn').disabled=false;progress(0);status('File ready. Tap “Transcribe selected file”. The first run needs to download the speech model.');
+ };
+ window.mimbarClearMediaFile=function(){
+  selectedFile=null; if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=null;
+  for(const id of ['sermonVideoPreview','sermonAudioPreview']){const e=$(id);e.pause();e.removeAttribute('src');e.load();e.style.display='none';}
+  $('sermonFileInput').value='';$('sermonFileMeta').textContent='No file selected.';$('transcribeFileBtn').disabled=true;progress(0);status('Choose an audio or video file to begin.');
+ };
+ async function loadWhisper(){
+  if(whisperPipeline)return whisperPipeline;if(modelLoading)return modelLoading;
+  modelLoading=(async()=>{
+   status('Loading the local speech engine. Downloading Whisper Tiny model files; the first run may take a few minutes…');progress(5);
+   const mod=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
+   const pipe=await mod.pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{dtype:'q8'});
+   whisperPipeline=pipe;progress(15);return pipe;
+  })();
+  try{return await modelLoading;}finally{modelLoading=null;}
+ }
+ function mixAndResample(channels,sampleRate,targetRate=16000){
+  if(!channels.length)throw new Error('No audio track was found in this file.');
+  const len=Math.min(...channels.map(c=>c.length));const mono=new Float32Array(len);
+  for(const ch of channels){for(let i=0;i<len;i++)mono[i]+=ch[i]/channels.length;}
+  if(sampleRate===targetRate)return mono;
+  const outLen=Math.floor(mono.length*targetRate/sampleRate),out=new Float32Array(outLen),ratio=sampleRate/targetRate;
+  for(let i=0;i<outLen;i++){const pos=i*ratio,idx=Math.floor(pos),frac=pos-idx;const a=mono[idx]||0,b=mono[Math.min(idx+1,mono.length-1)]||0;out[i]=a+(b-a)*frac;}
+  return out;
+ }
+ async function decodeAudioFile(file){
+  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)throw new Error('Web Audio is not supported in this browser.');
+  const ctx=new Ctx();try{const buf=await file.arrayBuffer();const decoded=await ctx.decodeAudioData(buf.slice(0));const channels=[];for(let i=0;i<decoded.numberOfChannels;i++)channels.push(decoded.getChannelData(i));return {audio:mixAndResample(channels,decoded.sampleRate),ctx};}catch(e){await ctx.close();throw new Error('This browser could not decode the audio file. Try MP3, WAV or M4A. '+e.message);}
+ }
+ async function captureVideoAudio(file){
+  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)throw new Error('Web Audio is not supported in this browser.');
+  const ctx=new Ctx();await ctx.resume();const video=$('sermonVideoPreview');
+  if(!video.src||!video.src.startsWith('blob:')){if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=URL.createObjectURL(file);video.src=mediaUrl;}
+  video.currentTime=0;const source=ctx.createMediaElementSource(video),processor=ctx.createScriptProcessor(4096,2,1),gain=ctx.createGain();gain.gain.value=1;
+  const left=[],right=[];processor.onaudioprocess=e=>{left.push(new Float32Array(e.inputBuffer.getChannelData(0)));right.push(new Float32Array(e.inputBuffer.numberOfChannels>1?e.inputBuffer.getChannelData(1):e.inputBuffer.getChannelData(0)));};
+  source.connect(processor);processor.connect(gain);gain.connect(ctx.destination);
+  status('Playing the video to extract its audio. Keep this page open; playback audio is being captured for transcription.');
+  try{await video.play();await new Promise((resolve,reject)=>{video.onended=resolve;video.onerror=()=>reject(new Error('The video could not be played by this browser. Try MP4 or WebM.'));});}
+  finally{video.pause();processor.disconnect();source.disconnect();gain.disconnect();}
+  const join=a=>{const n=a.reduce((s,x)=>s+x.length,0),out=new Float32Array(n);let p=0;for(const x of a){out.set(x,p);p+=x.length;}return out;};
+  const l=join(left),r=join(right);if(!l.length)throw new Error('No audio was captured from the video. Check that the video has an audio track.');
+  return {audio:mixAndResample([l,r],ctx.sampleRate),ctx};
+ }
+ window.mimbarTranscribeFile=async function(){
+  if(busy||!selectedFile)return;busy=true;$('transcribeFileBtn').disabled=true;progress(3);
+  let ctx=null;
+  try{
+   const transcriber=await loadWhisper();progress(20);
+   let decoded;
+   if(supportedVideo(selectedFile))decoded=await captureVideoAudio(selectedFile);else decoded=await decodeAudioFile(selectedFile);
+   ctx=decoded.ctx;const audio=decoded.audio;
+   if(!audio.length)throw new Error('The file contains no usable audio.');
+   status('Audio extracted ('+(audio.length/16000/60).toFixed(1)+' minutes). Transcribing in Bahasa Melayu…');progress(35);
+   const inputLang=$('speechLanguage')?.value||'ms-MY';
+   const langMap={'ms-MY':'malay','en-US':'english','id-ID':'indonesian','ur-PK':'urdu','ar-SA':'arabic'};
+   const result=await transcriber(audio,{language:langMap[inputLang]||'malay',task:'transcribe',chunk_length_s:30,stride_length_s:5});
+   const text=String(result?.text||'').trim();if(!text)throw new Error('No speech was recognised. Try a clearer recording or another speech language.');
+   if(typeof window.appendFinalSpeech==='function')window.appendFinalSpeech(text);else{const t=$('transcriptText');t.textContent=(t.textContent||'')+'\n'+text;}
+   progress(100);status('Transcription complete. The text has been added to Live Khutbah Notes. Check the transcript before saving or sharing.');
+   const tag=$('transcriptModeTag');if(tag)tag.textContent='FILE TRANSCRIPT';
+  }catch(e){console.error('MIMBAR file transcription:',e);status('Could not transcribe this file: '+(e.message||e)+'. Try a supported format, a shorter file or Chrome on Android.');progress(0);}
+  finally{if(ctx)try{await ctx.close();}catch(e){}busy=false;$('transcribeFileBtn').disabled=!selectedFile;}
+ };
 })();
 </script>
 
