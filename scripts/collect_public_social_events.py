@@ -57,7 +57,7 @@ for q in queries:
   key=(title.lower(),date,final)
   ident=hashlib.sha256("|".join(key).encode()).hexdigest()[:16]
   platform="telegram" if host=="t.me" else ("instagram" if "instagram" in host else "facebook")
-  found["|".join(key)]={"id":"public-social-"+ident,"contentType":"event","published":True,"title":title[:220],"eventDate":date,"venue":"","organiser":"Public social source — verify with organiser","sourceName":platform,"sourceUrl":final,"description":re.sub(r"\\s+"," ",desc)[:360],"sourceTier":"public-social-indexed","verificationStatus":"needs-confirmation","collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()}
+  found["|".join(key)]={"id":"public-social-"+ident,"contentType":"event","published":True,"title":title[:220],"eventDate":date,"venue":"","organiser":"Public social source — verify with organiser","sourceName":platform,"sourceUrl":final,"description":re.sub(r"\s+"," ",desc)[:360],"sourceTier":"public-social-indexed","verificationStatus":"needs-confirmation","collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()}
 payload={"schemaVersion":1,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"collector":"MIMBAR public social search-index discovery","events":sorted(found.values(),key=lambda e:(e["eventDate"],e["title"])),"status":"active","note":"Search-indexed public posts only; platform access controls are respected. Explicit future event date required. Verify venue/time with organiser."}
 OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print("Wrote",len(payload["events"]),"dated public social event(s)")
