@@ -18,7 +18,11 @@ QUERIES = [
     'site:mora.gov.bn (ceramah OR tazkirah OR kuliah OR "Malam Munajat" OR masjid)',
     'site:kheu.gov.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
     'site:gov.bn Brunei masjid (ceramah OR tazkirah OR kuliah)',
-    'site:ubd.edu.bn ("Quranic Journey" OR masjid OR tazkirah OR kuliah)',
+    'site:ubd.edu.bn ("Quranic Journey" OR masjid OR tazkirah OR kuliah OR ceramah)',
+    'site:unissa.edu.bn (ceramah OR tazkirah OR kuliah OR masjid OR Quran)',
+    'site:kupu-sb.edu.bn (ceramah OR tazkirah OR kuliah OR masjid)',
+    'site:pelitabrunei.gov.bn (ceramah OR tazkirah OR kuliah OR masjid)',
+    'site:mufti.gov.bn (ceramah OR tazkirah OR kuliah OR majlis)'
 ]
 TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat", re.I)
 MONTHS = {
@@ -51,9 +55,32 @@ def parse_event_date(text):
     return None
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent":"MIMBAR-Brunei-Events/1.0 (+https://defind-solutions.github.io/Mimbar/)"})
+    req = urllib.request.Request(url, headers={"User-Agent":"MIMBAR-Brunei-Events/1.1 (+https://defind-solutions.github.io/Mimbar/)"})
     with urllib.request.urlopen(req, timeout=20) as res:
         return res.read()
+
+def page_text(raw):
+    value = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else str(raw)
+    value = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\\1>", " ", value)
+    value = re.sub(r"(?i)<br\\s*/?>|</(p|div|li|h[1-6]|article|section)>", "\\n", value)
+    return re.sub(r"\\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", value))).strip()
+
+def event_date_from(text, title=""):
+    # A date must be tied to event wording, or appear in the announcement headline.
+    context = re.compile(r"(?:akan\\s+)?(?:diadakan|berlangsung|dilaksanakan|dijalankan|bermula|pada|from|on)\\s*(?:pada)?\\s*((?:20\\d{2}[-/]\\d{1,2}[-/]\\d{1,2}|\\d{1,2}[./-]\\d{1,2}[./-]20\\d{2}|\\d{1,2}\\s+(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)\\s+20\\d{2}))", re.I)
+    for match in context.finditer(text or ""):
+        found = parse_event_date(match.group(1))
+        if found: return found
+    for match in DATE_PATTERNS[0].finditer(title or ""):
+        found = parse_event_date(match.group(0))
+        if found: return found
+    for match in DATE_PATTERNS[1].finditer(title or ""):
+        found = parse_event_date(match.group(0))
+        if found: return found
+    for match in DATE_PATTERNS[2].finditer(title or ""):
+        found = parse_event_date(match.group(0))
+        if found: return found
+    return None
 
 events = {}
 for query in QUERIES:
@@ -72,17 +99,20 @@ for query in QUERIES:
             continue
         try:
             req = urllib.request.Request(link, headers={"User-Agent":"Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=15) as res:
+            with urllib.request.urlopen(req, timeout=20) as res:
                 final_url = res.geturl()
+                page_html = res.read()
         except Exception:
             final_url = link
+            page_html = b""
         host = (urllib.parse.urlparse(final_url).hostname or "").lower()
-        # Automated ingestion is limited to official Brunei government domains for this first release.
+        # Only official Brunei government and education domains are auto-published.
         if not (host == "gov.bn" or host.endswith(".gov.bn") or host.endswith(".edu.bn")):
             continue
-        event_date = parse_event_date(combined + ' ' + urllib.parse.unquote(link))
+        article_text = page_text(page_html)
+        event_date = event_date_from(title + " " + summary + " " + article_text[:12000], title)
         if not event_date:
-            # Require an explicit event date in the announcement title/summary or event-date URL field; never use the RSS publication timestamp.
+            # Never substitute an article publication date for an event date.
             continue
         key = (title.lower(), event_date, final_url)
         stable_id = hashlib.sha256("|".join(key).encode("utf-8")).hexdigest()[:16]
