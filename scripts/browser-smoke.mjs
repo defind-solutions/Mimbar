@@ -84,7 +84,7 @@ try {
     assert.ok(visual.heroBg, `${item.name}: home hero styling missing`);
     assert.ok(visual.mosqueBg && visual.mosqueBg !== "none", `${item.name}: nearest masjid tile background missing`);
     assert.ok(visual.radioPresent, `${item.name}: Quran radio audio element missing`);
-    assert.equal(visual.featureGrid, "none", `${item.name}: secondary feature grid should remain inside Explore PIP`);
+    assert.equal(visual.featureGrid, "grid", `${item.name}: restored home feature cards should be visible as a grid`);
 
     await page.screenshot({ path:resolve(out, `${item.name}.png`), fullPage:true });
     assert.equal(pageErrors.length, 0, `${item.name}: uncaught page errors: ${pageErrors.join(" | ")}`);
