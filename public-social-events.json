@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T15:17:57.987Z",
+  "collector": "MIMBAR public social search-index discovery",
+  "events": [],
+  "status": "active",
+  "note": "Search-indexed public posts only; explicit future event dates required. Verification required."
+}
