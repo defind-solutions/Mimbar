@@ -72,7 +72,7 @@ try {
       radioBg: getComputedStyle(document.querySelector("#home .home-quran-radio")).backgroundImage,
       featureGrid: getComputedStyle(document.querySelector("#home .home-photo-discover-grid")).display
     }));
-    assert.ok(visual.mosqueBg.includes("wikipedia.org"), `${item.name}: mosque image background missing`);
+    assert.ok(visual.mosqueBg.includes("upload.wikimedia.org"), `${item.name}: mosque image background missing`);
     assert.ok(visual.radioBg.includes("mimbar-hero-learning.png"), `${item.name}: Quran radio background missing`);
     assert.equal(visual.featureGrid, "none", `${item.name}: secondary feature grid should remain inside Explore PIP`);
 
