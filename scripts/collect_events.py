@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Collect dated Brunei Islamic event announcements from indexed official sources.
+Only explicit event dates are accepted; publication dates are never treated as event dates.
+"""
+import datetime as dt
+import email.utils
+import json
+import re
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from html import unescape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "events.json"
+QUERIES = [
+    'site:mora.gov.bn (ceramah OR tazkirah OR kuliah OR "Malam Munajat" OR masjid)',
+    'site:kheu.gov.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
+    'site:gov.bn Brunei masjid (ceramah OR tazkirah OR kuliah)',
+]
+TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat", re.I)
+MONTHS = {
+    "januari":1,"january":1,"februari":2,"february":2,"mac":3,"march":3,
+    "april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,
+    "ogos":8,"august":8,"september":9,"oktober":10,"october":10,
+    "november":11,"disember":12,"december":12,
+}
+DATE_PATTERNS = [
+    re.compile(r"\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b"),
+    re.compile(r"\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b"),
+    re.compile(r"\b(\d{1,2})\s+(Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)\s+(20\d{2})\b", re.I),
+]
+def parse_event_date(text):
+    s = unescape(re.sub(r"<[^>]+>", " ", text or ""))
+    for p in DATE_PATTERNS:
+        for m in p.finditer(s):
+            try:
+                if p is DATE_PATTERNS[0]:
+                    y, mo, d = map(int, m.groups())
+                elif p is DATE_PATTERNS[1]:
+                    d, mo, y = map(int, m.groups())
+                else:
+                    d, mon, y = m.groups(); mo = MONTHS[mon.lower()]; d=int(d); y=int(y)
+                value = dt.date(y, mo, d)
+                if 2025 <= y <= 2032:
+                    return value.isoformat()
+            except (ValueError, KeyError):
+                pass
+    return None
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent":"MIMBAR-Brunei-Events/1.0 (+https://defind-solutions.github.io/Mimbar/)"})
+    with urllib.request.urlopen(req, timeout=20) as res:
+        return res.read()
+
+events = {}
+for query in QUERIES:
+    rss = "https://news.google.com/rss/search?q=" + urllib.parse.quote(query) + "&hl=ms&gl=BN&ceid=BN:ms"
+    try:
+        root = ET.fromstring(fetch(rss))
+    except Exception as exc:
+        print("Feed unavailable:", query, str(exc))
+        continue
+    for item in root.findall(".//item"):
+        title = unescape(item.findtext("title") or "").strip()
+        link = (item.findtext("link") or "").strip()
+        desc = unescape(item.findtext("description") or "").strip()
+        combined = title + " " + desc
+        if not link or not TERMS.search(combined):
+            continue
+        try:
+            req = urllib.request.Request(link, headers={"User-Agent":"Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=15) as res:
+                final_url = res.geturl()
+        except Exception:
+            final_url = link
+        host = (urllib.parse.urlparse(final_url).hostname or "").lower()
+        # Automated ingestion is limited to official Brunei government domains for this first release.
+        if not (host == "gov.bn" or host.endswith(".gov.bn")):
+            continue
+        event_date = parse_event_date(combined)
+        if not event_date:
+            # Try the linked announcement page; never substitute its publication date.
+            try:
+                page = fetch(final_url).decode("utf-8", "ignore")
+                event_date = parse_event_date(page)
+                desc = re.sub(r"<[^>]+>", " ", page)
+                desc = re.sub(r"\s+", " ", unescape(desc))[:500]
+            except Exception:
+                pass
+        if not event_date:
+            continue
+        key = (title.lower(), event_date, final_url)
+        events["|".join(key)] = {
+            "id": "web-" + str(abs(hash("|".join(key)))),
+            "contentType": "event", "published": True,
+            "title": title[:220], "eventDate": event_date,
+            "venue": "", "organiser": "Brunei government source",
+            "sourceName": host, "sourceUrl": final_url,
+            "description": re.sub(r"\s+", " ", desc)[:320],
+            "sourceTier": "official-government", "collectedAt": dt.datetime.now(dt.timezone.utc).isoformat()
+        }
+
+payload = {
+    "schemaVersion": 1,
+    "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+    "collector": "MIMBAR official-source event collector",
+    "events": sorted(events.values(), key=lambda x: (x["eventDate"], x["title"])),
+    "note": "Only announcements with an explicit event date from a Brunei government domain are included. Social channels are not scraped without an authorised feed or confirmed account connection."
+}
+OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print("Wrote", len(payload["events"]), "dated official event(s)")
