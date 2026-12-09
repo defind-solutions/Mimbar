@@ -3509,10 +3509,14 @@ const seededOfficialEvents=[
  {id:"mora-malam-munajat-258",contentType:"event",published:true,title:"Malam Munajat KHEU Kali Ke-258 — Tazkirah: Nikmat Masa",eventDate:"2026-12-05",venue:"Mushalla Al-Ameen, Pusat Da'wah Islamiah (broadcast)",organiser:"Kementerian Hal Ehwal Ugama",sourceName:"MORA / KHEU",sourceUrl:"https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=5100",description:"Tazkirah delivered by Awang Muhammad Aminuddin bin Abu Bakar as part of Malam Munajat."}
 ];
 function eventBucket(e,now){
- const start=new Date((e.eventDate||"")+"T"+(e.startTime||"00:00")+":00");
- const end=new Date((e.endDate||e.eventDate||"")+"T"+(e.endTime||"23:59")+":59");
- if(!isNaN(start)&&!isNaN(end)&&now>=start&&now<=end)return "live";
- return !isNaN(end)&&end<now?"past":"upcoming";
+ const dayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const today=dayKey(now),startDay=String(e.eventDate||""),endDay=String(e.endDate||e.eventDate||"");
+ if(e.startTime&&e.endTime){
+  const start=new Date(startDay+"T"+e.startTime+":00"),end=new Date(endDay+"T"+e.endTime+":00");
+  if(!isNaN(start)&&!isNaN(end)&&now>=start&&now<=end)return "live";
+ }
+ if(endDay<today)return "past";
+ return "upcoming";
 }
 function renderHomeEvents(records){
  const root=document.getElementById("homeEventsList");if(!root)return;
