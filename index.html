@@ -2129,7 +2129,7 @@ body.home-lock #home .home-shortcuts button:last-child b{color:#203b31!important
   </button>
   <div class="home-shortcuts">
    <button onclick="MIMBAR_DAILY.open('qibla')"><span class="quick-icon blue">⌖</span><span><b>Qibla</b><small>Direction</small></span></button>
-   <button onclick="document.getElementById('homeEventsSection')?.scrollIntoView({behavior:'smooth',block:'start'})"><span class="quick-icon lilac">✦</span><span><b>Majlis &amp; Ceramah</b><small>Upcoming religious events</small></span></button>
+   <button type="button" id="homeCeramahShortcut" onclick="window.mimbarOpenCeramah && window.mimbarOpenCeramah()"><span class="quick-icon lilac">✦</span><span><b>Majlis &amp; Ceramah</b><small>Upcoming religious events</small></span><span aria-hidden="true">↗</span></button>
   </div>
 
  </section>
@@ -6268,6 +6268,38 @@ body.home-lock #home .home-shortcuts button:last-child small,
 #home .event-card-link:hover{border-color:#b6cbb8!important;box-shadow:0 7px 18px rgba(24,65,44,.1)!important}
 #home .event-source-hint{display:block!important;margin-top:5px!important;font-size:9px!important;font-weight:800!important;color:#416c52!important}
 #home .event-card-no-link .event-source-hint{color:#89938b!important;font-weight:600!important}
+</style>
+
+
+<script id="mimbar-v118-ceramah-shortcut-navigation">
+(function(){
+ function openCeramah(){
+  const target=document.getElementById("homeEventsSection");
+  if(!target)return;
+  const home=document.getElementById("home");
+  if(home&&!home.classList.contains("active")){
+   if(typeof window.go==="function")window.go("home");
+  }
+  document.body.classList.remove("home-lock");
+  target.style.scrollMarginTop="24px";
+  target.style.display="block";
+  target.style.visibility="visible";
+  target.style.opacity="1";
+  requestAnimationFrame(function(){
+   const y=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-18;
+   window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+   target.classList.add("ceramah-section-highlight");
+   window.setTimeout(function(){target.classList.remove("ceramah-section-highlight");},1400);
+  });
+ }
+ window.mimbarOpenCeramah=openCeramah;
+})();
+</script>
+<style id="mimbar-v118-ceramah-shortcut-feedback">
+#home #homeCeramahShortcut{cursor:pointer!important;touch-action:manipulation!important;position:relative!important;z-index:5!important}
+#home #homeCeramahShortcut:active{transform:scale(.98)!important}
+#home #homeEventsSection{scroll-margin-top:24px!important}
+#home #homeEventsSection.ceramah-section-highlight{outline:2px solid rgba(190,157,83,.7)!important;outline-offset:3px!important;transition:outline-color .3s ease!important}
 </style>
 
 </body></html>
