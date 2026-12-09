@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v125-event-status-and-source-directory">
+<meta name="mimbar-build" content="v126-upcoming-events-default">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v125 Event Status & Sources</title>
+<title>MIMBAR — Islamic Knowledge Companion · v126 Upcoming Events</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -2247,9 +2247,9 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
    <a href="https://www.mora.gov.bn/SitePages/Home.aspx" target="_blank" rel="noopener">MORA ↗</a>
   </div>
   <div class="event-filter-tabs" role="tablist" aria-label="Filter religious events">
-   <button type="button" class="event-filter" data-event-filter="upcoming" role="tab" aria-selected="false">Upcoming <span id="eventCountUpcoming">0</span></button>
+   <button type="button" class="event-filter" data-event-filter="upcoming" role="tab" aria-selected="true" class="event-filter active">Upcoming <span id="eventCountUpcoming">0</span></button>
    <button type="button" class="event-filter" data-event-filter="live" role="tab" aria-selected="false">Happening now <span id="eventCountLive">0</span></button>
-   <button type="button" class="event-filter active" data-event-filter="past" role="tab" aria-selected="true">Past <span id="eventCountPast">0</span></button>
+   <button type="button" class="event-filter active" data-event-filter="past" role="tab" aria-selected="false">Past <span id="eventCountPast">0</span></button>
   </div>
   <div id="homeEventsList" class="home-events-list" aria-live="polite">
    <div class="event-empty"><span class="event-empty-icon">✦</span><div><b>Loading community announcements</b><small>Events are grouped by date and linked to their original source.</small></div></div>
@@ -3517,7 +3517,7 @@ function renderHomePrayer(records){
   if(window.__mimbarPrayerTimer)clearInterval(window.__mimbarPrayerTimer);
   window.__mimbarPrayerTimer=setInterval(update,1000);
 }
-let activeEventFilter="past";
+let activeEventFilter="upcoming";
 let collectedEventFeed=[];
 const seededOfficialEvents=[
  {id:"mora-malam-munajat-258",contentType:"event",published:true,title:"Malam Munajat KHEU Kali Ke-258 — Tazkirah: Nikmat Masa",eventDate:"2026-12-05",venue:"Mushalla Al-Ameen, Pusat Da'wah Islamiah (broadcast)",organiser:"Kementerian Hal Ehwal Ugama",sourceName:"MORA / KHEU",sourceUrl:"https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=5100",description:"Tazkirah delivered by Awang Muhammad Aminuddin bin Abu Bakar as part of Malam Munajat."}
