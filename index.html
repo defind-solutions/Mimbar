@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v96-quran-first-reference-checker">
+<meta name="mimbar-build" content="v97-prayer-next-selection-fix">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v96</title>
+<title>MIMBAR — Islamic Knowledge Companion · v97</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -5185,6 +5185,89 @@ body:not(.home-lock) .live-organizer-content{
  }
 }
 </style>
+
+
+<script id="mimbar-v97-single-brunei-prayer-controller">
+(function(){
+ "use strict";
+ const TZ="Asia/Brunei", ORDER=["Subuh","Zohor","Asar","Maghrib","Isyak"];
+ const IDS={name:"homeNextPrayer",time:"homePrayerTime",count:"homePrayerCountdown",status:"homePrayerStatus"};
+ let timer=null;
+ function bruneiParts(date){
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date);
+  const out={}; for(const p of parts) if(p.type!=="literal") out[p.type]=Number(p.value);
+  return {y:out.year,mo:out.month,d:out.day,h:out.hour,mi:out.minute,s:out.second};
+ }
+ function rowFor(y,mo,d){
+  const api=window.MIMBAR_DAILY;
+  if(!api||typeof api.officialPrayer!=="function") return null;
+  // The MORA source function reads the calendar date using local Date getters.
+  // Construct local noon so the requested Brunei calendar date cannot roll over.
+  const date=new Date(y,mo-1,d,12,0,0,0);
+  try{
+   const row=api.officialPrayer(date,0);
+   if(!row||!ORDER.every(k=>/^\d{1,2}:\d{2}$/.test(String(row[k]||"")))) return null;
+   return row;
+  }catch(e){console.warn("MIMBAR v97 prayer lookup failed",e);return null;}
+ }
+ function parse(value){
+  const m=String(value||"").match(/^(\d{1,2}):(\d{2})$/);
+  if(!m) return null;
+  const h=Number(m[1]),mi=Number(m[2]);
+  return h<24&&mi<60?{h,mi}:null;
+ }
+ function nextPrayer(nowDate){
+  const n=bruneiParts(nowDate);
+  const today=rowFor(n.y,n.mo,n.d);
+  if(!today) return null;
+  const now=Date.UTC(n.y,n.mo-1,n.d,n.h,n.mi,n.s);
+  for(const name of ORDER){
+   const t=parse(today[name]); if(!t) continue;
+   const at=Date.UTC(n.y,n.mo-1,n.d,t.h,t.mi,0);
+   if(at>now) return {name,time:today[name],at,tomorrow:false};
+  }
+  const tomorrow=new Date(Date.UTC(n.y,n.mo-1,n.d+1));
+  const y=tomorrow.getUTCFullYear(),mo=tomorrow.getUTCMonth()+1,d=tomorrow.getUTCDate();
+  const row=rowFor(y,mo,d),t=parse(row&&row.Subuh);
+  if(!t) return null;
+  return {name:"Subuh",time:row.Subuh,at:Date.UTC(y,mo-1,d,t.h,t.mi,0),tomorrow:true};
+ }
+ function paint(){
+  const el={}; for(const k in IDS) el[k]=document.getElementById(IDS[k]);
+  if(!el.name||!el.time||!el.count||!el.status) return;
+  const set=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
+  const nowDate=new Date(),n=bruneiParts(nowDate),next=nextPrayer(nowDate);
+  if(!next){
+   set(el.name,"Prayer timetable");
+   set(el.time,"Official MORA timing is unavailable for this date");
+   set(el.count,"— — : — — : — —");
+   set(el.status,"Please check the official MORA timetable");
+   return;
+  }
+  const now=Date.UTC(n.y,n.mo-1,n.d,n.h,n.mi,n.s);
+  const seconds=Math.max(0,Math.floor((next.at-now)/1000));
+  const hh=String(Math.floor(seconds/3600)).padStart(2,"0");
+  const mm=String(Math.floor(seconds%3600/60)).padStart(2,"0");
+  const ss=String(seconds%60).padStart(2,"0");
+  set(el.name,next.name);
+  set(el.time,(next.tomorrow?"Tomorrow":"Today")+" · "+next.time+" · Official MORA Taqwim 2026 · Brunei time");
+  set(el.count,hh+":"+mm+":"+ss);
+  set(el.status,"Official MORA Taqwim 2026 · Brunei time");
+ }
+ function start(){
+  window.__mimbarPrayerOwner="v97";
+  ["__mimbarPrayerTimer","__mimbarHomePrayerBridge","__mimbarHomePrayerBruneiTimer","__mimbarV82PrayerTimer"].forEach(k=>{
+   if(window[k]){clearInterval(window[k]);window[k]=null;}
+  });
+  if(timer)clearInterval(timer);
+  paint(); timer=setInterval(paint,1000);
+  window.__mimbarV97PrayerTimer=timer;
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+ window.addEventListener("pageshow",start);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)paint();});
+})();
+</script>
 
 </body></html>
 <style id="mimbar-v100-mobile-performance">
