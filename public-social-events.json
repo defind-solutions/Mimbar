@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T15:17:57.987Z",
+  "generatedAt": "2026-12-09T17:53:02.966029+00:00",
   "collector": "MIMBAR public social search-index discovery",
   "events": [],
   "status": "active",
-  "note": "Search-indexed public posts only; explicit future event dates required. Verification required."
+  "note": "Search-indexed public posts only; platform access controls are respected. Explicit future event date required. Verify venue/time with organiser."
 }
