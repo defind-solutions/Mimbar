@@ -2039,6 +2039,24 @@ body.home-lock .bottomnav button[data-page="help"]{display:none!important}
  .live-organizer-chevron{transition:none!important}
 }
 </style>
+<style id="mimbar-v105-header-and-contrast-fix">
+/* v105: finish the approved header/dashboard details and correct low-contrast shortcut cards. */
+body.home-lock .crumb{display:flex!important;align-items:center!important;gap:10px!important;max-width:none!important;font-size:0!important;line-height:1!important}
+body.home-lock .crumb:before{content:""!important;display:block!important;flex:0 0 42px!important;width:42px!important;height:42px!important;border-radius:13px!important;background:#e5efe2 url("./mimbar-icon.svg") center/cover no-repeat!important;border:1px solid #d7e5d4!important;box-shadow:0 4px 12px #174c3820!important}
+body.home-lock .crumb:after{content:"MIMBAR"!important;display:block!important;font:900 25px/1 Outfit,sans-serif!important;letter-spacing:-1.3px!important;color:#123e2e!important}
+body.home-lock #home>.home-events{display:none!important}
+body.home-lock #home .home-shortcuts button{background:#fffefa!important;background-image:none!important;color:#203b31!important;border:1px solid #dce7dc!important;box-shadow:0 5px 16px #244d370b!important}
+body.home-lock #home .home-shortcuts button:before{display:none!important}
+body.home-lock #home .home-shortcuts button .quick-icon{background:#e4eff0!important;color:#5a8790!important;border:0!important}
+body.home-lock #home .home-shortcuts button:last-child .quick-icon{background:#eee8f3!important;color:#8a789d!important}
+body.home-lock #home .home-shortcuts b{color:#203b31!important}
+body.home-lock #home .home-shortcuts small{color:#718078!important}
+body.home-lock #home .home-shortcuts button:last-child b{color:#203b31!important}
+@media(max-width:700px){
+ body.home-lock .crumb:before{flex-basis:38px!important;width:38px!important;height:38px!important}
+ body.home-lock .crumb:after{font-size:23px!important}
+}
+</style>
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
