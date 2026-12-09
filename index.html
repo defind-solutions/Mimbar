@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v99-mora-12h-afternoon-time-fix">
+<meta name="mimbar-build" content="v100-prayer-modal-close-layout">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3579,6 +3579,26 @@ console.info("MIMBAR Firebase connected", {
 #mdPanel .md-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #mdPanel .md-btn{border:0;border-radius:12px;padding:11px 14px;background:#285440;color:white;font-weight:750;cursor:pointer}
 #mdPanel .md-btn.secondary{background:#eaf1e9;color:#285440;border:1px solid #dce7dc}
+
+/* v100: keep the modal close control anchored beside the heading on narrow screens */
+#mdPanelScroll>.md-row:first-child{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto!important;
+ align-items:start!important;
+ justify-content:initial!important;
+ gap:12px!important;
+ flex-wrap:nowrap!important;
+}
+#mdPanelScroll>.md-row:first-child>div{min-width:0!important}
+#mdPanelScroll>.md-row:first-child>.md-btn{
+ flex:0 0 auto!important;
+ align-self:start!important;
+ white-space:nowrap!important;
+ margin:0!important;
+ padding:10px 13px!important;
+ min-height:44px!important;
+}
+
 #mdPanel .md-card{background:#f7f8f2;border:1px solid #e1e9df;border-radius:16px;padding:13px;margin:12px 0}
 #mdPanel .md-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #mdPanel .md-prayer{display:flex;justify-content:space-between;padding:9px 3px;border-bottom:1px solid #e5e9e2;font-size:14px}
