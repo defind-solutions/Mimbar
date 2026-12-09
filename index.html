@@ -5856,9 +5856,14 @@ body.home-lock #home .home-compact-hero .home-compact-copy .actions .btn:first-c
 }
 #home .home-hero-radio .mimbar-radio-status,#home .home-hero-radio-volume{display:none!important}
 #home .home-hero-radio .home-radio-source{display:none!important}
-#home .home-info-row{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+#home .home-info-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#home .prayer-count-card{grid-column:1/-1!important}
+#home .home-shortcuts{display:contents!important}
+#home .home-nearest-launch{order:1!important;grid-column:1!important}
+#home .home-shortcuts>button:last-child{order:2!important;grid-column:2!important}
+#home .home-shortcuts>button:first-child{order:3!important;grid-column:1/-1!important;min-height:82px!important}
 #home .home-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-#home .home-nearest-launch{grid-column:span 1!important;min-height:110px!important;margin:0!important;padding:14px!important;border-radius:18px!important;
+#home .home-nearest-launch{grid-column:1!important;min-height:110px!important;margin:0!important;padding:14px!important;border-radius:18px!important;
  background:linear-gradient(135deg,#173e32dd,#173e32aa),url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg") center/cover!important;
  color:#fff!important;border:1px solid #ffffff55!important;box-shadow:0 8px 20px #173e3225!important}
 #home .home-nearest-launch-icon{width:42px!important;height:42px!important;background:#ffffff24!important;border:1px solid #ffffff55!important;color:#f4e2b2!important}
@@ -5874,7 +5879,7 @@ body.home-lock #home .home-compact-hero .home-compact-copy .actions .btn:first-c
  #home .home-hero-radio{right:14px!important;bottom:14px!important;width:min(255px,calc(100% - 28px))!important;min-height:60px!important;padding:8px 10px!important}
  #home .home-hero-radio-mark{width:36px!important;height:36px!important;flex-basis:36px!important}
  #home .home-info-row{gap:10px!important}
- #home .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #home .home-shortcuts{display:contents!important}
  #home .home-nearest-launch,#home .home-shortcuts>button{min-height:96px!important;padding:10px!important}
  #home .home-nearest-launch-copy b,#home .home-shortcuts>button b{font-size:12px!important}
  #home .home-nearest-launch-copy small,#home .home-shortcuts>button small{font-size:9px!important}
