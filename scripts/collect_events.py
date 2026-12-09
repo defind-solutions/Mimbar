@@ -3,7 +3,7 @@
 Only explicit event dates are accepted; publication dates are never treated as event dates.
 """
 import datetime as dt
-import email.utils
+import hashlib
 import json
 import re
 import urllib.parse
@@ -79,21 +79,14 @@ for query in QUERIES:
         # Automated ingestion is limited to official Brunei government domains for this first release.
         if not (host == "gov.bn" or host.endswith(".gov.bn")):
             continue
-        event_date = parse_event_date(combined)
+        event_date = parse_event_date(title)
         if not event_date:
-            # Try the linked announcement page; never substitute its publication date.
-            try:
-                page = fetch(final_url).decode("utf-8", "ignore")
-                event_date = parse_event_date(page)
-                desc = re.sub(r"<[^>]+>", " ", page)
-                desc = re.sub(r"\s+", " ", unescape(desc))[:500]
-            except Exception:
-                pass
-        if not event_date:
+            # Require an explicit event date in the headline; never substitute a page publication date.
             continue
         key = (title.lower(), event_date, final_url)
+        stable_id = hashlib.sha256("|".join(key).encode("utf-8")).hexdigest()[:16]
         events["|".join(key)] = {
-            "id": "web-" + str(abs(hash("|".join(key)))),
+            "id": "web-" + stable_id,
             "contentType": "event", "published": True,
             "title": title[:220], "eventDate": event_date,
             "venue": "", "organiser": "Brunei government source",
