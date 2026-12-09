@@ -140,7 +140,7 @@ for query in QUERIES:
             "venue": venue, "time": event_time, "startTime": start_time,
             "organiser": "Brunei official government / education source",
             "sourceName": host, "sourceUrl": final_url,
-            "description": re.sub(r"\s+", " ", desc)[:320],
+            "description": re.sub(r"\s+", " ", summary + " " + article_text[:300])[:320],
             "sourceTier": "official-government", "collectedAt": dt.datetime.now(dt.timezone.utc).isoformat()
         }
 
