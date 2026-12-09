@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v101-nearest-masjid-result-spotlight">
+<meta name="mimbar-build" content="v103-cinematic-home">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MIMBAR">
 <link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./mimbar-icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v97</title>
+<title>MIMBAR — Islamic Knowledge Companion · v103 Test</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -1845,7 +1846,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </svg>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 40V21.5C8 12.4 15.2 5 24 5s16 7.4 16 16.5V40" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M15 40V22c0-5.1 4-9.2 9-9.2s9 4.1 9 9.2v18" stroke="currentColor" stroke-width="2.4"/><path d="M5 40h38M19 40V28c0-2.8 2.2-5 5-5s5 2.2 5 5v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div><div><b>MIMBAR</b><small>SHARE · LEARN · EXPLORE</small></div></div>
+ <div class="brand"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M25 3a8 8 0 1 0 10 12A7 7 0 0 1 25 3Z" fill="#D6B978"/><path d="M7 43V23C7 12.5 14.6 5 24 5s17 7.5 17 18v20" stroke="#F7F0DB" stroke-width="3.3" stroke-linecap="round"/><path d="M14 43V24c0-6.5 4.4-11.5 10-11.5S34 17.5 34 24v19" stroke="#D6B978" stroke-width="2.6" stroke-linecap="round"/><path d="M5 43q9-7 19 0q10-7 19 0" stroke="#D6B978" stroke-width="2.4" stroke-linecap="round"/></svg></div><div><b>MIMBAR</b><small>SHARE · LEARN · EXPLORE</small></div></div>
  <div class="navlabel">YOUR SPACE</div><nav class="nav">
   <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
   <button data-page="live"><span class="ico">◉</span>MIMBAR Live · Khutbah Companion</button>
@@ -1937,10 +1938,25 @@ button:disabled{opacity:.55;cursor:not-allowed}
    <h2>Your Islamic spaces</h2>
    <p>Everything you need, in one place.</p>
   </div>
+
+  <div class="home-photo-discover-grid" aria-label="Featured MIMBAR spaces">
+   <button type="button" class="home-photo-card photo-live" onclick="go('live')">
+    <span class="home-photo-icon">◉</span><span class="home-photo-copy"><b>MIMBAR Live</b><small>Khutbah capture & live notes</small></span><span class="home-photo-arrow">↗</span>
+   </button>
+   <button type="button" class="home-photo-card photo-quran" onclick="go('verify')">
+    <span class="home-photo-icon">✧</span><span class="home-photo-copy"><b>Quran & Hadith</b><small>Check and trace references</small></span><span class="home-photo-arrow">↗</span>
+   </button>
+   <button type="button" class="home-photo-card photo-masjid" onclick="go('local')">
+    <span class="home-photo-icon">⌖</span><span class="home-photo-copy"><b>Masjid & Community</b><small>Find prayer places nearby</small></span><span class="home-photo-arrow">↗</span>
+   </button>
+   <button type="button" class="home-photo-card photo-library" onclick="go('library')">
+    <span class="home-photo-icon">▤</span><span class="home-photo-copy"><b>Ilm Library</b><small>Khutbahs and learning resources</small></span><span class="home-photo-arrow">↗</span>
+   </button>
+  </div>
   <button type="button" class="home-explore-launch" id="homeExploreLaunch" aria-haspopup="dialog" aria-controls="homeExploreModal">
-   <span class="home-explore-icon" aria-hidden="true">▦</span>
+   <span class="home-explore-icon" aria-hidden="true">✦</span>
    <span><b>Explore all features</b><small>7 Islamic spaces available</small></span>
-   <span class="home-explore-arrow" aria-hidden="true">↗</span>
+   <span class="home-explore-arrow" aria-hidden="true">✧</span>
   </button>
  </section>
  <div class="home-explore-modal" id="homeExploreModal" role="dialog" aria-modal="true" aria-labelledby="homeExploreTitle" hidden>
@@ -1948,14 +1964,15 @@ button:disabled{opacity:.55;cursor:not-allowed}
   <div class="home-explore-dialog">
    <div class="home-explore-head"><div><div class="eyebrow">EXPLORE WHEN YOU NEED IT</div><h2 id="homeExploreTitle">MIMBAR features</h2></div><button type="button" class="home-explore-close" data-explore-close aria-label="Close features">×</button></div>
    <div class="home-explore-list">
-    <button type="button" onclick="closeHomeExplore();go('live')"><span class="home-explore-item-icon">◉</span><span><b>MIMBAR Live</b><small>Khutbah capture and translation</small></span><span>↗</span></button>
-    <button type="button" onclick="closeHomeExplore();go('verify')"><span class="home-explore-item-icon">✧</span><span><b>Quran & Hadith</b><small>Trace quotations and references</small></span><span>↗</span></button>
-    <button type="button" onclick="closeHomeExplore();go('local')"><span class="home-explore-item-icon">⌖</span><span><b>Masjid & Community</b><small>Masjid and surau directory</small></span><span>↗</span></button>
-    <button type="button" onclick="closeHomeExplore();go('library')"><span class="home-explore-item-icon">▤</span><span><b>Ilm Library</b><small>Khutbahs and learning resources</small></span><span>↗</span></button>
-    <button type="button" onclick="closeHomeExplore();go('explore')"><span class="home-explore-item-icon">✺</span><span><b>Discover Deen</b><small>Explore Islamic learning topics</small></span><span>↗</span></button>
-    <button type="button" onclick="closeHomeExplore();go('saved')"><span class="home-explore-item-icon">♡</span><span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small></span><span>↗</span></button>
-    <button type="button" onclick="closeHomeExplore();go('help')"><span class="home-explore-item-icon">ⓘ</span><span><b>Guidance & Help</b><small>App guidance and frequently asked questions</small></span><span>↗</span></button>
+    <button type="button" onclick="closeHomeExplore();go('live')"><span class="home-explore-item-icon">◉</span><span><b>MIMBAR Live</b><small>Khutbah capture and translation</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('verify')"><span class="home-explore-item-icon">✧</span><span><b>Quran & Hadith</b><small>Trace quotations and references</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('local')"><span class="home-explore-item-icon">⌖</span><span><b>Masjid & Community</b><small>Masjid and surau directory</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('library')"><span class="home-explore-item-icon">▤</span><span><b>Ilm Library</b><small>Khutbahs and learning resources</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('explore')"><span class="home-explore-item-icon">✺</span><span><b>Discover Deen</b><small>Explore Islamic learning topics</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('saved')"><span class="home-explore-item-icon">♡</span><span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('help')"><span class="home-explore-item-icon">ⓘ</span><span><b>Guidance & Help</b><small>App guidance and frequently asked questions</small></span><span>➜</span></button>
    </div>
+   <p class="home-image-credits">Mosque photograph: Jorge Láscar / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Qibla mat: Maqivi / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Images cropped/darkened for the interface.</p>
   </div>
  </div>
 
@@ -2505,7 +2522,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=110',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=113',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
@@ -5308,6 +5325,253 @@ body:not(.home-lock) .live-organizer-content{
 #home .home-nearest-launch.has-result .home-nearest-launch-copy small{font-size:14px!important;font-weight:800!important;color:#28543f!important}
 #home .home-nearest-launch-arrow{font-size:23px!important;flex:0 0 auto!important}
 @media(max-width:390px){#home .home-nearest-launch{padding:11px 12px!important;gap:10px!important}#home .home-nearest-launch.has-result .home-nearest-launch-copy small{font-size:13px!important}}
+</style>
+
+
+<style id="mimbar-v102-emerald-editorial-home">
+/* MIMBAR visual refresh v102 — presentation-only layer. Existing feature handlers and data flows remain unchanged. */
+:root{
+ --bg:#f5f4ed!important;--paper:#fffefa!important;--ink:#203b31!important;
+ --muted:#718078!important;--sage:#e8f0e6!important;--green:#3f765a!important;
+ --deep:#174c38!important;--line:#dfe8dd!important;--shadow:0 16px 42px rgba(23,76,56,.10)!important;
+}
+body{background:var(--bg)!important}
+.nav button.active,.bottomnav button.active{color:var(--deep)!important}
+.nav button.active{background:#e8f0e6!important;box-shadow:inset 3px 0 #174c38!important}
+.btn:not(.light):not(.ghost){background:linear-gradient(135deg,#174c38,#3f765a)!important}
+.btn:not(.light):not(.ghost):hover{background:#123c2d!important}
+.btn.light{color:#24553f!important;border-color:#dbe7da!important}
+.chip.active,.langopt.active{background:#e5efe4!important;color:#174c38!important;border-color:#d5e4d5!important}
+.roundbtn,.avatar{color:#174c38!important}
+.mimbar-radio-play,.home-quran-radio .mimbar-radio-play{background:#174c38!important}
+
+/* Photo-led welcome: reuse the existing Quran photograph already embedded in the hero. */
+#home>.home-compact-hero,body.home-lock #home>.home-compact-hero{
+ position:relative!important;isolation:isolate!important;display:flex!important;align-items:center!important;
+ min-height:278px!important;height:auto!important;max-height:none!important;width:100%!important;
+ margin:0!important;padding:clamp(24px,4vw,42px)!important;overflow:hidden!important;
+ border:1px solid rgba(255,255,255,.18)!important;border-radius:26px!important;
+ background:#173e30!important;box-shadow:0 18px 42px rgba(23,76,56,.16)!important;
+}
+#home>.home-compact-hero:before,body.home-lock #home>.home-compact-hero:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;
+ background:linear-gradient(90deg,rgba(13,43,31,.94) 0%,rgba(17,55,40,.86) 43%,rgba(17,55,40,.48) 72%,rgba(17,55,40,.20) 100%)!important;
+}
+#home>.home-compact-hero:after,body.home-lock #home>.home-compact-hero:after{
+ content:""!important;position:absolute!important;z-index:1!important;right:-90px!important;top:-150px!important;
+ width:330px!important;height:330px!important;border:1px solid rgba(235,220,177,.24)!important;border-radius:50%!important;
+ box-shadow:0 0 0 22px rgba(235,220,177,.06),0 0 0 48px rgba(235,220,177,.04)!important;pointer-events:none!important;
+}
+#home .home-compact-art{
+ position:absolute!important;inset:0!important;z-index:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important;opacity:1!important;
+}
+#home .home-compact-art img{
+ display:block!important;width:100%!important;height:100%!important;max-height:none!important;
+ object-fit:cover!important;object-position:center 52%!important;border-radius:0!important;filter:none!important;
+}
+#home .home-compact-copy{
+ position:relative!important;z-index:2!important;width:min(76%,680px)!important;max-width:680px!important;
+}
+#home .home-compact-copy .eyebrow{color:#d9c58f!important;letter-spacing:1.9px!important}
+#home .home-compact-copy h1{color:#fffdf6!important;font-size:clamp(29px,4.1vw,43px)!important;line-height:1.08!important}
+#home .home-compact-copy h1 span{color:#e6d39e!important}
+#home .home-compact-copy p{color:rgba(255,255,255,.86)!important;font-size:14px!important;max-width:540px!important}
+#home .home-compact-copy .actions{gap:9px!important;margin-top:17px!important}
+#home .home-compact-copy .actions .btn{min-height:42px!important;padding:10px 15px!important;font-size:12px!important;border-radius:13px!important}
+#home .home-compact-copy .actions .btn:not(.light){background:#fffefa!important;color:#174c38!important;box-shadow:0 8px 22px rgba(0,0,0,.16)!important}
+#home .home-compact-copy .actions .btn.light{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.42)!important;backdrop-filter:blur(8px)!important}
+
+/* Daily essentials remain information-first, with emerald used only for emphasis. */
+#home .prayer-count-card{border-color:#dce7dc!important;box-shadow:0 8px 24px rgba(23,76,56,.06)!important}
+#home .prayer-count-card .eyebrow,#home .prayer-count-right strong{color:#245b42!important}
+#home .home-nearest-launch.has-result{border-color:#8fb49a!important;background:linear-gradient(110deg,#e7f1e6,#fffefa)!important;box-shadow:inset 4px 0 #3f765a,0 7px 22px rgba(23,76,56,.09)!important}
+#home .home-nearest-launch.has-result .home-nearest-launch-copy small{color:#174c38!important}
+#home .home-quran-radio{border-color:#dfe8dd!important}
+#home .home-radio-art{background:#e8f0e6!important;color:#245b42!important}
+
+/* ConnectLife-inspired editorial feature cards; the original Explore-all modal stays available below. */
+#home>.home-discover-compact,body.home-lock #home>.home-discover-compact{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ padding:0!important;margin:2px 0 18px!important;border-radius:0!important;
+}
+#home .home-explore-intro{margin:0 0 15px!important}
+#home .home-explore-intro .eyebrow{color:#527764!important}
+#home .home-explore-intro h2{color:#203b31!important;font-size:clamp(24px,3.2vw,32px)!important}
+#home .home-explore-intro p{color:#718078!important}
+#home .home-photo-discover-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;margin:0 0 13px!important;
+}
+#home .home-photo-card{
+ position:relative!important;isolation:isolate!important;display:flex!important;flex-direction:column!important;
+ align-items:flex-start!important;justify-content:flex-end!important;gap:8px!important;
+ width:100%!important;min-width:0!important;min-height:164px!important;padding:16px!important;
+ overflow:hidden!important;text-align:left!important;color:#fff!important;border:1px solid rgba(255,255,255,.34)!important;
+ border-radius:19px!important;background-color:#315d47!important;background-size:cover!important;
+ background-position:center!important;box-shadow:0 8px 22px rgba(23,76,56,.10)!important;
+ transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#home .home-photo-card:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+ background:linear-gradient(180deg,rgba(9,28,21,.04) 0%,rgba(9,28,21,.24) 38%,rgba(9,28,21,.86) 100%)!important;
+}
+#home .home-photo-card:after{
+ content:""!important;position:absolute!important;z-index:-1!important;right:-42px!important;top:-50px!important;
+ width:150px!important;height:150px!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:50%!important;
+ box-shadow:0 0 0 16px rgba(255,255,255,.06),0 0 0 34px rgba(255,255,255,.035)!important;
+}
+#home .home-photo-card.photo-live{background-image:url('./mimbar-hero.jpg'),linear-gradient(135deg,#174c38,#64866d)!important}
+#home .home-photo-card.photo-quran{background-image:url('./mimbar-hero-learning.png'),linear-gradient(135deg,#6b593d,#b99c68)!important}
+#home .home-photo-card.photo-masjid{background-image:linear-gradient(135deg,#174c38 0%,#3e7358 55%,#8da58a 100%)!important}
+#home .home-photo-card.photo-library{background-image:linear-gradient(135deg,#5a6046 0%,#8d8964 55%,#c3a878 100%)!important}
+#home .home-photo-icon{
+ display:grid!important;place-items:center!important;width:38px!important;height:38px!important;
+ border:1px solid rgba(255,255,255,.48)!important;border-radius:12px!important;
+ background:rgba(255,255,255,.16)!important;color:#fff!important;font-size:20px!important;
+ backdrop-filter:blur(8px)!important;
+}
+#home .home-photo-copy{display:grid!important;gap:3px!important;max-width:88%!important}
+#home .home-photo-copy b{font-size:15px!important;line-height:1.25!important;font-weight:850!important;color:#fff!important}
+#home .home-photo-copy small{font-size:11px!important;line-height:1.4!important;color:rgba(255,255,255,.86)!important}
+#home .home-photo-arrow{position:absolute!important;right:14px!important;bottom:17px!important;font-size:21px!important;color:#fff!important}
+#home .home-photo-card:active{transform:scale(.985)!important}
+#home .home-explore-launch{
+ min-height:66px!important;padding:12px 15px!important;border-radius:16px!important;
+ border:1px solid #dce7dc!important;background:#fffefa!important;box-shadow:0 4px 14px rgba(23,76,56,.05)!important;
+}
+#home .home-explore-icon{background:#e8f0e6!important;color:#245b42!important}
+#home .home-explore-arrow{color:#245b42!important}
+#home .home-explore-launch b{color:#203b31!important}
+#home .home-explore-launch small{color:#718078!important}
+
+/* Consistent emerald selection and touch feedback across the app, without recolouring feature panels. */
+.bottomnav,.mobile-bottom-nav{border-color:#dce7dc!important}
+.bottomnav button.active,.mobile-bottom-nav button.active{color:#174c38!important}
+.live-capture-primary{background:linear-gradient(115deg,#174c38,#3f765a)!important}
+.live-capture-icon{background:rgba(255,255,255,.18)!important}
+.tag{background:#e8f0e6!important;color:#245b42!important}
+@media(max-width:700px){
+ #home>.home-compact-hero,body.home-lock #home>.home-compact-hero{
+  min-height:270px!important;padding:23px 20px!important;border-radius:22px!important;
+ }
+ #home .home-compact-copy{width:min(82%,520px)!important}
+ #home .home-compact-copy h1{font-size:clamp(27px,7vw,34px)!important}
+ #home .home-compact-copy p{font-size:12px!important;line-height:1.55!important}
+ #home .home-compact-copy .actions{max-width:290px!important}
+ #home .home-compact-copy .actions .btn{justify-content:flex-start!important}
+ #home .home-photo-discover-grid{gap:9px!important}
+ #home .home-photo-card{min-height:146px!important;padding:13px!important;border-radius:16px!important}
+ #home .home-photo-copy b{font-size:13px!important}
+ #home .home-photo-copy small{font-size:10px!important}
+}
+@media(max-width:380px){
+ #home .home-compact-copy{width:88%!important}
+ #home .home-compact-copy h1{font-size:26px!important}
+ #home .home-photo-discover-grid{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ #home .home-photo-card{min-height:132px!important;padding:11px!important}
+ #home .home-photo-copy b{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){#home .home-photo-card{transition:none!important}}
+</style>
+
+
+<style id="mimbar-v103-cinematic-home">
+/* Cinematic MIMBAR home refresh layered over the existing functional app. */
+#home>.home-compact-hero{position:relative!important;isolation:isolate!important;display:block!important;min-height:310px!important;height:auto!important;max-height:none!important;padding:34px clamp(22px,4vw,48px)!important;margin:0 0 14px!important;overflow:hidden!important;border:1px solid #d4e1d5!important;border-radius:27px!important;background:#143b2d!important;box-shadow:0 18px 42px #173d2c25!important}
+#home>.home-compact-hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,34,25,.94),rgba(11,48,35,.80) 52%,rgba(11,48,35,.30))}
+#home .home-compact-art{position:absolute!important;inset:0!important;z-index:-1!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;opacity:.78!important;overflow:hidden!important}
+#home .home-compact-art img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center 54%!important;border-radius:0!important;filter:saturate(.9) contrast(1.04)!important}
+#home .home-compact-copy{position:relative!important;z-index:2!important;max-width:min(760px,78%)!important}
+#home .home-compact-copy .eyebrow{color:#e8d6a6!important;letter-spacing:2px!important}
+#home .home-compact-copy h1{color:#fffefa!important;font-size:clamp(31px,4.3vw,49px)!important;line-height:1.08!important;letter-spacing:-1.5px!important}
+#home .home-compact-copy h1 span{color:#e6d39e!important}
+#home .home-compact-copy p{display:block!important;color:#f1f4ee!important;font-size:14px!important;line-height:1.65!important;max-width:590px!important}
+#home .home-compact-copy .actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px!important}
+#home .home-compact-copy .actions .btn{min-height:48px!important;padding:12px 18px!important;border-radius:15px!important;font-size:13px!important;font-weight:850!important}
+#home .home-compact-copy .actions .btn:first-child{background:#fffefa!important;color:#174c38!important;border:1px solid #f5edda!important;box-shadow:0 10px 24px #061d1540!important}
+#home .home-compact-copy .actions .btn:first-child:before{content:"◉";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e4eee3;color:#174c38;font-size:13px;margin-right:4px}
+#home .home-compact-copy .actions .btn.light{background:#ffffff1c!important;color:#fff!important;border:1px solid #ffffff8a!important;backdrop-filter:blur(9px)!important}
+#home .home-info-row{gap:12px!important}
+#home .prayer-count-card{min-height:92px!important;padding:16px 18px!important;border-radius:20px!important}
+#home .prayer-count-left .quick-icon{width:48px!important;height:48px!important;font-size:25px!important}
+#home .prayer-count-left b{font-size:17px!important}
+#home .prayer-count-left small{font-size:12px!important;line-height:1.45!important}
+#home .prayer-count-right strong{font-size:clamp(20px,2.4vw,28px)!important;color:#285c45!important}
+#home .home-nearest-launch{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:92px!important;padding:14px 17px!important;border:1px solid #ffffff7a!important;border-radius:20px!important;color:#fff!important;background-image:linear-gradient(90deg,rgba(12,43,31,.88),rgba(12,43,31,.52)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important;background-size:cover!important;background-position:center 48%!important;box-shadow:0 10px 26px #1b4b3520!important}
+#home .home-nearest-launch-icon{width:52px!important;height:52px!important;border-radius:16px!important;background:#ffffff26!important;border:1px solid #ffffff55!important;color:#fff!important;font-size:28px!important;backdrop-filter:blur(5px)!important}
+#home .home-nearest-launch-copy b{font-size:15px!important;color:#fff!important}
+#home .home-nearest-launch-copy small{font-size:12px!important;color:#f0f4ee!important;white-space:normal!important}
+#home .home-nearest-launch-arrow{font-size:27px!important;color:#f1dfad!important;text-shadow:0 2px 8px #102d21}
+#home .home-shortcuts{gap:12px!important}
+#home .home-shortcuts button{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:86px!important;padding:14px 16px!important;border-radius:19px!important;border:1px solid #ffffff90!important;color:#fff!important;text-align:left!important;background-size:cover!important;background-position:center!important;box-shadow:0 9px 24px #1b4b3514!important}
+#home .home-shortcuts button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,43,32,.84),rgba(13,43,32,.45))!important}
+#home .home-shortcuts button:first-child{background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/QiblaMat.jpg/960px-QiblaMat.jpg")!important}
+#home .home-shortcuts button:last-child{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important}
+#home .home-shortcuts .quick-icon{width:48px!important;height:48px!important;border-radius:15px!important;background:#ffffff27!important;border:1px solid #ffffff66!important;color:#fff!important;font-size:25px!important}
+#home .home-shortcuts b{font-size:15px!important;color:#fff!important}
+#home .home-shortcuts small{font-size:11px!important;color:#f1f4ee!important}
+#home .home-quran-radio{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;align-items:center!important;gap:14px!important;min-height:92px!important;padding:14px 16px!important;border-radius:20px!important;border:1px solid #ffffff80!important;color:#fff!important;background-image:linear-gradient(90deg,rgba(12,37,28,.90),rgba(12,37,28,.60)),url("./mimbar-hero-learning.png")!important;background-size:cover!important;background-position:center 53%!important;box-shadow:0 10px 26px #1b4b3520!important}
+#home .home-radio-art{width:50px!important;height:50px!important;flex:0 0 50px!important;border-radius:16px!important;background:#ffffff25!important;color:#f1dfad!important;border:1px solid #ffffff55!important;font-size:27px!important}
+#home .home-radio-copy .eyebrow{color:#e8d6a6!important;font-size:9px!important;letter-spacing:1.5px!important}
+#home .home-radio-copy b{color:#fff!important;font-size:16px!important}
+#home .home-radio-copy small{color:#edf2eb!important;font-size:11px!important}
+#home .mimbar-radio-play{position:relative!important;width:54px!important;height:54px!important;flex:0 0 54px!important;border:2px solid #f1dfad!important;border-radius:50%!important;background:linear-gradient(145deg,#f7edcf,#d6b66d)!important;color:#174c38!important;font-size:18px!important;box-shadow:0 0 0 6px #ffffff22,0 10px 24px #071e1640!important;transition:transform .2s ease,box-shadow .2s ease!important}
+#home .mimbar-radio-play:hover{transform:scale(1.06)!important;box-shadow:0 0 0 9px #ffffff26,0 12px 28px #071e1650!important}
+#home .home-events{border-radius:21px!important;padding:17px 19px!important}
+#home .home-events .home-section-heading h2{font-size:19px!important}
+#home>.home-desktop-feature-grid{display:none!important}
+#home>.home-discover-compact{margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#home .home-explore-intro,#home .home-photo-discover-grid{display:none!important}
+#home .home-explore-launch{display:flex!important;align-items:center!important;gap:14px!important;width:100%!important;min-height:76px!important;padding:15px 18px!important;border-radius:19px!important;background:linear-gradient(110deg,#e5eee2,#f8f7ef)!important;border:1px solid #d5e2d4!important;color:#214b38!important;box-shadow:0 9px 24px #244d3710!important}
+#home .home-explore-icon{width:46px!important;height:46px!important;display:grid!important;place-items:center!important;border-radius:15px!important;background:#d6e6d5!important;color:#285c45!important;font-size:25px!important}
+#home .home-explore-launch b{font-size:16px!important;color:#203b31!important}
+#home .home-explore-launch small{font-size:11px!important;color:#718078!important}
+#home .home-explore-arrow{margin-left:auto!important;width:38px!important;height:38px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:#244d3c!important;color:#f5e6bd!important;font-size:20px!important}
+.home-explore-dialog{width:min(640px,calc(100vw - 28px))!important;max-height:min(78dvh,720px)!important;padding:18px!important;border-radius:24px!important;background:#fffefa!important;box-shadow:0 28px 90px #102d2170!important}
+.home-explore-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+.home-explore-list button{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;align-items:flex-end!important;gap:10px!important;min-height:118px!important;padding:14px!important;border:1px solid #ffffff66!important;border-radius:17px!important;color:#fff!important;text-align:left!important;background-size:cover!important;background-position:center!important;box-shadow:0 8px 22px #173d2c1c!important}
+.home-explore-list button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,34,25,.84),rgba(8,34,25,.45))!important}
+.home-explore-list button:nth-child(1){background-image:url("./mimbar-hero.jpg")!important}
+.home-explore-list button:nth-child(2){background-image:url("./mimbar-hero-learning.png")!important}
+.home-explore-list button:nth-child(3){background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important}
+.home-explore-list button:nth-child(4){background-image:url("./mimbar-hero-learning.png")!important}
+.home-explore-list button:nth-child(5){background-image:linear-gradient(135deg,#244d3c,#789276)!important}
+.home-explore-list button:nth-child(6){background-image:linear-gradient(135deg,#445d50,#b49a69)!important}
+.home-explore-list button:nth-child(7){background-image:linear-gradient(135deg,#203d32,#758e7c)!important}
+.home-explore-list button>*{position:relative!important;z-index:1!important}
+.home-explore-list button .home-explore-item-icon{width:39px!important;height:39px!important;display:grid!important;place-items:center!important;border-radius:12px!important;background:#ffffff2a!important;border:1px solid #ffffff66!important;color:#f7e7bd!important;font-size:20px!important;flex:none!important}
+.home-explore-list button span:nth-child(2){display:grid!important;gap:4px!important;min-width:0!important}
+.home-explore-list button b{font-size:13px!important;color:#fff!important}
+.home-explore-list button small{font-size:10px!important;line-height:1.4!important;color:#f1f4ee!important}
+.home-explore-list button span:last-child{margin-left:auto!important;color:#f1dfad!important;font-size:20px!important}
+.home-image-credits{font-size:9px!important;line-height:1.45!important;color:#87938a!important;margin:12px 2px 0!important}
+.home-image-credits a{color:#416c57!important;text-decoration:underline!important}
+@media(max-width:700px){
+ #home>.home-compact-hero{min-height:310px!important;padding:22px 19px!important;border-radius:23px!important}
+ #home .home-compact-copy{max-width:100%!important}
+ #home .home-compact-copy h1{font-size:clamp(29px,8vw,36px)!important}
+ #home .home-compact-copy p{font-size:12px!important;max-width:90%!important}
+ #home .home-compact-copy .actions{flex-direction:column!important;align-items:flex-start!important}
+ #home .home-compact-copy .actions .btn{min-height:44px!important;font-size:11px!important;padding:10px 13px!important}
+ #home .home-info-row{gap:9px!important}
+ #home .prayer-count-card{min-height:84px!important;padding:12px!important}
+ #home .home-nearest-launch{min-height:82px!important;padding:12px!important}
+ #home .home-shortcuts{gap:8px!important}
+ #home .home-shortcuts button{min-height:86px!important;padding:10px!important;gap:8px!important}
+ #home .home-shortcuts .quick-icon{width:38px!important;height:38px!important;font-size:20px!important}
+ #home .home-quran-radio{min-height:86px!important;padding:10px!important;gap:9px!important}
+ #home .home-radio-art{width:38px!important;height:38px!important;flex-basis:38px!important}
+ #home .mimbar-radio-play{width:46px!important;height:46px!important;flex-basis:46px!important}
+ #home .home-events{padding:13px!important}
+ #home .home-events .home-section-heading h2{font-size:15px!important}
+ #home .home-explore-launch{min-height:66px!important;padding:12px!important}
+ .home-explore-dialog{width:calc(100vw - 20px)!important;max-height:calc(100dvh - 30px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;padding:13px!important}
+ .home-explore-list{grid-template-columns:1fr!important;gap:8px!important}
+ .home-explore-list button{min-height:88px!important;padding:11px!important}
+ .home-image-credits{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){#home .mimbar-radio-play{transition:none!important}}
 </style>
 
 </body></html>

@@ -1,12 +1,18 @@
 {
-  "name": "MIMBAR \u2013 Islamic Knowledge Companion",
+  "name": "MIMBAR – Islamic Knowledge Companion",
   "short_name": "MIMBAR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f4ed",
-  "theme_color": "#315f4d",
+  "theme_color": "#174c38",
   "icons": [
+    {
+      "src": "./mimbar-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
