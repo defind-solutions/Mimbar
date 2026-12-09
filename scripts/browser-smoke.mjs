@@ -58,12 +58,12 @@ try {
     await page.locator("#homeExploreModal").waitFor({ state:"visible", timeout:3000 });
     const featureCount = await page.locator("#homeExploreModal .home-explore-list button").count();
     assert.equal(featureCount, 7, `${item.name}: expected all seven feature shortcuts in Explore PIP`);
-    await page.locator("#homeExploreModal [data-explore-close]").first().click();
+    await page.locator("#homeExploreModal .home-explore-close").click();
     await page.locator("#homeExploreModal").waitFor({ state:"hidden", timeout:3000 });
 
     await page.locator("#homeNearestLaunch").click();
     await page.locator("#homeNearestModal").waitFor({ state:"visible", timeout:3000 });
-    await page.locator("#homeNearestModal [data-nearest-close]").last().click();
+    await page.locator("#homeNearestModal .home-nearest-close").click();
     await page.locator("#homeNearestModal").waitFor({ state:"hidden", timeout:3000 });
 
     const visual = await page.evaluate(() => ({
