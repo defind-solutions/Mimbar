@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T00:00:00Z",
+  "collector": "MIMBAR authorised Meta Instagram Business Discovery",
+  "events": [],
+  "status": "awaiting_meta_credentials",
+  "note": "Social source registry is active. Configure META_IG_ACCESS_TOKEN and META_IG_USER_ID GitHub Actions secrets and ensure Meta has granted Business Discovery access before posts can be collected."
+}
