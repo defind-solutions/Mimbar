@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MIMBAR">
 <link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./mimbar-icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -1845,7 +1846,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </svg>
 <div class="app">
 <aside class="sidebar">
- <div class="brand"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 40V21.5C8 12.4 15.2 5 24 5s16 7.4 16 16.5V40" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M15 40V22c0-5.1 4-9.2 9-9.2s9 4.1 9 9.2v18" stroke="currentColor" stroke-width="2.4"/><path d="M5 40h38M19 40V28c0-2.8 2.2-5 5-5s5 2.2 5 5v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div><div><b>MIMBAR</b><small>SHARE · LEARN · EXPLORE</small></div></div>
+ <div class="brand"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M25 3a8 8 0 1 0 10 12A7 7 0 0 1 25 3Z" fill="#D6B978"/><path d="M7 43V23C7 12.5 14.6 5 24 5s17 7.5 17 18v20" stroke="#F7F0DB" stroke-width="3.3" stroke-linecap="round"/><path d="M14 43V24c0-6.5 4.4-11.5 10-11.5S34 17.5 34 24v19" stroke="#D6B978" stroke-width="2.6" stroke-linecap="round"/><path d="M5 43q9-7 19 0q10-7 19 0" stroke="#D6B978" stroke-width="2.4" stroke-linecap="round"/></svg></div><div><b>MIMBAR</b><small>SHARE · LEARN · EXPLORE</small></div></div>
  <div class="navlabel">YOUR SPACE</div><nav class="nav">
   <button class="active" data-page="home"><span class="ico">⌂</span>Home</button>
   <button data-page="live"><span class="ico">◉</span>MIMBAR Live · Khutbah Companion</button>
@@ -2520,7 +2521,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=110',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=111',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
