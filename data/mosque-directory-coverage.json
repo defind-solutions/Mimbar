@@ -1,9 +1,32 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "checkedAt": "2026-12-09",
-  "officialReference": {
+  "primaryDirectory": {
+    "title": "JHEM – Senarai Masjid, Surau dan Balai Ibadat",
+    "url": "https://www.mora.gov.bn/SitePages/SenaraiMasjid/Forms/ViewAll.aspx",
+    "status": "official-link-found-page-not-machine-readable",
+    "note": "Use as canonical source, but automated retrieval was blocked in this run."
+  },
+  "supplemental2026": {
+    "title": "Senarai Masjid-Masjid yang Mempunyai Kemudahan Penyempurnaan Jenazah",
+    "url": "https://www.mora.gov.bn/SiteCollectionDocuments/Senarai%20masjid%20yang%20ada%20pengurusan%20jenazah.pdf",
+    "updated": "2026-05-21",
+    "transcribedEntries": 119,
+    "byDistrict": {
+      "Brunei-Muara": 67,
+      "Tutong": 28,
+      "Belait": 13,
+      "Temburong": 11
+    },
+    "byFacilityType": {
+      "masjid": 103,
+      "surau": 5,
+      "balaiIbadat": 11
+    },
+    "note": "The PDF tables enumerate facilities and district categories. Names/types are transcribed; do not conflate the document's funeral-facility checklist with general facility amenities or live operating status."
+  },
+  "officialStatisticalBenchmark": {
     "title": "Brunei Darussalam Statistical Yearbook 2024, Table 13.2",
-    "publisher": "Department of Economic Planning and Statistics, Ministry of Finance and Economy",
     "url": "https://jpes.mofe.gov.bn/wp-content/uploads/2025/09/YearBook.pdf#page=114",
     "counts": {
       "mosques": 103,
@@ -11,35 +34,55 @@
       "balaiIbadat": 11,
       "total": 119,
       "byDistrict": {
-        "Brunei-Muara": { "mosques": 60, "surau": 2, "balaiIbadat": 5, "total": 67 },
-        "Tutong": { "mosques": 25, "surau": 2, "balaiIbadat": 1, "total": 28 },
-        "Belait": { "mosques": 10, "surau": 0, "balaiIbadat": 3, "total": 13 },
-        "Temburong": { "mosques": 8, "surau": 1, "balaiIbadat": 2, "total": 11 }
+        "Brunei-Muara": {
+          "mosques": 60,
+          "surau": 2,
+          "balaiIbadat": 5,
+          "total": 67
+        },
+        "Tutong": {
+          "mosques": 25,
+          "surau": 2,
+          "balaiIbadat": 1,
+          "total": 28
+        },
+        "Belait": {
+          "mosques": 10,
+          "surau": 0,
+          "balaiIbadat": 3,
+          "total": 13
+        },
+        "Temburong": {
+          "mosques": 8,
+          "surau": 1,
+          "balaiIbadat": 2,
+          "total": 11
+        }
       }
     },
-    "note": "These are published 2024 statistical totals, not a current live directory. Use them as a reconciliation benchmark, not as a substitute for the latest JHEM register."
+    "note": "Published 2024 totals; benchmark only."
   },
-  "currentRegistrySeed": {
+  "registry": {
     "file": "data/mosque-source-registry.json",
-    "total": 65,
+    "total": 119,
     "byDistrict": {
-      "Brunei-Muara": 48,
-      "Tutong": 2,
-      "Belait": 7,
-      "Temburong": 8
+      "Brunei-Muara": 67,
+      "Tutong": 28,
+      "Belait": 13,
+      "Temburong": 11
     },
     "byFacilityType": {
-      "masjid": 61,
-      "surau": 2,
-      "balai-ibadat": 2
+      "masjid": 103,
+      "surau": 5,
+      "balaiIbadat": 11
     },
-    "coverageStatus": "partial-seed-needs-official-reconciliation",
-    "note": "Do not label the 65 entries as all Brunei mosques or all religious facilities."
+    "coverageStatus": "119-names-transcribed-from-2026-MORA-JHEM-supplemental-pdf; master-list-verification-pending",
+    "note": "The 119 rows match the 2024 official statistical totals by district and facility type. This numerical match is a reconciliation signal, not proof the 2026 PDF is the current master list."
   },
   "socialAccountAudit": {
     "confirmedAccounts": 0,
     "candidateAccounts": 0,
     "unverifiedAccounts": 0,
-    "note": "No social account is marked confirmed without an independently verifiable institution cross-link. Facebook/Instagram search results alone are insufficient to establish account ownership."
+    "note": "No social account marked confirmed without independently verifiable institution cross-link."
   }
 }
