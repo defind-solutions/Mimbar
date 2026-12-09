@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v119-iphone-capture-fix">
+<meta name="mimbar-build" content="v120-home-masjid-contrast">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2057,6 +2057,37 @@ body.home-lock #home .home-shortcuts button:last-child b{color:#203b31!important
  body.home-lock .crumb:after{font-size:23px!important}
 }
 </style>
+
+<style id="mimbar-v120-home-masjid-contrast">
+/* Improve nearest-masjid readability over the photographic card on mobile. */
+body.home-lock #home .home-nearest-launch{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background-image:linear-gradient(100deg,rgba(7,30,23,.94) 0%,rgba(7,30,23,.82) 58%,rgba(7,30,23,.56) 100%),url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important;
+  background-size:cover!important;background-position:center 48%!important;
+}
+body.home-lock #home .home-nearest-launch-copy{position:relative!important;z-index:1!important}
+body.home-lock #home .home-nearest-launch-copy b{
+  color:#fff!important;font-size:14px!important;font-weight:900!important;
+  line-height:1.25!important;text-shadow:0 2px 5px rgba(0,0,0,.75)!important;
+}
+body.home-lock #home .home-nearest-launch-copy small{
+  color:#fff!important;font-size:12px!important;font-weight:800!important;
+  line-height:1.4!important;text-shadow:0 2px 5px rgba(0,0,0,.9)!important;
+}
+body.home-lock #home .home-nearest-launch-icon{
+  display:grid!important;place-items:center!important;flex:0 0 44px!important;
+  width:44px!important;height:44px!important;border-radius:14px!important;
+  background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.65)!important;
+  color:#f7e3ad!important;box-shadow:0 3px 12px rgba(0,0,0,.22)!important;
+}
+body.home-lock #home .home-nearest-launch-icon svg{display:block!important;width:29px!important;height:29px!important}
+body.home-lock #home .home-nearest-launch-arrow{color:#ffe3a2!important;text-shadow:0 2px 5px #000!important}
+@media(max-width:390px){
+ body.home-lock #home .home-nearest-launch-copy b{font-size:13px!important}
+ body.home-lock #home .home-nearest-launch-copy small{font-size:11px!important}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -2123,7 +2154,7 @@ body.home-lock #home .home-shortcuts button:last-child b{color:#203b31!important
    <div class="prayer-count-right"><small id="homePrayerCountdownLabel">COUNTDOWN</small><strong id="homePrayerCountdown">— — : — — : — —</strong><span id="homePrayerStatus">Tap to load local prayer times</span></div>
   </article>
   <button type="button" class="home-nearest-launch" id="homeNearestLaunch" onclick="MIMBAR_DAILY.openHomeNearest()" aria-haspopup="dialog" aria-controls="homeNearestModal">
-   <span class="home-nearest-launch-icon">🕌</span>
+   <span class="home-nearest-launch-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 39h32M12 39V23h24v16M18 23c0-5 2.7-8 6-8s6 3 6 8M24 7v4M9 23V15l3-4 3 4v8M33 23V15l3-4 3 4v8M19 39V29h10v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 4.5c1.8 1.5 2.7 2.8 2.7 4.2A2.7 2.7 0 0 1 24 11.4a2.7 2.7 0 0 1-2.7-2.7c0-1.4.9-2.7 2.7-4.2Z" fill="currentColor"/></svg></span>
    <span class="home-nearest-launch-copy"><b>Nearest Masjid</b><small id="homeNearestLaunchMeta">Find a nearby prayer place</small></span>
    <span class="home-nearest-launch-arrow">↗</span>
   </button>
