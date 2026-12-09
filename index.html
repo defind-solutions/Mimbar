@@ -2112,6 +2112,24 @@ body.home-lock #home button#homeNearestLaunch #homeNearestLaunchMeta {
 body.home-lock.ceramah-open #home>.home-events{display:block!important;visibility:visible!important;opacity:1!important}
 body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
 </style>
+
+<style id="mimbar-v121-coming-soon-features">
+/* Features not yet released: clearly marked and non-navigating. */
+.coming-soon-feature{filter:grayscale(1)!important;opacity:.55!important;cursor:not-allowed!important;box-shadow:none!important}
+.coming-soon-feature:active,.coming-soon-feature:hover{transform:none!important;box-shadow:none!important}
+.feature-status,.nav-coming-soon{
+ display:inline-flex!important;align-items:center!important;width:max-content!important;
+ margin-top:6px!important;padding:3px 8px!important;border-radius:999px!important;
+ background:#e8eae7!important;color:#66716a!important;border:1px solid #d6dbd6!important;
+ font-size:9px!important;font-style:normal!important;font-weight:850!important;
+ letter-spacing:.35px!important;text-transform:uppercase!important;
+}
+.home-explore-list .coming-soon-feature{cursor:not-allowed!important}
+.home-explore-list .coming-soon-feature .feature-status{margin-left:0!important}
+.nav button.coming-soon-feature{opacity:.52!important;filter:grayscale(1)!important}
+.nav-coming-soon{margin:0 0 0 auto!important;font-size:7px!important;padding:2px 5px!important;letter-spacing:0!important}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -2135,8 +2153,8 @@ body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
   <button data-page="live"><span class="ico">◉</span>MIMBAR Live · Khutbah Companion</button>
   <button data-page="local"><span class="ico">⌖</span>Masjid & Community</button>
   <button data-page="verify"><span class="ico">✧</span>Quran & Hadith</button>
-  <button data-page="library"><span class="ico">▤</span>Ilm Library</button>
-  <button data-page="explore"><span class="ico">✺</span>Discover Deen</button>
+  <button data-page="library" class="coming-soon-feature" aria-disabled="true"><span class="ico">▤</span>Ilm Library <span class="nav-coming-soon">Coming soon</span></button>
+  <button data-page="explore" class="coming-soon-feature" aria-disabled="true"><span class="ico">✺</span>Discover Deen <span class="nav-coming-soon">Coming soon</span></button>
   <button data-page="saved"><span class="ico">♡</span>My Notes & Bookmarks</button>
   <button data-page="help"><span class="ico">ⓘ</span>Guidance & Help</button>
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
@@ -2208,8 +2226,8 @@ body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
     <button type="button" onclick="go('live')"><span class="desk-feature-icon">◉</span><b>MIMBAR Live</b><small>Khutbah capture, translation and live notes</small><span class="desk-feature-arrow">↗</span></button>
     <button type="button" onclick="go('verify')"><span class="desk-feature-icon lilac">✧</span><b>Quran & Hadith</b><small>Check quotations and trace references</small><span class="desk-feature-arrow">↗</span></button>
     <button type="button" onclick="go('local')"><span class="desk-feature-icon blue">⌖</span><b>Masjid & Community</b><small>Find mosques, surau and local places</small><span class="desk-feature-arrow">↗</span></button>
-    <button type="button" onclick="go('library')"><span class="desk-feature-icon sand">▤</span><b>Ilm Library</b><small>Khutbahs and learning resources</small><span class="desk-feature-arrow">↗</span></button>
-    <button type="button" onclick="go('explore')"><span class="desk-feature-icon lilac">✺</span><b>Discover Deen</b><small>Explore Islamic learning topics</small><span class="desk-feature-arrow">↗</span></button>
+    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Ilm Library is coming soon.')"><span class="desk-feature-icon sand">▤</span><b>Ilm Library</b><small>Khutbahs and learning resources</small><span class="feature-status">Coming soon</span></button>
+    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Discover Deen is coming soon.')"><span class="desk-feature-icon lilac">✺</span><b>Discover Deen</b><small>Explore Islamic learning topics</small><span class="feature-status">Coming soon</span></button>
     <button type="button" onclick="go('saved')"><span class="desk-feature-icon sand">♡</span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small><span class="desk-feature-arrow">↗</span></button>
     <button type="button" onclick="go('help')"><span class="desk-feature-icon blue">ⓘ</span><b>Guidance & Help</b><small>Guides, FAQs and app information</small><span class="desk-feature-arrow">↗</span></button>
   </div>
@@ -2231,8 +2249,8 @@ body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
    <button type="button" class="home-photo-card photo-masjid" onclick="go('local')">
     <span class="home-photo-icon">⌖</span><span class="home-photo-copy"><b>Masjid & Community</b><small>Find prayer places nearby</small></span><span class="home-photo-arrow">↗</span>
    </button>
-   <button type="button" class="home-photo-card photo-library" onclick="go('library')">
-    <span class="home-photo-icon">▤</span><span class="home-photo-copy"><b>Ilm Library</b><small>Khutbahs and learning resources</small></span><span class="home-photo-arrow">↗</span>
+   <button type="button" class="home-photo-card photo-library coming-soon-feature" aria-disabled="true" onclick="toast('Ilm Library is coming soon.')">
+    <span class="home-photo-icon">▤</span><span class="home-photo-copy"><b>Ilm Library</b><small>Khutbahs and learning resources</small><small class="feature-status">Coming soon</small></span>
    </button>
   </div>
   <button type="button" class="home-explore-launch" id="homeExploreLaunch" aria-haspopup="dialog" aria-controls="homeExploreModal">
@@ -2249,8 +2267,8 @@ body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
     <button type="button" onclick="closeHomeExplore();go('live')"><span class="home-explore-item-icon">◉</span><span><b>MIMBAR Live</b><small>Khutbah capture and translation</small></span><span>➜</span></button>
     <button type="button" onclick="closeHomeExplore();go('verify')"><span class="home-explore-item-icon">✧</span><span><b>Quran & Hadith</b><small>Trace quotations and references</small></span><span>➜</span></button>
     <button type="button" onclick="closeHomeExplore();go('local')"><span class="home-explore-item-icon">⌖</span><span><b>Masjid & Community</b><small>Masjid and surau directory</small></span><span>➜</span></button>
-    <button type="button" onclick="closeHomeExplore();go('library')"><span class="home-explore-item-icon">▤</span><span><b>Ilm Library</b><small>Khutbahs and learning resources</small></span><span>➜</span></button>
-    <button type="button" onclick="closeHomeExplore();go('explore')"><span class="home-explore-item-icon">✺</span><span><b>Discover Deen</b><small>Explore Islamic learning topics</small></span><span>➜</span></button>
+    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Ilm Library is coming soon.')"><span class="home-explore-item-icon">▤</span><span><b>Ilm Library</b><small>Khutbahs and learning resources</small><em class="feature-status">Coming soon</em></span></button>
+    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Discover Deen is coming soon.')"><span class="home-explore-item-icon">✺</span><span><b>Discover Deen</b><small>Explore Islamic learning topics</small><em class="feature-status">Coming soon</em></span></button>
     <button type="button" onclick="closeHomeExplore();go('saved')"><span class="home-explore-item-icon">♡</span><span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small></span><span>➜</span></button>
     <button type="button" onclick="closeHomeExplore();go('help')"><span class="home-explore-item-icon">ⓘ</span><span><b>Guidance & Help</b><small>App guidance and frequently asked questions</small></span><span>➜</span></button>
    </div>
