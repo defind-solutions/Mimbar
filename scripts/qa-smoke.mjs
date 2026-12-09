@@ -21,6 +21,7 @@ for (const marker of [
   'id="homeNearestLaunch"', 'id="homeNearestModal"',
   'id="mimbarKristalAudio"', 'id="mimbarKristalPlay"',
   'id="homeEventsList"', 'id="pip"', 'id="helpPip"',
+  'MIMBAR_DAILY', 'MIMBAR_COMPATIBILITY', 'renderLiveCandidates', 'searchLiveHadith', 'MIMBAR_FIREBASE',
 ]) {
   if (html.includes(marker)) pass(`Required app surface found: ${marker}`);
   else fail(`Missing required app surface: ${marker}`);
@@ -66,7 +67,10 @@ else {
   }
 }
 
-if (/Transcription is not connected/i.test(html)) warn("Live microphone control currently reports permission/audio test only; do not sign off live transcription/translation until separately tested and implemented.");
+const speechApi = /window\\.SpeechRecognition|window\\.webkitSpeechRecognition/.test(html);
+const recorderApi = /window\\.MediaRecorder/.test(html) && /getUserMedia/.test(html);
+if (speechApi || recorderApi) pass("Live capture speech-recognition and/or recording fallback code detected");
+else warn("Live capture browser APIs were not detected; test microphone compatibility carefully.");
 if (/Illustrative preview/i.test(html)) warn("Some reference or data panels may contain illustrative preview copy; verify live source integration before production sign-off.");
 
 for (const message of warnings) console.log(`WARN  ${message}`);
