@@ -2558,11 +2558,56 @@ const BRUNEI_MASJID_FALLBACK=[
 {name:"Masjid Yayasan Sultan Haji Hassanal Bolkiah",kampong:"Bandar Seri Begawan",district:"Brunei-Muara",lat:4.8526744,lon:114.9555803,phone:"2202228",source:"MORA contact list · published map dataset"},
 {name:"Masjid Kampong Pandan",kampong:"Kuala Belait",district:"Belait",lat:4.5862061,lon:114.2325485,phone:"3336354",source:"MORA contact list · published map dataset"}
 ];
-let liveMosques=BRUNEI_MASJID_FALLBACK.map(m=>({...m,distance:null}));let nearbySearchStatus='not-run';
+let liveMosques=BRUNEI_MASJID_FALLBACK.map(m=>({...m,distance:null}));let nearbySearchStatus='not-run';let mosqueRegistryStatus='loading';
+const MOSQUE_REGISTRY_URL='./data/mosque-source-registry.json';
+function normalizeMosqueName(v){return String(v||'').toLowerCase().normalize('NFKD').replace(/[’‘'"]/g,'').replace(/[^a-z0-9]/g,'')}
+function mosqueTypeLabel(t){return t==='masjid'?'Masjid':t==='surau'?'Surau':t==='balai-ibadat'?'Balai ibadat':'Prayer place'}
+async function loadMosqueRegistry(){
+ const list=document.getElementById('mosqueList'),count=document.getElementById('mosqueCount');
+ try{
+  const response=await fetch(MOSQUE_REGISTRY_URL,{cache:'no-store'});
+  if(!response.ok)throw new Error('Registry request failed ('+response.status+')');
+  const data=await response.json();
+  if(!Array.isArray(data.entries)||!data.entries.length)throw new Error('Registry has no entries');
+  const coordinateIndex=new Map(BRUNEI_MASJID_FALLBACK.map(m=>[normalizeMosqueName(m.name),m]));
+  liveMosques=data.entries.map(entry=>{
+   const known=coordinateIndex.get(normalizeMosqueName(entry.name));
+   const source=entry.sourceEvidence||{};
+   return {
+    id:entry.id,name:entry.name,district:entry.district,
+    kampong:entry.kampong||'',facilityType:entry.facilityType||'masjid',
+    lat:known?.lat,lon:known?.lon,phone:known?.phone||'',
+    distance:null,source:'MORA/JHEM · '+(source.sourceUpdated||'source date not stated'),
+    sourceUrl:source.sourceUrl||'https://www.mora.gov.bn/SitePages/SenaraiMasjid/Forms/ViewAll.aspx',
+    directoryStatus:entry.directoryStatus||'supplemental-source-entry',
+    coordinatesVerified:Boolean(known)
+   };
+  });
+  mosqueRegistryStatus='loaded';
+  if(count)count.textContent=liveMosques.length+' facilities';
+  if(list)list.insertAdjacentHTML('beforebegin','<div class="muted" id="mosqueSourceStatus" style="font-size:10px;margin:8px 0">Source: MORA/JHEM 2026 supplemental list · '+liveMosques.length+' entries · coordinates available for a limited subset</div>');
+  filterMosques();
+ }catch(error){
+  mosqueRegistryStatus='fallback';
+  if(count)count.textContent=liveMosques.length+' mapped places';
+  if(list)list.insertAdjacentHTML('beforebegin','<div class="muted" style="font-size:10px;margin:8px 0">Official directory file could not load. Showing the smaller mapped fallback list only. '+escapeMosqueText(error.message)+'</div>');
+  filterMosques();
+ }
+}
 function setDistrict(el,d){district=d;document.querySelectorAll('#local .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');filterMosques()}
-function filterMosques(){const q=(document.getElementById('mosqueSearch').value||'').toLowerCase();const rows=liveMosques.filter(m=>(!q||[m.name,m.kampong,m.district].join(' ').toLowerCase().includes(q))&&(district==='All'||m.district===district));renderMosqueDirectory(rows)}
-function renderMosqueDirectory(rows){const list=document.getElementById('mosqueList'),count=document.getElementById('mosqueCount');if(!list||!count)return;count.textContent=rows.length+' places';if(!rows.length){list.innerHTML='<div class="muted" style="padding:12px">No places match this search. Try another district or search term.</div>';return;}list.innerHTML=rows.map(m=>'<div class="mosque" style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #e3e9df;border-radius:14px;margin:8px 0"><div class="mosqueicon">🕌</div><div style="flex:1;min-width:0"><b>'+escapeMosqueText(m.name)+'</b><small style="display:block">'+escapeMosqueText(m.kampong||m.district)+' · '+(Number.isFinite(m.distance)?m.distance.toFixed(1)+' km away':'Brunei directory listing')+'</small>'+(m.phone?'<small style="display:block">Tel: '+escapeMosqueText(m.phone)+'</small>':'')+'<small style="display:block;color:#77857d">Source: '+escapeMosqueText(m.source||'OpenStreetMap')+'</small></div><a class="btn light" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+m.lat+','+m.lon+'">Directions ↗</a></div>').join('')}
-renderMosqueDirectory(liveMosques);let dtype='All';function docFilter(el,d){dtype=d;document.querySelectorAll('#library .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');filterDocs()}function filterDocs(){const q=(document.getElementById('librarySearch').value||'').toLowerCase();document.querySelectorAll('#docList .docrow').forEach(r=>r.style.display=((dtype==='All'||r.dataset.type===dtype)&&r.dataset.title.includes(q))?'flex':'none')}
+function filterMosques(){const input=document.getElementById('mosqueSearch');const q=(input?.value||'').toLowerCase();const rows=liveMosques.filter(m=>(!q||[m.name,m.kampong,m.district,mosqueTypeLabel(m.facilityType)].join(' ').toLowerCase().includes(q))&&(district==='All'||m.district===district));renderMosqueDirectory(rows)}
+function renderMosqueDirectory(rows){
+ const list=document.getElementById('mosqueList'),count=document.getElementById('mosqueCount');if(!list||!count)return;
+ count.textContent=rows.length+' shown · '+liveMosques.length+' total';
+ if(!rows.length){list.innerHTML='<div class="muted" style="padding:12px">No places match this search. Try another district or search term.</div>';return;}
+ list.innerHTML=rows.map(m=>{
+  const hasCoords=Number.isFinite(m.lat)&&Number.isFinite(m.lon);
+  const direction=hasCoords?'<a class="btn light" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+m.lat+','+m.lon+'">Directions ↗</a>':'<span class="tag">Location not verified</span>';
+  const sourceLink=m.sourceUrl?'<a href="'+escapeMosqueText(m.sourceUrl)+'" target="_blank" rel="noopener" style="color:#416c57">Source ↗</a>':'';
+  return '<div class="mosque" style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #e3e9df;border-radius:14px;margin:8px 0"><div class="mosqueicon">'+(m.facilityType==='masjid'?'🕌':m.facilityType==='surau'?'◈':'⌂')+'</div><div style="flex:1;min-width:0"><b>'+escapeMosqueText(m.name)+'</b><small style="display:block">'+escapeMosqueText(m.kampong||m.district)+' · '+escapeMosqueText(m.district)+'</small><small style="display:block;color:#527664">'+mosqueTypeLabel(m.facilityType)+'</small>'+(m.phone?'<small style="display:block">Tel: '+escapeMosqueText(m.phone)+'</small>':'')+'<small style="display:block;color:#77857d">'+escapeMosqueText(m.source||'MORA/JHEM directory source')+' · '+sourceLink+'</small></div>'+direction+'</div>';
+ }).join('');
+}
+loadMosqueRegistry();let dtype='All';function docFilter(el,d){dtype=d;document.querySelectorAll('#library .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');filterDocs()}function filterDocs(){const q=(document.getElementById('librarySearch').value||'').toLowerCase();document.querySelectorAll('#docList .docrow').forEach(r=>r.style.display=((dtype==='All'||r.dataset.type===dtype)&&r.dataset.title.includes(q))?'flex':'none')}
 function detectQuoteLanguage(text){
  const t=String(text||'').trim();if(!t)return {code:'unknown',label:'Not detected'};
  if(/[\u0600-\u06FF]/.test(t))return {code:'ar',label:'Arabic'};
