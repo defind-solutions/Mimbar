@@ -5841,3 +5841,52 @@ body.home-lock .bottomnav,body.home-lock .mobile-bottom-nav{position:fixed!impor
 }
 @media(prefers-reduced-motion:reduce){body.home-lock #home *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
+
+
+<style id="mimbar-v106-home-feedback-fixes">
+/* v106: address the three items reported from the iPhone screen recording. */
+/* Make the primary Live action read as the main action, not a white secondary pill. */
+body.home-lock #home>.home-compact-hero .home-compact-copy .actions .btn:not(.light){
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:48px!important;padding:12px 17px!important;border-radius:15px!important;
+  background:linear-gradient(135deg,#f3dfaa 0%,#d5b66a 100%)!important;
+  color:#123e2e!important;border:1px solid #fff0c7!important;
+  box-shadow:0 9px 24px #061d1555,inset 0 1px 0 #fff9!important;
+  font-weight:900!important;letter-spacing:.05px!important;text-shadow:none!important;
+}
+/* Give Qibla its own deep, atmospheric card treatment and visible compass motif. */
+body.home-lock #home .home-shortcuts>button:first-child{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:88px!important;padding:12px 14px!important;
+  background:radial-gradient(circle at 88% 18%,#47745e 0%,#234f3d 37%,#123e2e 100%)!important;
+  border:1px solid #47745e!important;color:#fffefa!important;
+  box-shadow:0 9px 22px #123e2e28!important;
+}
+body.home-lock #home .home-shortcuts>button:first-child:after{
+  content:"";position:absolute;z-index:-1;right:-13px;top:50%;width:88px;height:88px;
+  transform:translateY(-50%);border:1px solid #e9d49a66;border-radius:50%;
+  box-shadow:0 0 0 9px #e9d49a12,0 0 0 19px #e9d49a0b;
+  background:radial-gradient(circle,transparent 45%,#e9d49a16 46%,transparent 48%);
+}
+body.home-lock #home .home-shortcuts>button:first-child .quick-icon{
+  position:relative!important;z-index:1!important;flex:0 0 42px!important;
+  width:42px!important;height:42px!important;border-radius:14px!important;
+  background:#ffffff20!important;color:#f3dfaa!important;border:1px solid #ffffff30!important;
+}
+body.home-lock #home .home-shortcuts>button:first-child b,
+body.home-lock #home .home-shortcuts>button:first-child small{
+  position:relative!important;z-index:1!important;color:#fffefa!important;
+}
+body.home-lock #home .home-shortcuts>button:first-child small{color:#e0e9df!important}
+/* Keep the home dashboard focused; all these destinations remain available in navigation. */
+body.home-lock #home>.home-events,
+body.home-lock #home>.home-desktop-feature-grid,
+body.home-lock #home>#homeExploreSection,
+body.home-lock #home .home-discover-compact{display:none!important}
+@media(max-width:700px){
+ body.home-lock #home>.home-compact-hero .home-compact-copy .actions .btn:not(.light){
+   min-height:44px!important;padding:11px 14px!important;font-size:11px!important;
+ }
+ body.home-lock #home .home-shortcuts>button:first-child{min-height:78px!important}
+}
+</style>
