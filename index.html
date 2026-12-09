@@ -5706,6 +5706,41 @@ body{background:var(--bg)!important}
 
 
 
+
+<style id="mimbar-v107-force-visible-home-fixes">
+/* v107: force the approved treatments across the home and Live capture entry points. */
+#home .home-compact-hero .home-compact-copy .actions .btn:first-child,
+body.home-lock #home .home-compact-hero .home-compact-copy .actions .btn:first-child{
+  background:linear-gradient(135deg,#f4e2b2 0%,#d5b66d 100%)!important;
+  color:#153f2f!important;border:1px solid #fff0c7!important;
+  box-shadow:0 9px 24px #061d1555,inset 0 1px 0 #fff9!important;font-weight:900!important;
+}
+#home .home-compact-hero .home-compact-copy .actions .btn:first-child:before{background:#174c38!important;color:#f4e2b2!important}
+#live .live-capture-primary,#live #micBtn.live-capture-primary{
+  background:linear-gradient(115deg,#123e2e 0%,#32694d 72%,#477b61 100%)!important;
+  color:#fffefa!important;border:1px solid #d9bd79!important;
+  box-shadow:0 10px 25px rgba(18,62,46,.24),inset 0 1px 0 #ffffff24!important;
+}
+#live .live-capture-icon{background:linear-gradient(145deg,#f4e2b2,#d5b66d)!important;color:#174c38!important}
+#live .live-capture-button-copy strong{color:#fffefa!important}
+#live .live-capture-button-copy small{color:#e8efdf!important}
+#home .home-shortcuts>button:first-child,body.home-lock #home .home-shortcuts>button:first-child{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:radial-gradient(circle at 88% 18%,#47745e 0%,#234f3d 37%,#123e2e 100%)!important;
+  background-image:radial-gradient(circle at 88% 18%,#47745e 0%,#234f3d 37%,#123e2e 100%)!important;
+  border:1px solid #668b70!important;color:#fffefa!important;box-shadow:0 9px 22px #123e2e35!important;
+}
+#home .home-shortcuts>button:first-child:after{
+  content:"";position:absolute;z-index:-1;right:-13px;top:50%;width:94px;height:94px;
+  transform:translateY(-50%);border:1px solid #f0dba588;border-radius:50%;
+  box-shadow:0 0 0 9px #f0dba51a,0 0 0 20px #f0dba510;pointer-events:none;
+}
+#home .home-shortcuts>button:first-child .quick-icon{background:#ffffff20!important;color:#f4e2b2!important;border:1px solid #ffffff45!important}
+#home .home-shortcuts>button:first-child b,#home .home-shortcuts>button:first-child small{color:#fffefa!important;position:relative!important;z-index:1!important}
+#home .home-shortcuts>button:first-child small{color:#e0e9df!important}
+#home>.home-events,#home>.home-desktop-feature-grid,#home>#homeExploreSection,#home>.home-discover-compact,#home .home-discover-compact{display:none!important}
+</style>
+
 </body></html>
 <style id="mimbar-v104-spacious-home">
 /* v104: restore natural scrolling and give the home screen a calm, spacious hierarchy.
