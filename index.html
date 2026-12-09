@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v124-official-events-feed">
+<meta name="mimbar-build" content="v125-event-status-and-source-directory">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v124 Official Events Feed</title>
+<title>MIMBAR — Islamic Knowledge Companion · v125 Event Status & Sources</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -2255,15 +2255,17 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
    <div class="event-empty"><span class="event-empty-icon">✦</span><div><b>Loading community announcements</b><small>Events are grouped by date and linked to their original source.</small></div></div>
   </div>
   <details class="event-source-watchlist">
-   <summary>Community channels being prepared <span>5 masjid accounts</span></summary>
+   <summary>Brunei-wide source coverage <span>official sites + 5 community profiles</span></summary>
    <div class="event-source-list">
+    <a href="https://www.mora.gov.bn/SitePages/Jabatan%20Hal%20Ehwal%20Masjid.aspx" target="_blank" rel="noopener">Jabatan Hal Ehwal Masjid <small>Official national mosque administration</small></a>
+    <a href="https://linktr.ee/pdi_kheu" target="_blank" rel="noopener">Pusat Da’wah Islamiah <small>Official KHEU social channels</small></a>
     <a href="https://www.instagram.com/beliamasjidsenegara.bn/" target="_blank" rel="noopener">Belia Masjid Senegara <small>@beliamasjidsenegara.bn</small></a>
     <a href="https://www.instagram.com/official_moas/" target="_blank" rel="noopener">Masjid Omar Ali Saifuddien <small>@official_moas</small></a>
     <a href="https://www.instagram.com/masjidbengkurong/" target="_blank" rel="noopener">Masjid Bengkurong <small>@masjidbengkurong</small></a>
     <a href="https://www.instagram.com/beliamasjidashshaliheen/" target="_blank" rel="noopener">Belia Masjid Ash-Shaliheen <small>@beliamasjidashshaliheen</small></a>
     <a href="https://www.instagram.com/masjid_rashidah_s.bolkiah/" target="_blank" rel="noopener">Masjid Rashidah Sa'adatul Bolkiah <small>@masjid_rashidah_s.bolkiah</small></a>
    </div>
-   <p>Official Brunei government webpages are scanned automatically every 6 hours. Mosque social profiles are listed as source links; automatic post importing will be enabled only through authorised feeds or confirmed account connections.</p><small id="eventFeedUpdated" class="event-feed-updated">Official event feed checking on page load</small>
+   <p>Official Brunei government and university webpages are scanned automatically every 6 hours. Mosque social profiles are listed as source links; automatic post importing will be enabled only through authorised feeds or confirmed account connections.</p><small id="eventFeedUpdated" class="event-feed-updated">Official event feed checking on page load</small>
   </details>
  </section>
 
@@ -3525,7 +3527,10 @@ function eventBucket(e,now){
  const today=dayKey(now),startDay=String(e.eventDate||""),endDay=String(e.endDate||e.eventDate||"");
  if(e.startTime&&e.endTime){
   const start=new Date(startDay+"T"+e.startTime+":00"),end=new Date(endDay+"T"+e.endTime+":00");
-  if(!isNaN(start)&&!isNaN(end)&&now>=start&&now<=end)return "live";
+  if(!isNaN(start)&&!isNaN(end)){
+   if(now>=start&&now<=end)return "live";
+   if(now>end)return "past";
+  }
  }
  if(endDay<today)return "past";
  return "upcoming";
