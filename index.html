@@ -2263,7 +2263,7 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
     <a href="https://www.instagram.com/beliamasjidashshaliheen/" target="_blank" rel="noopener">Belia Masjid Ash-Shaliheen <small>@beliamasjidashshaliheen</small></a>
     <a href="https://www.instagram.com/masjid_rashidah_s.bolkiah/" target="_blank" rel="noopener">Masjid Rashidah Sa'adatul Bolkiah <small>@masjid_rashidah_s.bolkiah</small></a>
    </div>
-   <p>Candidate public profiles. Automatic Instagram post syncing still requires an authorised feed/API connection; no posts are represented as imported yet.</p>
+   <p>Official Brunei government webpages are scanned automatically every 6 hours. Mosque social profiles are listed as source links; automatic post importing will be enabled only through authorised feeds or confirmed account connections.</p><small id="eventFeedUpdated" class="event-feed-updated">Official event feed checking on page load</small>
   </details>
  </section>
 
@@ -3516,6 +3516,7 @@ function renderHomePrayer(records){
   window.__mimbarPrayerTimer=setInterval(update,1000);
 }
 let activeEventFilter="past";
+let collectedEventFeed=[];
 const seededOfficialEvents=[
  {id:"mora-malam-munajat-258",contentType:"event",published:true,title:"Malam Munajat KHEU Kali Ke-258 — Tazkirah: Nikmat Masa",eventDate:"2026-12-05",venue:"Mushalla Al-Ameen, Pusat Da'wah Islamiah (broadcast)",organiser:"Kementerian Hal Ehwal Ugama",sourceName:"MORA / KHEU",sourceUrl:"https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=5100",description:"Tazkirah delivered by Awang Muhammad Aminuddin bin Abu Bakar as part of Malam Munajat."}
 ];
@@ -3532,7 +3533,7 @@ function eventBucket(e,now){
 function renderHomeEvents(records){
  const root=document.getElementById("homeEventsList");if(!root)return;
  const now=new Date();
- const all=seededOfficialEvents.concat((Array.isArray(records)?records:[]).filter(x=>x.contentType==="event"&&x.published===true&&x.title&&x.eventDate));
+ const all=seededOfficialEvents.concat(collectedEventFeed,(Array.isArray(records)?records:[]).filter(x=>x.contentType==="event"&&x.published===true&&x.title&&x.eventDate));
  const seen=new Set();
  const events=all.filter(e=>{const k=e.id||[e.title,e.eventDate,e.venue].join("|");if(seen.has(k))return false;seen.add(k);return true;});
  const buckets={upcoming:[],live:[],past:[]};
@@ -3562,6 +3563,19 @@ document.querySelectorAll("[data-event-filter]").forEach(btn=>btn.addEventListen
  renderHomeEvents(window.MIMBAR_FIREBASE?.data?.publicContent||[]);
 }));
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+async function loadCollectedEventFeed(){
+ try{
+  const response=await fetch("./events.json?v=1",{cache:"no-store"});
+  if(!response.ok)throw new Error("Event feed HTTP "+response.status);
+  const payload=await response.json();
+  collectedEventFeed=Array.isArray(payload.events)?payload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\\d{2}-\\d{2}-\\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
+  renderHomeEvents(window.MIMBAR_FIREBASE?.data?.publicContent||[]);
+  const stamp=document.getElementById("eventFeedUpdated");
+  if(stamp&&payload.generatedAt)stamp.textContent="Official sources checked "+new Date(payload.generatedAt).toLocaleString();
+ }catch(error){console.warn("MIMBAR public event feed unavailable:",error);}
+}
+loadCollectedEventFeed();
 
 console.info("MIMBAR Firebase connected", {
     quranRecords:data.quranReferences.length,
