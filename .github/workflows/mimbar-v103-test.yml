@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "release/v103-cross-platform-test"
+      - "release/v103-cinematic-home"
   pull_request:
     branches:
       - main
