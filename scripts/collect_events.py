@@ -18,9 +18,13 @@ QUERIES = [
     'site:mora.gov.bn (ceramah OR tazkirah OR kuliah OR "Malam Munajat" OR masjid)',
     'site:kheu.gov.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
     'site:gov.bn Brunei masjid (ceramah OR tazkirah OR kuliah)',
-    'site:ubd.edu.bn ("Quranic Journey" OR masjid OR tazkirah OR kuliah)',
+    'site:ubd.edu.bn (ceramah OR tazkirah OR kuliah OR "Quranic Journey" OR masjid)',
+    'site:unissa.edu.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
+    'site:pelitabrunei.gov.bn (ceramah OR tazkirah OR kuliah OR "forum perdana" OR "majlis ilmu")',
+    'site:mora.gov.bn ("ceramah khas" OR "tazkirah khas" OR "kuliah maghrib" OR "kuliah subuh" OR "forum perdana")',
+    'site:gov.bn Brunei ("kuliah maghrib" OR "kuliah subuh" OR "ceramah khas" OR "tazkirah khas" OR "majlis ilmu")',
 ]
-TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat", re.I)
+TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat|forum perdana|kuliah subuh|kuliah maghrib|ceramah khas|tazkirah khas", re.I)
 MONTHS = {
     "januari":1,"january":1,"februari":2,"february":2,"mac":3,"march":3,
     "april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,
