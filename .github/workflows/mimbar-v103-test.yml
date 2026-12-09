@@ -27,6 +27,12 @@ jobs:
           node-version: 22
       - name: Run MIMBAR smoke checks
         run: node scripts/qa-smoke.mjs
+      - name: Install browser test dependency
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run responsive browser smoke tests
+        run: node scripts/browser-smoke.mjs
       - name: Package test build
         uses: actions/upload-artifact@v4
         with:
@@ -43,3 +49,4 @@ jobs:
             apple-touch-icon.png
             mimbar-hero.jpg
             mimbar-hero-learning.png
+            artifacts/*.png
