@@ -51,7 +51,7 @@ try {
     assert.ok(initial.homeVisible, `${item.name}: home page is not active`);
     assert.ok(initial.hero && initial.prayer && initial.nearest && initial.radio && initial.explore, `${item.name}: a key home feature is missing`);
     assert.ok(initial.document <= initial.viewport + 1, `${item.name}: horizontal overflow (${initial.document}px > ${initial.viewport}px)`);
-    assert.equal(initial.build, "v126-upcoming-events-default", `${item.name}: wrong build identifier`);
+    assert.equal(initial.build, "v128-event-feed-date-filter-fix", `${item.name}: wrong build identifier`);
 
     const exploreButton = page.locator("#homeExploreLaunch");
     await exploreButton.click();
