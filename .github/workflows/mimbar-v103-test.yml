@@ -1,0 +1,44 @@
+name: MIMBAR v103 test-build checks
+
+on:
+  push:
+    branches:
+      - "release/v103-cross-platform-test"
+  pull_request:
+    branches:
+      - main
+      - "revamp/visual-refresh"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-check:
+    name: Static app and PWA checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run MIMBAR smoke checks
+        run: node scripts/qa-smoke.mjs
+      - name: Package test build
+        uses: actions/upload-artifact@v4
+        with:
+          name: mimbar-v103-test-build
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            index.html
+            manifest.json
+            sw.js
+            mimbar-icon.svg
+            icon-192.png
+            icon-512.png
+            apple-touch-icon.png
+            mimbar-hero.jpg
+            mimbar-hero-learning.png
