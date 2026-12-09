@@ -18,6 +18,7 @@ QUERIES = [
     'site:mora.gov.bn (ceramah OR tazkirah OR kuliah OR "Malam Munajat" OR masjid)',
     'site:kheu.gov.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
     'site:gov.bn Brunei masjid (ceramah OR tazkirah OR kuliah)',
+    'site:ubd.edu.bn ("Quranic Journey" OR masjid OR tazkirah OR kuliah)',
 ]
 TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat", re.I)
 MONTHS = {
@@ -77,7 +78,7 @@ for query in QUERIES:
             final_url = link
         host = (urllib.parse.urlparse(final_url).hostname or "").lower()
         # Automated ingestion is limited to official Brunei government domains for this first release.
-        if not (host == "gov.bn" or host.endswith(".gov.bn")):
+        if not (host == "gov.bn" or host.endswith(".gov.bn") or host.endswith(".edu.bn")):
             continue
         event_date = parse_event_date(combined + ' ' + urllib.parse.unquote(link))
         if not event_date:
@@ -89,7 +90,7 @@ for query in QUERIES:
             "id": "web-" + stable_id,
             "contentType": "event", "published": True,
             "title": title[:220], "eventDate": event_date,
-            "venue": "", "organiser": "Brunei government source",
+            "venue": "", "organiser": "Brunei official government / education source",
             "sourceName": host, "sourceUrl": final_url,
             "description": re.sub(r"\s+", " ", desc)[:320],
             "sourceTier": "official-government", "collectedAt": dt.datetime.now(dt.timezone.utc).isoformat()
