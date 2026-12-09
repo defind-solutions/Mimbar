@@ -2153,8 +2153,8 @@ body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
   <button data-page="live"><span class="ico">◉</span>MIMBAR Live · Khutbah Companion</button>
   <button data-page="local"><span class="ico">⌖</span>Masjid & Community</button>
   <button data-page="verify"><span class="ico">✧</span>Quran & Hadith</button>
-  <button data-page="library" class="coming-soon-feature" aria-disabled="true"><span class="ico">▤</span>Ilm Library <span class="nav-coming-soon">Coming soon</span></button>
-  <button data-page="explore" class="coming-soon-feature" aria-disabled="true"><span class="ico">✺</span>Discover Deen <span class="nav-coming-soon">Coming soon</span></button>
+  <button data-page="library" class="coming-soon-feature" aria-disabled="true" disabled><span class="ico">▤</span>Ilm Library <span class="nav-coming-soon">Coming soon</span></button>
+  <button data-page="explore" class="coming-soon-feature" aria-disabled="true" disabled><span class="ico">✺</span>Discover Deen <span class="nav-coming-soon">Coming soon</span></button>
   <button data-page="saved"><span class="ico">♡</span>My Notes & Bookmarks</button>
   <button data-page="help"><span class="ico">ⓘ</span>Guidance & Help</button>
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
@@ -2460,7 +2460,7 @@ body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
 </footer>
 
 </main></div>
-<nav class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="live"><span>◉</span>Live</button><button data-page="local"><span>⌖</span>Local</button><button data-page="library"><span>▤</span>Library</button><button data-page="saved"><span>♡</span>My</button><button data-page="help"><span>ⓘ</span>Help</button></nav>
+<nav class="bottomnav"><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="live"><span>◉</span>Live</button><button data-page="local"><span>⌖</span>Local</button><button data-page="library" class="coming-soon-feature" aria-disabled="true" disabled><span>▤</span>Library <span class="nav-coming-soon">Coming soon</span></button><button data-page="saved"><span>♡</span>My</button><button data-page="help"><span>ⓘ</span>Help</button></nav>
 <div class="pip" id="pip"><div class="piphead"><b id="pipTitle">Reference details</b><div><button onclick="minimisePip()">−</button> <button onclick="closePip()">×</button></div></div><div id="pipBody"></div><div class="pipfoot"><button class="chip" onclick="toast('Previous reference is not available in this demo.')">← Previous</button><button class="chip" onclick="toast('Next reference is not available in this demo.')">Next →</button><button class="chip" onclick="toast('Bookmarked References will be connected to your library.')">♡ Save</button></div></div>
 
 <div class="help-overlay" id="helpOverlay" onclick="if(event.target===this)closeHelpModal()">
