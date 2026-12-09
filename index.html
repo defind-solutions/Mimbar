@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v98-prayer-fix-cache-refresh">
+<meta name="mimbar-build" content="v99-mora-12h-afternoon-time-fix">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3816,7 +3816,10 @@ console.info("MIMBAR Firebase connected", {
    let next=null;
    for(const [label,key] of order){
     const raw=String(prayers[key]||'').match(/\d{1,2}:\d{2}/)?.[0];if(!raw)continue;
-    let [h,m]=raw.split(':').map(Number);const d=new Date(now);d.setHours(h,m+offset,0,0);
+    let [h,m]=raw.split(':').map(Number);
+    // MORA afternoon prayer entries are published as 12-hour clock values.
+    if(['Asar','Maghrib','Isyak'].includes(label)&&h>0&&h<12)h+=12;
+    const d=new Date(now);d.setHours(h,m+offset,0,0);
     if(d>now){next={label,date:d,time:d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false})};break;}
    }
    if(!next){$('mdNextPrayer').textContent='Next prayer: Subuh tomorrow';$('mdCountdown').textContent='Refresh tomorrow for next day timing';return;}
@@ -5210,10 +5213,13 @@ body:not(.home-lock) .live-organizer-content{
    return row;
   }catch(e){console.warn("MIMBAR v97 prayer lookup failed",e);return null;}
  }
- function parse(value){
+ function parse(value,prayerName){
   const m=String(value||"").match(/^(\d{1,2}):(\d{2})$/);
   if(!m) return null;
-  const h=Number(m[1]),mi=Number(m[2]);
+  let h=Number(m[1]); const mi=Number(m[2]);
+  // MORA's published afternoon entries are shown in 12-hour form without AM/PM.
+  // Convert Asar, Maghrib and Isyak to 24-hour clock for comparisons.
+  if(["Asar","Maghrib","Isyak"].includes(prayerName) && h>0 && h<12) h+=12;
   return h<24&&mi<60?{h,mi}:null;
  }
  function nextPrayer(nowDate){
@@ -5222,13 +5228,13 @@ body:not(.home-lock) .live-organizer-content{
   if(!today) return null;
   const now=Date.UTC(n.y,n.mo-1,n.d,n.h,n.mi,n.s);
   for(const name of ORDER){
-   const t=parse(today[name]); if(!t) continue;
+   const t=parse(today[name],name); if(!t) continue;
    const at=Date.UTC(n.y,n.mo-1,n.d,t.h,t.mi,0);
    if(at>now) return {name,time:today[name],at,tomorrow:false};
   }
   const tomorrow=new Date(Date.UTC(n.y,n.mo-1,n.d+1));
   const y=tomorrow.getUTCFullYear(),mo=tomorrow.getUTCMonth()+1,d=tomorrow.getUTCDate();
-  const row=rowFor(y,mo,d),t=parse(row&&row.Subuh);
+  const row=rowFor(y,mo,d),t=parse(row&&row.Subuh,"Subuh");
   if(!t) return null;
   return {name:"Subuh",time:row.Subuh,at:Date.UTC(y,mo-1,d,t.h,t.mi,0),tomorrow:true};
  }
