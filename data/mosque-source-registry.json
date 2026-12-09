@@ -1,0 +1,1516 @@
+{
+  "schemaVersion": 1,
+  "registryName": "MIMBAR Brunei Mosque & Community Source Registry",
+  "generatedAt": "2026-12-09",
+  "directorySource": {
+    "name": "KHEU / MORA – Senarai Masjid, Surau dan Balai Ibadat / linked mosque listing",
+    "url": "https://www.mora.gov.bn/SitePages/Perkhidmatan%20BIBD%20Quickpay.aspx",
+    "departmentUrl": "https://www.kheu.gov.bn/SitePages/Jabatan%20Hal%20Ehwal%20Masjid.aspx",
+    "scopeNote": "Seed list transcribed from the mosque names displayed in the official MORA-linked BIBD Quickpay directory. This is a starter registry, not a claim that it is the complete national register. Confirm against the latest full official directory before treating coverage as exhaustive.",
+    "lastChecked": "2026-12-09"
+  },
+  "districts": [
+    "Brunei-Muara",
+    "Tutong",
+    "Belait",
+    "Temburong"
+  ],
+  "socialAccountPolicy": "Do not infer or generate social handles. Add a Facebook/Instagram/YouTube URL only after matching it to the mosque through an official website, verified organisation cross-link, or direct confirmation from the mosque/JHEM.",
+  "entries": [
+    {
+      "id": "masjid-omar-ali-saifuddien",
+      "name": "Masjid Omar 'Ali Saifuddien",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "jame-asr-hassanil-bolkiah",
+      "name": "Jame' 'Asr Hassanil Bolkiah",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-hassanal-bolkiah-kampong-mentiri",
+      "name": "Masjid Hassanal Bolkiah Kampong Mentiri",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-al-ameerah-al-hajjah-maryam",
+      "name": "Masjid Al-Ameerah Al-Hajjah Maryam",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-al-muhtadee-billah-kampong-sungai-kebun",
+      "name": "Masjid Al-Muhtadee Billah Kampong Sungai Kebun",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-mohammed-bolkiah-kampong-serusop",
+      "name": "Masjid Mohammed Bolkiah Kampong Serusop",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-perpindahan-lambak-kanan",
+      "name": "Masjid Perpindahan Lambak Kanan",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-setia-ali-pekan-muara",
+      "name": "Masjid Setia Ali Pekan Muara",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-sultan-sharif-ali-kampong-sengkurong",
+      "name": "Masjid Sultan Sharif Ali Kampong Sengkurong",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-duli-pengiran-muda-mahkota-pengiran-muda-haji-al-muhtadee-billah-tamoi",
+      "name": "Masjid Duli Pengiran Muda Mahkota Pengiran Muda Haji Al-Muhtadee Billah Tamoi",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-duli-raja-isteri-pengiran-anak-damit-mukim-kilanas",
+      "name": "Masjid Duli Raja Isteri Pengiran Anak Damit Mukim Kilanas",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-jubli-perak-sultan-haji-hassanal-bolkiah-kampong-jangsak",
+      "name": "Masjid Jubli Perak Sultan Haji Hassanal Bolkiah Kampong Jangsak",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-batu-marang",
+      "name": "Masjid Kampong Batu Marang",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-bunut",
+      "name": "Masjid Kampong Bunut",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-kapok",
+      "name": "Masjid Kampong Kapok",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-limau-manis",
+      "name": "Masjid Kampong Limau Manis",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-lumapas",
+      "name": "Masjid Kampong Lumapas",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-salambigar",
+      "name": "Masjid Kampong Salambigar",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-lambak-berakas",
+      "name": "Masjid Kampong Lambak Berakas",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-perdana-wangsa-haji-mohammad",
+      "name": "Masjid Perdana Wangsa Haji Mohammad",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-raja-isteri-pengiran-anak-hajah-saleha-kampong-rimba-gadong",
+      "name": "Masjid Raja Isteri Pengiran Anak Hajah Saleha Kampong Rimba Gadong",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-skim-tanah-kurnia-rakyat-jati-kampong-lambak-kiri",
+      "name": "Masjid Skim Tanah Kurnia Rakyat Jati Kampong Lambak Kiri",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-universiti-brunei-darussalam",
+      "name": "Masjid Universiti Brunei Darussalam",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-sungai-hanching",
+      "name": "Masjid Kampong Sungai Hanching",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-ash-shaliheen",
+      "name": "Masjid Ash-Shaliheen",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-duli-pengiran-muda-abd-mateen-kampong-mulaut",
+      "name": "Masjid Duli Pengiran Muda Abd Mateen Kampong Mulaut",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-jefri-bolkiah-kampong-batong",
+      "name": "Masjid Jefri Bolkiah Kampong Batong",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-pengkalan-batu",
+      "name": "Masjid Kampong Pengkalan Batu",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-pulaie",
+      "name": "Masjid Kampong Pulaie",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-bengkurong",
+      "name": "Masjid Kampong Bengkurong",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-kilanas",
+      "name": "Masjid Kampong Kilanas",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-sungai-buloh",
+      "name": "Masjid Kampong Sungai Buloh",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-mentiri",
+      "name": "Masjid Kampong Mentiri",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-menunggol",
+      "name": "Masjid Kampong Menunggol",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-panchor-murai",
+      "name": "Masjid Kampong Panchor Murai",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-tanah-jambu",
+      "name": "Masjid Kampong Tanah Jambu",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-pehin-khatib-abdullah-kampong-kulapis",
+      "name": "Masjid Pehin Khatib Abdullah Kampong Kulapis",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-perpindahan-serasa",
+      "name": "Masjid Kampong Perpindahan Serasa",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-pengiran-muda-abd-malik-kampong-tungku-katok",
+      "name": "Masjid Pengiran Muda Abd Malik Kampong Tungku/Katok",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-paduka-seri-begawan-sultan-omar-ali-saifuddien-kampong-katimahar",
+      "name": "Masjid Paduka Seri Begawan Sultan Omar Ali Saifuddien Kampong Katimahar",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-rashidah-sa-adatul-bolkiah-kampong-sungai-akar",
+      "name": "Masjid Rashidah Sa'adatul Bolkiah Kampong Sungai Akar",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-yayasan-sultan-haji-hassanal-bolkiah",
+      "name": "Masjid Yayasan Sultan Haji Hassanal Bolkiah",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-ar-rahman-kampong-tanjong-bunut",
+      "name": "Masjid Ar-Rahman Kampong Tanjong Bunut",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-suri-seri-begawan-raja-pengiran-anak-damit-manggis-madang",
+      "name": "Masjid Suri Seri Begawan Raja Pengiran Anak Damit Manggis Madang",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "surau-maktab-teknik-sultan-saiful-rijal",
+      "name": "Surau Maktab Teknik Sultan Saiful Rijal",
+      "district": "Brunei-Muara",
+      "facilityType": "surau",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "surau-polis-gadong",
+      "name": "Surau Polis Gadong",
+      "district": "Brunei-Muara",
+      "facilityType": "surau",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "balai-ibadat-kampong-mata-mata-gadong",
+      "name": "Balai Ibadat Kampong Mata-Mata Gadong",
+      "district": "Brunei-Muara",
+      "facilityType": "balai-ibadat",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "balai-ibadat-kampong-sungai-pandan",
+      "name": "Balai Ibadat Kampong Sungai Pandan",
+      "district": "Brunei-Muara",
+      "facilityType": "balai-ibadat",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-kupang",
+      "name": "Masjid Kampong Kupang",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-pengiran-anak-haji-mohamed-alam-kampong-sengkarai",
+      "name": "Masjid Pengiran Anak Haji Mohamed Alam Kampong Sengkarai",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-mohammad-jamalul-alam-kuala-belait",
+      "name": "Masjid Mohammad Jamalul Alam Kuala Belait",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-pekan-seria",
+      "name": "Masjid Pekan Seria",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-rpn-kampong-pandan",
+      "name": "Masjid RPN Kampong Pandan",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-sungai-teraban",
+      "name": "Masjid Kampong Sungai Teraban",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-zainab-lumut",
+      "name": "Masjid Zainab Lumut",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-bukit-sawat",
+      "name": "Masjid Kampong Bukit Sawat",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-skim-tanah-kurnia-rakyat-jati-kampong-lorong-3-selatan-seria",
+      "name": "Masjid Skim Tanah Kurnia Rakyat Jati Kampong Lorong 3 Selatan Seria",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-utama-mohammad-salleh-pekan-bangar",
+      "name": "Masjid Utama Mohammad Salleh Pekan Bangar",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-rancangan-perumahan-negara-kampong-rataie",
+      "name": "Masjid Rancangan Perumahan Negara Kampong Rataie",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-belais",
+      "name": "Masjid Kampong Belais",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-puni",
+      "name": "Masjid Kampong Puni",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-batu-apoi",
+      "name": "Masjid Kampong Batu Apoi",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-pengiran-haji-abu-bakar-kampong-bokok",
+      "name": "Masjid Pengiran Haji Abu Bakar Kampong Bokok",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-selangan",
+      "name": "Masjid Kampong Selangan",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    },
+    {
+      "id": "masjid-kampong-labu-estate",
+      "name": "Masjid Kampong Labu Estate",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "directoryStatus": "listed-in-mora-linked-directory",
+      "socialAccounts": {
+        "facebook": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "instagram": {
+          "url": null,
+          "status": "discovery-required"
+        },
+        "youtube": {
+          "url": null,
+          "status": "discovery-required"
+        }
+      },
+      "eventSourceStatus": "not-connected",
+      "locationStatus": "coordinates-needed"
+    }
+  ]
+}
