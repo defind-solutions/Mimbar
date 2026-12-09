@@ -3622,10 +3622,19 @@ async function loadCollectedEventFeed(){
   const response=await fetch("./events.json?v=2",{cache:"no-store"});
   if(!response.ok)throw new Error("Event feed HTTP "+response.status);
   const payload=await response.json();
-  collectedEventFeed=Array.isArray(payload.events)?payload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\d{2}-\d{2}-\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
+  const officialEvents=Array.isArray(payload.events)?payload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\d{2}-\d{2}-\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
+  let socialEvents=[];
+  try{
+   const socialResponse=await fetch("./social-events.json?v=1",{cache:"no-store"});
+   if(socialResponse.ok){
+    const socialPayload=await socialResponse.json();
+    socialEvents=Array.isArray(socialPayload.events)?socialPayload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\d{2}-\d{2}-\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
+   }
+  }catch(socialError){console.warn("MIMBAR social event feed unavailable:",socialError);}
+  collectedEventFeed=[...officialEvents,...socialEvents];
   renderHomeEvents(window.MIMBAR_FIREBASE?.data?.publicContent||[]);
   const stamp=document.getElementById("eventFeedUpdated");
-  if(stamp&&payload.generatedAt)stamp.textContent="Official sources checked "+new Date(payload.generatedAt).toLocaleString();
+  if(stamp&&payload.generatedAt)stamp.textContent="Official + community feeds checked "+new Date(payload.generatedAt).toLocaleString();
  }catch(error){console.warn("MIMBAR public event feed unavailable:",error);}
 }
 loadCollectedEventFeed();
