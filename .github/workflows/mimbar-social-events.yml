@@ -1,0 +1,36 @@
+name: MIMBAR authorised social event collector
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 */4 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out MIMBAR
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect authorised Instagram event posts
+        env:
+          META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+        run: python scripts/collect_social_events.py
+      - name: Publish social event candidates
+        run: |
+          if git diff --quiet -- social-events.json; then
+            echo "No social event feed changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social-events.json
+          git commit -m "Refresh MIMBAR social event candidates"
+          git push

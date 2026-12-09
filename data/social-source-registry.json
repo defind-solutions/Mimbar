@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Candidate Brunei mosque and community social sources for event discovery.",
+  "verificationPolicy": "Handles are candidate sources from MIMBAR's existing source list. Confirm ownership and current activity before treating them as official. Never infer an event date from post publication time.",
+  "sources": [
+    {"id":"belia-masjid-senegara","platform":"instagram","username":"beliamasjidsenegara.bn","url":"https://www.instagram.com/beliamasjidsenegara.bn/","status":"candidate"},
+    {"id":"masjid-omar-ali-saifuddien","platform":"instagram","username":"official_moas","url":"https://www.instagram.com/official_moas/","status":"candidate"},
+    {"id":"masjid-bengkurong","platform":"instagram","username":"masjidbengkurong","url":"https://www.instagram.com/masjidbengkurong/","status":"candidate"},
+    {"id":"masjid-ash-shaliheen","platform":"instagram","username":"beliamasjidashshaliheen","url":"https://www.instagram.com/beliamasjidashshaliheen/","status":"candidate"},
+    {"id":"masjid-rashidah-saadatul-bolkiah","platform":"instagram","username":"masjid_rashidah_s.bolkiah","url":"https://www.instagram.com/masjid_rashidah_s.bolkiah/","status":"candidate"}
+  ]
+}
