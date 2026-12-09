@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v104-approved-reference">
+<meta name="mimbar-build" content="v104-spacious-home">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<title>MIMBAR — Islamic Knowledge Companion · v104 Test</title>
+<title>MIMBAR — Islamic Knowledge Companion · v104 Spacious Test</title>
 <style>
 :root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -5707,3 +5707,137 @@ body{background:var(--bg)!important}
 
 
 </body></html>
+<style id="mimbar-v104-spacious-home">
+/* v104: restore natural scrolling and give the home screen a calm, spacious hierarchy.
+   Presentation-only overrides: existing controls, IDs, handlers, audio and Firebase code stay intact. */
+html,body{min-height:100%;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
+body.home-lock{height:auto!important;min-height:100svh!important;overflow-x:hidden!important;overflow-y:auto!important}
+body.home-lock .app{height:auto!important;min-height:100svh!important;overflow:visible!important}
+body.home-lock main{height:auto!important;min-height:100svh!important;overflow:visible!important;display:block!important;padding:22px clamp(16px,3.5vw,48px) 112px!important}
+body.home-lock .topbar{margin-bottom:22px!important}
+body.home-lock #home.page.active{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:22px!important;width:100%!important;max-width:1320px!important;margin:0 auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
+body.home-lock #home>*{min-width:0!important;max-height:none!important}
+body.home-lock #home>.home-compact-hero{
+ position:relative!important;isolation:isolate!important;display:flex!important;align-items:center!important;
+ min-height:285px!important;height:auto!important;max-height:none!important;padding:34px clamp(24px,4vw,52px)!important;
+ margin:0!important;overflow:hidden!important;border-radius:27px!important;border:1px solid #d6e2d4!important;
+ background:#173e2e!important;box-shadow:0 16px 38px rgba(25,65,46,.13)!important
+}
+body.home-lock #home>.home-compact-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,34,25,.93) 0%,rgba(10,45,32,.82) 48%,rgba(10,45,32,.18) 100%)!important;pointer-events:none}
+body.home-lock #home .home-compact-art{position:absolute!important;inset:0!important;z-index:-2!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;opacity:.86!important;overflow:hidden!important}
+body.home-lock #home .home-compact-art img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center 53%!important;border-radius:0!important}
+body.home-lock #home .home-compact-copy{position:relative!important;z-index:2!important;width:min(690px,78%)!important;max-width:690px!important}
+body.home-lock #home .home-compact-copy .eyebrow{color:#ead8a8!important;letter-spacing:2px!important;font-size:10px!important}
+body.home-lock #home .home-compact-copy h1{color:#fffefa!important;font-size:clamp(32px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-1.5px!important;margin:10px 0 12px!important}
+body.home-lock #home .home-compact-copy h1 span{color:#f0dba5!important}
+body.home-lock #home .home-compact-copy p{display:block!important;color:#f1f4ed!important;font-size:14px!important;line-height:1.7!important;max-width:560px!important;margin:0 0 18px!important}
+body.home-lock #home .home-compact-copy .actions{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;gap:11px!important;margin:0!important}
+body.home-lock #home .home-compact-copy .actions .btn{min-height:47px!important;padding:12px 17px!important;border-radius:14px!important;font-size:12px!important}
+body.home-lock #home .home-compact-copy .actions .btn:first-child{background:#fffefa!important;color:#174c38!important;border:1px solid #f4ead0!important;box-shadow:0 8px 20px #061d1530!important}
+body.home-lock #home .home-compact-copy .actions .btn.light{background:#ffffff20!important;color:#fffefa!important;border:1px solid #ffffff88!important;backdrop-filter:blur(8px)!important}
+body.home-lock #home>.home-info-row{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto auto auto auto!important;
+ align-items:stretch!important;gap:14px!important;margin:0!important;padding:0!important;overflow:visible!important
+}
+body.home-lock #home .prayer-count-card{grid-column:1/-1!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;min-height:100px!important;padding:19px 22px!important;margin:0!important;border:1px solid #dce7da!important;border-radius:20px!important;background:linear-gradient(110deg,#fffefa,#edf4eb)!important;box-shadow:0 7px 22px rgba(44,75,54,.055)!important}
+body.home-lock #home .prayer-count-left{gap:13px!important}
+body.home-lock #home .prayer-count-left .quick-icon{width:48px!important;height:48px!important;font-size:23px!important}
+body.home-lock #home .prayer-count-left .eyebrow{font-size:9px!important;letter-spacing:1.8px!important}
+body.home-lock #home .prayer-count-left b{font-size:19px!important}
+body.home-lock #home .prayer-count-left small{font-size:12px!important;line-height:1.5!important}
+body.home-lock #home .prayer-count-right{text-align:right!important;min-width:130px!important}
+body.home-lock #home .prayer-count-right strong{font-size:clamp(22px,2.5vw,29px)!important;color:#285c45!important}
+body.home-lock #home .home-nearest-launch{grid-column:1!important;grid-row:2!important;display:flex!important;align-items:center!important;min-height:118px!important;height:auto!important;margin:0!important;padding:17px!important;border-radius:20px!important;background-image:linear-gradient(90deg,rgba(10,40,29,.86),rgba(10,40,29,.48)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important;background-size:cover!important;background-position:center 48%!important;border:1px solid #ffffff75!important;box-shadow:0 9px 24px #1b4b3518!important}
+body.home-lock #home .home-nearest-launch-icon{width:48px!important;height:48px!important;flex:0 0 48px!important;border-radius:15px!important;background:#ffffff27!important;border:1px solid #ffffff70!important;color:#fff!important;font-size:25px!important}
+body.home-lock #home .home-nearest-launch-copy b{font-size:15px!important;color:#fff!important}
+body.home-lock #home .home-nearest-launch-copy small{font-size:11px!important;line-height:1.45!important;color:#f1f4ed!important;white-space:normal!important}
+body.home-lock #home .home-nearest-launch-arrow{color:#f0dba5!important;font-size:24px!important}
+body.home-lock #home .home-shortcuts{display:contents!important;margin:0!important;padding:0!important}
+body.home-lock #home .home-shortcuts button:first-child{grid-column:2!important;grid-row:2!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:13px!important;min-width:0!important;min-height:118px!important;margin:0!important;padding:17px!important;border-radius:20px!important;background:#fffefa!important;border:1px solid #dce7dc!important;box-shadow:0 7px 22px rgba(44,75,54,.055)!important;text-align:left!important}
+body.home-lock #home .home-shortcuts button:first-child .quick-icon{width:49px!important;height:49px!important;border-radius:15px!important;font-size:24px!important}
+body.home-lock #home .home-shortcuts button:first-child b{font-size:16px!important;color:#203b31!important}
+body.home-lock #home .home-shortcuts button:first-child small{font-size:12px!important;color:#718078!important}
+body.home-lock #home .home-shortcuts button:last-child{grid-column:1/-1!important;grid-row:3!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-height:58px!important;margin:0!important;padding:12px 16px!important;border-radius:16px!important;background:#f0f4ec!important;border:1px solid #e0e9dd!important;text-align:left!important}
+body.home-lock #home .home-shortcuts button:last-child .quick-icon{width:34px!important;height:34px!important}
+body.home-lock #home .home-shortcuts button:last-child b{font-size:12px!important;color:#345b45!important}
+body.home-lock #home .home-shortcuts button:last-child small{font-size:10px!important;color:#718078!important}
+body.home-lock #home .home-quran-radio{grid-column:1/-1!important;grid-row:4!important;display:flex!important;align-items:center!important;gap:15px!important;min-height:96px!important;height:auto!important;margin:0!important;padding:15px 18px!important;border-radius:20px!important;background-image:linear-gradient(90deg,rgba(12,37,28,.92),rgba(12,37,28,.65)),url("./mimbar-hero-learning.png")!important;background-size:cover!important;background-position:center 53%!important;border:1px solid #ffffff75!important;box-shadow:0 9px 24px #1b4b3518!important}
+body.home-lock #home .home-radio-art{width:49px!important;height:49px!important;flex:0 0 49px!important;border-radius:15px!important;background:#ffffff25!important;border:1px solid #ffffff60!important;color:#f0dba5!important;font-size:26px!important}
+body.home-lock #home .home-radio-copy{min-width:0!important;flex:1!important}
+body.home-lock #home .home-radio-copy .eyebrow{font-size:9px!important;color:#ead8a8!important;letter-spacing:1.5px!important}
+body.home-lock #home .home-radio-copy b{font-size:16px!important;color:#fffefa!important}
+body.home-lock #home .home-radio-copy small{font-size:11px!important;color:#f1f4ed!important}
+body.home-lock #home .mimbar-radio-inline{display:flex!important;align-items:center!important;gap:9px!important}
+body.home-lock #home .mimbar-radio-play{width:48px!important;height:48px!important;flex:0 0 48px!important;border:2px solid #f0dba5!important;background:linear-gradient(145deg,#f7edcf,#d6b66d)!important;color:#174c38!important}
+body.home-lock #home .mimbar-radio-status{display:none!important}
+body.home-lock #home .mimbar-radio-volume{display:none!important}
+body.home-lock #home .home-radio-source{display:none!important}
+body.home-lock #home>.home-events{display:block!important;grid-area:auto!important;margin:0!important;padding:22px!important;border-radius:21px!important;background:#fffefa!important;border:1px solid #e2e9df!important;box-shadow:0 7px 22px rgba(44,75,54,.045)!important}
+body.home-lock #home .home-events .home-section-heading{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:12px!important;margin:0 0 15px!important}
+body.home-lock #home .home-events .home-section-heading h2{font-size:20px!important}
+body.home-lock #home .home-events-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;max-height:none!important;overflow:visible!important}
+body.home-lock #home>.home-desktop-feature-grid{display:none!important}
+body.home-lock #home>.home-discover-compact{display:block!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.home-lock #home .home-explore-intro{display:block!important;margin:0 0 12px!important}
+body.home-lock #home .home-explore-intro h2{font-size:21px!important;margin:5px 0!important}
+body.home-lock #home .home-explore-intro p{font-size:12px!important;color:#718078!important}
+body.home-lock #home .home-photo-discover-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:0 0 13px!important}
+body.home-lock #home .home-photo-card{min-height:142px!important;border-radius:18px!important}
+body.home-lock #home .home-explore-launch{display:flex!important;align-items:center!important;width:100%!important;min-height:68px!important;padding:14px 17px!important;border-radius:17px!important;background:linear-gradient(110deg,#e5eee2,#f8f7ef)!important;border:1px solid #d5e2d4!important;box-shadow:0 7px 20px #244d3710!important}
+body.home-lock #home .home-explore-launch b{font-size:15px!important}
+body.home-lock #home .home-explore-launch small{font-size:11px!important}
+body.home-lock .bottomnav,body.home-lock .mobile-bottom-nav{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;z-index:1200!important}
+@media(max-width:700px){
+ body.home-lock main{padding:13px 14px calc(102px + env(safe-area-inset-bottom))!important}
+ body.home-lock .topbar{margin-bottom:16px!important}
+ body.home-lock #home.page.active{gap:17px!important}
+ body.home-lock #home>.home-compact-hero{min-height:270px!important;padding:23px 19px!important;border-radius:22px!important}
+ body.home-lock #home .home-compact-copy{width:100%!important;max-width:100%!important}
+ body.home-lock #home .home-compact-copy h1{font-size:clamp(29px,7.4vw,36px)!important;line-height:1.1!important}
+ body.home-lock #home .home-compact-copy p{font-size:12px!important;max-width:95%!important}
+ body.home-lock #home .home-compact-copy .actions{gap:8px!important}
+ body.home-lock #home .home-compact-copy .actions .btn{min-height:43px!important;padding:10px 12px!important;font-size:10px!important}
+ body.home-lock #home>.home-info-row{gap:10px!important}
+ body.home-lock #home .prayer-count-card{min-height:88px!important;padding:14px!important;gap:8px!important;border-radius:17px!important}
+ body.home-lock #home .prayer-count-left{gap:9px!important}
+ body.home-lock #home .prayer-count-left .quick-icon{width:38px!important;height:38px!important;flex:0 0 38px!important}
+ body.home-lock #home .prayer-count-left b{font-size:15px!important}
+ body.home-lock #home .prayer-count-left small{font-size:10px!important;line-height:1.4!important}
+ body.home-lock #home .prayer-count-right{min-width:104px!important}
+ body.home-lock #home .prayer-count-right strong{font-size:clamp(18px,5vw,23px)!important}
+ body.home-lock #home .prayer-count-right small{font-size:8px!important}
+ body.home-lock #home .home-nearest-launch,body.home-lock #home .home-shortcuts button:first-child{min-height:108px!important;padding:11px!important;border-radius:16px!important;gap:8px!important}
+ body.home-lock #home .home-nearest-launch-icon,body.home-lock #home .home-shortcuts button:first-child .quick-icon{width:37px!important;height:37px!important;flex:0 0 37px!important;font-size:20px!important}
+ body.home-lock #home .home-nearest-launch-copy b,body.home-lock #home .home-shortcuts button:first-child b{font-size:12px!important}
+ body.home-lock #home .home-nearest-launch-copy small,body.home-lock #home .home-shortcuts button:first-child small{font-size:9px!important;line-height:1.35!important}
+ body.home-lock #home .home-shortcuts button:last-child{min-height:48px!important}
+ body.home-lock #home .home-quran-radio{min-height:82px!important;padding:11px!important;gap:9px!important;border-radius:16px!important}
+ body.home-lock #home .home-radio-art{width:38px!important;height:38px!important;flex-basis:38px!important;font-size:21px!important}
+ body.home-lock #home .home-radio-copy .eyebrow{font-size:7px!important;letter-spacing:1px!important}
+ body.home-lock #home .home-radio-copy b{font-size:13px!important}
+ body.home-lock #home .home-radio-copy small{font-size:9px!important}
+ body.home-lock #home .mimbar-radio-play{width:42px!important;height:42px!important;flex-basis:42px!important}
+ body.home-lock #home>.home-events{padding:16px!important;border-radius:18px!important}
+ body.home-lock #home .home-events .home-section-heading h2{font-size:17px!important}
+ body.home-lock #home .home-events .home-section-heading>a{font-size:9px!important}
+ body.home-lock #home .home-events-list{grid-template-columns:1fr!important}
+ body.home-lock #home .home-photo-discover-grid{gap:9px!important}
+ body.home-lock #home .home-photo-card{min-height:124px!important;padding:12px!important;border-radius:15px!important}
+ body.home-lock #home .home-photo-copy b{font-size:12px!important}
+ body.home-lock #home .home-photo-copy small{font-size:9px!important}
+ body.home-lock #home .home-explore-launch{min-height:60px!important;padding:11px 13px!important}
+ body.home-lock .bottomnav,body.home-lock .mobile-bottom-nav{left:8px!important;right:8px!important;bottom:calc(5px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:380px){
+ body.home-lock #home>.home-compact-hero{min-height:255px!important;padding:19px 15px!important}
+ body.home-lock #home .home-compact-copy h1{font-size:27px!important}
+ body.home-lock #home .home-compact-copy .actions .btn{font-size:9px!important;padding:9px 10px!important}
+ body.home-lock #home>.home-info-row{grid-template-columns:minmax(0,1fr)!important}
+ body.home-lock #home .prayer-count-card,body.home-lock #home .home-nearest-launch,body.home-lock #home .home-shortcuts button:first-child,body.home-lock #home .home-shortcuts button:last-child,body.home-lock #home .home-quran-radio{grid-column:1!important}
+ body.home-lock #home .home-nearest-launch{grid-row:2!important}
+ body.home-lock #home .home-shortcuts button:first-child{grid-column:1!important;grid-row:3!important;min-height:76px!important}
+ body.home-lock #home .home-shortcuts button:last-child{grid-row:4!important}
+ body.home-lock #home .home-quran-radio{grid-row:5!important}
+}
+@media(prefers-reduced-motion:reduce){body.home-lock #home *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
