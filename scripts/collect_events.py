@@ -4,6 +4,7 @@ Only explicit event dates are accepted; publication dates are never treated as e
 """
 import datetime as dt
 import hashlib
+import html
 import json
 import re
 import urllib.parse
@@ -61,13 +62,13 @@ def fetch(url):
 
 def page_text(raw):
     value = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else str(raw)
-    value = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\\1>", " ", value)
-    value = re.sub(r"(?i)<br\\s*/?>|</(p|div|li|h[1-6]|article|section)>", "\\n", value)
-    return re.sub(r"\\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", value))).strip()
+    value = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", value)
+    value = re.sub(r"(?i)<br\s*/?>|</(p|div|li|h[1-6]|article|section)>", "\n", value)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", value))).strip()
 
 def event_date_from(text, title=""):
     # A date must be tied to event wording, or appear in the announcement headline.
-    context = re.compile(r"(?:akan\\s+)?(?:diadakan|berlangsung|dilaksanakan|dijalankan|bermula|pada|from|on)\\s*(?:pada)?\\s*((?:20\\d{2}[-/]\\d{1,2}[-/]\\d{1,2}|\\d{1,2}[./-]\\d{1,2}[./-]20\\d{2}|\\d{1,2}\\s+(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)\\s+20\\d{2}))", re.I)
+    context = re.compile(r"(?:akan\s+)?(?:diadakan|berlangsung|dilaksanakan|dijalankan|bermula|pada|from|on)\s*(?:pada)?\s*((?:20\d{2}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[./-]\d{1,2}[./-]20\d{2}|\d{1,2}\s+(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)\s+20\d{2}))", re.I)
     for match in context.finditer(text or ""):
         found = parse_event_date(match.group(1))
         if found: return found
@@ -94,7 +95,8 @@ for query in QUERIES:
         title = unescape(item.findtext("title") or "").strip()
         link = (item.findtext("link") or "").strip()
         desc = unescape(item.findtext("description") or "").strip()
-        combined = title + " " + desc
+        summary = page_text(desc)
+        combined = title + " " + summary
         if not link or not TERMS.search(combined):
             continue
         try:
