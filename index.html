@@ -6126,6 +6126,57 @@ body.home-lock #home .home-shortcuts button:last-child small,
 @media(prefers-reduced-motion:reduce){#home .home-hero-radio{transition:none!important}#home .home-hero-radio-mark:after{animation:none!important}}
 </style>
 
+
+<style id="mimbar-v114-prayer-and-quran-card-artwork">
+/* Give the prayer countdown and Quran/Hadith shortcut relevant photographic texture. */
+body.home-lock #home .prayer-count-card,
+#home .prayer-count-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:
+  linear-gradient(90deg,rgba(247,249,241,.96) 0%,rgba(240,246,236,.91) 55%,rgba(229,239,228,.76) 100%),
+  url("https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/QiblaMat.jpg/960px-QiblaMat.jpg") center 54%/cover no-repeat!important;
+ border:1px solid rgba(210,225,211,.95)!important;
+ box-shadow:0 9px 24px rgba(27,75,53,.09)!important;
+}
+#home .prayer-count-card:before{
+ content:"";position:absolute;z-index:-1;right:7%;top:50%;width:130px;height:130px;
+ transform:translateY(-50%);border-radius:50%;
+ background:radial-gradient(circle,rgba(31,83,61,.08),rgba(31,83,61,.025) 58%,transparent 60%);
+ border:1px solid rgba(39,91,68,.15);box-shadow:0 0 0 12px rgba(39,91,68,.035),0 0 0 25px rgba(39,91,68,.025);
+ pointer-events:none;
+}
+#home .prayer-count-left,#home .prayer-count-right{position:relative!important;z-index:1!important}
+body.home-lock #home .home-shortcuts button:last-child,
+#home .home-shortcuts button:last-child{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:
+  linear-gradient(100deg,rgba(8,37,28,.88),rgba(8,37,28,.56)),
+  url("./mimbar-hero-learning.png") center 56%/cover no-repeat!important;
+ border:1px solid rgba(255,255,255,.52)!important;
+ box-shadow:0 8px 20px rgba(25,63,44,.16)!important;
+}
+body.home-lock #home .home-shortcuts button:last-child:before,
+#home .home-shortcuts button:last-child:before{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+ background:linear-gradient(90deg,rgba(8,37,28,.16),rgba(8,37,28,.28))!important;
+ pointer-events:none!important;
+}
+body.home-lock #home .home-shortcuts button:last-child .quick-icon,
+#home .home-shortcuts button:last-child .quick-icon{
+ position:relative!important;z-index:1!important;
+ background:rgba(255,255,255,.19)!important;border:1px solid rgba(255,255,255,.5)!important;
+ color:#f5e4bd!important;
+}
+body.home-lock #home .home-shortcuts button:last-child b,
+body.home-lock #home .home-shortcuts button:last-child small,
+#home .home-shortcuts button:last-child b,#home .home-shortcuts button:last-child small{
+ position:relative!important;z-index:1!important;color:#fff!important;
+}
+@media(max-width:700px){
+ #home .prayer-count-card:before{right:5%;width:112px;height:112px}
+}
+</style>
+
 </body></html>
 <style id="mimbar-v104-spacious-home">
 /* v104: restore natural scrolling and give the home screen a calm, spacious hierarchy.
