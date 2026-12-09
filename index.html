@@ -3028,12 +3028,24 @@ renderNotes();
    catch(e){mimbarRecognition=null;mimbarSpeechStatus('Could not start browser live captions: '+(e.message||e),'Error');return false;}
  }
  window.toggleMic=async function(){
+   // A second tap must stop the MediaRecorder fallback as well as browser speech recognition.
+   if(fallbackRecording){
+     try{fallbackRecorder?.stop();}catch(e){
+       mimbarSpeechStatus('Could not stop the audio recording: '+(e.message||e),'Error');
+     }
+     return;
+   }
    if(mimbarSpeechActive){mimbarStopSpeech();return;}
-   mimbarSpeechStatus('Starting live microphone…','Starting');
-   if(mimbarStartSpeech())return;
-   // If browser streaming recognition is unavailable, use the local recorder fallback.
-   if(typeof startFallbackRecording==='function'){await startFallbackRecording();return;}
-   mimbarSpeechStatus('This browser does not support live speech recognition. Try the latest Chrome on Android.','Error');
+   mimbarSpeechStatus('Starting microphone…','Starting');
+   // iOS Safari's SpeechRecognition implementation is unreliable for continuous capture.
+   // Prefer MediaRecorder on iPhone/iPad, then transcribe the saved recording locally with Whisper.
+   const isIOS=/iphone|ipad|ipod/i.test((navigator.userAgent||'')+' '+(navigator.platform||''));
+   if(!isIOS&&mimbarStartSpeech())return;
+   if(typeof startFallbackRecording==='function'){
+     await startFallbackRecording();
+     return;
+   }
+   mimbarSpeechStatus('This browser cannot start microphone recording. Check microphone permission or upload an audio file instead.','Error');
  };
  window.saveLiveSession=async function(){
    const cloud=document.getElementById('cloudSaveState');
