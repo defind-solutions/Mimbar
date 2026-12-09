@@ -1829,6 +1829,216 @@ button:disabled{opacity:.55;cursor:not-allowed}
  button,a,[role=button]{min-height:42px}
 }
 </style>
+<style id="mimbar-v103-cinematic-home">
+/* Cinematic MIMBAR home refresh layered over the existing functional app. */
+#home>.home-compact-hero{position:relative!important;isolation:isolate!important;display:block!important;min-height:310px!important;height:auto!important;max-height:none!important;padding:34px clamp(22px,4vw,48px)!important;margin:0 0 14px!important;overflow:hidden!important;border:1px solid #d4e1d5!important;border-radius:27px!important;background:#143b2d!important;box-shadow:0 18px 42px #173d2c25!important}
+#home>.home-compact-hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,34,25,.94),rgba(11,48,35,.80) 52%,rgba(11,48,35,.30))}
+#home .home-compact-art{position:absolute!important;inset:0!important;z-index:-1!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;opacity:.78!important;overflow:hidden!important}
+#home .home-compact-art img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center 54%!important;border-radius:0!important;filter:saturate(.9) contrast(1.04)!important}
+#home .home-compact-copy{position:relative!important;z-index:2!important;max-width:min(760px,78%)!important}
+#home .home-compact-copy .eyebrow{color:#e8d6a6!important;letter-spacing:2px!important}
+#home .home-compact-copy h1{color:#fffefa!important;font-size:clamp(31px,4.3vw,49px)!important;line-height:1.08!important;letter-spacing:-1.5px!important}
+#home .home-compact-copy h1 span{color:#e6d39e!important}
+#home .home-compact-copy p{display:block!important;color:#f1f4ee!important;font-size:14px!important;line-height:1.65!important;max-width:590px!important}
+#home .home-compact-copy .actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px!important}
+#home .home-compact-copy .actions .btn{min-height:48px!important;padding:12px 18px!important;border-radius:15px!important;font-size:13px!important;font-weight:850!important}
+#home .home-compact-copy .actions .btn:first-child{background:#fffefa!important;color:#174c38!important;border:1px solid #f5edda!important;box-shadow:0 10px 24px #061d1540!important}
+#home .home-compact-copy .actions .btn:first-child:before{content:"◉";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e4eee3;color:#174c38;font-size:13px;margin-right:4px}
+#home .home-compact-copy .actions .btn.light{background:#ffffff1c!important;color:#fff!important;border:1px solid #ffffff8a!important;backdrop-filter:blur(9px)!important}
+#home .home-info-row{gap:12px!important}
+#home .prayer-count-card{min-height:92px!important;padding:16px 18px!important;border-radius:20px!important}
+#home .prayer-count-left .quick-icon{width:48px!important;height:48px!important;font-size:25px!important}
+#home .prayer-count-left b{font-size:17px!important}
+#home .prayer-count-left small{font-size:12px!important;line-height:1.45!important}
+#home .prayer-count-right strong{font-size:clamp(20px,2.4vw,28px)!important;color:#285c45!important}
+#home .home-nearest-launch{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:92px!important;padding:14px 17px!important;border:1px solid #ffffff7a!important;border-radius:20px!important;color:#fff!important;background-image:linear-gradient(90deg,rgba(12,43,31,.88),rgba(12,43,31,.52)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important;background-size:cover!important;background-position:center 48%!important;box-shadow:0 10px 26px #1b4b3520!important}
+#home .home-nearest-launch-icon{width:52px!important;height:52px!important;border-radius:16px!important;background:#ffffff26!important;border:1px solid #ffffff55!important;color:#fff!important;font-size:28px!important;backdrop-filter:blur(5px)!important}
+#home .home-nearest-launch-copy b{font-size:15px!important;color:#fff!important}
+#home .home-nearest-launch-copy small{font-size:12px!important;color:#f0f4ee!important;white-space:normal!important}
+#home .home-nearest-launch-arrow{font-size:27px!important;color:#f1dfad!important;text-shadow:0 2px 8px #102d21}
+#home .home-shortcuts{gap:12px!important}
+#home .home-shortcuts button{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:86px!important;padding:14px 16px!important;border-radius:19px!important;border:1px solid #ffffff90!important;color:#fff!important;text-align:left!important;background-size:cover!important;background-position:center!important;box-shadow:0 9px 24px #1b4b3514!important}
+#home .home-shortcuts button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,43,32,.84),rgba(13,43,32,.45))!important}
+#home .home-shortcuts button:first-child{background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/QiblaMat.jpg/960px-QiblaMat.jpg")!important}
+#home .home-shortcuts button:last-child{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important}
+#home .home-shortcuts .quick-icon{width:48px!important;height:48px!important;border-radius:15px!important;background:#ffffff27!important;border:1px solid #ffffff66!important;color:#fff!important;font-size:25px!important}
+#home .home-shortcuts b{font-size:15px!important;color:#fff!important}
+#home .home-shortcuts small{font-size:11px!important;color:#f1f4ee!important}
+#home .home-quran-radio{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;align-items:center!important;gap:14px!important;min-height:92px!important;padding:14px 16px!important;border-radius:20px!important;border:1px solid #ffffff80!important;color:#fff!important;background-image:linear-gradient(90deg,rgba(12,37,28,.90),rgba(12,37,28,.60)),url("./mimbar-hero-learning.png")!important;background-size:cover!important;background-position:center 53%!important;box-shadow:0 10px 26px #1b4b3520!important}
+#home .home-radio-art{width:50px!important;height:50px!important;flex:0 0 50px!important;border-radius:16px!important;background:#ffffff25!important;color:#f1dfad!important;border:1px solid #ffffff55!important;font-size:27px!important}
+#home .home-radio-copy .eyebrow{color:#e8d6a6!important;font-size:9px!important;letter-spacing:1.5px!important}
+#home .home-radio-copy b{color:#fff!important;font-size:16px!important}
+#home .home-radio-copy small{color:#edf2eb!important;font-size:11px!important}
+#home .mimbar-radio-play{position:relative!important;width:54px!important;height:54px!important;flex:0 0 54px!important;border:2px solid #f1dfad!important;border-radius:50%!important;background:linear-gradient(145deg,#f7edcf,#d6b66d)!important;color:#174c38!important;font-size:18px!important;box-shadow:0 0 0 6px #ffffff22,0 10px 24px #071e1640!important;transition:transform .2s ease,box-shadow .2s ease!important}
+#home .mimbar-radio-play:hover{transform:scale(1.06)!important;box-shadow:0 0 0 9px #ffffff26,0 12px 28px #071e1650!important}
+#home .home-events{border-radius:21px!important;padding:17px 19px!important}
+#home .home-events .home-section-heading h2{font-size:19px!important}
+#home>.home-desktop-feature-grid{display:none!important}
+#home>.home-discover-compact{margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#home .home-explore-intro,#home .home-photo-discover-grid{display:none!important}
+#home .home-explore-launch{display:flex!important;align-items:center!important;gap:14px!important;width:100%!important;min-height:76px!important;padding:15px 18px!important;border-radius:19px!important;background:linear-gradient(110deg,#e5eee2,#f8f7ef)!important;border:1px solid #d5e2d4!important;color:#214b38!important;box-shadow:0 9px 24px #244d3710!important}
+#home .home-explore-icon{width:46px!important;height:46px!important;display:grid!important;place-items:center!important;border-radius:15px!important;background:#d6e6d5!important;color:#285c45!important;font-size:25px!important}
+#home .home-explore-launch b{font-size:16px!important;color:#203b31!important}
+#home .home-explore-launch small{font-size:11px!important;color:#718078!important}
+#home .home-explore-arrow{margin-left:auto!important;width:38px!important;height:38px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:#244d3c!important;color:#f5e6bd!important;font-size:20px!important}
+.home-explore-dialog{width:min(640px,calc(100vw - 28px))!important;max-height:min(78dvh,720px)!important;padding:18px!important;border-radius:24px!important;background:#fffefa!important;box-shadow:0 28px 90px #102d2170!important}
+.home-explore-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+.home-explore-list button{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;align-items:flex-end!important;gap:10px!important;min-height:118px!important;padding:14px!important;border:1px solid #ffffff66!important;border-radius:17px!important;color:#fff!important;text-align:left!important;background-size:cover!important;background-position:center!important;box-shadow:0 8px 22px #173d2c1c!important}
+.home-explore-list button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,34,25,.84),rgba(8,34,25,.45))!important}
+.home-explore-list button:nth-child(1){background-image:url("./mimbar-hero.jpg")!important}
+.home-explore-list button:nth-child(2){background-image:url("./mimbar-hero-learning.png")!important}
+.home-explore-list button:nth-child(3){background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important}
+.home-explore-list button:nth-child(4){background-image:url("./mimbar-hero-learning.png")!important}
+.home-explore-list button:nth-child(5){background-image:linear-gradient(135deg,#244d3c,#789276)!important}
+.home-explore-list button:nth-child(6){background-image:linear-gradient(135deg,#445d50,#b49a69)!important}
+.home-explore-list button:nth-child(7){background-image:linear-gradient(135deg,#203d32,#758e7c)!important}
+.home-explore-list button>*{position:relative!important;z-index:1!important}
+.home-explore-list button .home-explore-item-icon{width:39px!important;height:39px!important;display:grid!important;place-items:center!important;border-radius:12px!important;background:#ffffff2a!important;border:1px solid #ffffff66!important;color:#f7e7bd!important;font-size:20px!important;flex:none!important}
+.home-explore-list button span:nth-child(2){display:grid!important;gap:4px!important;min-width:0!important}
+.home-explore-list button b{font-size:13px!important;color:#fff!important}
+.home-explore-list button small{font-size:10px!important;line-height:1.4!important;color:#f1f4ee!important}
+.home-explore-list button span:last-child{margin-left:auto!important;color:#f1dfad!important;font-size:20px!important}
+.home-image-credits{font-size:9px!important;line-height:1.45!important;color:#87938a!important;margin:12px 2px 0!important}
+.home-image-credits a{color:#416c57!important;text-decoration:underline!important}
+@media(max-width:700px){
+ #home>.home-compact-hero{min-height:310px!important;padding:22px 19px!important;border-radius:23px!important}
+ #home .home-compact-copy{max-width:100%!important}
+ #home .home-compact-copy h1{font-size:clamp(29px,8vw,36px)!important}
+ #home .home-compact-copy p{font-size:12px!important;max-width:90%!important}
+ #home .home-compact-copy .actions{flex-direction:column!important;align-items:flex-start!important}
+ #home .home-compact-copy .actions .btn{min-height:44px!important;font-size:11px!important;padding:10px 13px!important}
+ #home .home-info-row{gap:9px!important}
+ #home .prayer-count-card{min-height:84px!important;padding:12px!important}
+ #home .home-nearest-launch{min-height:82px!important;padding:12px!important}
+ #home .home-shortcuts{gap:8px!important}
+ #home .home-shortcuts button{min-height:86px!important;padding:10px!important;gap:8px!important}
+ #home .home-shortcuts .quick-icon{width:38px!important;height:38px!important;font-size:20px!important}
+ #home .home-quran-radio{min-height:86px!important;padding:10px!important;gap:9px!important}
+ #home .home-radio-art{width:38px!important;height:38px!important;flex-basis:38px!important}
+ #home .mimbar-radio-play{width:46px!important;height:46px!important;flex-basis:46px!important}
+ #home .home-events{padding:13px!important}
+ #home .home-events .home-section-heading h2{font-size:15px!important}
+ #home .home-explore-launch{min-height:66px!important;padding:12px!important}
+ .home-explore-dialog{width:calc(100vw - 20px)!important;max-height:calc(100dvh - 30px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;padding:13px!important}
+ .home-explore-list{grid-template-columns:1fr!important;gap:8px!important}
+ .home-explore-list button{min-height:88px!important;padding:11px!important}
+ .home-image-credits{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){#home .mimbar-radio-play{transition:none!important}}
+</style>
+<style id="mimbar-v104-reference-match">
+/* MIMBAR v104 — implementation of the approved cinematic dashboard reference. */
+:root{--bg:#f3f2e9!important;--paper:#fffefa!important;--ink:#203b31!important;--muted:#87958b!important;--green:#28634b!important;--deep:#123e2e!important;--line:#dce7dc!important}
+html,body{background:var(--bg)!important}
+body.home-lock{height:auto!important;min-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important}
+body.home-lock .app{height:auto!important;min-height:100dvh!important}
+body.home-lock main{height:auto!important;min-height:100dvh!important;overflow:visible!important;padding:calc(14px + env(safe-area-inset-top)) clamp(14px,3vw,34px) calc(96px + env(safe-area-inset-bottom))!important}
+body.home-lock .topbar{min-height:48px!important;margin:0 0 15px!important}
+body.home-lock .crumb{font-size:0!important;line-height:1!important;color:var(--deep)!important}
+body.home-lock .crumb:before{content:"MIMBAR";display:block;font:900 25px/1 Outfit,sans-serif;letter-spacing:-1.3px;color:#123e2e}
+body.home-lock .topright{gap:8px!important}
+body.home-lock .topright .help-trigger{display:none!important}
+body.home-lock .avatar{width:40px!important;height:40px!important}
+#home{display:block!important;max-width:1180px!important;margin:0 auto!important}
+#home>.home-compact-hero{
+ position:relative!important;isolation:isolate!important;display:flex!important;align-items:center!important;
+ min-height:290px!important;height:auto!important;margin:0 0 13px!important;padding:30px clamp(22px,4vw,44px)!important;
+ overflow:hidden!important;border:1px solid #315f4b!important;border-radius:25px!important;
+ background:#103d2d!important;box-shadow:0 16px 38px rgba(12,51,36,.22)!important
+}
+#home>.home-compact-hero:before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(8,35,25,.94) 0%,rgba(11,48,34,.83) 48%,rgba(11,48,34,.28) 100%)!important}
+#home .home-compact-art{position:absolute!important;inset:0!important;z-index:0!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;opacity:1!important}
+#home .home-compact-art img{display:block!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center 52%!important;border-radius:0!important}
+#home .home-compact-copy{position:relative!important;z-index:2!important;width:min(74%,680px)!important;max-width:680px!important}
+#home .home-compact-copy .eyebrow{color:#e6d39e!important;letter-spacing:2px!important}
+#home .home-compact-copy h1{color:#fffefa!important;font:800 clamp(30px,4vw,46px)/1.08 Outfit,sans-serif!important;letter-spacing:-1.4px!important;margin:10px 0!important}
+#home .home-compact-copy h1 span{color:#f0d99e!important}
+#home .home-compact-copy p{color:#f1f4ee!important;font-size:13px!important;line-height:1.55!important;max-width:540px!important;margin:0 0 14px!important}
+#home .home-compact-copy .actions{display:flex!important;flex-direction:row!important;gap:9px!important;flex-wrap:wrap!important;margin:0!important}
+#home .home-compact-copy .actions .btn{min-height:43px!important;padding:10px 15px!important;border-radius:13px!important;font-size:12px!important}
+#home .home-compact-copy .actions .btn:not(.light){background:linear-gradient(135deg,#f2dfaa,#d5b96f)!important;color:#123e2e!important;border:1px solid #fff0c5!important;box-shadow:0 8px 20px #061d1540!important}
+#home .home-compact-copy .actions .btn.light{background:#ffffff1c!important;color:#fff!important;border:1px solid #ffffff88!important;backdrop-filter:blur(8px)!important}
+#home .home-info-row{grid-template-columns:1fr!important;gap:10px!important;margin:0 0 10px!important}
+#home .prayer-count-card{min-height:82px!important;padding:13px 17px!important;border-radius:18px!important;background:linear-gradient(110deg,#fffefa,#edf4eb)!important;border:1px solid #dce7dc!important;box-shadow:0 6px 18px #244d370d!important}
+#home .prayer-count-left b{font-size:16px!important}
+#home .prayer-count-left small{font-size:11px!important}
+#home .prayer-count-right strong{font-size:25px!important;color:#245b42!important}
+#home .home-nearest-launch{min-height:82px!important;margin:0 0 10px!important;padding:12px 16px!important;border-radius:18px!important;background:linear-gradient(90deg,rgba(12,43,31,.90),rgba(12,43,31,.50)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg") center 48%/cover!important;color:#fff!important;border:1px solid #ffffff70!important;box-shadow:0 8px 22px #173d2c1c!important}
+#home .home-nearest-launch-icon{width:48px!important;height:48px!important;border-radius:15px!important;background:#ffffff28!important;color:#f2dfaa!important;font-size:25px!important}
+#home .home-nearest-launch-copy b,#home .home-nearest-launch-copy small{color:#fff!important}
+#home .home-nearest-launch-copy b{font-size:15px!important}
+#home .home-nearest-launch-copy small{font-size:11px!important}
+#home .home-nearest-launch-arrow{color:#f2dfaa!important;font-size:25px!important}
+#home .home-shortcuts{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin:0 0 10px!important}
+#home .home-shortcuts button{min-height:82px!important;padding:12px!important;border-radius:17px!important;background:linear-gradient(135deg,#e3eee2,#fffefa)!important;border:1px solid #dce7dc!important;color:#203b31!important;box-shadow:0 5px 16px #244d370b!important}
+#home .home-shortcuts button .quick-icon{width:42px!important;height:42px!important;border-radius:13px!important}
+#home .home-shortcuts b{font-size:14px!important;color:#203b31!important}
+#home .home-shortcuts small{font-size:10px!important;color:#718078!important}
+#home .home-quran-radio{min-height:80px!important;margin:0 0 11px!important;padding:11px 14px!important;border-radius:18px!important;background:linear-gradient(90deg,rgba(10,39,29,.92),rgba(10,39,29,.62)),url("./mimbar-hero-learning.png") center/cover!important;border:1px solid #ffffff70!important;color:#fff!important;box-shadow:0 8px 22px #173d2c1a!important}
+#home .home-radio-art{width:44px!important;height:44px!important;border-radius:14px!important;background:#ffffff25!important;color:#f0d99e!important}
+#home .home-radio-copy .eyebrow{color:#e6d39e!important}
+#home .home-radio-copy b,#home .home-radio-copy small{color:#fff!important}
+#home #homeRadioPlay{width:46px!important;height:46px!important;background:linear-gradient(145deg,#f5e9c8,#d4b66d)!important;color:#123e2e!important;border:2px solid #f7e7bd!important}
+#home .home-events{display:none!important}
+#home>.home-desktop-feature-grid{display:none!important}
+#home .home-discover-compact{margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#home .home-discover-compact .home-section-heading{display:none!important}
+#home .home-explore-intro,#home .home-photo-discover-grid{display:none!important}
+#home .home-explore-launch{display:flex!important;align-items:center!important;gap:13px!important;width:100%!important;min-height:70px!important;padding:12px 15px!important;border-radius:18px!important;background:linear-gradient(110deg,#e5eee2,#fffefa)!important;border:1px solid #d5e2d4!important;color:#214b38!important;box-shadow:0 7px 20px #244d3710!important}
+#home .home-explore-icon{width:44px!important;height:44px!important;display:grid!important;place-items:center!important;border-radius:14px!important;background:#d6e6d5!important;color:#285c45!important;font-size:23px!important}
+#home .home-explore-launch b{font-size:15px!important;color:#203b31!important}
+#home .home-explore-launch small{font-size:10px!important;color:#718078!important}
+#home .home-explore-arrow{margin-left:auto!important;width:36px!important;height:36px!important;display:grid!important;place-items:center!important;border-radius:12px!important;background:#174c38!important;color:#f5e6bd!important}
+body.home-lock .bottomnav{position:fixed!important;display:flex!important;z-index:300!important;left:0!important;right:0!important;bottom:0!important;justify-content:space-around!important;padding:9px 8px calc(9px + env(safe-area-inset-bottom))!important;background:#fffefaed!important;border-top:1px solid #dce7dc!important;backdrop-filter:blur(18px)!important}
+body.home-lock .bottomnav button{display:grid!important;justify-items:center!important;gap:3px!important;min-width:52px!important;background:transparent!important;color:#87958b!important;font-size:10px!important}
+body.home-lock .bottomnav button span{font-size:20px!important}
+body.home-lock .bottomnav button.active{color:#174c38!important;font-weight:850!important}
+body.home-lock .bottomnav button[data-page="help"]{display:none!important}
+@media(max-width:700px){
+ body.home-lock main{padding:calc(10px + env(safe-area-inset-top)) 13px calc(88px + env(safe-area-inset-bottom))!important}
+ body.home-lock .topbar{margin-bottom:11px!important}
+ #home>.home-compact-hero{min-height:250px!important;padding:22px 18px!important;border-radius:21px!important}
+ #home .home-compact-copy{width:82%!important;max-width:480px!important}
+ #home .home-compact-copy h1{font-size:clamp(27px,7.2vw,35px)!important}
+ #home .home-compact-copy p{font-size:11px!important;max-width:95%!important}
+ #home .home-compact-copy .actions{gap:7px!important}
+ #home .home-compact-copy .actions .btn{min-height:39px!important;padding:9px 11px!important;font-size:10px!important}
+ #home .prayer-count-card{min-height:76px!important;padding:11px!important}
+ #home .prayer-count-left{gap:9px!important}
+ #home .prayer-count-left .quick-icon{width:39px!important;height:39px!important}
+ #home .prayer-count-left b{font-size:14px!important}
+ #home .prayer-count-left small{font-size:9px!important}
+ #home .prayer-count-right strong{font-size:21px!important}
+ #home .home-nearest-launch{min-height:72px!important}
+ #home .home-shortcuts button{min-height:75px!important;padding:9px!important;gap:8px!important}
+ #home .home-shortcuts button .quick-icon{width:36px!important;height:36px!important;font-size:19px!important}
+ #home .home-shortcuts b{font-size:12px!important}
+ #home .home-shortcuts small{font-size:9px!important}
+ #home .home-quran-radio{min-height:72px!important;padding:9px!important;gap:9px!important}
+ #home .home-radio-art{width:36px!important;height:36px!important;flex-basis:36px!important}
+ #home #homeRadioPlay{width:39px!important;height:39px!important}
+ #home .home-explore-launch{min-height:62px!important;padding:10px!important}
+}
+@media(max-width:380px){
+ #home>.home-compact-hero{min-height:235px!important}
+ #home .home-compact-copy{width:90%!important}
+ #home .home-compact-copy h1{font-size:26px!important}
+ #home .home-compact-copy .actions .btn{font-size:9px!important}
+ #home .home-shortcuts{gap:7px!important}
+}
+</style>
+
+<style id="mimbar-v100-mobile-performance">
+@media(max-width:900px),(pointer:coarse){
+ html,body{scroll-behavior:auto!important;overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}
+ body,main,.app{transform:none!important;filter:none!important}
+ .page:not(.active){display:none!important}
+ .live-organizer:not([open])>.live-organizer-content{display:none!important}
+ .live-organizer,.live-reading-pane,.panel,.card{content-visibility:auto;contain-intrinsic-size:auto 220px}
+ .live-organizer,.live-reading-pane,.panel{box-shadow:none!important}
+ .live-organizer-chevron{transition:none!important}
+}
+</style>
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -5476,113 +5686,6 @@ body{background:var(--bg)!important}
 </style>
 
 
-<style id="mimbar-v103-cinematic-home">
-/* Cinematic MIMBAR home refresh layered over the existing functional app. */
-#home>.home-compact-hero{position:relative!important;isolation:isolate!important;display:block!important;min-height:310px!important;height:auto!important;max-height:none!important;padding:34px clamp(22px,4vw,48px)!important;margin:0 0 14px!important;overflow:hidden!important;border:1px solid #d4e1d5!important;border-radius:27px!important;background:#143b2d!important;box-shadow:0 18px 42px #173d2c25!important}
-#home>.home-compact-hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,34,25,.94),rgba(11,48,35,.80) 52%,rgba(11,48,35,.30))}
-#home .home-compact-art{position:absolute!important;inset:0!important;z-index:-1!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;opacity:.78!important;overflow:hidden!important}
-#home .home-compact-art img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center 54%!important;border-radius:0!important;filter:saturate(.9) contrast(1.04)!important}
-#home .home-compact-copy{position:relative!important;z-index:2!important;max-width:min(760px,78%)!important}
-#home .home-compact-copy .eyebrow{color:#e8d6a6!important;letter-spacing:2px!important}
-#home .home-compact-copy h1{color:#fffefa!important;font-size:clamp(31px,4.3vw,49px)!important;line-height:1.08!important;letter-spacing:-1.5px!important}
-#home .home-compact-copy h1 span{color:#e6d39e!important}
-#home .home-compact-copy p{display:block!important;color:#f1f4ee!important;font-size:14px!important;line-height:1.65!important;max-width:590px!important}
-#home .home-compact-copy .actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px!important}
-#home .home-compact-copy .actions .btn{min-height:48px!important;padding:12px 18px!important;border-radius:15px!important;font-size:13px!important;font-weight:850!important}
-#home .home-compact-copy .actions .btn:first-child{background:#fffefa!important;color:#174c38!important;border:1px solid #f5edda!important;box-shadow:0 10px 24px #061d1540!important}
-#home .home-compact-copy .actions .btn:first-child:before{content:"◉";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e4eee3;color:#174c38;font-size:13px;margin-right:4px}
-#home .home-compact-copy .actions .btn.light{background:#ffffff1c!important;color:#fff!important;border:1px solid #ffffff8a!important;backdrop-filter:blur(9px)!important}
-#home .home-info-row{gap:12px!important}
-#home .prayer-count-card{min-height:92px!important;padding:16px 18px!important;border-radius:20px!important}
-#home .prayer-count-left .quick-icon{width:48px!important;height:48px!important;font-size:25px!important}
-#home .prayer-count-left b{font-size:17px!important}
-#home .prayer-count-left small{font-size:12px!important;line-height:1.45!important}
-#home .prayer-count-right strong{font-size:clamp(20px,2.4vw,28px)!important;color:#285c45!important}
-#home .home-nearest-launch{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:92px!important;padding:14px 17px!important;border:1px solid #ffffff7a!important;border-radius:20px!important;color:#fff!important;background-image:linear-gradient(90deg,rgba(12,43,31,.88),rgba(12,43,31,.52)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important;background-size:cover!important;background-position:center 48%!important;box-shadow:0 10px 26px #1b4b3520!important}
-#home .home-nearest-launch-icon{width:52px!important;height:52px!important;border-radius:16px!important;background:#ffffff26!important;border:1px solid #ffffff55!important;color:#fff!important;font-size:28px!important;backdrop-filter:blur(5px)!important}
-#home .home-nearest-launch-copy b{font-size:15px!important;color:#fff!important}
-#home .home-nearest-launch-copy small{font-size:12px!important;color:#f0f4ee!important;white-space:normal!important}
-#home .home-nearest-launch-arrow{font-size:27px!important;color:#f1dfad!important;text-shadow:0 2px 8px #102d21}
-#home .home-shortcuts{gap:12px!important}
-#home .home-shortcuts button{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:86px!important;padding:14px 16px!important;border-radius:19px!important;border:1px solid #ffffff90!important;color:#fff!important;text-align:left!important;background-size:cover!important;background-position:center!important;box-shadow:0 9px 24px #1b4b3514!important}
-#home .home-shortcuts button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,43,32,.84),rgba(13,43,32,.45))!important}
-#home .home-shortcuts button:first-child{background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/QiblaMat.jpg/960px-QiblaMat.jpg")!important}
-#home .home-shortcuts button:last-child{background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important}
-#home .home-shortcuts .quick-icon{width:48px!important;height:48px!important;border-radius:15px!important;background:#ffffff27!important;border:1px solid #ffffff66!important;color:#fff!important;font-size:25px!important}
-#home .home-shortcuts b{font-size:15px!important;color:#fff!important}
-#home .home-shortcuts small{font-size:11px!important;color:#f1f4ee!important}
-#home .home-quran-radio{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;align-items:center!important;gap:14px!important;min-height:92px!important;padding:14px 16px!important;border-radius:20px!important;border:1px solid #ffffff80!important;color:#fff!important;background-image:linear-gradient(90deg,rgba(12,37,28,.90),rgba(12,37,28,.60)),url("./mimbar-hero-learning.png")!important;background-size:cover!important;background-position:center 53%!important;box-shadow:0 10px 26px #1b4b3520!important}
-#home .home-radio-art{width:50px!important;height:50px!important;flex:0 0 50px!important;border-radius:16px!important;background:#ffffff25!important;color:#f1dfad!important;border:1px solid #ffffff55!important;font-size:27px!important}
-#home .home-radio-copy .eyebrow{color:#e8d6a6!important;font-size:9px!important;letter-spacing:1.5px!important}
-#home .home-radio-copy b{color:#fff!important;font-size:16px!important}
-#home .home-radio-copy small{color:#edf2eb!important;font-size:11px!important}
-#home .mimbar-radio-play{position:relative!important;width:54px!important;height:54px!important;flex:0 0 54px!important;border:2px solid #f1dfad!important;border-radius:50%!important;background:linear-gradient(145deg,#f7edcf,#d6b66d)!important;color:#174c38!important;font-size:18px!important;box-shadow:0 0 0 6px #ffffff22,0 10px 24px #071e1640!important;transition:transform .2s ease,box-shadow .2s ease!important}
-#home .mimbar-radio-play:hover{transform:scale(1.06)!important;box-shadow:0 0 0 9px #ffffff26,0 12px 28px #071e1650!important}
-#home .home-events{border-radius:21px!important;padding:17px 19px!important}
-#home .home-events .home-section-heading h2{font-size:19px!important}
-#home>.home-desktop-feature-grid{display:none!important}
-#home>.home-discover-compact{margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#home .home-explore-intro,#home .home-photo-discover-grid{display:none!important}
-#home .home-explore-launch{display:flex!important;align-items:center!important;gap:14px!important;width:100%!important;min-height:76px!important;padding:15px 18px!important;border-radius:19px!important;background:linear-gradient(110deg,#e5eee2,#f8f7ef)!important;border:1px solid #d5e2d4!important;color:#214b38!important;box-shadow:0 9px 24px #244d3710!important}
-#home .home-explore-icon{width:46px!important;height:46px!important;display:grid!important;place-items:center!important;border-radius:15px!important;background:#d6e6d5!important;color:#285c45!important;font-size:25px!important}
-#home .home-explore-launch b{font-size:16px!important;color:#203b31!important}
-#home .home-explore-launch small{font-size:11px!important;color:#718078!important}
-#home .home-explore-arrow{margin-left:auto!important;width:38px!important;height:38px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:#244d3c!important;color:#f5e6bd!important;font-size:20px!important}
-.home-explore-dialog{width:min(640px,calc(100vw - 28px))!important;max-height:min(78dvh,720px)!important;padding:18px!important;border-radius:24px!important;background:#fffefa!important;box-shadow:0 28px 90px #102d2170!important}
-.home-explore-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
-.home-explore-list button{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;align-items:flex-end!important;gap:10px!important;min-height:118px!important;padding:14px!important;border:1px solid #ffffff66!important;border-radius:17px!important;color:#fff!important;text-align:left!important;background-size:cover!important;background-position:center!important;box-shadow:0 8px 22px #173d2c1c!important}
-.home-explore-list button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,34,25,.84),rgba(8,34,25,.45))!important}
-.home-explore-list button:nth-child(1){background-image:url("./mimbar-hero.jpg")!important}
-.home-explore-list button:nth-child(2){background-image:url("./mimbar-hero-learning.png")!important}
-.home-explore-list button:nth-child(3){background-image:url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important}
-.home-explore-list button:nth-child(4){background-image:url("./mimbar-hero-learning.png")!important}
-.home-explore-list button:nth-child(5){background-image:linear-gradient(135deg,#244d3c,#789276)!important}
-.home-explore-list button:nth-child(6){background-image:linear-gradient(135deg,#445d50,#b49a69)!important}
-.home-explore-list button:nth-child(7){background-image:linear-gradient(135deg,#203d32,#758e7c)!important}
-.home-explore-list button>*{position:relative!important;z-index:1!important}
-.home-explore-list button .home-explore-item-icon{width:39px!important;height:39px!important;display:grid!important;place-items:center!important;border-radius:12px!important;background:#ffffff2a!important;border:1px solid #ffffff66!important;color:#f7e7bd!important;font-size:20px!important;flex:none!important}
-.home-explore-list button span:nth-child(2){display:grid!important;gap:4px!important;min-width:0!important}
-.home-explore-list button b{font-size:13px!important;color:#fff!important}
-.home-explore-list button small{font-size:10px!important;line-height:1.4!important;color:#f1f4ee!important}
-.home-explore-list button span:last-child{margin-left:auto!important;color:#f1dfad!important;font-size:20px!important}
-.home-image-credits{font-size:9px!important;line-height:1.45!important;color:#87938a!important;margin:12px 2px 0!important}
-.home-image-credits a{color:#416c57!important;text-decoration:underline!important}
-@media(max-width:700px){
- #home>.home-compact-hero{min-height:310px!important;padding:22px 19px!important;border-radius:23px!important}
- #home .home-compact-copy{max-width:100%!important}
- #home .home-compact-copy h1{font-size:clamp(29px,8vw,36px)!important}
- #home .home-compact-copy p{font-size:12px!important;max-width:90%!important}
- #home .home-compact-copy .actions{flex-direction:column!important;align-items:flex-start!important}
- #home .home-compact-copy .actions .btn{min-height:44px!important;font-size:11px!important;padding:10px 13px!important}
- #home .home-info-row{gap:9px!important}
- #home .prayer-count-card{min-height:84px!important;padding:12px!important}
- #home .home-nearest-launch{min-height:82px!important;padding:12px!important}
- #home .home-shortcuts{gap:8px!important}
- #home .home-shortcuts button{min-height:86px!important;padding:10px!important;gap:8px!important}
- #home .home-shortcuts .quick-icon{width:38px!important;height:38px!important;font-size:20px!important}
- #home .home-quran-radio{min-height:86px!important;padding:10px!important;gap:9px!important}
- #home .home-radio-art{width:38px!important;height:38px!important;flex-basis:38px!important}
- #home .mimbar-radio-play{width:46px!important;height:46px!important;flex-basis:46px!important}
- #home .home-events{padding:13px!important}
- #home .home-events .home-section-heading h2{font-size:15px!important}
- #home .home-explore-launch{min-height:66px!important;padding:12px!important}
- .home-explore-dialog{width:calc(100vw - 20px)!important;max-height:calc(100dvh - 30px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;padding:13px!important}
- .home-explore-list{grid-template-columns:1fr!important;gap:8px!important}
- .home-explore-list button{min-height:88px!important;padding:11px!important}
- .home-image-credits{font-size:8px!important}
-}
-@media(prefers-reduced-motion:reduce){#home .mimbar-radio-play{transition:none!important}}
-</style>
+
 
 </body></html>
-<style id="mimbar-v100-mobile-performance">
-@media(max-width:900px),(pointer:coarse){
- html,body{scroll-behavior:auto!important;overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}
- body,main,.app{transform:none!important;filter:none!important}
- .page:not(.active){display:none!important}
- .live-organizer:not([open])>.live-organizer-content{display:none!important}
- .live-organizer,.live-reading-pane,.panel,.card{content-visibility:auto;contain-intrinsic-size:auto 220px}
- .live-organizer,.live-reading-pane,.panel{box-shadow:none!important}
- .live-organizer-chevron{transition:none!important}
-}
-</style>
