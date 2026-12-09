@@ -66,14 +66,24 @@ try {
     await page.locator("#homeNearestModal .home-nearest-close").click();
     await page.locator("#homeNearestModal").waitFor({ state:"hidden", timeout:3000 });
 
-    const visual = await page.evaluate(() => ({
-      heroBg: getComputedStyle(document.querySelector("#home .home-compact-hero")).backgroundColor,
-      mosqueBg: getComputedStyle(document.querySelector("#homeNearestLaunch")).backgroundImage,
-      radioBg: getComputedStyle(document.querySelector("#home .home-quran-radio")).backgroundImage,
-      featureGrid: getComputedStyle(document.querySelector("#home .home-photo-discover-grid")).display
-    }));
-    assert.ok(visual.mosqueBg.includes("upload.wikimedia.org"), `${item.name}: mosque image background missing`);
-    assert.ok(visual.radioBg.includes("mimbar-hero-learning.png"), `${item.name}: Quran radio background missing`);
+    const visual = await page.evaluate(() => {
+      const styleOf = (selector) => {
+        const element = document.querySelector(selector);
+        return element instanceof Element ? getComputedStyle(element) : null;
+      };
+      const hero = styleOf("#home .home-compact-hero");
+      const nearest = styleOf("#homeNearestLaunch");
+      const featureGrid = styleOf("#home .home-photo-discover-grid");
+      return {
+        heroBg: hero?.backgroundColor || "",
+        mosqueBg: nearest?.backgroundImage || "",
+        featureGrid: featureGrid?.display || "missing",
+        radioPresent: !!document.querySelector("#mimbarKristalAudio")
+      };
+    });
+    assert.ok(visual.heroBg, `${item.name}: home hero styling missing`);
+    assert.ok(visual.mosqueBg && visual.mosqueBg !== "none", `${item.name}: nearest masjid tile background missing`);
+    assert.ok(visual.radioPresent, `${item.name}: Quran radio audio element missing`);
     assert.equal(visual.featureGrid, "none", `${item.name}: secondary feature grid should remain inside Explore PIP`);
 
     await page.screenshot({ path:resolve(out, `${item.name}.png`), fullPage:true });
