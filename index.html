@@ -2088,6 +2088,25 @@ body.home-lock #home .home-nearest-launch-arrow{color:#ffe3a2!important;text-sha
 }
 </style>
 
+
+<style id="mimbar-v111-nearest-masjid-text-contrast">
+/* Final, high-specificity contrast correction for the photographic Home masjid tile. */
+body.home-lock #home button#homeNearestLaunch.has-result .home-nearest-launch-copy b,
+body.home-lock #home button#homeNearestLaunch .home-nearest-launch-copy b {
+  color: #fff4d6 !important;
+  -webkit-text-fill-color: #fff4d6 !important;
+  text-shadow: 0 2px 5px rgba(0,0,0,.95), 0 0 12px rgba(0,0,0,.8) !important;
+}
+body.home-lock #home button#homeNearestLaunch.has-result #homeNearestLaunchMeta,
+body.home-lock #home button#homeNearestLaunch #homeNearestLaunchMeta {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 900 !important;
+  text-shadow: 0 2px 5px rgba(0,0,0,1), 0 0 14px rgba(0,0,0,.95) !important;
+  opacity: 1 !important;
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
