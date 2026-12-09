@@ -2107,6 +2107,11 @@ body.home-lock #home button#homeNearestLaunch #homeNearestLaunchMeta {
 }
 </style>
 
+
+<style id="mimbar-v120-ceramah-section-visibility">
+body.home-lock.ceramah-open #home>.home-events{display:block!important;visibility:visible!important;opacity:1!important}
+body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
+</style>
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -2179,7 +2184,7 @@ body.home-lock #home button#homeNearestLaunch #homeNearestLaunchMeta {
   </button>
   <div class="home-shortcuts">
    <button onclick="MIMBAR_DAILY.open('qibla')"><span class="quick-icon blue">⌖</span><span><b>Qibla</b><small>Direction</small></span></button>
-   <button type="button" id="homeCeramahShortcut" onclick="event.preventDefault();event.stopPropagation();window.mimbarOpenCeramah && window.mimbarOpenCeramah(event)"><span class="quick-icon lilac">✦</span><span><b>Majlis &amp; Ceramah</b><small>Upcoming religious events</small></span><span aria-hidden="true">↗</span></button>
+   <button type="button" id="homeCeramahShortcut"><span class="quick-icon lilac">✦</span><span><b>Majlis &amp; Ceramah</b><small>Upcoming religious events</small></span><span aria-hidden="true">↗</span></button>
   </div>
 
  </section>
@@ -6333,31 +6338,39 @@ body.home-lock #home .home-shortcuts button:last-child small,
 </style>
 
 
-<script id="mimbar-v119-ceramah-navigation-touch-fix">
+<script id="mimbar-v120-ceramah-stable-navigation">
 (function(){
  function openCeramah(){
   const target=document.getElementById("homeEventsSection");
   if(!target)return;
-  const home=document.getElementById("home");
-  if(home&&!home.classList.contains("active")&&typeof window.go==="function")window.go("home");
+  if(!document.getElementById("home")?.classList.contains("active")&&typeof window.go==="function")window.go("home");
+  /* Keep the compact-home layout locked. Only reveal the events section;
+     unlocking home-lock rearranged the cards during iOS touch activation. */
+  document.body.classList.add("ceramah-open");
   target.style.scrollMarginTop="24px";
-  target.style.display="block";
-  target.style.visibility="visible";
-  target.style.opacity="1";
-  /* Defer the home-layout unlock until the tap/click has fully completed.
-     Removing home-lock inside the click handler caused the mobile cards to
-     reflow under the finger, allowing the same tap to land on the Qibla tile. */
-  window.setTimeout(function(){
-   document.body.classList.remove("home-lock");
-   requestAnimationFrame(function(){
-    const y=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-18;
-    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
-    target.classList.add("ceramah-section-highlight");
-    window.setTimeout(function(){target.classList.remove("ceramah-section-highlight");},1400);
-   });
-  },120);
+  requestAnimationFrame(function(){
+   const y=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-18;
+   window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+   target.classList.add("ceramah-section-highlight");
+   window.setTimeout(function(){target.classList.remove("ceramah-section-highlight");},1400);
+  });
  }
  window.mimbarOpenCeramah=openCeramah;
+ const bind=function(){
+  const button=document.getElementById("homeCeramahShortcut");
+  if(!button||button.dataset.ceramahBound==="1")return;
+  button.dataset.ceramahBound="1";
+  /* Capture phase ensures this shortcut cannot fall through to another
+     dashboard card's handler after an iPhone touch/layout transition. */
+  button.addEventListener("click",function(e){
+   e.preventDefault();
+   e.stopPropagation();
+   e.stopImmediatePropagation();
+   openCeramah();
+  },true);
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind,{once:true});
+ else bind();
 })();
 </script>
 <style id="mimbar-v118-ceramah-shortcut-feedback">
