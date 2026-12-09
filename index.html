@@ -2130,6 +2130,29 @@ body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
 .nav-coming-soon{margin:0 0 0 auto!important;font-size:7px!important;padding:2px 5px!important;letter-spacing:0!important}
 </style>
 
+<style id="mimbar-v122-community-events-tabs">
+.home-events .events-updated-note{display:block;margin-top:4px;color:#7c8980;font-size:10px;line-height:1.45}
+.event-filter-tabs{display:flex;gap:7px;margin:12px 0 11px;overflow-x:auto}
+.event-filter{border:1px solid #dce5dc;border-radius:999px;background:#f5f7f2;color:#617269;padding:8px 11px;font:700 10px 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.event-filter span{display:inline-grid;place-items:center;min-width:17px;height:17px;margin-left:3px;border-radius:50%;background:#e3e9e1;color:#536b5b;font-size:9px}
+.event-filter.active{background:#244d3d;color:#fff;border-color:#244d3d}
+.event-filter.active span{background:#ffffff30;color:#fff}
+#homeEventsList .event-card{align-items:flex-start;text-decoration:none;color:inherit}
+#homeEventsList .event-card-content{flex:1;min-width:0}
+#homeEventsList .event-card-content>b{display:block;line-height:1.4;margin-top:3px}
+#homeEventsList .event-extra{display:block;margin-top:4px;line-height:1.45}
+.event-state{display:inline-flex;width:max-content;border-radius:999px;padding:3px 7px;font-size:8px;font-weight:850;letter-spacing:.35px;background:#e9eee8;color:#536c5a}
+.event-state.live{background:#dff2e6;color:#17643d}
+.event-state.past{background:#eceeeb;color:#737c75}
+.event-source-watchlist{margin-top:12px;border-top:1px solid #e5eae3;padding-top:10px}
+.event-source-watchlist summary{font-size:10px;font-weight:800;color:#416c52;cursor:pointer}
+.event-source-watchlist summary span{float:right;color:#8b958d;font-size:9px;font-weight:600}
+.event-source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.event-source-list a{display:flex;flex-direction:column;gap:2px;padding:8px 9px;border:1px solid #e3e9e1;border-radius:10px;background:#f7f8f4;color:#385a47;text-decoration:none;font-size:9px;font-weight:750;min-width:0}
+.event-source-list small{font-size:8px;color:#879188;font-weight:600;overflow-wrap:anywhere}
+.event-source-watchlist p{font-size:9px;line-height:1.5;color:#858f87;margin:9px 2px 0}
+@media(max-width:560px){.event-source-list{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -2209,12 +2232,28 @@ body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
 
  <section class="home-events" id="homeEventsSection">
   <div class="home-section-heading">
-   <div><div class="eyebrow">FROM VERIFIED SOURCES</div><h2>Upcoming Majlis & Ceramah</h2></div>
-   <a href="https://www.mora.gov.bn/SitePages/Home.aspx" target="_blank" rel="noopener">MORA announcements ↗</a>
+   <div><div class="eyebrow">BRUNEI MASJID & COMMUNITY</div><h2>Majlis & Ceramah</h2><small class="events-updated-note">Announcements from official sources and connected masjid channels</small></div>
+   <a href="https://www.mora.gov.bn/SitePages/Home.aspx" target="_blank" rel="noopener">MORA ↗</a>
   </div>
-  <div id="homeEventsList" class="home-events-list">
-   <div class="event-empty"><span class="event-empty-icon">✦</span><div><b>Checking official announcements</b><small>Verified events will appear here when the latest listings are synced.</small></div></div>
+  <div class="event-filter-tabs" role="tablist" aria-label="Filter religious events">
+   <button type="button" class="event-filter active" data-event-filter="upcoming" role="tab" aria-selected="true">Upcoming <span id="eventCountUpcoming">0</span></button>
+   <button type="button" class="event-filter" data-event-filter="live" role="tab" aria-selected="false">Happening now <span id="eventCountLive">0</span></button>
+   <button type="button" class="event-filter" data-event-filter="past" role="tab" aria-selected="false">Past <span id="eventCountPast">0</span></button>
   </div>
+  <div id="homeEventsList" class="home-events-list" aria-live="polite">
+   <div class="event-empty"><span class="event-empty-icon">✦</span><div><b>Loading community announcements</b><small>Events are grouped by date and linked to their original source.</small></div></div>
+  </div>
+  <details class="event-source-watchlist">
+   <summary>Community channels being prepared <span>5 masjid accounts</span></summary>
+   <div class="event-source-list">
+    <a href="https://www.instagram.com/beliamasjidsenegara.bn/" target="_blank" rel="noopener">Belia Masjid Senegara <small>@beliamasjidsenegara.bn</small></a>
+    <a href="https://www.instagram.com/official_moas/" target="_blank" rel="noopener">Masjid Omar Ali Saifuddien <small>@official_moas</small></a>
+    <a href="https://www.instagram.com/masjidbengkurong/" target="_blank" rel="noopener">Masjid Bengkurong <small>@masjidbengkurong</small></a>
+    <a href="https://www.instagram.com/beliamasjidashshaliheen/" target="_blank" rel="noopener">Belia Masjid Ash-Shaliheen <small>@beliamasjidashshaliheen</small></a>
+    <a href="https://www.instagram.com/masjid_rashidah_s.bolkiah/" target="_blank" rel="noopener">Masjid Rashidah Sa'adatul Bolkiah <small>@masjid_rashidah_s.bolkiah</small></a>
+   </div>
+   <p>Candidate public profiles. Automatic Instagram post syncing still requires an authorised feed/API connection; no posts are represented as imported yet.</p>
+  </details>
  </section>
 
  <section class="home-desktop-feature-grid" aria-label="Explore MIMBAR features">
