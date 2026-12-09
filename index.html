@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v100-prayer-modal-close-layout">
+<meta name="mimbar-build" content="v101-nearest-masjid-result-spotlight">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3950,13 +3950,13 @@ console.info("MIMBAR Firebase connected", {
  function renderHomeNearest(item,message){
   const n=$('homeNearestName'),m=$('homeNearestMeta'),btn=$('homeNearestMapToggle');
   if(!n||!m)return;
-  if(!item){n.textContent="Find your nearest masjid";m.textContent=message||"Allow location access to calculate the closest prayer place.";if(btn)btn.disabled=true;const launch=$('homeNearestLaunchMeta');if(launch)launch.textContent="Find a nearby prayer place";return;}
+  if(!item){n.textContent="Find your nearest masjid";m.textContent=message||"Allow location access to calculate the closest prayer place.";if(btn)btn.disabled=true;const launch=$('homeNearestLaunchMeta'),launchCard=$('homeNearestLaunch');if(launch)launch.textContent="Find a nearby prayer place";if(launchCard)launchCard.classList.remove('has-result');return;}
   homeNearestItem=item;n.textContent=item.name;
   const accuracy=Number.isFinite(coords?.accuracy)?' · GPS ±'+Math.round(coords.accuracy)+' m':'';
   const sourceNote=item.source==='OpenStreetMap'?' · Map data': ' · Reference listing';
   m.textContent=(Number.isFinite(item.distance)?item.distance.toFixed(1)+" km away":"Distance unavailable")+" · "+(item.kampong||item.district||"Brunei")+accuracy+sourceNote;
   if(btn)btn.disabled=false;
-  const launch=$('homeNearestLaunchMeta');if(launch)launch.textContent=(Number.isFinite(item.distance)?item.distance.toFixed(1)+' km · ':'')+item.name;
+  const launch=$('homeNearestLaunchMeta'),launchCard=$('homeNearestLaunch');if(launch)launch.textContent=(Number.isFinite(item.distance)?item.distance.toFixed(1)+' km away · ':'')+item.name;if(launchCard)launchCard.classList.add('has-result');
   const wrap=$('homeNearestMapWrap'),frame=$('homeNearestMap'),dir=$('homeNearestDirections');
   if(frame){const pad=.012;const lat=item.lat,lon=item.lon;frame.src="https://www.openstreetmap.org/export/embed.html?bbox="+(lon-pad)+"%2C"+(lat-pad)+"%2C"+(lon+pad)+"%2C"+(lat+pad)+"&layer=mapnik&marker="+lat+"%2C"+lon;}
   if(dir)dir.href="https://www.google.com/maps/dir/?api=1&destination="+item.lat+","+item.lon;
@@ -5294,6 +5294,21 @@ body:not(.home-lock) .live-organizer-content{
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)paint();});
 })();
 </script>
+
+
+<style id="mimbar-v101-nearest-masjid-result-spotlight">
+/* Make a successful nearby search immediately readable on the Home screen. */
+#home .home-nearest-launch{box-sizing:border-box!important;min-height:76px!important;padding:12px 15px!important;gap:12px!important;border-radius:18px!important}
+#home .home-nearest-launch-icon{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:14px!important;font-size:25px!important}
+#home .home-nearest-launch-copy{min-width:0!important;gap:4px!important}
+#home .home-nearest-launch-copy b{font-size:14px!important;line-height:1.25!important}
+#home .home-nearest-launch-copy small{display:block!important;max-width:100%!important;overflow:visible!important;white-space:normal!important;text-overflow:clip!important;font-size:13px!important;font-weight:650!important;line-height:1.35!important;color:#526f60!important}
+#home .home-nearest-launch.has-result{min-height:84px!important;background:linear-gradient(110deg,#e4f1e4 0%,#f5f8ef 58%,#fffefa 100%)!important;border:1.5px solid #9fbea5!important;box-shadow:0 5px 18px #28543f18,inset 4px 0 0 #4d8964!important}
+#home .home-nearest-launch.has-result .home-nearest-launch-icon{width:50px!important;height:50px!important;flex-basis:50px!important;background:#d4e8d7!important;font-size:28px!important}
+#home .home-nearest-launch.has-result .home-nearest-launch-copy small{font-size:14px!important;font-weight:800!important;color:#28543f!important}
+#home .home-nearest-launch-arrow{font-size:23px!important;flex:0 0 auto!important}
+@media(max-width:390px){#home .home-nearest-launch{padding:11px 12px!important;gap:10px!important}#home .home-nearest-launch.has-result .home-nearest-launch-copy small{font-size:13px!important}}
+</style>
 
 </body></html>
 <style id="mimbar-v100-mobile-performance">
