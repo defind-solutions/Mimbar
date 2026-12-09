@@ -5741,6 +5741,91 @@ body.home-lock #home .home-compact-hero .home-compact-copy .actions .btn:first-c
 #home>.home-events,#home>.home-desktop-feature-grid,#home>#homeExploreSection,#home>.home-discover-compact,#home .home-discover-compact{display:none!important}
 </style>
 
+
+<style id="mimbar-v108-restore-home-visuals-and-feature-pip">
+/* v108 — restore the missing home-card artwork and the feature/PIP entry point. */
+#home .prayer-count-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(circle at 94% 14%,rgba(213,182,109,.22) 0 34px,transparent 35px),
+    radial-gradient(circle at 94% 14%,transparent 0 54px,rgba(65,108,87,.12) 55px 56px,transparent 57px),
+    linear-gradient(112deg,#f8f4e8 0%,#edf3e9 52%,#dfeae0 100%)!important;
+  border:1px solid #d8e4d7!important;
+  box-shadow:0 9px 24px rgba(36,77,60,.09),inset 0 1px 0 #fff!important;
+}
+#home .prayer-count-card:after{
+  content:"";position:absolute;z-index:-1;right:13px;top:50%;width:112px;height:112px;
+  transform:translateY(-50%);border:1px solid rgba(65,108,87,.16);border-radius:50%;
+  box-shadow:0 0 0 11px rgba(65,108,87,.045),0 0 0 24px rgba(65,108,87,.035);
+  pointer-events:none;
+}
+#home .prayer-count-left,#home .prayer-count-right{position:relative;z-index:1}
+#home .home-shortcuts{display:contents!important}
+#home .home-shortcuts>button{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:118px!important;border-radius:19px!important;padding:15px!important;
+  border:1px solid rgba(255,255,255,.48)!important;
+  box-shadow:0 9px 23px rgba(25,58,43,.14)!important;
+}
+#home .home-shortcuts>button:first-child{
+  background-image:linear-gradient(90deg,rgba(8,37,29,.78),rgba(8,37,29,.28)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/QiblaMat.jpg/960px-QiblaMat.jpg")!important;
+  background-size:cover!important;background-position:center 52%!important;
+  color:#fffefa!important;
+}
+#home .home-shortcuts>button:last-child{
+  background-image:linear-gradient(90deg,rgba(8,37,29,.82),rgba(8,37,29,.32)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg")!important;
+  background-size:cover!important;background-position:center 48%!important;
+  color:#fffefa!important;
+}
+#home .home-shortcuts>button:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(135deg,rgba(10,43,32,.12),rgba(10,43,32,.30))!important;
+  pointer-events:none;
+}
+#home .home-shortcuts>button .quick-icon{
+  position:relative!important;z-index:1!important;flex:0 0 46px!important;
+  width:46px!important;height:46px!important;border-radius:15px!important;
+  background:rgba(255,255,255,.2)!important;border:1px solid rgba(255,255,255,.48)!important;
+  color:#f4e2b2!important;backdrop-filter:blur(7px)!important;
+}
+#home .home-shortcuts>button b,#home .home-shortcuts>button small{
+  position:relative!important;z-index:1!important;color:#fffefa!important;
+}
+#home .home-shortcuts>button small{color:#f0f4ec!important}
+#home .home-shortcuts>button:first-child:after{
+  content:"";position:absolute;z-index:0;right:-16px;top:50%;width:94px;height:94px;
+  transform:translateY(-50%);border:1px solid rgba(244,226,178,.62);border-radius:50%;
+  box-shadow:0 0 0 10px rgba(244,226,178,.11),0 0 0 21px rgba(244,226,178,.07);
+  pointer-events:none;
+}
+/* Bring back the compact feature cards and the existing Explore-all PIP/modal trigger. */
+#home .home-discover-compact,body.home-lock #home .home-discover-compact,
+#home>#homeExploreSection,body.home-lock #home>#homeExploreSection{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;margin:4px 0 18px!important;
+}
+#home .home-explore-intro{display:block!important;margin:0 0 12px!important}
+#home .home-photo-discover-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#home .home-photo-card{display:flex!important;min-height:132px!important}
+#home .home-explore-launch{display:flex!important;visibility:visible!important;opacity:1!important}
+#home .home-explore-modal[hidden]{display:none!important}
+@media(max-width:700px){
+  #home .prayer-count-card{min-height:98px!important;padding:14px!important}
+  #home .home-shortcuts>button{min-height:106px!important;padding:12px!important;gap:9px!important}
+  #home .home-shortcuts>button .quick-icon{width:40px!important;height:40px!important;flex-basis:40px!important}
+  #home .home-shortcuts>button b{font-size:13px!important}
+  #home .home-shortcuts>button small{font-size:10px!important}
+  #home .home-photo-discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  #home .home-photo-card{min-height:124px!important;padding:12px!important}
+  #home .home-explore-launch{min-height:62px!important}
+}
+@media(max-width:380px){
+  #home .home-shortcuts>button{min-height:96px!important;padding:9px!important}
+  #home .home-shortcuts>button b{font-size:11px!important}
+  #home .home-photo-card{min-height:116px!important}
+}
+</style>
+
 </body></html>
 <style id="mimbar-v104-spacious-home">
 /* v104: restore natural scrolling and give the home screen a calm, spacious hierarchy.
