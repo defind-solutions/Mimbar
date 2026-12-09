@@ -3633,7 +3633,7 @@ async function loadCollectedEventFeed(){
   }catch(socialError){console.warn("MIMBAR social event feed unavailable:",socialError);}
   let publicSocialEvents=[];
   try{
-   const publicResponse=await fetch("./public-social-events.json?v=1",{cache:"no-store"});
+   const publicResponse=await fetch("./public-social-events.json?v=2",{cache:"no-store"});
    if(publicResponse.ok){
     const publicPayload=await publicResponse.json();
     publicSocialEvents=Array.isArray(publicPayload.events)?publicPayload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\\d{2}-\\d{2}-\\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
