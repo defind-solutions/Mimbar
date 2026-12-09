@@ -66,6 +66,19 @@ def page_text(raw):
     value = re.sub(r"(?i)<br\s*/?>|</(p|div|li|h[1-6]|article|section)>", "\n", value)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", value))).strip()
 
+def extract_event_time(text):
+    match = re.search(r"\b(?:pukul|jam)\s*([01]?\d|2[0-3])(?:[:.]([0-5]\d))?\s*(pagi|petang|malam|am|pm)?\b", text or "", re.I)
+    if not match: return "", "", ""
+    hour=int(match.group(1)); minute=int(match.group(2) or 0); period=(match.group(3) or "").lower()
+    if period in ("petang","malam","pm") and hour < 12: hour += 12
+    if period in ("pagi","am") and hour == 12: hour = 0
+    display=match.group(0).strip()
+    return display, f"{hour:02d}:{minute:02d}", ""
+
+def extract_event_venue(text):
+    match=re.search(r"\b(?:bertempat\s+di|di|at)\s+((?:Masjid|Surau|Mushalla|Mushola|Balai Ibadat|Dewan|Auditorium|Universiti)\b[^.;,\n]{2,100})",text or "",re.I)
+    return re.sub(r"\s+"," ",match.group(1)).strip() if match else ""
+
 def event_date_from(text, title=""):
     # A date must be tied to event wording, or appear in the announcement headline.
     context = re.compile(r"(?:akan\s+)?(?:diadakan|berlangsung|dilaksanakan|dijalankan|bermula|pada|from|on)\s*(?:pada)?\s*((?:20\d{2}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[./-]\d{1,2}[./-]20\d{2}|\d{1,2}\s+(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)\s+20\d{2}))", re.I)
@@ -116,13 +129,16 @@ for query in QUERIES:
         if not event_date:
             # Never substitute an article publication date for an event date.
             continue
+        event_time, start_time, _ = extract_event_time(article_text)
+        venue = extract_event_venue(article_text)
         key = (title.lower(), event_date, final_url)
         stable_id = hashlib.sha256("|".join(key).encode("utf-8")).hexdigest()[:16]
         events["|".join(key)] = {
             "id": "web-" + stable_id,
             "contentType": "event", "published": True,
             "title": title[:220], "eventDate": event_date,
-            "venue": "", "organiser": "Brunei official government / education source",
+            "venue": venue, "time": event_time, "startTime": start_time,
+            "organiser": "Brunei official government / education source",
             "sourceName": host, "sourceUrl": final_url,
             "description": re.sub(r"\s+", " ", desc)[:320],
             "sourceTier": "official-government", "collectedAt": dt.datetime.now(dt.timezone.utc).isoformat()
