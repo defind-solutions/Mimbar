@@ -1,6 +1,12 @@
 name: MIMBAR public social event discovery
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/collect_public_social_events.py"
+      - "data/social-source-registry.json"
+      - ".github/workflows/mimbar-public-social-events.yml"
   schedule:
     - cron: "23 */4 * * *"
 permissions:
