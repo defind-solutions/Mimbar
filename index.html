@@ -2179,7 +2179,7 @@ body.home-lock #home button#homeNearestLaunch #homeNearestLaunchMeta {
   </button>
   <div class="home-shortcuts">
    <button onclick="MIMBAR_DAILY.open('qibla')"><span class="quick-icon blue">⌖</span><span><b>Qibla</b><small>Direction</small></span></button>
-   <button type="button" id="homeCeramahShortcut" onclick="window.mimbarOpenCeramah && window.mimbarOpenCeramah()"><span class="quick-icon lilac">✦</span><span><b>Majlis &amp; Ceramah</b><small>Upcoming religious events</small></span><span aria-hidden="true">↗</span></button>
+   <button type="button" id="homeCeramahShortcut" onclick="event.preventDefault();event.stopPropagation();window.mimbarOpenCeramah && window.mimbarOpenCeramah(event)"><span class="quick-icon lilac">✦</span><span><b>Majlis &amp; Ceramah</b><small>Upcoming religious events</small></span><span aria-hidden="true">↗</span></button>
   </div>
 
  </section>
@@ -6333,26 +6333,29 @@ body.home-lock #home .home-shortcuts button:last-child small,
 </style>
 
 
-<script id="mimbar-v118-ceramah-shortcut-navigation">
+<script id="mimbar-v119-ceramah-navigation-touch-fix">
 (function(){
  function openCeramah(){
   const target=document.getElementById("homeEventsSection");
   if(!target)return;
   const home=document.getElementById("home");
-  if(home&&!home.classList.contains("active")){
-   if(typeof window.go==="function")window.go("home");
-  }
-  document.body.classList.remove("home-lock");
+  if(home&&!home.classList.contains("active")&&typeof window.go==="function")window.go("home");
   target.style.scrollMarginTop="24px";
   target.style.display="block";
   target.style.visibility="visible";
   target.style.opacity="1";
-  requestAnimationFrame(function(){
-   const y=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-18;
-   window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
-   target.classList.add("ceramah-section-highlight");
-   window.setTimeout(function(){target.classList.remove("ceramah-section-highlight");},1400);
-  });
+  /* Defer the home-layout unlock until the tap/click has fully completed.
+     Removing home-lock inside the click handler caused the mobile cards to
+     reflow under the finger, allowing the same tap to land on the Qibla tile. */
+  window.setTimeout(function(){
+   document.body.classList.remove("home-lock");
+   requestAnimationFrame(function(){
+    const y=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-18;
+    window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
+    target.classList.add("ceramah-section-highlight");
+    window.setTimeout(function(){target.classList.remove("ceramah-section-highlight");},1400);
+   });
+  },120);
  }
  window.mimbarOpenCeramah=openCeramah;
 })();
