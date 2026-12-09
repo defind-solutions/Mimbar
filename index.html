@@ -5886,6 +5886,42 @@ body.home-lock #home .home-compact-hero .home-compact-copy .actions .btn:first-c
 }
 </style>
 
+
+<style id="mimbar-v110-force-feature-section-visible">
+/* v110: final cascade override — restore the Explore section on the mobile home page. */
+body.home-lock #home.page.active > section#homeExploreSection,
+#home.page.active > section#homeExploreSection{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;width:100%!important;height:auto!important;
+ min-height:0!important;max-height:none!important;overflow:visible!important;
+ margin:18px 0 28px!important;padding:16px!important;
+}
+body.home-lock #home.page.active > section#homeExploreSection .home-explore-intro,
+#home.page.active > section#homeExploreSection .home-explore-intro{
+ display:block!important;visibility:visible!important;
+}
+body.home-lock #home.page.active > section#homeExploreSection .home-photo-discover-grid,
+#home.page.active > section#homeExploreSection .home-photo-discover-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;visibility:visible!important;
+}
+body.home-lock #home.page.active > section#homeExploreSection .home-photo-card,
+#home.page.active > section#homeExploreSection .home-photo-card{
+ display:flex!important;visibility:visible!important;min-height:126px!important;
+}
+body.home-lock #home.page.active > section#homeExploreSection .home-explore-launch,
+#home.page.active > section#homeExploreSection .home-explore-launch{
+ display:flex!important;visibility:visible!important;width:100%!important;
+ min-height:62px!important;margin-top:12px!important;
+}
+@media(max-width:700px){
+ body.home-lock #home.page.active > section#homeExploreSection,
+ #home.page.active > section#homeExploreSection{margin:16px 0 28px!important;padding:14px!important}
+ body.home-lock #home.page.active > section#homeExploreSection .home-photo-card,
+ #home.page.active > section#homeExploreSection .home-photo-card{min-height:116px!important}
+}
+</style>
+
 </body></html>
 <style id="mimbar-v104-spacious-home">
 /* v104: restore natural scrolling and give the home screen a calm, spacious hierarchy.
