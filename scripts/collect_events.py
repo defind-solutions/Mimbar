@@ -79,9 +79,9 @@ for query in QUERIES:
         # Automated ingestion is limited to official Brunei government domains for this first release.
         if not (host == "gov.bn" or host.endswith(".gov.bn")):
             continue
-        event_date = parse_event_date(title)
+        event_date = parse_event_date(combined + ' ' + urllib.parse.unquote(link))
         if not event_date:
-            # Require an explicit event date in the headline; never substitute a page publication date.
+            # Require an explicit event date in the announcement title/summary or event-date URL field; never use the RSS publication timestamp.
             continue
         key = (title.lower(), event_date, final_url)
         stable_id = hashlib.sha256("|".join(key).encode("utf-8")).hexdigest()[:16]
