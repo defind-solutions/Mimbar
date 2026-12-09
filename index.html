@@ -3631,10 +3631,18 @@ async function loadCollectedEventFeed(){
     socialEvents=Array.isArray(socialPayload.events)?socialPayload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\d{2}-\d{2}-\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
    }
   }catch(socialError){console.warn("MIMBAR social event feed unavailable:",socialError);}
-  collectedEventFeed=[...officialEvents,...socialEvents];
+  let publicSocialEvents=[];
+  try{
+   const publicResponse=await fetch("./public-social-events.json?v=1",{cache:"no-store"});
+   if(publicResponse.ok){
+    const publicPayload=await publicResponse.json();
+    publicSocialEvents=Array.isArray(publicPayload.events)?publicPayload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\\d{2}-\\d{2}-\\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
+   }
+  }catch(publicError){console.warn("MIMBAR public social discovery feed unavailable:",publicError);}
+  collectedEventFeed=[...officialEvents,...socialEvents,...publicSocialEvents];
   renderHomeEvents(window.MIMBAR_FIREBASE?.data?.publicContent||[]);
   const stamp=document.getElementById("eventFeedUpdated");
-  if(stamp&&payload.generatedAt)stamp.textContent="Official + community feeds checked "+new Date(payload.generatedAt).toLocaleString();
+  if(stamp&&payload.generatedAt)stamp.textContent="Official + social discovery feeds checked "+new Date(payload.generatedAt).toLocaleString();
  }catch(error){console.warn("MIMBAR public event feed unavailable:",error);}
 }
 loadCollectedEventFeed();
