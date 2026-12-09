@@ -7,6 +7,7 @@ on:
   pull_request:
     branches:
       - main
+      - "revamp/visual-refresh"
   workflow_dispatch:
 
 permissions:
