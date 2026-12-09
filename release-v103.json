@@ -1,9 +1,9 @@
 {
   "app": "MIMBAR",
-  "release": "v103-test-prep",
+  "release": "v103-cinematic-test",
   "channel": "testing",
   "baseBranch": "revamp/visual-refresh",
-  "testBranch": "release/v103-cross-platform-test",
+  "testBranch": "release/v103-cinematic-home",
   "productionDeployment": false,
   "platforms": [
     "iOS Safari/PWA",
@@ -11,5 +11,5 @@
     "Desktop and tablet web"
   ],
   "qaGuide": "docs/QA-v103-cross-platform.md",
-  "note": "Test preparation metadata only; real-device QA and feature integration remain required."
+  "note": "Cinematic home UI has been layered onto the existing app; automated static checks and real-device regression remain required. Production deployment is disabled."
 }
