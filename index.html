@@ -2145,7 +2145,7 @@ body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
 .event-state.live{background:#dff2e6;color:#17643d}
 .event-state.past{background:#eceeeb;color:#737c75}
 .event-source-watchlist{margin-top:12px;border-top:1px solid #e5eae3;padding-top:10px}
-.event-source-watchlist summary{font-size:10px;font-weight:800;color:#416c52;cursor:pointer}
+.event-source-watchlist summary{font-size:10px;font-weight:800;color:#416c52;cursor:pointer}.event-source-watchlist summary{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;line-height:1.45}.event-source-watchlist summary span{float:none;display:block;max-width:100%;font-size:9px;line-height:1.45;overflow-wrap:anywhere;text-align:left}@media(max-width:560px){.event-source-watchlist summary{display:flex;flex-direction:column;gap:3px}.event-source-watchlist summary span{margin:0}}
 .event-source-watchlist summary span{float:right;color:#8b958d;font-size:9px;font-weight:600}
 .event-source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
 .event-source-list a{display:flex;flex-direction:column;gap:2px;padding:8px 9px;border:1px solid #e3e9e1;border-radius:10px;background:#f7f8f4;color:#385a47;text-decoration:none;font-size:9px;font-weight:750;min-width:0}
@@ -2243,7 +2243,7 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
 
  <section class="home-events" id="homeEventsSection">
   <div class="home-section-heading">
-   <div><div class="eyebrow">BRUNEI MASJID & COMMUNITY</div><h2>Majlis & Ceramah</h2><small class="events-updated-note">Announcements from official sources and connected masjid channels</small></div>
+   <div><div class="eyebrow">BRUNEI MASJID & COMMUNITY</div><h2>Majlis & Ceramah</h2><small class="events-updated-note">Announcements from official webpages and publicly indexed community posts</small></div>
    <a href="https://www.mora.gov.bn/SitePages/Home.aspx" target="_blank" rel="noopener">MORA ↗</a>
   </div>
   <div class="event-filter-tabs" role="tablist" aria-label="Filter religious events">
@@ -2255,7 +2255,7 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
    <div class="event-empty"><span class="event-empty-icon">✦</span><div><b>Loading community announcements</b><small>Events are grouped by date and linked to their original source.</small></div></div>
   </div>
   <details class="event-source-watchlist">
-   <summary>Brunei-wide source coverage <span>official web feeds + 5 community source links</span></summary>
+   <summary>Brunei-wide source directory <span>official sources + public social discovery</span></summary>
    <div class="event-source-list">
     <a href="https://www.mora.gov.bn/SitePages/Jabatan%20Hal%20Ehwal%20Masjid.aspx" target="_blank" rel="noopener">Jabatan Hal Ehwal Masjid <small>Official national mosque administration</small></a>
     <a href="https://linktr.ee/pdi_kheu" target="_blank" rel="noopener">Pusat Da’wah Islamiah <small>Official KHEU social channels</small></a>
@@ -2265,7 +2265,7 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
     <a href="https://www.instagram.com/beliamasjidashshaliheen/" target="_blank" rel="noopener">Belia Masjid Ash-Shaliheen <small>@beliamasjidashshaliheen</small></a>
     <a href="https://www.instagram.com/masjid_rashidah_s.bolkiah/" target="_blank" rel="noopener">Masjid Rashidah Sa'adatul Bolkiah <small>@masjid_rashidah_s.bolkiah</small></a>
    </div>
-   <p>Official Brunei government and university webpages are scanned automatically every 6 hours. Mosque social profiles are listed as source links; automatic post importing will be enabled only through authorised feeds or confirmed account connections.</p><small id="eventFeedUpdated" class="event-feed-updated">Official event feed checking on page load</small>
+   <p>Official webpages are checked automatically. Public social discovery checks search-indexed Instagram, Facebook and Telegram posts every 4 hours. Only posts with an explicit future event date are listed; coverage is not exhaustive and event details may need confirmation. The links below are source directories, not a claim that every account is monitored.</p><small id="eventFeedUpdated" class="event-feed-updated">Event feeds checked when this page loads</small>
   </details>
  </section>
 
@@ -3642,7 +3642,7 @@ async function loadCollectedEventFeed(){
   collectedEventFeed=[...officialEvents,...socialEvents,...publicSocialEvents];
   renderHomeEvents(window.MIMBAR_FIREBASE?.data?.publicContent||[]);
   const stamp=document.getElementById("eventFeedUpdated");
-  if(stamp&&payload.generatedAt)stamp.textContent="Official + social discovery feeds checked "+new Date(payload.generatedAt).toLocaleString();
+  if(stamp){const socialStamp=publicSocialEvents.length?"Public social posts: "+publicSocialEvents.length+" · ":"";stamp.textContent=socialStamp+"Official event feed checked "+new Date(payload.generatedAt).toLocaleString();}
  }catch(error){console.warn("MIMBAR public event feed unavailable:",error);}
 }
 loadCollectedEventFeed();
