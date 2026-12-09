@@ -67,11 +67,15 @@ else {
   }
 }
 
-const speechApi = /window\\.SpeechRecognition|window\\.webkitSpeechRecognition/.test(html);
-const recorderApi = /window\\.MediaRecorder/.test(html) && /getUserMedia/.test(html);
+const speechApi = html.includes("window.SpeechRecognition") || html.includes("window.webkitSpeechRecognition");
+const recorderApi = html.includes("window.MediaRecorder") && html.includes("getUserMedia");
 if (speechApi || recorderApi) pass("Live capture speech-recognition and/or recording fallback code detected");
 else warn("Live capture browser APIs were not detected; test microphone compatibility carefully.");
 if (/Illustrative preview/i.test(html)) warn("Some reference or data panels may contain illustrative preview copy; verify live source integration before production sign-off.");
+for (const marker of ["mimbar-v103-cinematic-home", "home-image-credits", "Sultan_Omar_Ali_Saifuddin_Mosque", "QiblaMat.jpg"]) {
+  if (html.includes(marker)) pass(`Cinematic home element found: ${marker}`);
+  else fail(`Missing cinematic home element: ${marker}`);
+}
 
 for (const message of warnings) console.log(`WARN  ${message}`);
 for (const message of failures) console.error(`FAIL  ${message}`);
