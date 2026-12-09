@@ -3562,6 +3562,9 @@ document.querySelectorAll("[data-event-filter]").forEach(btn=>btn.addEventListen
  document.querySelectorAll("[data-event-filter]").forEach(b=>{const on=b===btn;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));});
  renderHomeEvents(window.MIMBAR_FIREBASE?.data?.publicContent||[]);
 }));
+// Render the bundled official archive immediately so tab counters are correct on first paint,
+// without waiting for Firebase or the optional remote event feed to finish loading.
+renderHomeEvents(window.MIMBAR_FIREBASE?.data?.publicContent||[]);
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 async function loadCollectedEventFeed(){
