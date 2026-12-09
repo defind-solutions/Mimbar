@@ -2129,12 +2129,12 @@ body.home-lock #home .home-shortcuts button:last-child b{color:#203b31!important
   </button>
   <div class="home-shortcuts">
    <button onclick="MIMBAR_DAILY.open('qibla')"><span class="quick-icon blue">⌖</span><span><b>Qibla</b><small>Direction</small></span></button>
-   <button onclick="go('verify')"><span class="quick-icon lilac">✧</span><span><b>Quran &amp; Hadith</b><small>Verify a reference</small></span></button>
+   <button onclick="document.getElementById('homeEventsSection')?.scrollIntoView({behavior:'smooth',block:'start'})"><span class="quick-icon lilac">✦</span><span><b>Majlis &amp; Ceramah</b><small>Upcoming religious events</small></span></button>
   </div>
 
  </section>
 
- <section class="home-events">
+ <section class="home-events" id="homeEventsSection">
   <div class="home-section-heading">
    <div><div class="eyebrow">FROM VERIFIED SOURCES</div><h2>Upcoming Majlis & Ceramah</h2></div>
    <a href="https://www.mora.gov.bn/SitePages/Home.aspx" target="_blank" rel="noopener">MORA announcements ↗</a>
@@ -5518,6 +5518,25 @@ body:not(.home-lock) .live-organizer-content{
   }
   const now=Date.UTC(n.y,n.mo-1,n.d,n.h,n.mi,n.s);
   const seconds=Math.max(0,Math.floor((next.at-now)/1000));
+  // Progress from the previous prayer to the upcoming prayer, using the same official MORA row.
+  const today=rowFor(n.y,n.mo,n.d);
+  let previousAt=null;
+  if(today){
+   for(const prayer of ORDER){
+    const parsed=parse(today[prayer],prayer); if(!parsed)continue;
+    const at=Date.UTC(n.y,n.mo-1,n.d,parsed.h,parsed.mi,0);
+    if(at<=now)previousAt=at;
+   }
+  }
+  if(previousAt===null){
+   const yesterday=new Date(Date.UTC(n.y,n.mo-1,n.d-1));
+   const yr=rowFor(yesterday.getUTCFullYear(),yesterday.getUTCMonth()+1,yesterday.getUTCDate());
+   const last=parse(yr&&yr.Isyak,"Isyak");
+   if(last)previousAt=Date.UTC(yesterday.getUTCFullYear(),yesterday.getUTCMonth(),yesterday.getUTCDate(),last.h,last.mi,0);
+  }
+  const progress=previousAt!==null&&next.at>previousAt?Math.max(0,Math.min(1,(now-previousAt)/(next.at-previousAt))):0;
+  const prayerCard=document.querySelector("#home .prayer-count-card");
+  if(prayerCard)prayerCard.style.setProperty("--prayer-progress",(progress*100).toFixed(2)+"%");
   const hh=String(Math.floor(seconds/3600)).padStart(2,"0");
   const mm=String(Math.floor(seconds%3600/60)).padStart(2,"0");
   const ss=String(seconds%60).padStart(2,"0");
@@ -6175,6 +6194,42 @@ body.home-lock #home .home-shortcuts button:last-child small,
 @media(max-width:700px){
  #home .prayer-count-card:before{right:5%;width:112px;height:112px}
 }
+</style>
+
+
+<style id="mimbar-v115-prayer-colour-progress-and-events-card">
+/* Countdown-driven reveal: the prayer scene gradually gains colour as the next salah approaches. */
+#home .prayer-count-card{
+ --prayer-progress:0%;
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:linear-gradient(90deg,rgba(247,249,241,.93),rgba(237,244,235,.87)),url("./mimbar-hero-learning.png") center/cover no-repeat!important;
+}
+#home .prayer-count-card:after{
+ content:""!important;position:absolute!important;z-index:0!important;inset:0!important;
+ background:
+  linear-gradient(90deg,rgba(247,249,241,.14),rgba(236,245,235,.06)),
+  url("./mimbar-hero-learning.png") center/cover no-repeat!important;
+ clip-path:inset(0 calc(100% - var(--prayer-progress)) 0 0)!important;
+ opacity:.95!important;transition:clip-path 1s linear!important;pointer-events:none!important;
+}
+#home .prayer-count-left,#home .prayer-count-right{position:relative!important;z-index:1!important}
+#home .prayer-count-card:before{
+ content:""!important;position:absolute!important;z-index:2!important;top:0!important;bottom:0!important;
+ left:var(--prayer-progress)!important;width:2px!important;
+ background:linear-gradient(180deg,transparent,rgba(190,157,83,.65),transparent)!important;
+ box-shadow:0 0 12px rgba(190,157,83,.25)!important;pointer-events:none!important;
+}
+#home .home-shortcuts button:last-child{
+ background:
+  linear-gradient(100deg,rgba(10,39,29,.86),rgba(10,39,29,.52)),
+  url("./mimbar-hero-learning.png") center 55%/cover no-repeat!important;
+ border:1px solid rgba(255,255,255,.52)!important;box-shadow:0 8px 20px rgba(25,63,44,.15)!important;
+}
+#home .home-shortcuts button:last-child:before{display:block!important;background:linear-gradient(90deg,#0b2d22aa,#0b2d2244)!important}
+#home .home-shortcuts button:last-child .quick-icon{background:#ffffff2e!important;color:#f4e2b2!important;border-color:#ffffff66!important}
+#home .home-shortcuts button:last-child b,#home .home-shortcuts button:last-child small{color:#fff!important}
+#home .home-events{scroll-margin-top:22px!important}
+@media(prefers-reduced-motion:reduce){#home .prayer-count-card:after{transition:none!important}}
 </style>
 
 </body></html>
