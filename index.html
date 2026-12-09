@@ -3504,30 +3504,48 @@ function renderHomePrayer(records){
   if(window.__mimbarPrayerTimer)clearInterval(window.__mimbarPrayerTimer);
   window.__mimbarPrayerTimer=setInterval(update,1000);
 }
-function renderHomeEvents(records){
-  const root=document.getElementById("homeEventsList"); if(!root)return;
-  const today=new Date(); today.setHours(0,0,0,0);
-  const events=records.filter(x=>x.contentType==="event" && x.published===true && x.title && x.eventDate)
-    .filter(x=>{const d=new Date(x.eventDate+"T00:00:00");return !isNaN(d)&&d>=today})
-    .sort((a,b)=>a.eventDate.localeCompare(b.eventDate)).slice(0,4);
-  if(!events.length){
-    root.innerHTML='<div class="event-empty"><span class="event-empty-icon">✦</span><div><b>No verified upcoming listings yet</b><small>New announcements will appear here after they are checked against official sources.</small></div></div>';
-    return;
-  }
-  root.innerHTML=events.map(e=>{
-    const d=new Date(e.eventDate+"T00:00:00");
-    const day=String(d.getDate()).padStart(2,"0");
-    const month=d.toLocaleDateString("en",{month:"short"});
-    let safeUrl="";
-    try{const u=new URL(String(e.sourceUrl||""));if(u.protocol==="https:")safeUrl=u.href;}catch(_){}
-    const venue=e.venue?` · ${e.venue}`:"";
-    const time=e.time?` · ${e.time}`:"";
-    const body=`<div class="event-date"><b>${day}</b><small>${month}</small></div><div class="event-card-content"><b>${escapeHtml(e.title)}</b><small>${escapeHtml(time+venue)}</small><span class="event-source-hint">${safeUrl?"Open original announcement ↗":"Official source link not available yet"}</span></div>`;
-    return safeUrl
-      ? `<a class="event-card event-card-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open announcement: ${escapeHtml(e.title)}">${body}</a>`
-      : `<article class="event-card event-card-no-link" aria-label="${escapeHtml(e.title)}">${body}</article>`;
-  }).join("");
+let activeEventFilter="upcoming";
+const seededOfficialEvents=[
+ {id:"mora-malam-munajat-258",contentType:"event",published:true,title:"Malam Munajat KHEU Kali Ke-258 — Tazkirah: Nikmat Masa",eventDate:"2026-12-05",venue:"Mushalla Al-Ameen, Pusat Da'wah Islamiah (broadcast)",organiser:"Kementerian Hal Ehwal Ugama",sourceName:"MORA / KHEU",sourceUrl:"https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=5100",description:"Tazkirah delivered by Awang Muhammad Aminuddin bin Abu Bakar as part of Malam Munajat."}
+];
+function eventBucket(e,now){
+ const start=new Date((e.eventDate||"")+"T"+(e.startTime||"00:00")+":00");
+ const end=new Date((e.endDate||e.eventDate||"")+"T"+(e.endTime||"23:59")+":59");
+ if(!isNaN(start)&&!isNaN(end)&&now>=start&&now<=end)return "live";
+ return !isNaN(end)&&end<now?"past":"upcoming";
 }
+function renderHomeEvents(records){
+ const root=document.getElementById("homeEventsList");if(!root)return;
+ const now=new Date();
+ const all=seededOfficialEvents.concat((Array.isArray(records)?records:[]).filter(x=>x.contentType==="event"&&x.published===true&&x.title&&x.eventDate));
+ const seen=new Set();
+ const events=all.filter(e=>{const k=e.id||[e.title,e.eventDate,e.venue].join("|");if(seen.has(k))return false;seen.add(k);return true;});
+ const buckets={upcoming:[],live:[],past:[]};
+ events.forEach(e=>buckets[eventBucket(e,now)].push(e));
+ Object.keys(buckets).forEach(k=>buckets[k].sort((a,b)=>String(a.eventDate).localeCompare(String(b.eventDate))));
+ ["upcoming","live","past"].forEach(k=>{const el=document.getElementById("eventCount"+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.textContent=buckets[k].length;});
+ const selected=buckets[activeEventFilter]||[];
+ if(!selected.length){
+  const messages={upcoming:["No upcoming ceramah listings yet","No confirmed future event has been found in the connected sources."],live:["No event currently in progress","Confirmed events will appear here while they are taking place."],past:["No past events in the archive yet","Previously announced ceramah and tazkirah will be kept here."]};
+  root.innerHTML='<div class="event-empty"><span class="event-empty-icon">✦</span><div><b>'+messages[activeEventFilter][0]+'</b><small>'+messages[activeEventFilter][1]+'</small></div></div>';
+  return;
+ }
+ root.innerHTML=selected.map(e=>{
+  const d=new Date(e.eventDate+"T00:00:00");
+  const day=String(d.getDate()).padStart(2,"0"),month=d.toLocaleDateString("en",{month:"short"});
+  let safeUrl="";try{const u=new URL(String(e.sourceUrl||""));if(u.protocol==="https:")safeUrl=u.href;}catch(_){}
+  const venue=e.venue?" · "+e.venue:"",time=e.time?" · "+e.time:"";
+  const bucket=eventBucket(e,now),badge=bucket==="live"?"HAPPENING NOW":bucket==="past"?"PAST EVENT":"UPCOMING";
+  const details=[e.organiser,e.description].filter(Boolean).join(" · ");
+  const body='<div class="event-date"><b>'+day+'</b><small>'+month+'</small></div><div class="event-card-content"><span class="event-state '+bucket+'">'+badge+'</span><b>'+escapeHtml(e.title)+'</b><small>'+escapeHtml(time+venue)+'</small><small class="event-extra">'+escapeHtml(details)+'</small><span class="event-source-hint">'+escapeHtml(e.sourceName||"Source")+(safeUrl?" · Open original announcement ↗":" · Source link unavailable")+'</span></div>';
+  return safeUrl?'<a class="event-card event-card-link" href="'+escapeHtml(safeUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="Open announcement: '+escapeHtml(e.title)+'">'+body+'</a>':'<article class="event-card event-card-no-link">'+body+'</article>';
+ }).join("");
+}
+document.querySelectorAll("[data-event-filter]").forEach(btn=>btn.addEventListener("click",()=>{
+ activeEventFilter=btn.dataset.eventFilter||"upcoming";
+ document.querySelectorAll("[data-event-filter]").forEach(b=>{const on=b===btn;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));});
+ renderHomeEvents(window.MIMBAR_FIREBASE?.data?.publicContent||[]);
+}));
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 console.info("MIMBAR Firebase connected", {
