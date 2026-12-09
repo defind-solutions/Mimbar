@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-09",
+  "officialReference": {
+    "title": "Brunei Darussalam Statistical Yearbook 2024, Table 13.2",
+    "publisher": "Department of Economic Planning and Statistics, Ministry of Finance and Economy",
+    "url": "https://jpes.mofe.gov.bn/wp-content/uploads/2025/09/YearBook.pdf#page=114",
+    "counts": {
+      "mosques": 103,
+      "surau": 5,
+      "balaiIbadat": 11,
+      "total": 119,
+      "byDistrict": {
+        "Brunei-Muara": { "mosques": 60, "surau": 2, "balaiIbadat": 5, "total": 67 },
+        "Tutong": { "mosques": 25, "surau": 2, "balaiIbadat": 1, "total": 28 },
+        "Belait": { "mosques": 10, "surau": 0, "balaiIbadat": 3, "total": 13 },
+        "Temburong": { "mosques": 8, "surau": 1, "balaiIbadat": 2, "total": 11 }
+      }
+    },
+    "note": "These are published 2024 statistical totals, not a current live directory. Use them as a reconciliation benchmark, not as a substitute for the latest JHEM register."
+  },
+  "currentRegistrySeed": {
+    "file": "data/mosque-source-registry.json",
+    "total": 65,
+    "byDistrict": {
+      "Brunei-Muara": 48,
+      "Tutong": 2,
+      "Belait": 7,
+      "Temburong": 8
+    },
+    "byFacilityType": {
+      "masjid": 61,
+      "surau": 2,
+      "balai-ibadat": 2
+    },
+    "coverageStatus": "partial-seed-needs-official-reconciliation",
+    "note": "Do not label the 65 entries as all Brunei mosques or all religious facilities."
+  },
+  "socialAccountAudit": {
+    "confirmedAccounts": 0,
+    "candidateAccounts": 0,
+    "unverifiedAccounts": 0,
+    "note": "No social account is marked confirmed without an independently verifiable institution cross-link. Facebook/Instagram search results alone are insufficient to establish account ownership."
+  }
+}
