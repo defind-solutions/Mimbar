@@ -6232,6 +6232,27 @@ body.home-lock #home .home-shortcuts button:last-child small,
 @media(prefers-reduced-motion:reduce){#home .prayer-count-card:after{transition:none!important}}
 </style>
 
+
+<style id="mimbar-v116-true-monochrome-to-colour-reveal">
+#home .prayer-count-card{
+ background:linear-gradient(110deg,#eef0e9,#e5ebe2)!important;
+}
+#home .prayer-count-card:before{
+ content:""!important;position:absolute!important;z-index:0!important;inset:0!important;
+ background:url("./mimbar-hero-learning.png") center 55%/cover no-repeat!important;
+ filter:grayscale(1)!important;opacity:.23!important;pointer-events:none!important;
+}
+#home .prayer-count-card:after{
+ content:""!important;position:absolute!important;z-index:1!important;inset:0!important;
+ background:url("./mimbar-hero-learning.png") center 55%/cover no-repeat!important;
+ background-size:cover!important;
+ clip-path:inset(0 calc(100% - var(--prayer-progress)) 0 0)!important;
+ opacity:.66!important;transition:clip-path 1s linear!important;pointer-events:none!important;
+}
+#home .prayer-count-left,#home .prayer-count-right{position:relative!important;z-index:3!important}
+#home .prayer-count-card:focus-visible{outline:2px solid #b99b5b!important;outline-offset:3px!important}
+</style>
+
 </body></html>
 <style id="mimbar-v104-spacious-home">
 /* v104: restore natural scrolling and give the home screen a calm, spacious hierarchy.
