@@ -2153,6 +2153,17 @@ body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
 .event-source-watchlist p{font-size:9px;line-height:1.5;color:#858f87;margin:9px 2px 0}
 @media(max-width:560px){.event-source-list{grid-template-columns:1fr}}
 </style>
+<style id="mimbar-v123-ceramah-visible-fix">
+/* The events panel is intentionally hidden on the compact dashboard until opened. */
+body.ceramah-open.home-lock #home>.home-events,
+body.ceramah-open #home>.home-events{display:block!important;visibility:visible!important;opacity:1!important}
+body.ceramah-open #home{overflow:visible!important}
+body.ceramah-open #homeEventsSection{position:relative!important;z-index:6!important;margin-top:18px!important}
+body.ceramah-open #homeEventsList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;max-height:none!important;overflow:visible!important}
+body.ceramah-open #homeEventsSection .event-card{min-width:0!important}
+body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!important}
+@media(max-width:700px){body.ceramah-open #homeEventsList{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -2236,9 +2247,9 @@ body.home-lock.ceramah-open #home>.home-events{grid-area:auto!important}
    <a href="https://www.mora.gov.bn/SitePages/Home.aspx" target="_blank" rel="noopener">MORA ↗</a>
   </div>
   <div class="event-filter-tabs" role="tablist" aria-label="Filter religious events">
-   <button type="button" class="event-filter active" data-event-filter="upcoming" role="tab" aria-selected="true">Upcoming <span id="eventCountUpcoming">0</span></button>
+   <button type="button" class="event-filter" data-event-filter="upcoming" role="tab" aria-selected="false">Upcoming <span id="eventCountUpcoming">0</span></button>
    <button type="button" class="event-filter" data-event-filter="live" role="tab" aria-selected="false">Happening now <span id="eventCountLive">0</span></button>
-   <button type="button" class="event-filter" data-event-filter="past" role="tab" aria-selected="false">Past <span id="eventCountPast">0</span></button>
+   <button type="button" class="event-filter active" data-event-filter="past" role="tab" aria-selected="true">Past <span id="eventCountPast">0</span></button>
   </div>
   <div id="homeEventsList" class="home-events-list" aria-live="polite">
    <div class="event-empty"><span class="event-empty-icon">✦</span><div><b>Loading community announcements</b><small>Events are grouped by date and linked to their original source.</small></div></div>
@@ -3504,7 +3515,7 @@ function renderHomePrayer(records){
   if(window.__mimbarPrayerTimer)clearInterval(window.__mimbarPrayerTimer);
   window.__mimbarPrayerTimer=setInterval(update,1000);
 }
-let activeEventFilter="upcoming";
+let activeEventFilter="past";
 const seededOfficialEvents=[
  {id:"mora-malam-munajat-258",contentType:"event",published:true,title:"Malam Munajat KHEU Kali Ke-258 — Tazkirah: Nikmat Masa",eventDate:"2026-12-05",venue:"Mushalla Al-Ameen, Pusat Da'wah Islamiah (broadcast)",organiser:"Kementerian Hal Ehwal Ugama",sourceName:"MORA / KHEU",sourceUrl:"https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=5100",description:"Tazkirah delivered by Awang Muhammad Aminuddin bin Abu Bakar as part of Malam Munajat."}
 ];
