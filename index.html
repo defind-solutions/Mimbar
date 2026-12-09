@@ -5922,6 +5922,61 @@ body.home-lock #home.page.active > section#homeExploreSection .home-explore-laun
 }
 </style>
 
+
+<style id="mimbar-v111-real-mobile-scroll-and-radio-tile">
+/* v111: remove legacy one-screen locks; let the full homepage scroll above the fixed nav. */
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+body.home-lock{height:auto!important;min-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important;position:relative!important}
+body.home-lock .app{display:block!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;position:relative!important}
+body.home-lock main{
+ display:block!important;position:relative!important;height:auto!important;min-height:100dvh!important;
+ max-height:none!important;overflow:visible!important;overflow-y:visible!important;
+ padding-bottom:calc(110px + env(safe-area-inset-bottom))!important;
+}
+body.home-lock #home.page.active{
+ display:block!important;position:relative!important;height:auto!important;min-height:0!important;
+ max-height:none!important;overflow:visible!important;overflow-y:visible!important;
+ padding-bottom:22px!important;
+}
+body.home-lock #home.page.active>*{flex:none!important;min-height:0!important;max-height:none!important}
+body.home-lock #home.page.active>section#homeExploreSection{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+ margin:18px 0 28px!important;padding:16px!important;
+}
+body.home-lock .bottomnav{
+ position:fixed!important;z-index:1200!important;left:0!important;right:0!important;
+ bottom:0!important;top:auto!important;
+}
+/* The Quran radio is a small square action, not a floating horizontal banner. */
+#home>.home-compact-hero{padding-bottom:30px!important}
+#home .home-hero-radio{
+ position:absolute!important;right:18px!important;bottom:18px!important;
+ display:block!important;width:58px!important;height:58px!important;min-height:58px!important;
+ padding:0!important;border:0!important;border-radius:17px!important;
+ background:rgba(7,39,29,.78)!important;box-shadow:0 5px 16px rgba(0,0,0,.2)!important;
+ backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;
+}
+#home .home-hero-radio-mark,#home .home-hero-radio-copy,
+#home .home-hero-radio .mimbar-radio-status,#home .home-hero-radio-volume,
+#home .home-hero-radio .home-radio-source{display:none!important}
+#home .home-hero-radio-play{
+ position:absolute!important;inset:0!important;width:58px!important;height:58px!important;
+ min-width:58px!important;min-height:58px!important;border-radius:17px!important;
+ border:1px solid rgba(244,226,178,.65)!important;background:transparent!important;
+ color:#f4e2b2!important;box-shadow:none!important;font-size:18px!important;
+}
+#home .home-hero-radio-play span{font-size:18px!important}
+@media(max-width:700px){
+ body.home-lock main{padding:8px 14px calc(112px + env(safe-area-inset-bottom))!important}
+ body.home-lock #home.page.active{display:block!important}
+ body.home-lock #home.page.active>section#homeExploreSection{margin:16px 0 30px!important;padding:12px!important}
+ #home>.home-compact-hero{padding-bottom:28px!important}
+ #home .home-hero-radio{right:14px!important;bottom:16px!important;width:52px!important;height:52px!important}
+ #home .home-hero-radio-play{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important}
+}
+</style>
+
 </body></html>
 <style id="mimbar-v104-spacious-home">
 /* v104: restore natural scrolling and give the home screen a calm, spacious hierarchy.
