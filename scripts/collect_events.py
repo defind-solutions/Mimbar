@@ -149,7 +149,8 @@ payload = {
     "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
     "collector": "MIMBAR official-source event collector",
     "events": sorted(events.values(), key=lambda x: (x["eventDate"], x["title"])),
-    "note": "Only announcements with an explicit event date from a Brunei government domain are included. Social channels are not scraped without an authorised feed or confirmed account connection."
+    "sources": ["MORA", "KHEU", "Jabatan Mufti", "UNISSA", "UBD", "KUPU SB", "Pelita Brunei", "other Brunei .gov.bn and .edu.bn domains"],
+    "note": "Only explicit event dates tied to event wording or an announcement headline are accepted. Article publication dates are never substituted. Public mosque social profiles remain link-only until authorised feeds or confirmed account connections are available."
 }
 OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print("Wrote", len(payload["events"]), "dated official event(s)")
