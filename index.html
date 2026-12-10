@@ -3578,6 +3578,9 @@ function eventBucket(e,now){
    if(now>end)return "past";
   }
  }
+ // Multi-day programmes without published daily hours are classified by their
+ // source-confirmed date range, without inventing a start/end time.
+ if(e.allDay===true&&startDay<=today&&endDay>=today)return "live";
  if(endDay<today)return "past";
  return "upcoming";
 }
@@ -3620,7 +3623,7 @@ function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 
 async function loadCollectedEventFeed(){
  try{
-  const response=await fetch("./events.json?v=2",{cache:"no-store"});
+  const response=await fetch("./events.json?v=3",{cache:"no-store"});
   if(!response.ok)throw new Error("Event feed HTTP "+response.status);
   const payload=await response.json();
   const officialEvents=Array.isArray(payload.events)?payload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\d{2}-\d{2}-\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
@@ -3634,7 +3637,7 @@ async function loadCollectedEventFeed(){
   }catch(socialError){console.warn("MIMBAR social event feed unavailable:",socialError);}
   let publicSocialEvents=[];
   try{
-   const publicResponse=await fetch("./public-social-events.json?v=2",{cache:"no-store"});
+   const publicResponse=await fetch("./public-social-events.json?v=3",{cache:"no-store"});
    if(publicResponse.ok){
     const publicPayload=await publicResponse.json();
     publicSocialEvents=Array.isArray(publicPayload.events)?publicPayload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\d{2}-\d{2}-\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
