@@ -26,7 +26,7 @@ QUERIES = [
     'site:mora.gov.bn ("ceramah khas" OR "tazkirah khas" OR "kuliah maghrib" OR "kuliah subuh" OR "forum perdana")',
     'site:gov.bn Brunei ("kuliah maghrib" OR "kuliah subuh" OR "ceramah khas" OR "tazkirah khas" OR "majlis ilmu")',
 ]
-TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat|forum perdana|kuliah subuh|kuliah maghrib|ceramah khas|tazkirah khas", re.I)
+TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat|forum perdana|kuliah subuh|kuliah maghrib|ceramah khas|tazkirah khas|program belia|khatam al-quran|tadarus|tilawah al-quran|pengukuhan aqidah", re.I)
 MONTHS = {
     "januari":1,"january":1,"februari":2,"february":2,"mac":3,"march":3,
     "april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,
@@ -55,6 +55,22 @@ def parse_event_date(text):
             except (ValueError, KeyError):
                 pass
     return None
+
+
+class MoraNewsLinkParser(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.links=[]; self.current=None
+    def handle_starttag(self, tag, attrs):
+        if tag=="a":
+            a=dict(attrs); href=a.get("href","")
+            if "Pengumuman.aspx?itemid=" in href or "Pengumuman.aspx%3fitemid=" in href:
+                self.current={"url":href,"title":""}
+    def handle_data(self,data):
+        if self.current is not None and data.strip():
+            self.current["title"]=(self.current["title"]+" "+data.strip()).strip()
+    def handle_endtag(self,tag):
+        if tag=="a" and self.current is not None:
+            self.links.append(self.current); self.current=None
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent":"MIMBAR-Brunei-Events/1.0 (+https://defind-solutions.github.io/Mimbar/)"})
@@ -88,19 +104,6 @@ SEED_EVENTS = [
         "sourceTier": "official-government", "verificationStatus": "official"
     },
     {
-        "id": "mod-munajat-20261231", "contentType": "event", "published": True,
-        "title": "Majlis Munajat, Membaca Surah Yaa Siin dan Tahlil",
-        "eventDate": "2026-12-31", "time": "8:30 pagi – 10:00 pagi",
-        "startTime": "08:30", "endTime": "10:00",
-        "venue": "Surau Kementerian Pembangunan",
-        "organiser": "Kementerian Pembangunan",
-        "sourceName": "Kementerian Pembangunan — Events Calendar",
-        "sourceUrl": "https://www.mod.gov.bn/events/list/?tribe-bar-date=2026-12-10",
-        "description": "Majlis Munajat, Membaca Surah Yaa Siin dan Tahlil disenaraikan pada 31 Disember 2026, 8:30 pagi hingga 10:00 pagi.",
-        "sourceTier": "official-government-calendar",
-        "verificationStatus": "official-calendar"
-    },
-    {
         "id": "mora-belia-masjid-prihatin-20261206", "contentType": "event", "published": True,
         "title": "Majlis Perasmian Program Belia Masjid Prihatin 4.0: Tahaddu Tahabbu Edisi Khas 2026",
         "eventDate": "2026-12-06",
@@ -116,6 +119,56 @@ SEED_EVENTS = [
 for seed in SEED_EVENTS:
     key = (seed["title"].lower(), seed["eventDate"], seed["sourceUrl"])
     events["|".join(key)] = dict(seed, collectedAt=dt.datetime.now(dt.timezone.utc).isoformat())
+
+
+# Read MORA/KHEU's own latest-news listing directly, then open its public
+# announcement pages. This is independent of search-engine indexing and
+# preserves the original announcement URL for users to verify.
+MORA_NEWS = "https://www.mora.gov.bn/SitePages/Semua%20Berita.aspx"
+try:
+    listing_html = fetch(MORA_NEWS).decode("utf-8", errors="replace")
+    parser = MoraNewsLinkParser()
+    parser.feed(listing_html)
+    seen_mora_urls = set()
+    for item in parser.links:
+        article_url = urllib.parse.urljoin(MORA_NEWS, item["url"])
+        if article_url in seen_mora_urls:
+            continue
+        seen_mora_urls.add(article_url)
+        try:
+            article_html = fetch(article_url).decode("utf-8", errors="replace")
+        except Exception as exc:
+            print("MORA announcement unavailable:", article_url, str(exc)[:120])
+            continue
+        article_text = unescape(re.sub(r"<[^>]+>", " ", article_html))
+        article_text = re.sub(r"\\s+", " ", article_text).strip()
+        title = re.sub(r"\\s+", " ", item.get("title", "")).strip()
+        if not title or not TERMS.search(title + " " + article_text[:1200]):
+            continue
+        # MORA's article opening paragraph states the actual programme/report
+        # date in Gregorian form. The RSS publication date is never used.
+        event_date = parse_event_date(article_text[:9000])
+        if not event_date:
+            continue
+        stable_id = hashlib.sha256((title.lower() + "|" + event_date + "|" + article_url).encode("utf-8")).hexdigest()[:16]
+        event_id = "mora-" + stable_id
+        if "itemid=5100" in article_url:
+            event_id = "mora-malam-munajat-258"
+        elif "itemid=5102" in article_url:
+            event_id = "mora-belia-masjid-prihatin-20261206"
+        events[event_id] = {
+            "id": event_id, "contentType": "event", "published": True,
+            "title": title[:220], "eventDate": event_date,
+            "venue": "", "organiser": "Kementerian Hal Ehwal Ugama / Pusat Da'wah Islamiah",
+            "sourceName": "MORA / KHEU",
+            "sourceUrl": article_url,
+            "description": article_text[:360],
+            "sourceTier": "official-mora-announcement",
+            "verificationStatus": "official-announcement",
+            "collectedAt": dt.datetime.now(dt.timezone.utc).isoformat()
+        }
+except Exception as exc:
+    print("MORA latest-news listing unavailable:", str(exc)[:180])
 
 for query in QUERIES:
     rss = "https://news.google.com/rss/search?q=" + urllib.parse.quote(query) + "&hl=ms&gl=BN&ceid=BN:ms"
