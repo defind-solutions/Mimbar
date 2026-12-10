@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T09:11:50.254836+00:00",
+  "generatedAt": "2026-12-10T09:13:13.658727+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [
     {
@@ -17,135 +17,7 @@
       "description": " Info Maulid Info Maulid Telegram Sebarang perkongsian poster majlis atau program boleh dihantar ke WhatsApp rasmi Info Maulid: https://www.wasap.my/601154474066 Info Maulid Sebarang perkongsian poster majlis atau program boleh dihantar ke WhatsApp rasmi Info Maulid: https://www.wasap.my/601154474066 Info Maulid – Telegram window.matchMedia&&window.matchMedi",
       "sourceTier": "public-social-page",
       "verificationStatus": "needs-confirmation",
-      "collectedAt": "2026-12-10T09:11:49.448714+00:00"
-    },
-    {
-      "id": "telegram-df2cd97df27b1431",
-      "contentType": "event",
-      "published": true,
-      "title": "Tasawwuf Umumi Rabu | 9 Disember 2026 | Selepas Solat Maghrib 📍 Masjid A",
-      "eventDate": "2026-12-09",
-      "endDate": "2026-12-09",
-      "venue": "",
-      "organiser": "Public Telegram announcement — verify with organiser",
-      "sourceName": "Telegram · @infomaulid",
-      "sourceUrl": "https://t.me/s/infomaulid",
-      "description": "Info Maulid Kajian Tasawwuf Umumi Rabu | 9 Disember 2026 | Selepas Solat Maghrib 📍 Masjid Andalusia, Laguna Merbok, Sungai Petani, Kedah Bersama: - Syeikh Dr Yusri Rusydi Sayyid Jabr Al-Hasani - Syeikh Aminuddin Abdul Rahim Semua Dijemput Hadir Link Channel Info Maulid: https://whatsapp.com/channel/0029Va4ANcRFi8xZJlLJN93E ────────────────── Khas Buat Muslimat Sabah & Sekitarnya: Sertai Konferensi Qaseh Hijrah di SICC, Kota Kinabalu. Rebut peluang menimba ilmu bersama para asatizah dan tetamu je",
-      "sourceTier": "public-telegram-channel",
-      "verificationStatus": "needs-confirmation",
-      "collectedAt": "2026-12-10T09:11:40.896085+00:00"
-    },
-    {
-      "id": "telegram-1acd150c3e31e463",
-      "contentType": "event",
-      "published": true,
-      "title": "g 📍 Surau Al-Abrar Semua Dijemput Hadir Li",
-      "eventDate": "2026-12-10",
-      "endDate": "2026-12-10",
-      "venue": "",
-      "organiser": "Public Telegram announcement — verify with organiser",
-      "sourceName": "Telegram · @infomaulid",
-      "sourceUrl": "https://t.me/s/infomaulid",
-      "description": "Info Maulid Malam Awal Rejab 1448H Khamis | 10 Disember 2026 | 6:30 Petang 📍 Surau Al-Abrar Semua Dijemput Hadir Link Channel Info Maulid: https://whatsapp.com/channel/0029Va4ANcRFi8xZJlLJN93E ────────────────── Khas Buat Muslimat Sabah & Sekitarnya: Sertai Konferensi Qaseh Hijrah di SICC, Kota Kinabalu. Rebut peluang menimba ilmu bersama para asatizah dan tetamu jemputan. Maklumat dan pembelian tiket di https://heejra.my/kqh 232 views 07:35",
-      "sourceTier": "public-telegram-channel",
-      "verificationStatus": "needs-confirmation",
-      "collectedAt": "2026-12-10T09:11:40.897145+00:00"
-    },
-    {
-      "id": "telegram-943afd867471ed5d",
-      "contentType": "event",
-      "published": true,
-      "title": "fo Maulid Kuliah Bula",
-      "eventDate": "2026-12-13",
-      "endDate": "2026-12-13",
-      "venue": "",
-      "organiser": "Public Telegram announcement — verify with organiser",
-      "sourceName": "Telegram · @infomaulid",
-      "sourceUrl": "https://t.me/s/infomaulid",
-      "description": "Info Maulid Kuliah Bulanan Disember 2026 Jumaat Hingga Ahad | 11 Hingga 13 Disember 2026 | Waktu Maghrib, Subuh, Dan Dhuha 📍 Pulau Pinang Bersama: Ustaz Bashir Mohd Al Azhari Semua Dijemput Hadir Link Channel Info Maulid: https://whatsapp.com/channel/0029Va4ANcRFi8xZJlLJN93E ────────────────── Khas Buat Muslimat Sabah & Sekitarnya: Sertai Konferensi Qaseh Hijrah di SICC, Kota Kinabalu. Rebut peluang menimba ilmu bersama para asatizah dan tetamu jemputan. Maklumat dan pembelian tiket di https://h",
-      "sourceTier": "public-telegram-channel",
-      "verificationStatus": "needs-confirmation",
-      "collectedAt": "2026-12-10T09:11:40.897473+00:00"
-    },
-    {
-      "id": "telegram-b00cd0bb197869d4",
-      "contentType": "event",
-      "published": true,
-      "title": "gah Hari 📍 Surau Ar-Rahma",
-      "eventDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "venue": "",
-      "organiser": "Public Telegram announcement — verify with organiser",
-      "sourceName": "Telegram · @infomaulid",
-      "sourceUrl": "https://t.me/s/infomaulid",
-      "description": "Info Maulid Majlis Ijazah Wazifah Az-Zarruqiyyah Bagi Imam Ahmad Zarruq Al-Fasi As-Shadzili Sabtu | 19 Disember 2026 | 8:30 Pagi – 12:00 Tengah Hari 📍 Surau Ar-Rahman, Taman Pulai Impian, Seremban, Negeri Sembilan Bersama: Ym Syeikh Raja Ahmad Mukhlis Bin Raja Jamaludin Al-Azhari Link Pendaftaran: https://wasap.my/+60136023032/Sertai+Wazifah Link Pendaftaran: https://maps.app.goo.gl/XGiXez1NLZs8n6cWA?g_st=ic Semua Dijemput Hadir Link Channel Info Maulid: https://whatsapp.com/channel/0029Va4ANcRF",
-      "sourceTier": "public-telegram-channel",
-      "verificationStatus": "needs-confirmation",
-      "collectedAt": "2026-12-10T09:11:40.896807+00:00"
-    },
-    {
-      "id": "telegram-22a7c9824905b95a",
-      "contentType": "event",
-      "published": true,
-      "title": "ta Masjid Sabtu | 19 Disember 2026 | 8:00 Pagi – 11:00 Malam 📍 Masjid Sayyidi",
-      "eventDate": "2026-12-19",
-      "endDate": "2026-12-19",
-      "venue": "",
-      "organiser": "Public Telegram announcement — verify with organiser",
-      "sourceName": "Telegram · @infomaulid",
-      "sourceUrl": "https://t.me/s/infomaulid",
-      "description": "Info Maulid Karnival Cinta Masjid Sabtu | 19 Disember 2026 | 8:00 Pagi – 11:00 Malam 📍 Masjid Sayyidina Uthman Ibn Affan, Kariah Paya Besar, Lunas, Kedah Semua Dijemput Hadir Link Channel Info Maulid: https://whatsapp.com/channel/0029Va4ANcRFi8xZJlLJN93E ────────────────── Khas Buat Muslimat Sabah & Sekitarnya: Sertai Konferensi Qaseh Hijrah di SICC, Kota Kinabalu. Rebut peluang menimba ilmu bersama para asatizah dan tetamu jemputan. Maklumat dan pembelian tiket di https://heejra.my/kqh ❤ 1 130 ",
-      "sourceTier": "public-telegram-channel",
-      "verificationStatus": "needs-confirmation",
-      "collectedAt": "2026-12-10T09:11:40.898236+00:00"
-    },
-    {
-      "id": "telegram-1cc840b86c4aac1f",
-      "contentType": "event",
-      "published": true,
-      "title": "Public Telegram mosque announcement",
-      "eventDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "venue": "",
-      "organiser": "Public Telegram announcement — verify with organiser",
-      "sourceName": "Telegram · @infomaulid",
-      "sourceUrl": "https://t.me/s/infomaulid",
-      "description": "Info Maulid Kedah Berselawat 3.0 Penyatuan Ummah : Munajat Perdana Ahad | 20 Disember 2026 | 7:00 Malam 📍 Stadium Darul Aman, Alor Setar, Kedah Bersama: - Sheikh Mohamad Rodhi Abd Rahman - Yb Dato' Ustaz Ahmad Yahaya - Dato' Tuan Guru Haji Abdullah Lebai Samah Semua Dijemput Hadir Link Channel Info Maulid: https://whatsapp.com/channel/0029Va4ANcRFi8xZJlLJN93E ────────────────── Khas Buat Muslimat Sabah & Sekitarnya: Sertai Konferensi Qaseh Hijrah di SICC, Kota Kinabalu. Rebut peluang menimba ilm",
-      "sourceTier": "public-telegram-channel",
-      "verificationStatus": "needs-confirmation",
-      "collectedAt": "2026-12-10T09:11:40.893217+00:00"
-    },
-    {
-      "id": "telegram-397b090d185c8ddb",
-      "contentType": "event",
-      "published": true,
-      "title": "fo Maulid Ceramah Dhuha Perda",
-      "eventDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "venue": "",
-      "organiser": "Public Telegram announcement — verify with organiser",
-      "sourceName": "Telegram · @infomaulid",
-      "sourceUrl": "https://t.me/s/infomaulid",
-      "description": "Info Maulid Ceramah Dhuha Perdana Ahad | 20 Disember 2026 | 9:30 Pagi 📍 Masjid Andalusia, Bandar Laguna Merbok, Sungai Petani, Kedah Bersama: Tuan Guru Ustaz Prof. H. Abdul Somad L.C., D.E.S.A., Ph.D Semua Dijemput Hadir Link Channel Info Maulid: https://whatsapp.com/channel/0029Va4ANcRFi8xZJlLJN93E ────────────────── Khas Buat Muslimat Sabah & Sekitarnya: Sertai Konferensi Qaseh Hijrah di SICC, Kota Kinabalu. Rebut peluang menimba ilmu bersama para asatizah dan tetamu jemputan. Maklumat dan pem",
-      "sourceTier": "public-telegram-channel",
-      "verificationStatus": "needs-confirmation",
-      "collectedAt": "2026-12-10T09:11:40.894998+00:00"
-    },
-    {
-      "id": "telegram-d6dc159304b94048",
-      "contentType": "event",
-      "published": true,
-      "title": "uari 2027 | 8:30 Pagi 📍 Surau Al-Hidayah, Pertam Jaya, Melaka Bersama: Ustazah Aliya Almusawa Muslimat Dijemput Hadir Li",
-      "eventDate": "2027-01-16",
-      "endDate": "2027-01-16",
-      "venue": "",
-      "organiser": "Public Telegram announcement — verify with organiser",
-      "sourceName": "Telegram · @infomaulid",
-      "sourceUrl": "https://t.me/s/infomaulid",
-      "description": "Info Maulid Khusus Muslimat : Majlis Muslimat 1.0 Ziarah Dan Qasidah Sabtu | 16 Januari 2027 | 8:30 Pagi 📍 Surau Al-Hidayah, Pertam Jaya, Melaka Bersama: Ustazah Aliya Almusawa Muslimat Dijemput Hadir Link Channel Info Maulid: https://whatsapp.com/channel/0029Va4ANcRFi8xZJlLJN93E ────────────────── Khas Buat Muslimat Sabah & Sekitarnya: Sertai Konferensi Qaseh Hijrah di SICC, Kota Kinabalu. Rebut peluang menimba ilmu bersama para asatizah dan tetamu jemputan. Maklumat dan pembelian tiket di http",
-      "sourceTier": "public-telegram-channel",
-      "verificationStatus": "needs-confirmation",
-      "collectedAt": "2026-12-10T09:11:40.894282+00:00"
+      "collectedAt": "2026-12-10T09:13:13.035230+00:00"
     }
   ],
   "sources": [
@@ -160,6 +32,34 @@
       "url": "https://unitceramah.blogspot.com/",
       "discoveredFrom": "https://linktr.ee/pdi_kheu",
       "status": "public-feed-readable"
+    },
+    {
+      "platform": "Telegram",
+      "url": "https://t.me/s/InfoMajlisIlmuBrunei",
+      "discoveredFrom": "Public Brunei Telegram discovery",
+      "status": "public-preview-candidate",
+      "channel": "InfoMajlisIlmuBrunei"
+    },
+    {
+      "platform": "Telegram",
+      "url": "https://t.me/s/bruneinegarazikir",
+      "discoveredFrom": "Public Brunei Telegram discovery",
+      "status": "public-preview-candidate",
+      "channel": "bruneinegarazikir"
+    },
+    {
+      "platform": "Telegram",
+      "url": "https://t.me/s/govbnofficial",
+      "discoveredFrom": "Public Brunei Telegram discovery",
+      "status": "public-preview-candidate",
+      "channel": "govbnofficial"
+    },
+    {
+      "platform": "Telegram",
+      "url": "https://t.me/s/infomaulid",
+      "discoveredFrom": "Public Brunei Telegram discovery",
+      "status": "public-preview-candidate",
+      "channel": "infomaulid"
     }
   ],
   "status": "active",
@@ -170,15 +70,16 @@
     "rssSearches": 0,
     "searchErrors": 0,
     "profilesDiscovered": 16,
-    "profilesRead": 8,
+    "profilesRead": 13,
     "postsRead": 1,
     "postPagesRead": 0,
-    "eventsFound": 9,
-    "blockedOrUnavailable": 10,
+    "eventsFound": 1,
+    "blockedOrUnavailable": 5,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
-    "telegramPostsRead": 9,
-    "telegramEventsFound": 9
+    "telegramPostsRead": 0,
+    "telegramEventsFound": 0,
+    "telegramPostsRejectedNonBrunei": 12
   },
   "note": "Seeds known public profiles and the official Pusat Da'wah Islamiah social hub, discovers public Telegram channels with district-specific Brunei searches, and reads Telegram /s/ previews without joining or following. Private groups, invite links and login-gated content are excluded. Reads direct public social URLs; search-engine redirect URLs are excluded so they cannot crowd out real profiles. No account following, login, cookies, likes, comments, or messaging. Search indexing and platform access vary; unavailable pages are reported, not bypassed. All social candidates require organiser confirmation."
 }
