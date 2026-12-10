@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v129-pwa-icon-refresh">
+<meta name="mimbar-build" content="v130-accessibility-events-icons">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MIMBAR">
-<link rel="manifest" href="./manifest.json?v=129">
-<link rel="icon" type="image/svg+xml" href="./mimbar-icon.svg?v=129">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=129">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=129">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=129">
+<link rel="manifest" href="./manifest.json?v=130">
+<link rel="icon" type="image/svg+xml" href="./mimbar-icon.svg?v=130">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=130">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=130">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=130">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>MIMBAR — Islamic Knowledge Companion · v128 Event Feed Fix</title>
 <style>
-:root{--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
+:root{--mimbar-font-scale:1;--bg:#f5f4ed;--paper:#fffefa;--ink:#203b31;--muted:#718078;--sage:#dcebdd;--green:#416c57;--deep:#244d3c;--blue:#dcebf0;--lilac:#eee7f2;--sand:#f3e8d8;--line:#e3e8df;--shadow:0 18px 50px #294c3814;--r:25px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 button,input,textarea{font:inherit}button{cursor:pointer;border:0}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9bbda5;outline-offset:2px}
 .app{max-width:1500px;margin:auto;min-height:100vh;display:grid;grid-template-columns:260px 1fr}
@@ -647,7 +647,7 @@ img,svg,video,iframe{
  body:not(.home-lock) .livehero{padding:16px}
 }
 
-</style>
+html{zoom:var(--mimbar-font-scale,1)}.font-size-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.font-size-controls button{min-width:70px;min-height:48px;font-size:18px;font-weight:850}.font-size-controls button small{display:block;font-size:10px;font-weight:700}.font-size-controls button[aria-pressed="true"]{background:#244d3c;color:#fff;border-color:#244d3c}</style>
 <style id="mimbar-pwa-enhancements">
 :root{--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px)}
 body{padding-bottom:var(--safe-bottom)}
@@ -2480,6 +2480,7 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
 
 <section class="page" id="saved">
  <div class="eyebrow">Your personal space</div><h1>My Notes & Bookmarks</h1><p class="lead">Keep personal notes and return to references that matter to you.</p>
+ <div class="panel accessibility-panel" style="margin-top:20px"><div class="eyebrow">ACCESSIBILITY</div><h2>Reading size</h2><p class="muted" style="font-size:13px">Make MIMBAR easier to read. Your choice is saved on this device.</p><div class="font-size-controls" role="group" aria-label="Choose reading size"><button type="button" class="chip" onclick="setMimbarFontScale('1')" aria-pressed="false">A <small>Default</small></button><button type="button" class="chip" onclick="setMimbarFontScale('1.1')" aria-pressed="false">A <small>Large</small></button><button type="button" class="chip" onclick="setMimbarFontScale('1.2')" aria-pressed="false">A <small>Extra large</small></button><button type="button" class="chip" onclick="setMimbarFontScale('1.3')" aria-pressed="false">A <small>Largest</small></button></div><small class="muted" id="fontScaleStatus" aria-live="polite">Default reading size</small></div>
  <div class="panel" style="margin-top:20px"><h2>My Reflections</h2><p class="muted" style="font-size:13px">Notes are stored locally on this device in this prototype.</p><textarea id="noteInput" class="notearea" placeholder="Write a reflection or learning note…"></textarea><div class="actions"><button class="btn" onclick="saveNote()">＋ Save note</button></div><div id="noteList" style="margin-top:15px"></div></div>
  <div class="sectionhead"><div><h2>Bookmarked References</h2><p>Your bookmarked source passages will appear here.</p></div></div><div class="panel" id="savedItems"><p class="muted" style="font-size:13px">No saved references yet. Reference bookmarking will be connected in a later build.</p></div>
 </section>
@@ -3636,7 +3637,7 @@ async function loadCollectedEventFeed(){
    const publicResponse=await fetch("./public-social-events.json?v=2",{cache:"no-store"});
    if(publicResponse.ok){
     const publicPayload=await publicResponse.json();
-    publicSocialEvents=Array.isArray(publicPayload.events)?publicPayload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\\d{2}-\\d{2}-\\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
+    publicSocialEvents=Array.isArray(publicPayload.events)?publicPayload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\d{2}-\d{2}-\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
    }
   }catch(publicError){console.warn("MIMBAR public social discovery feed unavailable:",publicError);}
   collectedEventFeed=[...officialEvents,...socialEvents,...publicSocialEvents];
@@ -6574,7 +6575,7 @@ body.home-lock #home .home-nearest-launch-copy small {
 }
 </style>
 
-</body></html>
+<script>function setMimbarFontScale(value){const allowed=["1","1.1","1.2","1.3"];const scale=allowed.includes(String(value))?String(value):"1";document.documentElement.style.setProperty("--mimbar-font-scale",scale);try{localStorage.setItem("mimbarFontScale",scale)}catch(e){}document.querySelectorAll(".font-size-controls button").forEach(button=>button.setAttribute("aria-pressed",String(button.getAttribute("onclick")?.includes("'"+scale+"'"))));const labels={"1":"Default reading size","1.1":"Large reading size","1.2":"Extra large reading size","1.3":"Largest reading size"};const status=document.getElementById("fontScaleStatus");if(status)status.textContent=labels[scale]+" selected"}(function(){let saved="1";try{saved=localStorage.getItem("mimbarFontScale")||"1"}catch(e){}setMimbarFontScale(saved)})();</script></body></html>
 <style id="mimbar-v104-spacious-home">
 /* v104: restore natural scrolling and give the home screen a calm, spacious hierarchy.
    Presentation-only overrides: existing controls, IDs, handlers, audio and Firebase code stay intact. */
