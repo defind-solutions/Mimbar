@@ -249,7 +249,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in social.get("sources",[]) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -452,7 +452,10 @@ def main():
                 post_text=re.sub(r"\s+"," ",message.get("text","")).strip()
                 if not post_text:continue
                 stats["telegramPostsRead"]+=1
-                if not TERMS.search(post_text):continue
+                if not TERMS.search(post_text):
+                    stats["telegramPostsRejectedNoEventTerms"]+=1
+                    continue
+                stats["telegramPostsWithEventTerms"]+=1
                 # Keep the Brunei feed local: require a recognised Brunei locality
                 # or an exact mosque name from MORA/JHEM's 119-entry directory.
                 trusted_brunei_channels={"infomajlisilmubrunei","bruneinegarazikir"}
@@ -460,7 +463,10 @@ def main():
                     stats["telegramPostsRejectedNonBrunei"]+=1
                     continue
                 dates=extract_dates(post_text)
-                if not dates:continue
+                if not dates:
+                    stats["telegramPostsRejectedNoDate"]+=1
+                    continue
+                stats["telegramPostsWithDates"]+=1
                 data_post=message.get("data_post","")
                 post_url=message.get("post_url") or ("https://t.me/"+data_post if data_post else final)
                 start=dates[0]
@@ -478,6 +484,7 @@ def main():
                     "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
                 }
                 stats["telegramEventsFound"]+=1
+                stats["telegramPostsAccepted"]+=1
                 if channel.lower() in {"infomajlisilmubrunei","bruneinegarazikir"}:stats["telegramTrustedChannelPosts"]+=1
         except Exception as tg_exc:
             stats["blockedOrUnavailable"]+=1
@@ -569,6 +576,7 @@ def main():
              "note":"Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("MIMBAR public social discovery:",json.dumps(stats))
+    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsAccepted","telegramEventsFound")}))
     print("Wrote",len(events),"dated public social event candidate(s).")
 
 if __name__=="__main__":main()
