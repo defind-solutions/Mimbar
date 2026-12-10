@@ -102,7 +102,7 @@ class TelegramParser(HTMLParser):
                 self.text_depth=self.wrapper_depth
         if tag=="a":
             href=a.get("href","")
-            if re.search(r"(?:https?://t\.me)?/[^\\s\"']+/\\d+(?:\\?[^\\s\"']*)?$",href,re.I):
+            if re.search(r"(?:https?://t\.me)?/[^\s\"']+/\d+(?:\?[^\s\"']*)?$",href,re.I):
                 if href.startswith("/"):
                     href="https://t.me"+href
                 self.current["post_url"]=href
@@ -124,6 +124,7 @@ class TelegramParser(HTMLParser):
         super().close()
         if self.current:
             self._finish_message()
+
 def fetch(url,timeout=12):
     req=urllib.request.Request(url,headers={
         "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
