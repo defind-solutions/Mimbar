@@ -2927,6 +2927,53 @@ body.home-lock:before{
 }
 </style>
 
+
+<style id="mimbar-v147-contextual-info-pips">
+.mimbar-info-button{
+ display:inline-grid!important;place-items:center!important;flex:0 0 28px!important;
+ width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;
+ padding:0!important;border:1px solid rgba(39,91,68,.35)!important;border-radius:50%!important;
+ background:#edf4eb!important;color:#24583f!important;font:800 14px/1 "Plus Jakarta Sans",sans-serif!important;
+ box-shadow:0 2px 7px rgba(18,58,39,.12)!important;cursor:pointer!important;z-index:4!important;
+}
+.prayer-count-card{position:relative!important;padding-right:48px!important}
+.prayer-count-card>.mimbar-info-button{position:absolute!important;right:12px!important;top:12px!important}
+.event-card{position:relative!important;padding-right:48px!important}
+.event-info-button{position:absolute!important;right:10px!important;top:10px!important}
+.event-source-link{display:inline-block!important;margin:6px 0 0 0!important;color:#416c52!important;font-size:10px!important;font-weight:800!important;text-decoration:none!important}
+.event-card-content{padding-right:2px!important}
+#pip{z-index:2147483100!important;max-height:min(70dvh,560px)!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important}
+#pip .pip-info-copy{white-space:pre-line;font-size:12px;line-height:1.65;color:#53675b}
+#pip .pip-info-note{margin-top:10px;padding:10px 12px;border-radius:12px;background:#edf4eb;color:#42624e;font-size:10px;line-height:1.5}
+@media(max-width:700px){
+ .mimbar-info-button{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}
+ .prayer-count-card{padding-right:48px!important}
+ #pip{left:12px!important;right:12px!important;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-height:65dvh!important;border-radius:20px!important}
+}
+</style>
+<script id="mimbar-v147-contextual-info-pips-script">
+function openMimbarInfoPip(title,body){
+ const pip=document.getElementById('pip');
+ if(!pip)return;
+ document.getElementById('pipTitle').textContent=title||'MIMBAR information';
+ document.getElementById('pipBody').innerHTML='<div class="pip-info-copy">'+escapeHtml(body||'No additional information is available.')+'</div><div class="pip-info-note">Information shown here is provided for quick reference. Use the linked official source or full feature view when you need to verify details.</div>';
+ pip.classList.add('show');
+}
+function mimbarPrayerInfo(){
+ const name=document.getElementById('homeNextPrayer')?.textContent||'Not available';
+ const time=document.getElementById('homePrayerTime')?.textContent||'Not available';
+ const countdown=document.getElementById('homePrayerCountdown')?.textContent||'Not available';
+ const status=document.getElementById('homePrayerStatus')?.textContent||'';
+ return 'Next prayer: '+name+'\nPrayer time: '+time+'\nTime remaining: '+countdown+'\n'+status+'\n\nThe countdown updates automatically. Prayer timetable information is based on the MORA source indicated on the Home card. Open the full prayer timetable for the daily schedule and district settings.';
+}
+document.addEventListener('click',function(e){
+ const b=e.target.closest('.event-info-button');
+ if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ openMimbarInfoPip(b.getAttribute('data-info-title'),b.getAttribute('data-info-body'));
+});
+</script>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -2985,12 +3032,13 @@ body.home-lock:before{
  </section>
 
  <section class="home-info-row" aria-label="Daily essentials">
-  <article class="prayer-count-card" role="button" tabindex="0" onclick="MIMBAR_DAILY.open('prayer')" onkeydown="if(event.key==='Enter')MIMBAR_DAILY.open('prayer')">
+  <article class="prayer-count-card" aria-label="Next prayer information">
    <div class="prayer-count-left">
     <span class="quick-icon">☼</span>
     <div><div class="eyebrow">NEXT PRAYER</div><b id="homeNextPrayer">Prayer timetable</b><small id="homePrayerTime">Calculated local timings · verify with MORA</small></div>
    </div>
-   <div class="prayer-count-right"><small id="homePrayerCountdownLabel">COUNTDOWN</small><strong id="homePrayerCountdown">— — : — — : — —</strong><span id="homePrayerStatus">Tap to load local prayer times</span></div>
+   <div class="prayer-count-right"><small id="homePrayerCountdownLabel">COUNTDOWN</small><strong id="homePrayerCountdown">— — : — — : — —</strong><span id="homePrayerStatus">Tap ⓘ for prayer details</span></div>
+   <button type="button" class="mimbar-info-button" aria-label="Prayer time information" onclick="openMimbarInfoPip('Prayer times & countdown',mimbarPrayerInfo())">i</button>
   </article>
   <button type="button" class="home-nearest-launch" id="homeNearestLaunch" onclick="MIMBAR_DAILY.openHomeNearest()" aria-haspopup="dialog" aria-controls="homeNearestModal">
    <span class="home-nearest-launch-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 39h32M12 39V23h24v16M18 23c0-5 2.7-8 6-8s6 3 6 8M24 7v4M9 23V15l3-4 3 4v8M33 23V15l3-4 3 4v8M19 39V29h10v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 4.5c1.8 1.5 2.7 2.8 2.7 4.2A2.7 2.7 0 0 1 24 11.4a2.7 2.7 0 0 1-2.7-2.7c0-1.4.9-2.7 2.7-4.2Z" fill="currentColor"/></svg></span>
@@ -4374,11 +4422,13 @@ function renderHomeEvents(records){
   const day=isDateRange?(sameMonth?startDay+"–"+endDay:startDay+" "+d.toLocaleDateString("en",{month:"short"})+" – "+endDay):startDay;
   const month=isDateRange&&!sameMonth?endD.toLocaleDateString("en",{month:"short"}):d.toLocaleDateString("en",{month:"short"});
   let safeUrl="";try{const u=new URL(String(e.sourceUrl||""));if(u.protocol==="https:")safeUrl=u.href;}catch(_){}
-  const venue=e.venue?" · "+e.venue:"",time=e.time?" · "+e.time:"";
+  const venue=e.venue||"",time=e.time||"";
   const bucket=eventBucket(e,now),badge=bucket==="live"?"HAPPENING NOW":bucket==="past"?"PAST EVENT":"UPCOMING";
   const details=[e.organiser,e.description].filter(Boolean).join(" · ");
-  const body='<div class="event-date'+(isDateRange?' event-date-range':'')+'"><b>'+day+'</b><small>'+month+'</small></div><div class="event-card-content"><span class="event-state '+bucket+'">'+badge+'</span><b>'+escapeHtml(e.title)+'</b><small>'+escapeHtml(time+venue)+'</small><small class="event-extra">'+escapeHtml(details)+'</small><span class="event-source-hint">'+escapeHtml(e.sourceName||"Source")+(safeUrl?" · Open original announcement ↗":" · Source link unavailable")+'</span></div>';
-  return safeUrl?'<a class="event-card event-card-link" href="'+escapeHtml(safeUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="Open announcement: '+escapeHtml(e.title)+'">'+body+'</a>':'<article class="event-card event-card-no-link">'+body+'</article>';
+  const info=[e.title,"Date: "+(isDateRange?e.eventDate+" to "+endDateValue:e.eventDate),time?"Time: "+time:"",venue?"Venue: "+venue:"",e.organiser?"Organiser: "+e.organiser:"",e.description?"Details: "+e.description:"",e.sourceName?"Source: "+e.sourceName:""].filter(Boolean).join("\n");
+  const body='<div class="event-date'+(isDateRange?' event-date-range':'')+'"><b>'+day+'</b><small>'+month+'</small></div><div class="event-card-content"><span class="event-state '+bucket+'">'+badge+'</span><b>'+escapeHtml(e.title)+'</b><small>'+escapeHtml([time,venue].filter(Boolean).join(" · "))+'</small><small class="event-extra">'+escapeHtml(details)+'</small><span class="event-source-hint">'+escapeHtml(e.sourceName||"Source")+(safeUrl?" · Open original announcement ↗":" · Source link unavailable")+'</span></div><button type="button" class="mimbar-info-button event-info-button" aria-label="More information about '+escapeHtml(e.title)+'" data-info-title="'+escapeHtml(e.title)+'" data-info-body="'+escapeHtml(info)+'">i</button>';
+  const source=safeUrl?'<a class="event-source-link" href="'+escapeHtml(safeUrl)+'" target="_blank" rel="noopener noreferrer">Open original announcement ↗</a>':'';
+  return '<article class="event-card event-card-no-link">'+body+source+'</article>';
  }).join("");
 }
 document.querySelectorAll("[data-event-filter]").forEach(btn=>btn.addEventListener("click",()=>{
