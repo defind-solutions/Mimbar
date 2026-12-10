@@ -2954,6 +2954,10 @@ body.home-lock:before{
  #pip{left:12px!important;right:12px!important;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-height:65dvh!important;border-radius:20px!important}
 }
 </style>
+<style id="mimbar-v148-single-prayer-source">
+/* Show the MORA source once, alongside the prayer time; suppress duplicate status below countdown. */
+#homePrayerStatus{display:none!important}
+</style>
 <script id="mimbar-v147-contextual-info-pips-script">
 function openMimbarInfoPip(title,body,sourceUrl){
  const pip=document.getElementById('pip');
