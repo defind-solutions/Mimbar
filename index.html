@@ -5841,7 +5841,7 @@ console.info("MIMBAR Firebase connected", {
    if(!next){ids.name.textContent="Prayer timetable";ids.time.textContent="Check the official MORA timetable";ids.count.textContent="— — : — — : — —";ids.status.textContent="No verified timing for this date";return;}
    const secs=Math.max(0,Math.floor((next.date-now)/1000));
    ids.name.textContent=next.name;
-   ids.time.textContent=(next.tomorrow?"Tomorrow":"Today")+" · "+next.time+" · Official MORA Taqwim 2026";
+   ids.time.textContent=(next.tomorrow?"Tomorrow":"Today")+" · "+next.time;
    ids.count.textContent=[Math.floor(secs/3600),Math.floor(secs%3600/60),secs%60].map(x=>String(x).padStart(2,"0")).join(":");
    ids.status.textContent="Official MORA Taqwim 2026";
   }
@@ -6012,7 +6012,7 @@ console.info("MIMBAR Firebase connected", {
    if(!chosen){name.textContent='Prayer timetable';time.textContent='Official MORA timing unavailable';count.textContent='— — : — — : — —';status.textContent='Check MORA timetable';return;}
    const s=Math.max(0,chosen.seconds),hh=String(Math.floor(s/3600)).padStart(2,'0'),mm=String(Math.floor(s%3600/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');
    name.textContent=chosen.name;
-   time.textContent=(chosen.tomorrow?'Tomorrow':'Today')+' · '+chosen.time+' · Official MORA Taqwim 2026';
+   time.textContent=(chosen.tomorrow?'Tomorrow':'Today')+' · '+chosen.time;
    count.textContent=hh+':'+mm+':'+ss;
    status.textContent='Official MORA Taqwim 2026 · Brunei time';
   }
@@ -6109,7 +6109,7 @@ console.info("MIMBAR Firebase connected", {
     const mm=String(Math.floor(seconds%3600/60)).padStart(2,"0");
     const ss=String(seconds%60).padStart(2,"0");
     setIfChanged(name,next.name);
-    setIfChanged(time,(next.tomorrow?"Tomorrow":"Today")+" · "+next.time+" · Official MORA Taqwim 2026 · Brunei time");
+    setIfChanged(time,(next.tomorrow?"Tomorrow":"Today")+" · "+next.time);
     setIfChanged(count,hh+":"+mm+":"+ss);
     setIfChanged(status,"Official MORA Taqwim 2026");
   }
@@ -6633,7 +6633,7 @@ body:not(.home-lock) .live-organizer-content{
   const mm=String(Math.floor(seconds%3600/60)).padStart(2,"0");
   const ss=String(seconds%60).padStart(2,"0");
   set(el.name,next.name);
-  set(el.time,(next.tomorrow?"Tomorrow":"Today")+" · "+next.time+" · Official MORA Taqwim 2026 · Brunei time");
+  set(el.time,(next.tomorrow?"Tomorrow":"Today")+" · "+next.time);
   set(el.count,hh+":"+mm+":"+ss);
   set(el.status,"Official MORA Taqwim 2026 · Brunei time");
  }
