@@ -19,6 +19,7 @@ QUERIES = [
     'site:kheu.gov.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
     'site:gov.bn Brunei masjid (ceramah OR tazkirah OR kuliah)',
     'site:survey.gov.bn (munajat OR tahlil OR surau OR ceramah OR tazkirah) Brunei',
+    'site:mod.gov.bn/events/list Brunei "Majlis Munajat" OR "Surau Kementerian Pembangunan"',
     'site:ubd.edu.bn (ceramah OR tazkirah OR kuliah OR "Quranic Journey" OR masjid)',
     'site:unissa.edu.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
     'site:pelitabrunei.gov.bn (ceramah OR tazkirah OR kuliah OR "forum perdana" OR "majlis ilmu")',
@@ -61,6 +62,39 @@ def fetch(url):
         return res.read()
 
 events = {}
+# Explicitly verified event-calendar entries are kept as seeds so a temporary
+# search-index outage cannot erase them from the published feed.
+SEED_EVENTS = [
+    {
+        "id": "mod-munajat-20261231", "contentType": "event", "published": True,
+        "title": "Majlis Munajat, Membaca Surah Yaa Siin dan Tahlil",
+        "eventDate": "2026-12-31", "time": "8:30 pagi – 10:00 pagi",
+        "startTime": "08:30", "endTime": "10:00",
+        "venue": "Surau Kementerian Pembangunan",
+        "organiser": "Kementerian Pembangunan",
+        "sourceName": "Kementerian Pembangunan — Events Calendar",
+        "sourceUrl": "https://www.mod.gov.bn/events/list/?tribe-bar-date=2026-12-10",
+        "description": "Majlis Munajat, Membaca Surah Yaa Siin dan Tahlil disenaraikan pada 31 Disember 2026, 8:30 pagi hingga 10:00 pagi.",
+        "sourceTier": "official-government-calendar",
+        "verificationStatus": "official-calendar"
+    },
+    {
+        "id": "mora-belia-masjid-prihatin-20261206", "contentType": "event", "published": True,
+        "title": "Majlis Perasmian Program Belia Masjid Prihatin 4.0: Tahaddu Tahabbu Edisi Khas 2026",
+        "eventDate": "2026-12-06",
+        "venue": "Masjid Pengiran Muda Abdul Malik, Kampung Tungku/Katok",
+        "organiser": "Belia Ashabul Haliim bersama Belia Masjid Senegara",
+        "sourceName": "MORA / KHEU",
+        "sourceUrl": "https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=5102",
+        "description": "Program kebajikan belia masjid yang melibatkan penyertaan belia masjid dari keempat-empat daerah.",
+        "sourceTier": "official-government",
+        "verificationStatus": "official-report"
+    }
+]
+for seed in SEED_EVENTS:
+    key = (seed["title"].lower(), seed["eventDate"], seed["sourceUrl"])
+    events["|".join(key)] = dict(seed, collectedAt=dt.datetime.now(dt.timezone.utc).isoformat())
+
 for query in QUERIES:
     rss = "https://news.google.com/rss/search?q=" + urllib.parse.quote(query) + "&hl=ms&gl=BN&ceid=BN:ms"
     try:
