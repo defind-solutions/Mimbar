@@ -2164,6 +2164,33 @@ body.ceramah-open #homeEventsSection .event-card{min-width:0!important}
 body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!important}
 @media(max-width:700px){body.ceramah-open #homeEventsList{grid-template-columns:1fr!important}}
 </style>
+
+<style id="mimbar-v132-unified-welcome">
+/* v132: the mobile masthead and welcome panel read as one continuous green hero. */
+@media(max-width:700px){
+ body.home-lock main{padding-top:calc(10px + env(safe-area-inset-top))!important}
+ body.home-lock .topbar{
+  min-height:66px!important;margin:0!important;padding:11px 15px 9px!important;
+  border:1px solid #315f4b!important;border-bottom:0!important;
+  border-radius:22px 22px 0 0!important;background:#103d2d!important;
+ }
+ body.home-lock .crumb:before{
+  background-color:#fff8e7!important;background-image:url("./mimbar-icon.svg")!important;
+  background-position:center!important;background-repeat:no-repeat!important;background-size:76% 76%!important;
+  border:1px solid #e6d39e!important;border-radius:13px!important;
+  box-shadow:0 0 0 3px #ffffff18,0 5px 13px #071f1745!important;
+ }
+ body.home-lock .crumb:after{color:#fff8e7!important}
+ body.home-lock .topbar .langswitch{background:#fffefa!important;border:1px solid #e6d39e!important}
+ body.home-lock .topbar .langopt.active{background:#e4eee2!important;color:#123e2e!important}
+ body.home-lock .topbar .avatar{background:#f1e8f5!important;color:#5c476b!important;border:1px solid #ffffffa8!important}
+ body.home-lock #home>.home-compact-hero{
+  margin:0 0 13px!important;border:1px solid #315f4b!important;border-top:0!important;
+  border-radius:0 0 22px 22px!important;overflow:hidden!important;
+ }
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
