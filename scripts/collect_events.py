@@ -157,12 +157,22 @@ for query in QUERIES:
             "sourceTier": "official-government", "collectedAt": dt.datetime.now(dt.timezone.utc).isoformat()
         }
 
+# Canonical de-duplication protects the feed when a search result and a
+# first-party seed refer to the same event through slightly different URLs.
+deduplicated = {}
+for event in events.values():
+    canonical = (re.sub(r"\\s+", " ", event.get("title", "")).strip().lower(),
+                 event.get("eventDate", ""),
+                 urllib.parse.urlsplit(event.get("sourceUrl", "")).path.rstrip("/").lower())
+    if canonical not in deduplicated or event.get("verificationStatus") == "official":
+        deduplicated[canonical] = event
+
 payload = {
     "schemaVersion": 1,
     "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
     "collector": "MIMBAR official-source event collector",
-    "events": sorted(events.values(), key=lambda x: (x["eventDate"], x["title"])),
-    "note": "Only announcements with an explicit event date from a Brunei government domain are included. Social channels are not scraped without an authorised feed or confirmed account connection."
+    "events": sorted(deduplicated.values(), key=lambda x: (x["eventDate"], x["title"])),
+    "note": "Only announcements with an explicit event date from a Brunei government domain are included. Social channels are checked separately; anonymous access varies by platform."
 }
 OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print("Wrote", len(payload["events"]), "dated official event(s)")
