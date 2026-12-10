@@ -3637,17 +3637,17 @@ async function loadCollectedEventFeed(){
   }catch(socialError){console.warn("MIMBAR social event feed unavailable:",socialError);}
   let publicSocialEvents=[];
   try{
-   const publicResponse=await fetch("./public-social-events.json?v=4",{cache:"no-store"});
+   const publicResponse=await fetch("./public-social-events.json?v=5",{cache:"no-store"});
    if(publicResponse.ok){
     const publicPayload=await publicResponse.json();
-    window.__MIMBAR_SOCIAL_SCAN=publicPayload.diagnostics||null;
+    window.__MIMBAR_SOCIAL_SCAN=publicPayload.diagnostics||null;window.__MIMBAR_SOCIAL_SOURCES=Array.isArray(publicPayload.sources)?publicPayload.sources:[];
     publicSocialEvents=Array.isArray(publicPayload.events)?publicPayload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\d{2}-\d{2}-\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
    }
   }catch(publicError){console.warn("MIMBAR public social discovery feed unavailable:",publicError);}
   collectedEventFeed=[...officialEvents,...socialEvents,...publicSocialEvents];
   renderHomeEvents(window.MIMBAR_FIREBASE?.data?.publicContent||[]);
   const stamp=document.getElementById("eventFeedUpdated");
-  if(stamp){const diag=window.__MIMBAR_SOCIAL_SCAN||null;const socialStamp=diag?"Social scan: "+(diag.profilesRead||0)+" pages read · "+(diag.postsRead||0)+" dated posts · "+publicSocialEvents.length+" events · ":"Public social events: "+publicSocialEvents.length+" · ";stamp.textContent=socialStamp+"Official event feed checked "+new Date(payload.generatedAt).toLocaleString();}
+  if(stamp){const diag=window.__MIMBAR_SOCIAL_SCAN||null;const sourceCount=Array.isArray(window.__MIMBAR_SOCIAL_SOURCES)?window.__MIMBAR_SOCIAL_SOURCES.length:0;const socialStamp=diag?"Public social channels: "+sourceCount+" discovered · "+(diag.profilesRead||0)+" pages read · "+(diag.postsRead||0)+" dated posts · "+publicSocialEvents.length+" events · ":"Public social events: "+publicSocialEvents.length+" · ";stamp.textContent=socialStamp+"Official event feed checked "+new Date(payload.generatedAt).toLocaleString();}
  }catch(error){console.warn("MIMBAR public event feed unavailable:",error);}
 }
 loadCollectedEventFeed();
