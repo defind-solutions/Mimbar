@@ -3685,22 +3685,22 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
  <div class="eyebrow">Quran-first verification</div><h1>Quran & Hadith</h1><p class="lead">Check Quran quotations first, then compare possible Hadith references. MIMBAR shows traceable source evidence; it does not issue fatwas or religious rulings.</p>
  <div class="panel" style="margin-top:20px"><h2>Quran & Hadith Reference Checker</h2><p class="muted" style="font-size:13px">Paste an Arabic verse or a Malay, Indonesian or English quotation. MIMBAR searches available Quran and Hadith indexes, separates exact phrase matches from possible matches, and shows the source edition where supplied.</p><div id="quoteLanguageStatus" class="muted" style="font-size:12px;margin:10px 0 6px">Detected language: waiting for text</div><textarea class="notearea" id="quoteInput" placeholder="Paste a quotation in Arabic, Malay, Indonesian or English…"></textarea><div class="actions"><button class="btn" onclick="checkQuote()">Identify Source</button><button class="btn light" onclick="document.getElementById('quoteInput').value='';document.getElementById('quoteLanguageStatus').textContent='Detected language: waiting for text';document.getElementById('checkResult').innerHTML=''">Clear</button></div><div id="checkResult" style="margin-top:15px"></div></div>
  <section class="panel" id="bruneiSourceSearch" style="margin-top:16px">
-  <div class="eyebrow">BRUNEI VERIFIED SOURCE NETWORK</div>
-  <h2 style="margin:6px 0">Search MORA · UNISSA · KUPU SB</h2>
-  <p class="muted" style="font-size:12px">Search links open the institutions' public resources or a targeted web search. These links are discovery tools, not proof that a source has confirmed the quotation. MIMBAR only labels a result institution-verified after an indexed document and its evidence are checked.</p>
+  <div class="eyebrow">BRUNEI REFERENCE SOURCES</div>
+  <h2 style="margin:6px 0">Official Quran & Hadith resources</h2>
+  <p class="muted" style="font-size:12px">Browse trusted Brunei religious and academic resources. MIMBAR marks a quotation as verified only after its source text and supporting evidence have been checked.</p>
   <a class="mushaf-brunei-source" href="https://apps.apple.com/bn/app/mushaf-brunei/id1446375726" target="_blank" rel="noopener" aria-label="Open official Mushaf Brunei on the App Store">
-   <span class="mushaf-mark" aria-hidden="true">۞</span><span class="mushaf-copy"><b>Mushaf Brunei Darussalam</b><small>Official Brunei Quran app · MORA-approved Mushaf · E-Government National Centre</small></span><span class="mushaf-open">App Store ↗</span>
+   <span class="mushaf-mark" aria-hidden="true">۞</span><span class="mushaf-copy"><b>Mushaf Brunei Darussalam</b><small>Official Brunei Mushaf · Approved by MORA</small></span><span class="mushaf-open">App Store ↗</span>
   </a>
   <a class="mushaf-brunei-source" href="https://play.google.com/store/apps/details?id=egnc.cirrustechbn.mushaf" target="_blank" rel="noopener" aria-label="Open official Mushaf Brunei on Google Play">
-   <span class="mushaf-mark" aria-hidden="true">۞</span><span class="mushaf-copy"><b>Mushaf Brunei for Android</b><small>Official app listing · E-Government National Centre</small></span><span class="mushaf-open">Google Play ↗</span>
+   <span class="mushaf-mark" aria-hidden="true">۞</span><span class="mushaf-copy"><b>Mushaf Brunei for Android</b><small>Official Android app · E-Government National Centre</small></span><span class="mushaf-open">Google Play ↗</span>
   </a>
   <div id="bruneiSourceSearchLinks" class="quickgrid" style="margin-top:12px">
    <a class="quick" href="https://www.mora.gov.bn/SitePages/Senarai%20Bahan%20Terbitan%20Yang%20Lulus.aspx" target="_blank" rel="noopener"><div class="qicon">🏛️</div><b>MORA approved publications</b><small>Official publication screening and Quran materials</small></a>
    <a class="quick" href="https://unissa.edu.bn/journal" target="_blank" rel="noopener"><div class="qicon">🎓</div><b>UNISSA journals</b><small>Peer-reviewed Islamic studies, Usuluddin and Hadith research</small></a>
    <a class="quick" href="https://unissa.edu.bn/offices/library/unissa-library-online-resources/" target="_blank" rel="noopener"><div class="qicon">📚</div><b>UNISSA / KUPU SB library access</b><small>Institutional repository and linked KUPU SB library catalogue</small></a>
   </div>
-  <div class="actions" style="margin-top:12px"><button class="btn light" type="button" onclick="searchBruneiSources('verify')">Search these sources for my quotation</button></div>
-  <p class="muted" id="bruneiSourceSearchStatus" style="font-size:11px;margin:8px 0 0">No institutional document has been indexed or confirmed by this search panel yet.</p>
+  <div class="actions" style="margin-top:12px"><button class="btn light" type="button" onclick="searchBruneiSources('verify')">Search official sources</button></div>
+  <p class="muted" id="bruneiSourceSearchStatus" style="font-size:11px;margin:8px 0 0">Search results are reference leads. They are not confirmed until the source is checked.</p>
  </section>
  <div class="sectionhead"><div><h2>How verification is presented</h2><p>Clear labels, never guesswork.</p></div></div><div class="quickgrid">
   <div class="quick" style="--wash:#dcebf0"><div class="qicon">📘</div><b>Exact match</b><small>Wording matched to an identified source.</small></div>
