@@ -18,6 +18,7 @@ QUERIES = [
     'site:mora.gov.bn (ceramah OR tazkirah OR kuliah OR "Malam Munajat" OR masjid)',
     'site:kheu.gov.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
     'site:gov.bn Brunei masjid (ceramah OR tazkirah OR kuliah)',
+    'site:survey.gov.bn (munajat OR tahlil OR surau OR ceramah OR tazkirah) Brunei',
     'site:ubd.edu.bn (ceramah OR tazkirah OR kuliah OR "Quranic Journey" OR masjid)',
     'site:unissa.edu.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
     'site:pelitabrunei.gov.bn (ceramah OR tazkirah OR kuliah OR "forum perdana" OR "majlis ilmu")',
