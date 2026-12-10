@@ -183,14 +183,17 @@ def main():
     except Exception as exc:
         stats["blockedOrUnavailable"]+=1
         print("Official social hub unavailable:",str(exc)[:160])
-    # Search-index fallback accepts ONLY direct social URLs, never RSS redirect URLs.
-    def search_one_mosque(mosque):
-        q=f'"{mosque}" Brunei (ceramah OR tazkirah OR kuliah OR majlis OR munajat) (site:instagram.com OR site:facebook.com OR site:tiktok.com OR site:youtube.com OR site:t.me OR site:x.com)'
-        return mosque,ddg_search(q,stats)
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for mosque,items in pool.map(search_one_mosque,names):
-            stats["queries"]+=1
-            for item in items:add_result(item,mosque)
+    # Search-index fallback: four district-wide searches rather than 119
+    # serially rate-limited requests. Only direct social URLs are accepted.
+    district_queries=[
+        "Brunei mosque masjid ceramah tazkirah kuliah site:instagram.com OR site:facebook.com",
+        "Brunei-Muara masjid ceramah tazkirah site:instagram.com OR site:facebook.com",
+        "Tutong Belait Temburong masjid ceramah tazkirah site:instagram.com OR site:facebook.com",
+        "Brunei masjid surau munajat program belia site:tiktok.com OR site:youtube.com OR site:t.me"
+    ]
+    for query in district_queries:
+        stats["queries"]+=1
+        for item in ddg_search(query,stats):add_result(item)
     stats["profilesDiscovered"]=len(candidate_urls)
     events={}
     pages=0
