@@ -147,6 +147,8 @@ def main():
     registry=json.loads(REGISTRY.read_text(encoding="utf-8"))
     entries=registry.get("entries",[])
     names=sorted({x.get("name","").strip() for x in entries if x.get("name")})
+    brunei_places=re.compile(r"Brunei(?: Darussalam|-Muara)?|Bandar Seri Begawan|Kuala Belait|Temburong|Tutong|Belait|Seria|Bangar|Berakas|Gadong|Kiulap|Kilanas|Jerudong|Sengkurong|Muara|Mentiri|Lambak|Rimba|Kampong Ayer|Kampung Panchor|Panchor|Menglait|Manggis|Sungai Kebun|Kiarong|Sungai Hanching|Salambigar|Bunut|Lumapas|Bengkurong|Katok",re.I)
+    brunei_mosque_names=[re.compile(re.escape(n),re.I) for n in names if len(n)>8]
     social={}
     if SOCIAL_REGISTRY.exists():
         try:social=json.loads(SOCIAL_REGISTRY.read_text(encoding="utf-8"))
@@ -154,7 +156,7 @@ def main():
     handles=[x.get("username","").strip() for x in social.get("sources",[]) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0}
+           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -294,6 +296,8 @@ def main():
     # Private groups, invite links and login-gated content are intentionally excluded.
     telegram_urls=[u for u in candidate_urls if (urllib.parse.urlparse(u).hostname or "").lower() in ("t.me","www.t.me","telegram.me")]
     for telegram_url in telegram_urls:
+        channel_name=urllib.parse.urlparse(telegram_url).path.split("/")[-1] or "Telegram"
+        social_sources.append({"platform":"Telegram","url":telegram_url,"discoveredFrom":"Public Brunei Telegram discovery","status":"public-preview-candidate","channel":channel_name})
         try:
             final,raw=fetch(telegram_url,timeout=15)
             if not host_ok(final):continue
@@ -308,12 +312,20 @@ def main():
                 except Exception:pass
                 post_text=re.sub(r"\\s+"," ",html.unescape(" ".join(parser.parts+parser.meta))).strip()
                 if not TERMS.search(post_text):continue
+                # Keep the Brunei feed local: require a recognised Brunei locality
+                # or an exact mosque name from MORA/JHEM's 119-entry directory.
+                if not brunei_places.search(post_text) and not any(rx.search(post_text) for rx in brunei_mosque_names):
+                    stats["telegramPostsRejectedNonBrunei"]+=1
+                    continue
                 dates=extract_dates(post_text)
                 if not dates:continue
                 match=re.search(r"href=[\"'](https?://t\\.me/[^\\s\"']+/\\d+)",block,re.I)
-                post_url=html.unescape(match.group(1)) if match else final
+                data_post=re.search(r'data-post=[\"']([A-Za-z0-9_]+/\\d+)',block,re.I)
+                post_url=html.unescape(match.group(1)) if match else ("https://t.me/"+data_post.group(1) if data_post else final)
                 start=dates[0]
-                title=next((re.sub(r"\\s+"," ",line).strip() for line in re.split(r"[\\n.!?]",post_text) if len(line.strip())>12 and TERMS.search(line)), "Public Telegram mosque announcement")
+                clean_post=re.split(r"Link Channel|Link Saluran|────────────────",post_text,1,flags=re.I)[0]
+                clean_post=re.sub(r"^\\s*(?:Info Maulid|INFO Majlis Ilmu Masjid Brunei|Brunei Negara Zikir|GOV\\.BN Official)\\s*","",clean_post,flags=re.I).strip()
+                title=re.sub(r"\\s+"," ",clean_post).strip(" |•-")[:180] or "Public Brunei mosque announcement"
                 identity=hashlib.sha256((title.lower()+"|"+start.isoformat()+"|"+post_url).encode()).hexdigest()[:16]
                 events["telegram-"+identity]={
                     "id":"telegram-"+identity,"contentType":"event","published":True,
