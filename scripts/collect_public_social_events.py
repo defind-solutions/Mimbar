@@ -6,6 +6,7 @@ Discovers public profile/post URLs through public search indexes, then reads pub
 accessible pages. Platforms may limit anonymous access; inaccessible sources are reported.
 """
 import datetime as dt
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import html
 import json
@@ -166,16 +167,20 @@ def main():
         if clean not in candidate_urls:candidate_urls[clean]={"title":item.get("title",""),"snippet":item.get("snippet",""),"mosque":mosque}
     # Search each mosque by name, not just a small list of pre-known handles.
     # Three platform-specific searches per mosque make small local accounts discoverable.
-    for mosque in names:
-        qbase='"'+mosque+'" Brunei'
+    def search_one_mosque(mosque):
         q=f'"{mosque}" Brunei (ceramah OR tazkirah OR kuliah OR majlis OR munajat) (site:instagram.com OR site:facebook.com OR site:tiktok.com OR site:youtube.com OR site:t.me OR site:x.com)'
-        stats["queries"]+=1
-        for item in ddg_search(q,stats):add_result(item,mosque)
-        # Two independent RSS indexes help surface posts from pages that DDG omits.
+        found=[]
+        found.extend(ddg_search(q,stats))
         for template in ("https://news.google.com/rss/search?q={query}&hl=ms&gl=BN&ceid=BN:ms",
                          "https://www.bing.com/news/search?q={query}&format=rss"):
-            for item in rss_search(q,template,stats):add_result(item,mosque)
-        time.sleep(0.15)
+            found.extend(rss_search(q,template,stats))
+        return mosque,found
+    # Search mosque names concurrently so the full Brunei directory can be scanned
+    # during one scheduled run rather than spending minutes waiting on each request.
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        for mosque,items in pool.map(search_one_mosque,names):
+            stats["queries"]+=1
+            for item in items:add_result(item,mosque)
     # Known public-profile candidates are opened directly; following is not needed.
     for username in handles:
         for url in (f"https://www.instagram.com/{username}/",f"https://www.facebook.com/{username}/"):
