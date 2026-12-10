@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#103d2d">
-<meta name="mimbar-build" content="v136-full-bleed-no-white-gutters">
+<meta name="mimbar-build" content="v137-dimensional-home-cards">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2486,6 +2486,145 @@ html{background:#103d2d!important}
  html,body{background-color:#103d2d!important}
  body.home-lock{background:#f4f3ec!important}
  body.home-lock main{background:transparent!important}
+}
+</style>
+
+
+<style id="mimbar-v137-dimensional-home-cards">
+/* v137 — cohesive, lively home-card system: consistent grid, layered depth and clear hierarchy. */
+@media(max-width:700px){
+ body.home-lock #home>.home-info-row{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;align-items:stretch!important;gap:12px!important;
+  width:100%!important;margin:14px 0 18px!important;padding:0 14px!important;
+ }
+ body.home-lock #home .home-shortcuts{display:contents!important}
+ /* Prayer is the full-width anchor card. */
+ body.home-lock #home .prayer-count-card{
+  grid-column:1/-1!important;grid-row:1!important;min-width:0!important;min-height:112px!important;
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;
+  gap:12px!important;padding:16px 17px!important;margin:0!important;border-radius:23px!important;
+  border:1px solid #d3e2d2!important;
+  background:
+   radial-gradient(circle at 96% 15%,#e5d09a55 0 35px,transparent 36px),
+   linear-gradient(130deg,#fffdf4 0%,#edf4e9 55%,#dce9dd 100%)!important;
+  box-shadow:0 3px 0 #d1dfd0,0 9px 0 rgba(27,72,52,.07),0 17px 28px rgba(22,63,46,.12),inset 0 1px 0 #fff!important;
+  transform:perspective(800px) rotateX(.6deg)!important;
+ }
+ body.home-lock #home .prayer-count-card:after{
+  content:""!important;position:absolute!important;z-index:0!important;right:8px!important;top:50%!important;
+  width:96px!important;height:96px!important;transform:translateY(-50%)!important;
+  border:1px solid #a5bda055!important;border-radius:50%!important;
+  box-shadow:0 0 0 9px #7d9c8512,0 0 0 19px #7d9c850b!important;pointer-events:none!important;
+ }
+ body.home-lock #home .prayer-count-left{gap:10px!important;min-width:0!important;flex:1 1 54%!important}
+ body.home-lock #home .prayer-count-left .quick-icon{
+  width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:15px!important;
+  display:grid!important;place-items:center!important;background:linear-gradient(145deg,#f8f5e8,#dcebdc)!important;
+  border:1px solid #fff!important;color:#35664d!important;box-shadow:0 3px 0 #cbdcc9,0 6px 12px #1c52301c!important;
+ }
+ body.home-lock #home .prayer-count-left .eyebrow{font-size:9px!important;letter-spacing:1.6px!important;color:#50735c!important}
+ body.home-lock #home .prayer-count-left b{font-size:17px!important;line-height:1.2!important;color:#173e2e!important}
+ body.home-lock #home .prayer-count-left small{font-size:10px!important;line-height:1.45!important;color:#718078!important}
+ body.home-lock #home .prayer-count-right{position:relative!important;z-index:1!important;min-width:112px!important;flex:0 0 auto!important}
+ body.home-lock #home .prayer-count-right small{font-size:8px!important;letter-spacing:1.2px!important;color:#74877b!important}
+ body.home-lock #home .prayer-count-right strong{font-size:clamp(19px,5.2vw,24px)!important;color:#205c42!important;text-shadow:0 1px 0 #fff!important}
+ body.home-lock #home .prayer-count-right span{font-size:8px!important;color:#718078!important;line-height:1.35!important}
+ /* Equal-sized visual feature cards. */
+ body.home-lock #home .home-nearest-launch,
+ body.home-lock #home .home-shortcuts>button:first-child{
+  box-sizing:border-box!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-width:0!important;min-height:132px!important;height:132px!important;
+  margin:0!important;padding:13px!important;gap:9px!important;border-radius:21px!important;
+  border:1px solid #ffffff80!important;color:#fffefa!important;
+  box-shadow:0 3px 0 #0d3528,0 8px 0 rgba(18,62,45,.12),0 15px 24px rgba(15,54,39,.20),inset 0 1px 0 #ffffff80!important;
+  transform:perspective(700px) rotateX(.8deg)!important;
+ }
+ body.home-lock #home .home-nearest-launch{
+  grid-column:1!important;grid-row:2!important;
+  background:linear-gradient(125deg,#103e31d9,#103e3166),url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg/1280px-The_golden_domed_Sultan_Omar_Ali_Saifuddin_Mosque_%2818404149198%29.jpg") center/cover!important;
+ }
+ body.home-lock #home .home-shortcuts>button:first-child{
+  grid-column:2!important;grid-row:2!important;
+  background:linear-gradient(125deg,#123f32d9,#123f3266),url("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/QiblaMat.jpg/960px-QiblaMat.jpg") center/cover!important;
+ }
+ body.home-lock #home .home-nearest-launch:before,
+ body.home-lock #home .home-shortcuts>button:first-child:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+  background:linear-gradient(145deg,#ffffff20 0%,transparent 42%,#061d154f 100%)!important;
+ }
+ body.home-lock #home .home-nearest-launch:after,
+ body.home-lock #home .home-shortcuts>button:first-child:after{
+  content:""!important;position:absolute!important;z-index:0!important;right:-24px!important;top:50%!important;
+  width:102px!important;height:102px!important;transform:translateY(-50%)!important;
+  border:1px solid #f2dfad80!important;border-radius:50%!important;
+  box-shadow:0 0 0 10px #f2dfad18,0 0 0 22px #f2dfad0d!important;pointer-events:none!important;
+ }
+ body.home-lock #home .home-nearest-launch-icon,
+ body.home-lock #home .home-shortcuts>button:first-child .quick-icon{
+  position:relative!important;z-index:2!important;display:grid!important;place-items:center!important;
+  width:43px!important;height:43px!important;flex:0 0 43px!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#ffffff48,#ffffff16)!important;color:#ffedbc!important;
+  border:1px solid #ffffff85!important;box-shadow:0 3px 0 #092f2480,0 7px 13px #061d1540,inset 0 1px 0 #fff8!important;
+  backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
+ }
+ body.home-lock #home .home-nearest-launch-copy,
+ body.home-lock #home .home-shortcuts>button:first-child>span:not(.quick-icon){position:relative!important;z-index:2!important;min-width:0!important}
+ body.home-lock #home .home-nearest-launch-copy b,
+ body.home-lock #home .home-shortcuts>button:first-child b{font-size:13px!important;line-height:1.2!important;color:#fffefa!important}
+ body.home-lock #home .home-nearest-launch-copy small,
+ body.home-lock #home .home-shortcuts>button:first-child small{font-size:9px!important;line-height:1.35!important;color:#f0f4ec!important;white-space:normal!important}
+ body.home-lock #home .home-nearest-launch-arrow{position:relative!important;z-index:2!important;color:#f5dfaa!important}
+ /* Ceramah becomes a deliberate gold-accent feature, not a muted disabled-looking strip. */
+ body.home-lock #home .home-shortcuts>button:last-child{
+  grid-column:1/-1!important;grid-row:3!important;box-sizing:border-box!important;
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;
+  width:100%!important;min-width:0!important;min-height:86px!important;height:86px!important;
+  margin:0!important;padding:14px 16px!important;border-radius:21px!important;
+  color:#fff8e5!important;text-align:left!important;
+  background:radial-gradient(circle at 93% 12%,#e8cf8c55 0 42px,transparent 43px),linear-gradient(115deg,#174c38 0%,#28664a 58%,#47775b 100%)!important;
+  border:1px solid #d7c58c!important;
+  box-shadow:0 3px 0 #123e2e,0 8px 0 #174c381f,0 15px 24px #173e2e24,inset 0 1px 0 #ffffff70!important;
+ }
+ body.home-lock #home .home-shortcuts>button:last-child:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+  background:linear-gradient(135deg,#ffffff18,transparent 55%,#092e202e)!important;
+ }
+ body.home-lock #home .home-shortcuts>button:last-child:after{
+  content:""!important;position:absolute!important;right:18px!important;top:50%!important;z-index:0!important;
+  width:68px!important;height:68px!important;transform:translateY(-50%)!important;border-radius:50%!important;
+  border:1px solid #f1dda45c!important;box-shadow:0 0 0 9px #f1dda414,0 0 0 18px #f1dda40b!important;
+ }
+ body.home-lock #home .home-shortcuts>button:last-child .quick-icon{
+  position:relative!important;z-index:2!important;display:grid!important;place-items:center!important;
+  width:48px!important;height:48px!important;flex:0 0 48px!important;border-radius:16px!important;
+  background:linear-gradient(145deg,#fff4d7,#d9bd75)!important;color:#28533b!important;
+  border:1px solid #fff1c7!important;box-shadow:0 3px 0 #9b8045,0 7px 13px #071f1740,inset 0 1px 0 #fff!important;
+ }
+ body.home-lock #home .home-shortcuts>button:last-child>span:not(.quick-icon){
+  position:relative!important;z-index:2!important;color:#fff8e5!important;
+ }
+ body.home-lock #home .home-shortcuts>button:last-child b{font-size:14px!important;color:#fff8e5!important}
+ body.home-lock #home .home-shortcuts>button:last-child small{font-size:10px!important;color:#e8efdf!important}
+ body.home-lock #home .home-shortcuts>button:active,
+ body.home-lock #home .home-nearest-launch:active,
+ body.home-lock #home .prayer-count-card:active{transform:translateY(2px)!important;box-shadow:0 1px 0 #123e2e,0 5px 12px #173e2e25!important}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:700px){
+ body.home-lock #home .home-nearest-launch,
+ body.home-lock #home .home-shortcuts>button{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important}
+ body.home-lock #home .home-nearest-launch:active,
+ body.home-lock #home .home-shortcuts>button:active{filter:brightness(1.06)!important}
+}
+@media(max-width:380px){
+ body.home-lock #home .home-nearest-launch,
+ body.home-lock #home .home-shortcuts>button:first-child{min-height:120px!important;height:120px!important;padding:10px!important;gap:7px!important}
+ body.home-lock #home .home-nearest-launch-icon,
+ body.home-lock #home .home-shortcuts>button:first-child .quick-icon{width:38px!important;height:38px!important;flex-basis:38px!important}
+ body.home-lock #home .home-shortcuts>button:last-child{min-height:78px!important;height:78px!important}
+ body.home-lock #home .home-shortcuts>button:last-child .quick-icon{width:42px!important;height:42px!important;flex-basis:42px!important}
 }
 </style>
 
