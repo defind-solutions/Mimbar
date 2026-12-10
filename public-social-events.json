@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T09:21:13.066061+00:00",
+  "generatedAt": "2026-12-10T09:21:48.747444+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -48,22 +48,8 @@
       "title": "Known public-profile candidate"
     },
     {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/beliamasjidsenegara.bn/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
       "platform": "Instagram",
       "url": "https://www.instagram.com/official_moas/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/official_moas/",
       "discoveredFrom": "Mosque-name and district social search",
       "status": "public-page-candidate",
       "title": "Known public-profile candidate"
@@ -76,22 +62,8 @@
       "title": "Known public-profile candidate"
     },
     {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/masjidbengkurong/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliamasjidashshaliheen/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/beliamasjidashshaliheen/",
       "discoveredFrom": "Mosque-name and district social search",
       "status": "public-page-candidate",
       "title": "Known public-profile candidate"
@@ -104,8 +76,57 @@
       "title": "Known public-profile candidate"
     },
     {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/pdi_kheu/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
       "platform": "Facebook",
-      "url": "https://www.facebook.com/masjid_rashidah_s.bolkiah/",
+      "url": "https://www.facebook.com/pdi_kheu/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "TikTok",
+      "url": "https://www.tiktok.com/@pdi_kheu",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "X",
+      "url": "https://x.com/pdi_kheu",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/bikmmgadong/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/syababul_iman/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/khalifah.tech/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/beliamasjidprihatin_2.0/",
       "discoveredFrom": "Mosque-name and district social search",
       "status": "public-page-candidate",
       "title": "Known public-profile candidate"
@@ -258,17 +279,18 @@
     "searchPagesRead": 29,
     "rssSearches": 0,
     "searchErrors": 0,
-    "profilesDiscovered": 30,
-    "profilesRead": 5,
+    "profilesDiscovered": 23,
+    "profilesRead": 6,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 23,
+    "blockedOrUnavailable": 15,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
     "telegramPostsRead": 0,
     "telegramEventsFound": 0,
     "telegramPostsRejectedNonBrunei": 12,
+    "telegramTrustedChannelPosts": 0,
     "mosqueNameSearchQueries": 17,
     "officialPagesRead": 0,
     "officialEventsFound": 0,
