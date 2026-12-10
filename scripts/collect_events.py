@@ -185,7 +185,7 @@ for item_id in range(5098, 5103):
         print("MORA item unavailable:", item_id, str(exc)[:100])
         continue
     article_text = unescape(re.sub(r"<[^>]+>", " ", article_html))
-    article_text = re.sub(r"\\s+", " ", article_text).strip()
+    article_text = re.sub(r"\s+", " ", article_text).strip()
     title_match = re.search(r"<meta[^>]+(?:property|name)=[\"'](?:og:title|title)[\"'][^>]+content=[\"']([^\"']+)", article_html, re.I)
     if not title_match:
         title_match = re.search(r"<title[^>]*>(.*?)</title>", article_html, re.I | re.S)
