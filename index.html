@@ -3229,6 +3229,132 @@ body.home-lock #home .home-nearest-launch.has-result .home-nearest-launch-icon{
 #verify .mushaf-brunei-source .mushaf-open{font-size:12px;font-weight:800;color:#315f49;white-space:nowrap}
 </style>
 
+
+<style id="mimbar-v154-mobile-hero-card-reflow">
+@media(max-width:700px){
+ /* Rebuild the welcome card as one vertical flow; stop the date and radio floating over text. */
+ body.home-lock #home>.home-compact-hero,
+ #home.page.active>.home-compact-hero{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:14px!important;
+  width:100%!important;min-width:0!important;height:auto!important;
+  min-height:0!important;max-height:none!important;
+  padding:18px 16px 18px!important;margin:0 0 14px!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+ }
+ body.home-lock #home>.home-compact-hero .home-compact-copy,
+ #home.page.active>.home-compact-hero .home-compact-copy{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;min-width:0!important;gap:0!important;
+  position:relative!important;z-index:2!important;
+ }
+ body.home-lock #home .home-hero-topline,
+ #home.page.active .home-hero-topline{
+  display:flex!important;flex-direction:row!important;align-items:flex-start!important;
+  justify-content:space-between!important;gap:10px!important;width:100%!important;
+  margin:0 0 18px!important;
+ }
+ body.home-lock #home .home-hero-topline>.eyebrow,
+ #home.page.active .home-hero-topline>.eyebrow{
+  flex:1 1 0!important;min-width:0!important;max-width:58%!important;
+  font-size:clamp(10px,3vw,13px)!important;line-height:1.4!important;
+  letter-spacing:1.8px!important;overflow-wrap:anywhere!important;
+ }
+ body.home-lock #home .mimbar-date-badge,
+ #home.page.active .mimbar-date-badge{
+  position:static!important;inset:auto!important;flex:0 0 auto!important;
+  width:auto!important;max-width:48%!important;min-width:0!important;
+  padding:8px 9px!important;margin:0!important;box-sizing:border-box!important;
+  text-align:center!important;white-space:normal!important;
+ }
+ body.home-lock #home .mimbar-date-badge span,
+ #home.page.active .mimbar-date-badge span{display:block!important;white-space:normal!important}
+ body.home-lock #home .home-compact-copy h1,
+ #home.page.active .home-compact-copy h1{
+  display:block!important;width:100%!important;max-width:100%!important;
+  margin:0 0 12px!important;font-size:clamp(29px,8.3vw,42px)!important;
+  line-height:1.08!important;letter-spacing:-1.2px!important;
+  overflow-wrap:normal!important;
+ }
+ body.home-lock #home .home-compact-copy h1 span,
+ #home.page.active .home-compact-copy h1 span{display:inline!important}
+ body.home-lock #home .home-compact-copy>p,
+ #home.page.active .home-compact-copy>p{
+  width:100%!important;max-width:100%!important;margin:0 0 16px!important;
+  font-size:15px!important;line-height:1.55!important;
+ }
+ body.home-lock #home .home-compact-copy .actions,
+ #home.page.active .home-compact-copy .actions{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;gap:9px!important;margin:0!important;
+ }
+ body.home-lock #home .home-compact-copy .actions .btn,
+ #home.page.active .home-compact-copy .actions .btn{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  min-height:52px!important;height:auto!important;margin:0!important;
+  padding:12px 14px!important;box-sizing:border-box!important;
+  white-space:normal!important;text-align:center!important;font-size:14px!important;
+  line-height:1.3!important;
+ }
+ /* Radio is a full-width card beneath the actions, not a floating badge. */
+ body.home-lock #home .home-hero-radio,
+ #home.page.active .home-hero-radio,
+ body.home-lock #home .home-hero-radio.is-playing,
+ #home.page.active .home-hero-radio.is-playing{
+  position:relative!important;inset:auto!important;z-index:2!important;
+  display:flex!important;align-items:center!important;gap:10px!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:62px!important;min-height:62px!important;max-height:62px!important;
+  flex:0 0 62px!important;margin:2px 0 0!important;padding:8px 11px 13px!important;
+  box-sizing:border-box!important;border-radius:16px!important;
+  background:rgba(5,37,27,.92)!important;
+  border:1px solid rgba(244,226,178,.72)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.2)!important;
+  overflow:hidden!important;
+ }
+ body.home-lock #home .home-hero-radio-mark,
+ #home.page.active .home-hero-radio-mark{
+  display:grid!important;place-items:center!important;position:relative!important;
+  flex:0 0 38px!important;width:38px!important;height:38px!important;
+ }
+ body.home-lock #home .home-hero-radio-copy,
+ #home.page.active .home-hero-radio-copy,
+ body.home-lock #home .home-hero-radio.is-playing .home-hero-radio-copy,
+ #home.page.active .home-hero-radio.is-playing .home-hero-radio-copy{
+  display:grid!important;flex:1 1 auto!important;min-width:0!important;gap:1px!important;
+ }
+ body.home-lock #home .home-hero-radio-copy span,
+ #home.page.active .home-hero-radio-copy span{display:block!important;font-size:7px!important;letter-spacing:1px!important}
+ body.home-lock #home .home-hero-radio-copy b,
+ #home.page.active .home-hero-radio-copy b{display:block!important;font-size:12px!important;line-height:1.2!important}
+ body.home-lock #home .home-hero-radio-copy small,
+ #home.page.active .home-hero-radio-copy small{display:block!important;font-size:9px!important}
+ body.home-lock #home .home-hero-radio-play,
+ #home.page.active .home-hero-radio-play{
+  position:static!important;inset:auto!important;display:grid!important;place-items:center!important;
+  flex:0 0 38px!important;width:38px!important;height:38px!important;
+  min-width:38px!important;min-height:38px!important;border-radius:12px!important;
+ }
+ body.home-lock #home .home-hero-radio.is-playing:after,
+ #home.page.active .home-hero-radio.is-playing:after{
+  content:""!important;position:absolute!important;left:10px!important;right:10px!important;
+  bottom:5px!important;height:4px!important;border-radius:8px!important;
+  background:repeating-linear-gradient(90deg,#f2dfad 0 14px,rgba(242,223,173,.2) 14px 19px)!important;
+  opacity:.95!important;animation:mimbarRadioEqualizer 1.1s ease-in-out infinite alternate!important;
+ }
+ body.home-lock #home .home-hero-radio.is-playing .home-hero-radio-mark:after,
+ #home.page.active .home-hero-radio.is-playing .home-hero-radio-mark:after{display:none!important}
+ body.home-lock #home .home-hero-radio .mimbar-radio-status,
+ body.home-lock #home .home-hero-radio-volume,
+ body.home-lock #home .home-hero-radio .home-radio-source,
+ #home.page.active .home-hero-radio .mimbar-radio-status,
+ #home.page.active .home-hero-radio-volume,
+ #home.page.active .home-hero-radio .home-radio-source{display:none!important}
+ @keyframes mimbarRadioEqualizer{from{transform:scaleX(.58);transform-origin:left;opacity:.65}to{transform:scaleX(1);transform-origin:left;opacity:1}}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
