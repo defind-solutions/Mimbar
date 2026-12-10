@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T09:21:48.747444+00:00",
+  "generatedAt": "2026-12-10T09:23:19.194938+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -132,76 +132,6 @@
       "title": "Known public-profile candidate"
     },
     {
-      "platform": "Instagram",
-      "url": "https://www.instagram.com/pdi_kheu/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/pdi_kheu/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
-      "platform": "Instagram",
-      "url": "https://www.instagram.com/bikmmgadong/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/bikmmgadong/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
-      "platform": "Instagram",
-      "url": "https://www.instagram.com/syababul_iman/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/syababul_iman/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
-      "platform": "Instagram",
-      "url": "https://www.instagram.com/khalifah.tech/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/khalifah.tech/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
-      "platform": "Instagram",
-      "url": "https://www.instagram.com/beliamasjidprihatin_2.0/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/beliamasjidprihatin_2.0/",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
-    },
-    {
       "platform": "Public web",
       "url": "https://linktr.ee/pdi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
@@ -275,16 +205,16 @@
   "status": "active",
   "diagnostics": {
     "mosquesInDirectory": 119,
-    "queries": 29,
+    "queries": 33,
     "searchPagesRead": 29,
-    "rssSearches": 0,
+    "rssSearches": 4,
     "searchErrors": 0,
     "profilesDiscovered": 23,
-    "profilesRead": 6,
+    "profilesRead": 16,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 15,
+    "blockedOrUnavailable": 5,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
     "telegramPostsRead": 0,
@@ -294,7 +224,7 @@
     "mosqueNameSearchQueries": 17,
     "officialPagesRead": 0,
     "officialEventsFound": 0,
-    "officialSearchQueries": 4
+    "officialSearchQueries": 8
   },
   "note": "Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."
 }
