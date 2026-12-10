@@ -156,7 +156,7 @@ def main():
     handles=[x.get("username","").strip() for x in social.get("sources",[]) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0}
+           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -196,59 +196,8 @@ def main():
     social_sources=[]
     social_video_posts=[]
     events={}
-    # First-party MORA/KHEU announcement pages are authoritative local sources.
-    # Read each listing page, then follow only its own announcement detail links.
-    official_pages=[
-        ("MORA","https://www.mora.gov.bn/SitePages/Pengumuman.aspx"),
-        ("KHEU","https://www.kheu.gov.bn/SitePages/Pengumuman.aspx")
-    ]
-    for publisher,listing_url in official_pages:
-        try:
-            listing_final,listing_raw=fetch(listing_url,timeout=18)
-            listing_text,listing_links=page_text(listing_raw)
-            stats["officialPagesRead"]+=1
-            detail_urls=[]
-            for href in listing_links:
-                absolute=urllib.parse.urljoin(listing_final,href)
-                parsed=urllib.parse.urlparse(absolute)
-                if parsed.hostname not in ("www.mora.gov.bn","mora.gov.bn","www.kheu.gov.bn","kheu.gov.bn"):continue
-                if "Pengumuman.aspx" not in parsed.path or "itemid=" not in parsed.query:continue
-                if absolute not in detail_urls:detail_urls.append(absolute)
-            social_sources.append({"platform":"Official website","url":listing_url,"discoveredFrom":"First-party government announcement listing","status":"public-listing-readable","publisher":publisher})
-            for detail_url in detail_urls[:45]:
-                try:
-                    detail_final,detail_raw=fetch(detail_url,timeout=15)
-                    detail_text,detail_links=page_text(detail_raw)
-                    stats["officialPagesRead"]+=1
-                    if not TERMS.search(detail_text):continue
-                    dates=[d for d in extract_dates(detail_text) if d>=TODAY]
-                    if not dates:continue
-                    # Official pages are Brunei sources; retain only mosque/community event content.
-                    if not re.search(r"masjid|surau|balai ibadat|ceramah|tazkirah|kuliah|munajat|majlis ilmu",detail_text,re.I):continue
-                    title_match=re.search(r"<title[^>]*>(.*?)</title>",detail_raw.decode("utf-8",errors="replace"),re.I|re.S)
-                    title=html.unescape(re.sub(r"<[^>]+>"," ",title_match.group(1))).strip() if title_match else ""
-                    if not title:
-                        title=next((x.strip() for x in detail_text.split("  ") if len(x.strip())>18 and TERMS.search(x)),publisher+" religious programme")
-                    start=dates[0]
-                    venue_match=re.search(r"(?:bertempat di|berlangsung di|diadakan di|di)\\s+((?:Masjid|Surau|Balai Ibadat)[^,.]{3,110})",detail_text,re.I)
-                    venue=venue_match.group(1).strip() if venue_match else ""
-                    identity=hashlib.sha256((title.lower()+"|"+start.isoformat()+"|"+detail_final).encode()).hexdigest()[:16]
-                    events["official-"+identity]={
-                        "id":"official-"+identity,"contentType":"event","published":True,
-                        "title":title[:220],"eventDate":start.isoformat(),"endDate":start.isoformat(),
-                        "venue":venue,"organiser":publisher+" — official announcement",
-                        "sourceName":publisher+" · Official announcement","sourceUrl":detail_final,
-                        "description":detail_text[:500],"sourceTier":"official-government",
-                        "verificationStatus":"official-source-date-needs-event-confirmation",
-                        "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
-                    }
-                    stats["officialEventsFound"]+=1
-                except Exception as detail_exc:
-                    stats["blockedOrUnavailable"]+=1
-                    print("Official announcement unavailable:",detail_url,str(detail_exc)[:120])
-        except Exception as official_exc:
-            stats["blockedOrUnavailable"]+=1
-            print("Official announcement listing unavailable:",listing_url,str(official_exc)[:140])
+    # Official announcement pages are discovered through indexed detail URLs below.
+    # Some SharePoint listing endpoints return 404 to anonymous automated clients.
     try:
         hub_url,hub_raw=fetch("https://linktr.ee/pdi_kheu",timeout=15)
         hub_text,hub_links=page_text(hub_raw)
@@ -319,10 +268,16 @@ def main():
         "Brunei masjid surau ceramah tazkirah site:t.me",
         "Brunei-Muara masjid surau kuliah ceramah site:t.me",
         "Tutong Belait masjid surau ceramah tazkirah site:t.me",
-        "Temburong masjid surau kuliah agama site:t.me"
+        "Temburong masjid surau kuliah agama site:t.me",
+        "site:mora.gov.bn/SitePages/Pengumuman.aspx masjid surau ceramah tazkirah",
+        "site:kheu.gov.bn/SitePages/Pengumuman.aspx masjid surau ceramah tazkirah",
+        "site:mora.gov.bn/SitePages/Pengumuman.aspx kuliah munajat program masjid",
+        "site:kheu.gov.bn/SitePages/Pengumuman.aspx kuliah munajat program masjid"
     ]
     for query in district_queries:
         stats["queries"]+=1
+        if "site:mora.gov.bn" in query or "site:kheu.gov.bn" in query:
+            stats["officialSearchQueries"]+=1
         for item in ddg_search(query,stats):add_result(item)
     # Search for individual mosque/surau accounts by their MORA/JHEM directory names.
     # Small batches keep queries useful and avoid inventing social handles.
@@ -337,6 +292,14 @@ def main():
             stats["mosqueNameSearchQueries"]+=1
             for item in ddg_search(query,stats):add_result(item)
     stats["profilesDiscovered"]=len(candidate_urls)
+    for discovered_url,meta in candidate_urls.items():
+        host=(urllib.parse.urlparse(discovered_url).hostname or "").lower()
+        if host in ("t.me","www.t.me","telegram.me"):continue
+        if any(host==d or host.endswith("."+d) for d in ("mora.gov.bn","kheu.gov.bn")):
+            publisher="MORA" if "mora.gov.bn" in host else "KHEU"
+            social_sources.append({"platform":"Official website","url":discovered_url,"discoveredFrom":"Official-domain announcement search","status":"public-page-candidate","publisher":publisher})
+        else:
+            social_sources.append({"platform":platform(discovered_url),"url":discovered_url,"discoveredFrom":"Mosque-name and district social search","status":"public-page-candidate","title":meta.get("title","")[:180]})
     # Convert only YouTube playlist items with an explicit future event date.
     for video in social_video_posts:
         combined_video=(video.get("title","")+" "+video.get("description",""))
@@ -440,6 +403,9 @@ def main():
                 if not TERMS.search(post_text):continue
                 title_candidate=meta.get("title") or ""
                 dates=extract_dates(post_text,title_candidate)
+                source_host=(urllib.parse.urlparse(source_url).hostname or "").lower()
+                is_official=source_host in ("mora.gov.bn","www.mora.gov.bn","kheu.gov.bn","www.kheu.gov.bn")
+                dates=[d for d in dates if d>=TODAY]
                 if not dates:continue
                 start=dates[0]; end=start
                 # Accept a range only if the announcement explicitly says until/through.
@@ -453,9 +419,9 @@ def main():
                     "title":(title_candidate or next((line[:180] for line in post_text.split(".") if TERMS.search(line)), "Public mosque/community announcement"))[:220],
                     "eventDate":start.isoformat(),"endDate":end.isoformat(),
                     "venue":"","organiser":"Public social announcement — verify with organiser",
-                    "sourceName":platform(source_url),"sourceUrl":source_url,
+                    "sourceName":(("MORA" if "mora.gov.bn" in source_host else "KHEU")+" · Official announcement") if is_official else platform(source_url),"sourceUrl":source_url,
                     "description":re.sub(r"\s+"," ",(meta.get("snippet","")+" "+post_text))[:360],
-                    "sourceTier":"public-social-page","verificationStatus":"needs-confirmation",
+                    "sourceTier":"official-government" if is_official else "public-social-page","verificationStatus":"official-source-date-needs-event-confirmation" if is_official else "needs-confirmation",
                     "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
                 }
                 stats["postsRead"]+=1
