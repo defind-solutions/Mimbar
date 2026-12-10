@@ -201,6 +201,37 @@ def main():
     except Exception as exc:
         stats["blockedOrUnavailable"]+=1
         print("Official social hub unavailable:",str(exc)[:160])
+    # PDI's own Linktree also points to its Minda Islami blog. Its public
+    # Blogger RSS feed is readable without login and is a more reliable
+    # first-party discovery path than anonymous Instagram/Facebook HTML.
+    blog_feed="https://unitceramah.blogspot.com/feeds/posts/default?alt=rss"
+    try:
+        blog_url,blog_raw=fetch(blog_feed,timeout=15)
+        blog_root=ET.fromstring(blog_raw)
+        stats["profilesRead"]+=1
+        social_sources.append({"platform":"Official PDI blog · RSS","url":"https://unitceramah.blogspot.com/","discoveredFrom":"https://linktr.ee/pdi_kheu","status":"public-feed-readable"})
+        for item in blog_root.findall(".//item"):
+            title=html.unescape(item.findtext("title") or "").strip()
+            link=(item.findtext("link") or "").strip()
+            desc=html.unescape(item.findtext("description") or "").strip()
+            combined_blog=title+" "+desc
+            dates=extract_dates(combined_blog,title)
+            if not dates or not link or not TERMS.search(combined_blog):continue
+            start=dates[0]
+            identity=hashlib.sha256((title.lower()+"|"+start.isoformat()+"|"+link).encode()).hexdigest()[:16]
+            events["pdi-blog-"+identity]={
+                "id":"pdi-blog-"+identity,"contentType":"event","published":True,
+                "title":title[:220],"eventDate":start.isoformat(),"endDate":start.isoformat(),
+                "venue":"","organiser":"Pusat Da'wah Islamiah — verify with organiser",
+                "sourceName":"Minda Islami · Pusat Da'wah Islamiah",
+                "sourceUrl":link,"description":re.sub(r"\\s+"," ",desc)[:360],
+                "sourceTier":"official-social-linked-blog","verificationStatus":"needs-confirmation",
+                "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
+            }
+            stats["postsRead"]+=1
+    except Exception as blog_exc:
+        stats["blockedOrUnavailable"]+=1
+        print("Official PDI blog RSS unavailable:",str(blog_exc)[:160])
     # Search-index fallback: four district-wide searches rather than 119
     # serially rate-limited requests. Only direct social URLs are accepted.
     district_queries=[
