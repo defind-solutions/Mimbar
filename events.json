@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T16:08:32.342902+00:00",
+  "generatedAt": "2026-12-10T19:52:11.122151+00:00",
   "collector": "MIMBAR official-source event collector",
   "events": [
     {
@@ -18,7 +18,7 @@
       "description": "Program Cabaran Tazrah Edisi Masjid An-Na’im berlangsung 5 hingga 12 Disember 2026; sumber berita diterbitkan 5 Disember.",
       "sourceTier": "official-government-media",
       "verificationStatus": "official-report",
-      "collectedAt": "2026-12-10T16:07:17.612435+00:00"
+      "collectedAt": "2026-12-10T19:51:19.349787+00:00"
     },
     {
       "id": "web-survey-munajat-20261217",
@@ -34,7 +34,7 @@
       "description": "Majlis Disember 2026; termasuk bacaan Surah Yaasin, Tahlil dan Doa Munajat.",
       "sourceTier": "official-government",
       "verificationStatus": "official",
-      "collectedAt": "2026-12-10T16:07:17.612454+00:00"
+      "collectedAt": "2026-12-10T19:51:19.349803+00:00"
     },
     {
       "id": "mod-munajat-20261231",
@@ -52,7 +52,7 @@
       "description": "Majlis Munajat, Membaca Surah Yaa Siin dan Tahlil disenaraikan pada 31 Disember 2026, 8:30 pagi hingga 10:00 pagi.",
       "sourceTier": "official-government-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-10T16:07:17.612462+00:00"
+      "collectedAt": "2026-12-10T19:51:19.349812+00:00"
     }
   ],
   "note": "Only announcements with an explicit event date from a Brunei government domain are included. Social channels are checked separately; anonymous access varies by platform."
