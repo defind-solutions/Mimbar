@@ -137,6 +137,13 @@ def rss_search(query,template,stats):
         for item in root.findall(".//item"):
             link=(item.findtext("link") or "").strip()
             if link:
+                host=(urllib.parse.urlparse(link).hostname or "").lower()
+                if host=="news.google.com":
+                    try:
+                        final,_=fetch(link,timeout=12)
+                        if host_ok(final):link=final
+                    except Exception:
+                        pass
                 results.append({"url":link,"title":html.unescape(item.findtext("title") or "").strip(),"snippet":html.unescape(item.findtext("description") or "").strip()})
         stats["rssSearches"]+=1
         return results
@@ -283,6 +290,17 @@ def main():
         if "site:mora.gov.bn" in query or "site:kheu.gov.bn" in query:
             stats["officialSearchQueries"]+=1
         for item in ddg_search(query,stats):add_result(item)
+    # Google News RSS is a second index path for official government announcements.
+    news_template="https://news.google.com/rss/search?q={query}&hl=en-BN&gl=BN&ceid=BN:en"
+    for query in (
+        "site:mora.gov.bn/SitePages/Pengumuman.aspx (masjid OR surau OR ceramah OR tazkirah OR kuliah OR munajat)",
+        "site:kheu.gov.bn/SitePages/Pengumuman.aspx (masjid OR surau OR ceramah OR tazkirah OR kuliah OR munajat)",
+        "site:mora.gov.bn Brunei mosque religious programme event",
+        "site:kheu.gov.bn Brunei masjid surau upcoming programme"
+    ):
+        stats["queries"]+=1
+        stats["officialSearchQueries"]+=1
+        for item in rss_search(query,news_template,stats):add_result(item)
     # Search for individual mosque/surau accounts by their MORA/JHEM directory names.
     # Small batches keep queries useful and avoid inventing social handles.
     for district in ("Brunei-Muara","Tutong","Belait","Temburong"):
