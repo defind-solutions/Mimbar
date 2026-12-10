@@ -1,25 +1,8 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T09:13:13.658727+00:00",
+  "generatedAt": "2026-12-10T09:14:00.967207+00:00",
   "collector": "MIMBAR public social profile and post reader",
-  "events": [
-    {
-      "id": "public-social-b846bcc3ced81c9a",
-      "contentType": "event",
-      "published": true,
-      "title": "Info Maulid",
-      "eventDate": "2026-12-07",
-      "endDate": "2026-12-13",
-      "venue": "",
-      "organiser": "Public social announcement — verify with organiser",
-      "sourceName": "Telegram",
-      "sourceUrl": "https://t.me/s/infomaulid",
-      "description": " Info Maulid Info Maulid Telegram Sebarang perkongsian poster majlis atau program boleh dihantar ke WhatsApp rasmi Info Maulid: https://www.wasap.my/601154474066 Info Maulid Sebarang perkongsian poster majlis atau program boleh dihantar ke WhatsApp rasmi Info Maulid: https://www.wasap.my/601154474066 Info Maulid – Telegram window.matchMedia&&window.matchMedi",
-      "sourceTier": "public-social-page",
-      "verificationStatus": "needs-confirmation",
-      "collectedAt": "2026-12-10T09:13:13.035230+00:00"
-    }
-  ],
+  "events": [],
   "sources": [
     {
       "platform": "YouTube",
@@ -70,10 +53,10 @@
     "rssSearches": 0,
     "searchErrors": 0,
     "profilesDiscovered": 16,
-    "profilesRead": 13,
-    "postsRead": 1,
+    "profilesRead": 9,
+    "postsRead": 0,
     "postPagesRead": 0,
-    "eventsFound": 1,
+    "eventsFound": 0,
     "blockedOrUnavailable": 5,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
