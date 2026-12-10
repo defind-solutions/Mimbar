@@ -23,13 +23,13 @@ OUT = ROOT / "public-social-events.json"
 REGISTRY = ROOT / "data" / "mosque-source-registry.json"
 SOCIAL_REGISTRY = ROOT / "data" / "social-source-registry.json"
 TODAY = dt.datetime.now(dt.timezone.utc).date()
-MAX_PAGES = 100
-MAX_PROFILE_PAGES = 60
+MAX_PAGES = 180
+MAX_PROFILE_PAGES = 80
 TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat|forum perdana|pengajian|daurah|kuliah maghrib|kuliah subuh|program belia|belia masjid|kuliah dhuha|kuliah zohor", re.I)
 EVENT_CUE = re.compile(r"akan|berlangsung|diadakan|dijalankan|bermula|tarikh|pada|hingga|sehingga|sampai|jam|pukul|from|until|between|held|date|time|disember|december|januari|january", re.I)
 MONTHS = {"januari":1,"january":1,"februari":2,"february":2,"mac":3,"march":3,"april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,"ogos":8,"august":8,"september":9,"oktober":10,"october":10,"november":11,"disember":12,"december":12}
 DATE_RE = re.compile(r"\b(?:((?:20\d{2})[-/](?:\d{1,2})[-/](?:\d{1,2}))|(\d{1,2}[./-]\d{1,2}[./-]20\d{2})|(\d{1,2}\s+(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)\s+20\d{2}))\b", re.I)
-ALLOWED = ("instagram.com","facebook.com","t.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com")
+ALLOWED = ("instagram.com","facebook.com","t.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","linktr.ee")
 PLATFORMS = [("instagram.com","Instagram"),("facebook.com","Facebook"),("t.me","Telegram"),("tiktok.com","TikTok"),("youtube.com","YouTube"),("youtu.be","YouTube"),("x.com","X"),("twitter.com","X")]
 
 class SearchParser(HTMLParser):
@@ -158,33 +158,39 @@ def main():
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
-        if not url:return
-        host=(urllib.parse.urlparse(url).hostname or "").lower()
-        if not host_ok(url) and not (host=="news.google.com" or host.endswith(".bing.com") or host=="bing.com"):return
-        # Normalize tracking query strings to avoid duplicates.
+        if not url or not host_ok(url):return
+        # Never let search-engine redirect URLs consume the limited page-read budget.
         parsed=urllib.parse.urlsplit(url)
         clean=urllib.parse.urlunsplit((parsed.scheme,parsed.netloc,parsed.path,"",""))
         if clean not in candidate_urls:candidate_urls[clean]={"title":item.get("title",""),"snippet":item.get("snippet",""),"mosque":mosque}
-    # Search each mosque by name, not just a small list of pre-known handles.
-    # Three platform-specific searches per mosque make small local accounts discoverable.
-    def search_one_mosque(mosque):
-        q=f'"{mosque}" Brunei (ceramah OR tazkirah OR kuliah OR majlis OR munajat) (site:instagram.com OR site:facebook.com OR site:tiktok.com OR site:youtube.com OR site:t.me OR site:x.com)'
-        found=[]
-        found.extend(ddg_search(q,stats))
-        for template in ("https://news.google.com/rss/search?q={query}&hl=ms&gl=BN&ceid=BN:ms",
-                         "https://www.bing.com/news/search?q={query}&format=rss"):
-            found.extend(rss_search(q,template,stats))
-        return mosque,found
-    # Search mosque names concurrently so the full Brunei directory can be scanned
-    # during one scheduled run rather than spending minutes waiting on each request.
-    with ThreadPoolExecutor(max_workers=10) as pool:
-        for mosque,items in pool.map(search_one_mosque,names):
-            stats["queries"]+=1
-            for item in items:add_result(item,mosque)
-    # Known public-profile candidates are opened directly; following is not needed.
+    # Seed known public accounts and the official Pusat Da'wah social hub FIRST.
+    # Previously, Google/Bing redirect URLs filled MAX_PAGES before these profiles.
     for username in handles:
         for url in (f"https://www.instagram.com/{username}/",f"https://www.facebook.com/{username}/"):
             add_result({"url":url,"title":"Known public-profile candidate"})
+    add_result({"url":"https://linktr.ee/pdi_kheu","title":"Official Pusat Da'wah Islamiah social hub"})
+    # Read the public Linktree once and discover its directly linked public channels.
+    social_sources=[]
+    try:
+        hub_url,hub_raw=fetch("https://linktr.ee/pdi_kheu",timeout=15)
+        hub_text,hub_links=page_text(hub_raw)
+        stats["profilesRead"]+=1
+        for link in hub_links:
+            absolute=urllib.parse.urljoin(hub_url,link)
+            if host_ok(absolute) and urllib.parse.urlparse(absolute).hostname not in ("linktr.ee","www.linktr.ee"):
+                add_result({"url":absolute,"title":"Linked from official Pusat Da'wah Islamiah social hub"})
+                social_sources.append({"platform":platform(absolute),"url":absolute,"discoveredFrom":hub_url,"status":"public-link-discovered"})
+    except Exception as exc:
+        stats["blockedOrUnavailable"]+=1
+        print("Official social hub unavailable:",str(exc)[:160])
+    # Search-index fallback accepts ONLY direct social URLs, never RSS redirect URLs.
+    def search_one_mosque(mosque):
+        q=f'"{mosque}" Brunei (ceramah OR tazkirah OR kuliah OR majlis OR munajat) (site:instagram.com OR site:facebook.com OR site:tiktok.com OR site:youtube.com OR site:t.me OR site:x.com)'
+        return mosque,ddg_search(q,stats)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for mosque,items in pool.map(search_one_mosque,names):
+            stats["queries"]+=1
+            for item in items:add_result(item,mosque)
     stats["profilesDiscovered"]=len(candidate_urls)
     events={}
     pages=0
@@ -245,10 +251,11 @@ def main():
     # Preserve only real discoveries; do not fabricate records when platforms block public access.
     stats["eventsFound"]=len(events)
     payload={"schemaVersion":3,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
-             "collector":"MIMBAR public profile and post reader",
+             "collector":"MIMBAR public social profile and post reader",
              "events":sorted(events.values(),key=lambda e:(e["eventDate"],e["title"])),
+             "sources":social_sources,
              "status":"active","diagnostics":stats,
-             "note":"Searches every mosque/facility name in MIMBAR's directory, discovers public social profiles/posts, and reads pages that permit anonymous public access. No account following, login, cookies, likes, comments, or messaging. Search indexing and platform access vary; unavailable pages are reported, not bypassed. All social candidates require organiser confirmation."}
+             "note":"Seeds known public profiles and the official Pusat Da'wah Islamiah social hub before optional mosque-name discovery. Reads direct public social URLs; search-engine redirect URLs are excluded so they cannot crowd out real profiles. No account following, login, cookies, likes, comments, or messaging. Search indexing and platform access vary; unavailable pages are reported, not bypassed. All social candidates require organiser confirmation."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("MIMBAR public social discovery:",json.dumps(stats))
     print("Wrote",len(events),"dated public social event candidate(s).")
