@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T14:18:07.958438+00:00",
+  "generatedAt": "2026-12-10T17:56:03.729002+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -224,7 +224,8 @@
     "mosqueNameSearchQueries": 17,
     "officialPagesRead": 1,
     "officialEventsFound": 0,
-    "officialSearchQueries": 8
+    "officialSearchQueries": 8,
+    "pastEventsRemoved": 0
   },
   "note": "Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."
 }
