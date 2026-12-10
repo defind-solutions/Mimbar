@@ -2758,6 +2758,27 @@ body.home-lock:before{
 }
 </style>
 
+
+<style id="mimbar-v142-extended-emerald-backdrop">
+/* Extend the emerald canvas behind the full header, welcome and prayer sections.
+   Fade only in the breathing space immediately before the feature cards. */
+@media(max-width:700px){
+ body.home-lock main:before{
+  height:calc(68px + env(safe-area-inset-top,0px) + clamp(405px,58svh,500px) + 600px)!important;
+  background:linear-gradient(180deg,
+   #103d2d 0%,
+   #103d2d 78%,
+   rgba(16,61,45,.96) 83%,
+   rgba(16,61,45,.82) 89%,
+   rgba(16,61,45,.52) 94%,
+   rgba(16,61,45,.18) 98%,
+   rgba(16,61,45,0) 100%)!important;
+ }
+ body.home-lock #home>.home-info-row{position:relative!important;z-index:1!important}
+ body.home-lock #home .prayer-count-card{position:relative!important;z-index:2!important}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
