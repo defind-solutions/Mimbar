@@ -66,6 +66,28 @@ events = {}
 # search-index outage cannot erase them from the published feed.
 SEED_EVENTS = [
     {
+        "id": "pelita-tazrah-masjid-20261205", "contentType": "event", "published": True,
+        "title": "Cabaran Tazrah Edisi Masjid An-Na’im",
+        "eventDate": "2026-12-05", "endDate": "2026-12-12", "allDay": True,
+        "venue": "Masjid An-Na’im, RPN Kampong Panchor, Mengkubau",
+        "organiser": "Tazrah Digital dengan kerjasama Jabatan Hal Ehwal Masjid, KHEU",
+        "sourceName": "Pelita Brunei",
+        "sourceUrl": "https://pelitabrunei.gov.bn/berita/nasional/aplikasi-tazrah-perkasa-pembelajaran-al-quran-melalui-teknologi",
+        "description": "Program Cabaran Tazrah Edisi Masjid An-Na’im berlangsung 5 hingga 12 Disember 2026; sumber berita diterbitkan 5 Disember.",
+        "sourceTier": "official-government-media", "verificationStatus": "official-report"
+    },
+    {
+        "id": "web-survey-munajat-20261217", "contentType": "event", "published": True,
+        "title": "Majlis Munajat, Membaca Surah Yaasin dan Tahlil Kementerian Pembangunan",
+        "eventDate": "2026-12-17", "time": "7.45 pagi",
+        "venue": "Surau, Tingkat 2, Kementerian Pembangunan",
+        "organiser": "Jabatan Alam Sekitar, Taman dan Rekreasi (JASTRE) bersama Jabatan Ukur",
+        "sourceName": "Jabatan Ukur (survey.gov.bn)",
+        "sourceUrl": "https://www.survey.gov.bn/majlis-munajat-membaca-surah-yaasin-dan-tahlilkementerian-pembangunan-bagi-bulan-disember-2026/",
+        "description": "Majlis Disember 2026; termasuk bacaan Surah Yaasin, Tahlil dan Doa Munajat.",
+        "sourceTier": "official-government", "verificationStatus": "official"
+    },
+    {
         "id": "mod-munajat-20261231", "contentType": "event", "published": True,
         "title": "Majlis Munajat, Membaca Surah Yaa Siin dan Tahlil",
         "eventDate": "2026-12-31", "time": "8:30 pagi – 10:00 pagi",
