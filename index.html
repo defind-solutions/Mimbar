@@ -2887,6 +2887,46 @@ body.home-lock:before{
 }
 </style>
 
+
+<style id="mimbar-v146-bottom-dock-final-geometry">
+/* v146: final override after all legacy mobile rules. Dock is a short, centred row flush with the screen edge. */
+@media(max-width:700px){
+ body.home-lock nav.bottomnav{
+  position:fixed!important;
+  inset:auto 0 0 0!important;
+  top:auto!important;left:0!important;right:0!important;bottom:0!important;
+  transform:none!important;translate:none!important;
+  display:flex!important;flex-flow:row nowrap!important;
+  align-items:center!important;justify-content:space-around!important;
+  box-sizing:border-box!important;
+  width:100%!important;height:76px!important;min-height:76px!important;max-height:76px!important;
+  margin:0!important;padding:5px 12px!important;
+  gap:4px!important;overflow:hidden!important;
+  border:1px solid #dce7dc!important;border-bottom:0!important;
+  border-radius:18px 18px 0 0!important;
+  background:rgba(255,254,250,.98)!important;
+  box-shadow:0 -5px 18px rgba(15,55,39,.12)!important;
+  -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;
+  z-index:2147483000!important;
+ }
+ body.home-lock nav.bottomnav button{
+  display:flex!important;flex:1 1 0!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:none!important;
+  height:62px!important;min-height:62px!important;max-height:62px!important;
+  margin:0!important;padding:4px 2px!important;gap:3px!important;
+  border:0!important;border-radius:13px!important;background:transparent!important;
+  font-size:11px!important;line-height:1.1!important;
+ }
+ body.home-lock nav.bottomnav button span{
+  display:block!important;margin:0!important;padding:0!important;
+  font-size:21px!important;line-height:1!important;
+ }
+ body.home-lock nav.bottomnav button.active{background:#edf3eb!important;color:#174c38!important}
+ body.home-lock main{padding-bottom:94px!important}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
