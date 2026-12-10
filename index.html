@@ -2721,6 +2721,43 @@ html{background:#103d2d!important}
 }
 </style>
 
+
+<style id="mimbar-v141-icon-contrast-and-safe-top">
+/* v141: improve dashboard icon contrast and prevent page text showing through browser safe-area. */
+html{background:#061b14!important;overscroll-behavior-y:none!important}
+body.home-lock{overscroll-behavior-y:none!important}
+body.home-lock:before{
+ content:""!important;position:fixed!important;z-index:99999!important;pointer-events:none!important;
+ top:0!important;left:0!important;right:0!important;height:env(safe-area-inset-top,0px)!important;
+ background:#061b14!important;
+}
+@media(max-width:700px){
+ body.home-lock #home .prayer-count-left .quick-icon{
+  display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;height:48px!important;
+  border-radius:16px!important;background:linear-gradient(145deg,#1c6046,#103d2d)!important;
+  border:1px solid #d9c58b!important;color:#f4e5b8!important;
+  font-size:25px!important;font-weight:700!important;
+  box-shadow:0 3px 0 #092b1e,0 7px 14px #0a2b1d55,inset 0 1px 0 #ffffff55!important;
+ }
+ body.home-lock #home .home-nearest-launch-icon{
+  display:grid!important;place-items:center!important;flex:0 0 52px!important;width:52px!important;height:52px!important;
+  border-radius:16px!important;background:linear-gradient(145deg,#1c6046,#103d2d)!important;
+  border:1px solid #e2d09a!important;color:#f5e8c2!important;
+  box-shadow:0 3px 0 #092b1e,0 8px 15px #061d154d,inset 0 1px 0 #ffffff65!important;
+ }
+ body.home-lock #home .home-nearest-launch-icon svg{
+  width:32px!important;height:32px!important;stroke:#f5e8c2!important;
+ }
+ body.home-lock #home .home-shortcuts button .quick-icon{
+  display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;height:48px!important;
+  border-radius:16px!important;background:linear-gradient(145deg,#1c6046,#103d2d)!important;
+  border:1px solid #e2d09a!important;color:#f5e8c2!important;
+  box-shadow:0 3px 0 #092b1e,0 8px 15px #061d154d,inset 0 1px 0 #ffffff65!important;
+  font-size:22px!important;font-weight:800!important;
+ }
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
