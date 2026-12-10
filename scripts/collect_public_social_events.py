@@ -85,7 +85,7 @@ class TelegramParser(HTMLParser):
             self.capture_depth+=1
         if self.current is not None and tag=="a":
             href=a.get("href","")
-            if re.search(r"https?://t\\.me/[^\\s\"']+/\\d+",href,re.I):
+            if re.search(r"https?://t\.me/[^\s\"']+/\d+",href,re.I):
                 self.current["post_url"]=href
     def handle_data(self,data):
         if self.current is not None and self.capture_depth and data.strip():
