@@ -200,11 +200,11 @@ try:
             continue
         mora_rss_articles_read += 1
         article_text = unescape(re.sub(r"<[^>]+>", " ", article_html))
-        article_text = re.sub(r"\\s+", " ", article_text).strip()
+        article_text = re.sub(r"\s+", " ", article_text).strip()
         if not TERMS.search(title + " " + article_text[:1800]):
             continue
         # A report about a completed event is not a future event listing.
-        if not re.search(r"akan\\s+(?:diadakan|berlangsung|dijalankan)|dijadualkan|bakal\\s+(?:diadakan|berlangsung)|will\\s+(?:be held|take place)", article_text, re.I):
+        if not re.search(r"akan\s+(?:diadakan|berlangsung|dijalankan)|dijadualkan|bakal\s+(?:diadakan|berlangsung)|will\s+(?:be held|take place)", article_text, re.I):
             continue
         event_date = parse_event_date(article_text[:12000])
         if not event_date:
