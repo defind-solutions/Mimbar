@@ -10,6 +10,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -141,8 +142,8 @@ try:
             print("MORA announcement unavailable:", article_url, str(exc)[:120])
             continue
         article_text = unescape(re.sub(r"<[^>]+>", " ", article_html))
-        article_text = re.sub(r"\\s+", " ", article_text).strip()
-        title = re.sub(r"\\s+", " ", item.get("title", "")).strip()
+        article_text = re.sub(r"\s+", " ", article_text).strip()
+        title = re.sub(r"\s+", " ", item.get("title", "")).strip()
         if not title or not TERMS.search(title + " " + article_text[:1200]):
             continue
         # MORA's article opening paragraph states the actual programme/report
