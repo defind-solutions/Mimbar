@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T09:18:00.182156+00:00",
+  "generatedAt": "2026-12-10T09:19:49.413427+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -41,6 +41,118 @@
       "status": "public-feed-readable"
     },
     {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/beliamasjidsenegara.bn/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/beliamasjidsenegara.bn/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/official_moas/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/official_moas/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/masjidbengkurong/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/masjidbengkurong/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/beliamasjidashshaliheen/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/beliamasjidashshaliheen/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/masjid_rashidah_s.bolkiah/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/masjid_rashidah_s.bolkiah/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Public web",
+      "url": "https://linktr.ee/pdi_kheu",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Official Pusat Da'wah Islamiah social hub"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.mora.gov.bn/Muat%20Turun%20Library/PDI/TAQWIM%202026%20%C2%A9PDI2025.pdf",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
+      "platform": "Official website",
+      "url": "http://www.mora.gov.bn/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
+      "platform": "Official website",
+      "url": "http://www.kheu.gov.bn/SitePages/Bahan%20Terbitan/TPDI_Utama.aspx",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "KHEU"
+    },
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Linked from official Pusat Da'wah Islamiah social hub"
+    },
+    {
+      "platform": "Official website",
+      "url": "http://www.kheu.gov.bn/Muat%20Turun%20Library/BUKU%20PANDUAN/Buku%20Panduan%20Sembahyang%20Sunat%20Tarawih%20dan%20Witir.pdf",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "KHEU"
+    },
+    {
       "platform": "Telegram",
       "url": "https://t.me/s/InfoMajlisIlmuBrunei",
       "discoveredFrom": "Public Brunei Telegram discovery",
@@ -72,16 +184,16 @@
   "status": "active",
   "diagnostics": {
     "mosquesInDirectory": 119,
-    "queries": 25,
-    "searchPagesRead": 25,
+    "queries": 29,
+    "searchPagesRead": 29,
     "rssSearches": 0,
     "searchErrors": 0,
     "profilesDiscovered": 20,
-    "profilesRead": 5,
+    "profilesRead": 10,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 15,
+    "blockedOrUnavailable": 8,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
     "telegramPostsRead": 0,
@@ -89,7 +201,8 @@
     "telegramPostsRejectedNonBrunei": 12,
     "mosqueNameSearchQueries": 17,
     "officialPagesRead": 0,
-    "officialEventsFound": 0
+    "officialEventsFound": 0,
+    "officialSearchQueries": 4
   },
   "note": "Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."
 }
