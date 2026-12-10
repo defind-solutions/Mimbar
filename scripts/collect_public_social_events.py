@@ -142,6 +142,27 @@ def platform(url):
     host=(urllib.parse.urlparse(url).hostname or "").lower()
     return next((name for domain,name in PLATFORMS if host==domain or host.endswith("."+domain)),"Public web")
 
+def is_event_post_url(url):
+    """Reject generic profile/link-hub pages as event records; require a post/video URL."""
+    parsed=urllib.parse.urlparse(url)
+    host=(parsed.hostname or "").lower()
+    path=parsed.path.lower()
+    if host in ("mora.gov.bn","www.mora.gov.bn","kheu.gov.bn","www.kheu.gov.bn"):
+        return True
+    if host.endswith("instagram.com"):
+        return bool(re.search(r"/(?:p|reel|reels|tv)/[^/]+",path))
+    if host.endswith("facebook.com"):
+        return bool(re.search(r"/(?:posts|videos|photos|watch)/",path) or re.search(r"/permalink/\\d+",path))
+    if host.endswith("tiktok.com"):
+        return "/video/" in path
+    if host.endswith(("x.com","twitter.com")):
+        return "/status/" in path
+    if host.endswith("youtube.com"):
+        return path=="/watch" or path.startswith("/shorts/")
+    if host.endswith("youtu.be"):
+        return bool(path.strip("/"))
+    return False
+
 def page_text(raw):
     p=PageParser()
     try:p.feed(raw.decode("utf-8",errors="replace"))
@@ -506,6 +527,10 @@ def main():
         if (urllib.parse.urlparse(url).hostname or "").lower() in ("t.me","www.t.me","telegram.me"):
             continue  # Telegram is parsed above at per-message granularity.
         if pages>=MAX_PAGES:break
+        # Profile and Linktree landing pages are discovery surfaces, not event announcements.
+        # Require a concrete post/video URL; official MORA/KHEU pages remain eligible.
+        if not is_event_post_url(url):
+            continue
         pages+=1
         try:
             final,raw=fetch(url,timeout=12)
