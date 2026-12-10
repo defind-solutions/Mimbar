@@ -34,9 +34,10 @@ PLATFORMS = [("instagram.com","Instagram"),("facebook.com","Facebook"),("t.me","
 
 class SearchParser(HTMLParser):
     def __init__(self):
-        super().__init__(); self.links=[]; self.current=None; self.in_snippet=False
+        super().__init__(); self.links=[]; self.all_links=[]; self.current=None; self.in_snippet=False
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=="a" and a.get("href"):self.all_links.append({"url":a.get("href",""),"title":""})
         if tag=="a" and ("result__a" in a.get("class","") or "result-link" in a.get("class","")):
             self.current={"url":a.get("href",""),"title":""}
             self.links.append(self.current)
@@ -126,6 +127,17 @@ def ddg_search(query,stats):
                 link=(q.get("uddg") or [""])[0]
             if link.startswith("http") and host_ok(link):
                 results.append({"url":link,"title":html.unescape(item.get("title","")).strip(),"snippet":item.get("snippet","")})
+        # DuckDuckGo occasionally changes its result-link CSS classes. Fall back to
+        # all public anchors if the structured result selector returned nothing.
+        if not results:
+            for item in p.all_links:
+                link=item.get("url","")
+                if link.startswith("//"):link="https:"+link
+                if link.startswith("/l/?"):
+                    q=urllib.parse.parse_qs(urllib.parse.urlparse(link).query)
+                    link=(q.get("uddg") or [""])[0]
+                if link.startswith("http") and host_ok(link):
+                    results.append({"url":link,"title":html.unescape(item.get("title","")).strip(),"snippet":""})
         return results
     except Exception as exc:
         stats["searchErrors"]+=1; print("DuckDuckGo search unavailable:",str(exc)[:160]); return []
