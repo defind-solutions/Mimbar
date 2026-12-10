@@ -161,7 +161,7 @@ for query in QUERIES:
 # first-party seed refer to the same event through slightly different URLs.
 deduplicated = {}
 for event in events.values():
-    canonical = (re.sub(r"\\s+", " ", event.get("title", "")).strip().lower(),
+    canonical = (re.sub(r"\s+", " ", event.get("title", "")).strip().lower(),
                  event.get("eventDate", ""),
                  urllib.parse.urlsplit(event.get("sourceUrl", "")).path.rstrip("/").lower())
     if canonical not in deduplicated or event.get("verificationStatus") == "official":
