@@ -2408,7 +2408,8 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
   const h=root.querySelector(".mimbar-hijri-date"),g=root.querySelector(".mimbar-greg-date");
   if(h)h.textContent=hijri;if(g)g.textContent=greg;
  }
- update();setInterval(update,60000);
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",update,{once:true});else update();
+ setInterval(update,60000);
 })();
 </script>
 
