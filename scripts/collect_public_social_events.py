@@ -320,7 +320,7 @@ def main():
                 dates=extract_dates(post_text)
                 if not dates:continue
                 match=re.search(r"href=[\"'](https?://t\\.me/[^\\s\"']+/\\d+)",block,re.I)
-                data_post=re.search(r'data-post=[\"']([A-Za-z0-9_]+/\\d+)',block,re.I)
+                data_post=re.search(r"data-post=[\"']([A-Za-z0-9_]+/\\d+)",block,re.I)
                 post_url=html.unescape(match.group(1)) if match else ("https://t.me/"+data_post.group(1) if data_post else final)
                 start=dates[0]
                 clean_post=re.split(r"Link Channel|Link Saluran|────────────────",post_text,1,flags=re.I)[0]
