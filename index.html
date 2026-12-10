@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v130-accessibility-events-icons">
+<meta name="mimbar-build" content="v131-event-date-ranges">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -516,7 +516,7 @@ body.home-lock #home .home-bottom-links{flex:none}
 .event-empty b,.event-card b{font-size:11px;color:var(--ink)}
 .event-empty small,.event-card small{font-size:9px;line-height:1.5;color:var(--muted);margin-top:3px}
 .event-card{align-items:flex-start;background:#fffefa}
-.event-date{flex:none;width:43px;padding:7px 3px;text-align:center;border-radius:10px;background:#e9f0e7;color:#426c54}
+.event-date{flex:none;width:43px;padding:7px 3px;text-align:center;border-radius:10px;background:#e9f0e7;color:#426c54}.event-date-range{width:58px}.event-date-range b{font-size:12px;letter-spacing:-.3px}
 .event-date b{font-family:"Outfit",sans-serif;font-size:15px}
 .event-date small{font-size:8px;text-transform:uppercase;margin:0}
 .event-card-content{min-width:0}
@@ -3602,12 +3602,18 @@ function renderHomeEvents(records){
  }
  root.innerHTML=selected.map(e=>{
   const d=new Date(e.eventDate+"T00:00:00");
-  const day=String(d.getDate()).padStart(2,"0"),month=d.toLocaleDateString("en",{month:"short"});
+  const endDateValue=e.endDate||e.eventDate;
+  const endD=new Date(endDateValue+"T00:00:00");
+  const startDay=String(d.getDate()).padStart(2,"0"),endDay=String(endD.getDate()).padStart(2,"0");
+  const sameMonth=d.getMonth()===endD.getMonth()&&d.getFullYear()===endD.getFullYear();
+  const isDateRange=endDateValue>e.eventDate;
+  const day=isDateRange?(sameMonth?startDay+"–"+endDay:startDay+" "+d.toLocaleDateString("en",{month:"short"})+" – "+endDay):startDay;
+  const month=isDateRange&&!sameMonth?endD.toLocaleDateString("en",{month:"short"}):d.toLocaleDateString("en",{month:"short"});
   let safeUrl="";try{const u=new URL(String(e.sourceUrl||""));if(u.protocol==="https:")safeUrl=u.href;}catch(_){}
   const venue=e.venue?" · "+e.venue:"",time=e.time?" · "+e.time:"";
   const bucket=eventBucket(e,now),badge=bucket==="live"?"HAPPENING NOW":bucket==="past"?"PAST EVENT":"UPCOMING";
   const details=[e.organiser,e.description].filter(Boolean).join(" · ");
-  const body='<div class="event-date"><b>'+day+'</b><small>'+month+'</small></div><div class="event-card-content"><span class="event-state '+bucket+'">'+badge+'</span><b>'+escapeHtml(e.title)+'</b><small>'+escapeHtml(time+venue)+'</small><small class="event-extra">'+escapeHtml(details)+'</small><span class="event-source-hint">'+escapeHtml(e.sourceName||"Source")+(safeUrl?" · Open original announcement ↗":" · Source link unavailable")+'</span></div>';
+  const body='<div class="event-date'+(isDateRange?' event-date-range':'')+'"><b>'+day+'</b><small>'+month+'</small></div><div class="event-card-content"><span class="event-state '+bucket+'">'+badge+'</span><b>'+escapeHtml(e.title)+'</b><small>'+escapeHtml(time+venue)+'</small><small class="event-extra">'+escapeHtml(details)+'</small><span class="event-source-hint">'+escapeHtml(e.sourceName||"Source")+(safeUrl?" · Open original announcement ↗":" · Source link unavailable")+'</span></div>';
   return safeUrl?'<a class="event-card event-card-link" href="'+escapeHtml(safeUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="Open announcement: '+escapeHtml(e.title)+'">'+body+'</a>':'<article class="event-card event-card-no-link">'+body+'</article>';
  }).join("");
 }
