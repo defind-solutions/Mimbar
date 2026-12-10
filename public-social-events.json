@@ -1,8 +1,25 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T21:42:45.298424+00:00",
+  "generatedAt": "2026-12-10T22:07:26.865275+00:00",
   "collector": "MIMBAR public social profile and post reader",
-  "events": [],
+  "events": [
+    {
+      "id": "public-social-b0cddf76236d6c58",
+      "contentType": "event",
+      "published": true,
+      "title": "Official Pusat Da'wah Islamiah social hub",
+      "eventDate": "2027-05-01",
+      "endDate": "2027-05-01",
+      "venue": "",
+      "organiser": "Public social announcement — verify with organiser",
+      "sourceName": "Public web",
+      "sourceUrl": "https://linktr.ee/pdi_kheu",
+      "description": " Official Pusat Da'wah Islamiah social hub Pusat Da'wah Islamiah Kementerian Hal Ehwal Ugama pdi_kheu Official: TikTok, Instagram, X, Facebook | Linktree Pusat Da'wah Islamiah Kementerian Hal Ehwal Ugama pdi_kheu Official: TikTok, Instagram, X, Facebook | Linktree Pusat Da'wah Islamiah Kementerian Hal Ehwal Ugama Linktree {\"@context\":\"https://schema.org/\",\"@",
+      "sourceTier": "public-social-page",
+      "verificationStatus": "needs-confirmation",
+      "collectedAt": "2026-12-10T22:07:10.651911+00:00"
+    }
+  ],
   "sources": [
     {
       "platform": "Public web",
@@ -211,9 +228,9 @@
     "searchErrors": 0,
     "profilesDiscovered": 23,
     "profilesRead": 16,
-    "postsRead": 0,
+    "postsRead": 1,
     "postPagesRead": 0,
-    "eventsFound": 0,
+    "eventsFound": 1,
     "blockedOrUnavailable": 5,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
