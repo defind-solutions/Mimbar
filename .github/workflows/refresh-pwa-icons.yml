@@ -6,6 +6,9 @@ on:
     paths:
       - "mimbar-icon.svg"
       - "scripts/generate_pwa_icons.py"
+      - "sw.js"
+      - "manifest.json"
+      - "index.html"
 permissions:
   contents: write
 jobs:
