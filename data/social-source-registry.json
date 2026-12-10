@@ -3,10 +3,104 @@
   "purpose": "Candidate Brunei mosque and community social sources for event discovery.",
   "verificationPolicy": "Handles are candidate sources from MIMBAR's existing source list. Confirm ownership and current activity before treating them as official. Never infer an event date from post publication time.",
   "sources": [
-    {"id":"belia-masjid-senegara","platform":"instagram","username":"beliamasjidsenegara.bn","url":"https://www.instagram.com/beliamasjidsenegara.bn/","status":"candidate"},
-    {"id":"masjid-omar-ali-saifuddien","platform":"instagram","username":"official_moas","url":"https://www.instagram.com/official_moas/","status":"candidate"},
-    {"id":"masjid-bengkurong","platform":"instagram","username":"masjidbengkurong","url":"https://www.instagram.com/masjidbengkurong/","status":"candidate"},
-    {"id":"masjid-ash-shaliheen","platform":"instagram","username":"beliamasjidashshaliheen","url":"https://www.instagram.com/beliamasjidashshaliheen/","status":"candidate"},
-    {"id":"masjid-rashidah-saadatul-bolkiah","platform":"instagram","username":"masjid_rashidah_s.bolkiah","url":"https://www.instagram.com/masjid_rashidah_s.bolkiah/","status":"candidate"}
+    {
+      "id": "belia-masjid-senegara",
+      "platform": "instagram",
+      "username": "beliamasjidsenegara.bn",
+      "url": "https://www.instagram.com/beliamasjidsenegara.bn/",
+      "status": "candidate"
+    },
+    {
+      "id": "masjid-omar-ali-saifuddien",
+      "platform": "instagram",
+      "username": "official_moas",
+      "url": "https://www.instagram.com/official_moas/",
+      "status": "candidate"
+    },
+    {
+      "id": "masjid-bengkurong",
+      "platform": "instagram",
+      "username": "masjidbengkurong",
+      "url": "https://www.instagram.com/masjidbengkurong/",
+      "status": "candidate"
+    },
+    {
+      "id": "masjid-ash-shaliheen",
+      "platform": "instagram",
+      "username": "beliamasjidashshaliheen",
+      "url": "https://www.instagram.com/beliamasjidashshaliheen/",
+      "status": "candidate"
+    },
+    {
+      "id": "masjid-rashidah-saadatul-bolkiah",
+      "platform": "instagram",
+      "username": "masjid_rashidah_s.bolkiah",
+      "url": "https://www.instagram.com/masjid_rashidah_s.bolkiah/",
+      "status": "candidate"
+    },
+    {
+      "id": "pdi-kheu-instagram",
+      "platform": "instagram",
+      "username": "pdi_kheu",
+      "url": "https://www.instagram.com/pdi_kheu/",
+      "status": "official-linktree-linked",
+      "sourceEvidence": "Official Pusat Da'wah Islamiah Linktree lists @pdi_kheu Instagram."
+    },
+    {
+      "id": "pdi-kheu-facebook",
+      "platform": "facebook",
+      "username": "pdi_kheu",
+      "url": "https://www.facebook.com/pdi_kheu/",
+      "status": "official-linktree-linked",
+      "sourceEvidence": "Official Pusat Da'wah Islamiah Linktree lists @pdi_kheu Facebook."
+    },
+    {
+      "id": "pdi-kheu-tiktok",
+      "platform": "tiktok",
+      "username": "pdi_kheu",
+      "url": "https://www.tiktok.com/@pdi_kheu",
+      "status": "official-linktree-linked",
+      "sourceEvidence": "Official Pusat Da'wah Islamiah Linktree lists @pdi_kheu TikTok."
+    },
+    {
+      "id": "pdi-kheu-x",
+      "platform": "x",
+      "username": "pdi_kheu",
+      "url": "https://x.com/pdi_kheu",
+      "status": "official-linktree-linked",
+      "sourceEvidence": "Official Pusat Da'wah Islamiah Linktree lists @pdi_kheu X."
+    },
+    {
+      "id": "bikmmgadong-historical",
+      "platform": "instagram",
+      "username": "bikmmgadong",
+      "url": "https://www.instagram.com/bikmmgadong/",
+      "status": "historical-candidate",
+      "sourceEvidence": "Named as a Bruneian Muslim youth da'wah account in a UNISSA journal paper; current ownership/activity not re-verified."
+    },
+    {
+      "id": "syababul-iman-historical",
+      "platform": "instagram",
+      "username": "syababul_iman",
+      "url": "https://www.instagram.com/syababul_iman/",
+      "status": "historical-candidate",
+      "sourceEvidence": "Named as a Bruneian Muslim youth da'wah account in a UNISSA journal paper; current ownership/activity not re-verified."
+    },
+    {
+      "id": "khalifah-tech-historical",
+      "platform": "instagram",
+      "username": "khalifah.tech",
+      "url": "https://www.instagram.com/khalifah.tech/",
+      "status": "historical-candidate",
+      "sourceEvidence": "Named as a Bruneian Muslim youth da'wah account in a UNISSA journal paper; current ownership/activity not re-verified."
+    },
+    {
+      "id": "belia-masjid-prihatin",
+      "platform": "instagram",
+      "username": "beliamasjidprihatin_2.0",
+      "url": "https://www.instagram.com/beliamasjidprihatin_2.0/",
+      "status": "historical-candidate",
+      "sourceEvidence": "Mentioned in an official MORA news article in 2021; current ownership/activity not re-verified."
+    }
   ]
 }
