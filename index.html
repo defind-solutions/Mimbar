@@ -2266,6 +2266,152 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
 }
 </style>
 
+
+<style id="mimbar-v134-edge-to-edge-hijri-wow">
+/* MIMBAR v134 — remove the nested page frame; let the welcome hero own the full mobile width. */
+@media(max-width:700px){
+ body.home-lock{
+  overflow-x:hidden!important;overflow-y:auto!important;background:#f4f3ec!important;
+ }
+ body.home-lock .app{
+  display:block!important;width:100%!important;max-width:none!important;height:auto!important;
+  min-height:100dvh!important;max-height:none!important;overflow:visible!important;margin:0!important;
+ }
+ body.home-lock main{
+  display:block!important;position:relative!important;width:100%!important;max-width:none!important;
+  height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;
+  margin:0!important;padding:0 0 calc(82px + env(safe-area-inset-bottom,0px))!important;
+  background:#f4f3ec!important;
+ }
+ body.home-lock .topbar{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;
+  width:100%!important;min-height:calc(68px + env(safe-area-inset-top,0px))!important;
+  margin:0!important;padding:calc(9px + env(safe-area-inset-top,0px)) 17px 9px!important;
+  border:0!important;border-radius:0!important;background:#103d2d!important;
+  box-shadow:inset 0 -1px 0 rgba(232,214,166,.18)!important;
+ }
+ body.home-lock .crumb{display:flex!important;align-items:center!important;gap:11px!important;max-width:none!important}
+ body.home-lock .crumb:before{
+  content:""!important;display:block!important;flex:0 0 43px!important;width:43px!important;height:43px!important;
+  box-sizing:border-box!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#fffdf2 0%,#ead9a9 100%) url("./mimbar-icon.svg") center/76% no-repeat!important;
+  border:1px solid #fff0c7!important;
+  box-shadow:0 2px 0 #a88746,0 5px 0 rgba(7,31,22,.5),0 9px 18px rgba(0,0,0,.25),inset 0 1px 0 #fff!important;
+ }
+ body.home-lock .crumb:after{
+  content:"MIMBAR"!important;display:block!important;
+  font:900 25px/1 Outfit,sans-serif!important;letter-spacing:-1.15px!important;
+  color:#fff1c8!important;-webkit-text-stroke:.25px #fff7df!important;
+  text-shadow:0 1px 0 #a88746,0 2px 0 #8c713e,0 4px 0 rgba(4,26,18,.65),0 7px 12px rgba(0,0,0,.32)!important;
+ }
+ body.home-lock .topright{gap:6px!important}
+ body.home-lock .topbar .langswitch{background:#fffefa!important;border:1px solid #e6d39e!important}
+ body.home-lock .topbar .langopt.active{background:#e4eee2!important;color:#123e2e!important}
+ body.home-lock .topbar .avatar{background:linear-gradient(145deg,#f8f0fb,#e6d9ed)!important;color:#5c476b!important;border:1px solid #fff!important;box-shadow:0 2px 0 #b7a4c1,0 5px 10px #0003!important}
+ body.home-lock #home.page.active{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;gap:14px!important;
+  overflow:visible!important;
+ }
+ body.home-lock #home>.home-compact-hero{
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;
+  position:relative!important;width:100%!important;max-width:none!important;
+  min-height:clamp(405px,58svh,500px)!important;height:auto!important;max-height:none!important;
+  margin:0 0 4px!important;padding:24px 19px 28px!important;
+  border:0!important;border-bottom:1px solid rgba(238,218,168,.28)!important;
+  border-radius:0 0 28px 28px!important;overflow:hidden!important;
+  background:#103d2d!important;box-shadow:0 15px 34px rgba(9,42,29,.18)!important;
+ }
+ body.home-lock #home .home-compact-copy{
+  box-sizing:border-box!important;position:relative!important;z-index:3!important;
+  width:100%!important;max-width:100%!important;padding-top:0!important;
+ }
+ body.home-lock #home .home-hero-topline{
+  width:100%!important;display:flex!important;align-items:flex-start!important;
+  justify-content:space-between!important;gap:7px!important;margin:0 0 17px!important;
+ }
+ body.home-lock #home .home-hero-topline>.eyebrow{
+  flex:1 1 auto!important;min-width:0!important;max-width:48%!important;
+  padding-top:8px!important;font-size:8px!important;line-height:1.45!important;
+  letter-spacing:1.25px!important;color:#f0dca9!important;
+ }
+ body.home-lock #home .mimbar-date-badge{
+  flex:0 0 auto!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;
+  gap:3px!important;max-width:54%!important;padding:8px 10px!important;
+  border:1px solid rgba(238,218,168,.72)!important;border-radius:13px!important;
+  background:linear-gradient(145deg,rgba(255,249,226,.18),rgba(255,255,255,.07))!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  -webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;
+  text-align:right!important;
+ }
+ body.home-lock #home .mimbar-hijri-date{font-size:10px!important;font-weight:900!important;line-height:1.2!important;color:#fff0bf!important;white-space:nowrap!important}
+ body.home-lock #home .mimbar-greg-date{font-size:8px!important;font-weight:800!important;letter-spacing:.55px!important;line-height:1.2!important;color:#f7f4e9!important;white-space:nowrap!important}
+ body.home-lock #home .home-compact-copy h1{
+  color:#fffefa!important;font-size:clamp(30px,8vw,42px)!important;line-height:1.06!important;
+  letter-spacing:-1.5px!important;text-shadow:0 2px 0 rgba(3,25,17,.35),0 5px 15px rgba(0,0,0,.3)!important;
+ }
+ body.home-lock #home .home-compact-copy h1 span{
+  color:#f2d99a!important;-webkit-text-stroke:.25px #fff0c5!important;
+  text-shadow:0 1px 0 #a88746,0 2px 0 #876b3d,0 4px 0 rgba(4,26,18,.5),0 8px 14px rgba(0,0,0,.32)!important;
+ }
+ body.home-lock #home .home-compact-copy p{color:#fffdf4!important;text-shadow:0 2px 9px #061d1577!important;font-size:13px!important;line-height:1.55!important}
+ body.home-lock #home>.home-compact-hero .home-compact-copy .actions .btn:not(.light){
+  box-shadow:0 4px 0 #a98745,0 8px 18px rgba(0,0,0,.3),inset 0 1px 0 #fff!important;
+  transform:translateY(-1px)!important;
+ }
+ body.home-lock #home>.home-info-row,
+ body.home-lock #home>.home-shortcuts,
+ body.home-lock #home>.home-quran-radio,
+ body.home-lock #home>.home-events,
+ body.home-lock #home>#homeExploreSection,
+ body.home-lock #home>.home-discover-compact{
+  width:calc(100% - 28px)!important;max-width:none!important;margin-left:14px!important;margin-right:14px!important;
+ }
+ body.home-lock .bottomnav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  transform:none!important;width:100%!important;height:calc(70px + env(safe-area-inset-bottom,0px))!important;
+  max-height:calc(70px + env(safe-area-inset-bottom,0px))!important;
+  padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))!important;
+  border-radius:18px 18px 0 0!important;border:1px solid #dce7dc!important;border-bottom:0!important;
+  background:rgba(255,254,250,.97)!important;z-index:20000!important;
+  box-shadow:0 -6px 24px rgba(23,61,44,.10)!important;
+ }
+}
+@media(min-width:701px){
+ body.home-lock #home .home-hero-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}
+ body.home-lock #home .mimbar-date-badge{display:flex;flex-direction:column;align-items:flex-end;padding:10px 14px;border:1px solid #e8d6a6;border-radius:14px;background:rgba(255,250,230,.13);box-shadow:0 6px 18px #061d1530}
+ body.home-lock #home .mimbar-hijri-date{font-size:12px;font-weight:900;color:#fff0bf}
+ body.home-lock #home .mimbar-greg-date{font-size:10px;font-weight:800;color:#fffefa}
+}
+</style>
+<script id="mimbar-brunei-dual-date">
+(function(){
+ const TZ="Asia/Brunei";
+ const months=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+ function dateParts(now){
+  const p=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+  const o={};p.forEach(x=>{if(x.type!=="literal")o[x.type]=Number(x.value)});return o;
+ }
+ function update(){
+  const root=document.getElementById("mimbarDateBadge");if(!root)return;
+  const now=new Date(),p=dateParts(now);
+  const greg=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,weekday:"short",day:"2-digit",month:"short",year:"numeric"}).format(now).toUpperCase();
+  let hijri="";
+  // December 2026 dates follow the official PDI/MORA Taqwim 2026:
+  // 1–10 Dec = 21–30 Jamadilakhir; 11 Dec = 1 Rejab.
+  if(p.year===2026&&p.month===12){
+   hijri=p.day<=10?(20+p.day)+" Jamadilakhir 1448H":(p.day-10)+" Rejab 1448H";
+  }else{
+   try{hijri=new Intl.DateTimeFormat("en-u-ca-islamic",{timeZone:TZ,day:"numeric",month:"long",year:"numeric"}).format(now)+"H";}
+   catch(e){hijri="Hijri date unavailable";}
+  }
+  const h=root.querySelector(".mimbar-hijri-date"),g=root.querySelector(".mimbar-greg-date");
+  if(h)h.textContent=hijri;if(g)g.textContent=greg;
+ }
+ update();setInterval(update,60000);
+})();
+</script>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -2301,7 +2447,7 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
 <section class="page active" id="home">
  <section class="home-compact-hero">
   <div class="home-compact-copy">
-   <div class="eyebrow">A LITTLE KNOWLEDGE, EVERY DAY</div>
+   <div class="home-hero-topline"><div class="eyebrow">A LITTLE KNOWLEDGE, EVERY DAY</div><div class="mimbar-date-badge" id="mimbarDateBadge" aria-label="Brunei Gregorian and Hijri date"><span class="mimbar-hijri-date">Loading Hijri date…</span><span class="mimbar-greg-date">Loading date…</span></div></div>
    <h1>Assalamu’alaikum.<br><span>Welcome to MIMBAR.</span></h1>
    <p>Your calm space to listen, learn and explore — with references you can trace.</p>
    <div class="actions">
