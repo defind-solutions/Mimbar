@@ -2270,7 +2270,7 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
 
  <section class="home-events" id="homeEventsSection">
   <div class="home-section-heading">
-   <div><div class="eyebrow">BRUNEI MASJID & COMMUNITY</div><h2>Majlis & Ceramah</h2><small class="events-updated-note">Announcements from official webpages and publicly indexed community posts</small></div>
+   <div><div class="eyebrow">BRUNEI MASJID & COMMUNITY</div><h2>Majlis & Ceramah</h2><small class="events-updated-note">Announcements from official event calendars, ministry pages and public community sources</small></div>
    <a href="https://www.mora.gov.bn/SitePages/Home.aspx" target="_blank" rel="noopener">MORA ↗</a>
   </div>
   <div class="event-filter-tabs" role="tablist" aria-label="Filter religious events">
@@ -2286,13 +2286,14 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
    <div class="event-source-list">
     <a href="https://www.mora.gov.bn/SitePages/Jabatan%20Hal%20Ehwal%20Masjid.aspx" target="_blank" rel="noopener">Jabatan Hal Ehwal Masjid <small>Official national mosque administration</small></a>
     <a href="https://linktr.ee/pdi_kheu" target="_blank" rel="noopener">Pusat Da’wah Islamiah <small>Official KHEU social channels</small></a>
+    <a href="https://unitceramah.blogspot.com/" target="_blank" rel="noopener">Minda Islami <small>Pusat Da’wah Islamiah public blog and RSS feed</small></a>
     <a href="https://www.instagram.com/beliamasjidsenegara.bn/" target="_blank" rel="noopener">Belia Masjid Senegara <small>@beliamasjidsenegara.bn</small></a>
     <a href="https://www.instagram.com/official_moas/" target="_blank" rel="noopener">Masjid Omar Ali Saifuddien <small>@official_moas</small></a>
     <a href="https://www.instagram.com/masjidbengkurong/" target="_blank" rel="noopener">Masjid Bengkurong <small>@masjidbengkurong</small></a>
     <a href="https://www.instagram.com/beliamasjidashshaliheen/" target="_blank" rel="noopener">Belia Masjid Ash-Shaliheen <small>@beliamasjidashshaliheen</small></a>
     <a href="https://www.instagram.com/masjid_rashidah_s.bolkiah/" target="_blank" rel="noopener">Masjid Rashidah Sa'adatul Bolkiah <small>@masjid_rashidah_s.bolkiah</small></a>
    </div>
-   <p>Official webpages are checked automatically. Public social discovery checks search-indexed Instagram, Facebook and Telegram posts every 4 hours. Only posts with an explicit future event date are listed; coverage is not exhaustive and event details may need confirmation. The links below are source directories, not a claim that every account is monitored.</p><small id="eventFeedUpdated" class="event-feed-updated">Event feeds checked when this page loads</small>
+   <p>Official government event calendars and ministry pages are checked automatically. MIMBAR also reads the public Minda Islami RSS feed and checks selected public social profiles where anonymous access is available. Instagram and Facebook may restrict automated reading; inaccessible posts are not bypassed. Only posts with an explicit event date are listed, and social candidates require organiser confirmation.</p><small id="eventFeedUpdated" class="event-feed-updated">Event feeds checked when this page loads</small>
   </details>
  </section>
 
@@ -3656,13 +3657,13 @@ function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 
 async function loadCollectedEventFeed(){
  try{
-  const response=await fetch("./events.json?v=3",{cache:"no-store"});
+  const response=await fetch("./events.json?v=4",{cache:"no-store"});
   if(!response.ok)throw new Error("Event feed HTTP "+response.status);
   const payload=await response.json();
   const officialEvents=Array.isArray(payload.events)?payload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\d{2}-\d{2}-\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
   let socialEvents=[];
   try{
-   const socialResponse=await fetch("./social-events.json?v=1",{cache:"no-store"});
+   const socialResponse=await fetch("./social-events.json?v=2",{cache:"no-store"});
    if(socialResponse.ok){
     const socialPayload=await socialResponse.json();
     socialEvents=Array.isArray(socialPayload.events)?socialPayload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\d{2}-\d{2}-\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
@@ -3670,7 +3671,7 @@ async function loadCollectedEventFeed(){
   }catch(socialError){console.warn("MIMBAR social event feed unavailable:",socialError);}
   let publicSocialEvents=[];
   try{
-   const publicResponse=await fetch("./public-social-events.json?v=5",{cache:"no-store"});
+   const publicResponse=await fetch("./public-social-events.json?v=6",{cache:"no-store"});
    if(publicResponse.ok){
     const publicPayload=await publicResponse.json();
     window.__MIMBAR_SOCIAL_SCAN=publicPayload.diagnostics||null;window.__MIMBAR_SOCIAL_SOURCES=Array.isArray(publicPayload.sources)?publicPayload.sources:[];
