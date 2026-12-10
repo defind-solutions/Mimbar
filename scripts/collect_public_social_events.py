@@ -343,6 +343,8 @@ def main():
             print("Public Telegram preview unavailable:",telegram_url,str(tg_exc)[:140])
     pages=0
     for url,meta in list(candidate_urls.items()):
+        if (urllib.parse.urlparse(url).hostname or "").lower() in ("t.me","www.t.me","telegram.me"):
+            continue  # Telegram is parsed above at per-message granularity.
         if pages>=MAX_PAGES:break
         pages+=1
         try:
