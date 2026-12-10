@@ -154,12 +154,24 @@ def main():
     handles=[x.get("username","").strip() for x in social.get("sources",[]) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0}
+           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
         if not url or not host_ok(url):return
-        # Never let search-engine redirect URLs consume the limited page-read budget.
+        parsed=urllib.parse.urlsplit(url)
+        host=(parsed.hostname or "").lower()
+        # Normalize public Telegram channel/post URLs to the public preview.
+        if host in ("t.me","www.t.me","telegram.me"):
+            parts=[p for p in parsed.path.split("/") if p]
+            if not parts or parts[0] in ("joinchat","c","addstickers","share","proxy") or parts[0].startswith("+"):return
+            if parts[0]=="s" and len(parts)>1:channel=parts[1]
+            elif parts[0]=="channel" and len(parts)>1:channel=parts[1]
+            elif parts[0]=="s":return
+            else:channel=parts[0]
+            if not re.fullmatch(r"[A-Za-z0-9_]{4,}",channel):return
+            url="https://t.me/s/"+channel
+            stats["telegramChannelsDiscovered"]+=1
         parsed=urllib.parse.urlsplit(url)
         clean=urllib.parse.urlunsplit((parsed.scheme,parsed.netloc,parsed.path,"",""))
         if clean not in candidate_urls:candidate_urls[clean]={"title":item.get("title",""),"snippet":item.get("snippet",""),"mosque":mosque}
@@ -239,7 +251,11 @@ def main():
         "Brunei mosque masjid ceramah tazkirah kuliah site:instagram.com OR site:facebook.com",
         "Brunei-Muara masjid ceramah tazkirah site:instagram.com OR site:facebook.com",
         "Tutong Belait Temburong masjid ceramah tazkirah site:instagram.com OR site:facebook.com",
-        "Brunei masjid surau munajat program belia site:tiktok.com OR site:youtube.com OR site:t.me"
+        "Brunei masjid surau munajat program belia site:tiktok.com OR site:youtube.com OR site:t.me",
+        "Brunei masjid surau ceramah tazkirah site:t.me",
+        "Brunei-Muara masjid surau kuliah ceramah site:t.me",
+        "Tutong Belait masjid surau ceramah tazkirah site:t.me",
+        "Temburong masjid surau kuliah agama site:t.me"
     ]
     for query in district_queries:
         stats["queries"]+=1
@@ -265,6 +281,45 @@ def main():
             "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
         }
         stats["postsRead"]+=1
+    # Telegram public channel previews (/s/) can be read without joining.
+    # Private groups, invite links and login-gated content are intentionally excluded.
+    telegram_urls=[u for u in candidate_urls if (urllib.parse.urlparse(u).hostname or "").lower() in ("t.me","www.t.me","telegram.me")]
+    for telegram_url in telegram_urls:
+        try:
+            final,raw=fetch(telegram_url,timeout=15)
+            if not host_ok(final):continue
+            stats["telegramChannelsRead"]+=1
+            page=raw.decode("utf-8",errors="replace")
+            blocks=re.split(r"(?=<div[^>]+class=[\"'][^\"']*tgme_widget_message_wrap)",page,flags=re.I)
+            channel=(urllib.parse.urlparse(final).path.split("/")[-1] or "Telegram")
+            for block in blocks:
+                if "tgme_widget_message_text" not in block:continue
+                parser=PageParser()
+                try:parser.feed(block)
+                except Exception:pass
+                post_text=re.sub(r"\\s+"," ",html.unescape(" ".join(parser.parts+parser.meta))).strip()
+                if not TERMS.search(post_text):continue
+                dates=extract_dates(post_text)
+                if not dates:continue
+                match=re.search(r"href=[\"'](https?://t\\.me/[^\\s\"']+/\\d+)",block,re.I)
+                post_url=html.unescape(match.group(1)) if match else final
+                start=dates[0]
+                title=next((re.sub(r"\\s+"," ",line).strip() for line in re.split(r"[\\n.!?]",post_text) if len(line.strip())>12 and TERMS.search(line)), "Public Telegram mosque announcement")
+                identity=hashlib.sha256((title.lower()+"|"+start.isoformat()+"|"+post_url).encode()).hexdigest()[:16]
+                events["telegram-"+identity]={
+                    "id":"telegram-"+identity,"contentType":"event","published":True,
+                    "title":title[:220],"eventDate":start.isoformat(),"endDate":start.isoformat(),
+                    "venue":"","organiser":"Public Telegram announcement — verify with organiser",
+                    "sourceName":"Telegram · @"+channel,"sourceUrl":post_url,
+                    "description":post_text[:500],"sourceTier":"public-telegram-channel",
+                    "verificationStatus":"needs-confirmation",
+                    "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
+                }
+                stats["telegramPostsRead"]+=1
+                stats["telegramEventsFound"]+=1
+        except Exception as tg_exc:
+            stats["blockedOrUnavailable"]+=1
+            print("Public Telegram preview unavailable:",telegram_url,str(tg_exc)[:140])
     pages=0
     for url,meta in list(candidate_urls.items()):
         if pages>=MAX_PAGES:break
@@ -327,7 +382,7 @@ def main():
              "events":sorted(events.values(),key=lambda e:(e["eventDate"],e["title"])),
              "sources":social_sources,
              "status":"active","diagnostics":stats,
-             "note":"Seeds known public profiles and the official Pusat Da'wah Islamiah social hub before optional mosque-name discovery. Reads direct public social URLs; search-engine redirect URLs are excluded so they cannot crowd out real profiles. No account following, login, cookies, likes, comments, or messaging. Search indexing and platform access vary; unavailable pages are reported, not bypassed. All social candidates require organiser confirmation."}
+             "note":"Seeds known public profiles and the official Pusat Da'wah Islamiah social hub, discovers public Telegram channels with district-specific Brunei searches, and reads Telegram /s/ previews without joining or following. Private groups, invite links and login-gated content are excluded. Reads direct public social URLs; search-engine redirect URLs are excluded so they cannot crowd out real profiles. No account following, login, cookies, likes, comments, or messaging. Search indexing and platform access vary; unavailable pages are reported, not bypassed. All social candidates require organiser confirmation."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("MIMBAR public social discovery:",json.dumps(stats))
     print("Wrote",len(events),"dated public social event candidate(s).")
