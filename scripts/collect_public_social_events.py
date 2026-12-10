@@ -65,49 +65,65 @@ class PageParser(HTMLParser):
 
 
 class TelegramParser(HTMLParser):
-    """Extract Telegram public-preview message text and stable post URLs."""
+    """Extract each Telegram preview message without ending at nested layout divs."""
     def __init__(self):
         super().__init__()
         self.messages=[]
         self.current=None
-        self.capture_depth=0
+        self.wrapper_depth=0
+        self.text_depth=None
+
+    def _finish_message(self):
+        if not self.current:
+            return
+        text_value=re.sub(r"\s+"," "," ".join(self.current["text_parts"])).strip()
+        if text_value:
+            self.current["text"]=html.unescape(text_value)
+            self.messages.append(self.current)
+        self.current=None
+        self.wrapper_depth=0
+        self.text_depth=None
+
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         cls=a.get("class","")
         if tag=="div" and "tgme_widget_message_wrap" in cls:
-            if self.current and self.current.get("text"):
-                self.messages.append(self.current)
+            if self.current:
+                self._finish_message()
             self.current={"text_parts":[],"post_url":"","data_post":a.get("data-post","")}
-            self.capture_depth=0
-        elif self.current is not None and tag=="div" and "tgme_widget_message_text" in cls:
-            self.capture_depth=1
-        elif self.capture_depth and tag=="div":
-            self.capture_depth+=1
-        if self.current is not None and tag=="a":
+            self.wrapper_depth=1
+            self.text_depth=None
+            return
+        if self.current is None:
+            return
+        if tag=="div":
+            self.wrapper_depth+=1
+            if "tgme_widget_message_text" in cls:
+                self.text_depth=self.wrapper_depth
+        if tag=="a":
             href=a.get("href","")
-            if re.search(r"https?://t\.me/[^\s\"']+/\d+",href,re.I):
+            if re.search(r"(?:https?://t\.me)?/[^\\s\"']+/\\d+(?:\\?[^\\s\"']*)?$",href,re.I):
+                if href.startswith("/"):
+                    href="https://t.me"+href
                 self.current["post_url"]=href
+
     def handle_data(self,data):
-        if self.current is not None and self.capture_depth and data.strip():
+        if self.current is not None and self.text_depth is not None and data.strip():
             self.current["text_parts"].append(data.strip())
+
     def handle_endtag(self,tag):
-        if self.capture_depth and tag=="div":
-            self.capture_depth-=1
-        if self.current is not None and tag=="div" and self.capture_depth==0:
-            text_value=" ".join(self.current["text_parts"]).strip()
-            if text_value:
-                self.current["text"]=html.unescape(text_value)
-                self.messages.append(self.current)
-            self.current=None
+        if self.current is None or tag!="div":
+            return
+        if self.text_depth==self.wrapper_depth:
+            self.text_depth=None
+        self.wrapper_depth-=1
+        if self.wrapper_depth<=0:
+            self._finish_message()
+
     def close(self):
         super().close()
-        if self.current and self.current.get("text_parts"):
-            text_value=" ".join(self.current["text_parts"]).strip()
-            if text_value:
-                self.current["text"]=html.unescape(text_value)
-                self.messages.append(self.current)
-            self.current=None
-
+        if self.current:
+            self._finish_message()
 def fetch(url,timeout=12):
     req=urllib.request.Request(url,headers={
         "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
