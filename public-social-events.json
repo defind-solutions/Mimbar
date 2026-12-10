@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T02:49:48.207203+00:00",
+  "generatedAt": "2026-12-10T03:13:48.435821+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -9,6 +9,12 @@
       "url": "https://www.youtube.com/watch?v=UaO7o2Tcg34&list=PLe9E-_KqCjxXnYUJ35LJDwWDu5rvz5DYI",
       "discoveredFrom": "https://linktr.ee/pdi_kheu",
       "status": "public-link-discovered"
+    },
+    {
+      "platform": "Official PDI blog · RSS",
+      "url": "https://unitceramah.blogspot.com/",
+      "discoveredFrom": "https://linktr.ee/pdi_kheu",
+      "status": "public-feed-readable"
     }
   ],
   "status": "active",
@@ -19,7 +25,7 @@
     "rssSearches": 0,
     "searchErrors": 0,
     "profilesDiscovered": 12,
-    "profilesRead": 3,
+    "profilesRead": 4,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
