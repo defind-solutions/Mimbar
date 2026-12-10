@@ -29,7 +29,7 @@ TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|ba
 EVENT_CUE = re.compile(r"akan|berlangsung|diadakan|dijalankan|bermula|tarikh|pada|hingga|sehingga|sampai|jam|pukul|from|until|between|held|date|time|disember|december|januari|january", re.I)
 MONTHS = {"januari":1,"january":1,"februari":2,"february":2,"mac":3,"march":3,"april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,"ogos":8,"august":8,"september":9,"oktober":10,"october":10,"november":11,"disember":12,"december":12}
 DATE_RE = re.compile(r"\b(?:((?:20\d{2})[-/](?:\d{1,2})[-/](?:\d{1,2}))|(\d{1,2}[./-]\d{1,2}[./-]20\d{2})|(\d{1,2}\s+(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)\s+20\d{2}))\b", re.I)
-ALLOWED = ("instagram.com","facebook.com","t.me","telegram.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","linktr.ee")
+ALLOWED = ("instagram.com","facebook.com","t.me","telegram.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","linktr.ee","mora.gov.bn","kheu.gov.bn")
 PLATFORMS = [("instagram.com","Instagram"),("facebook.com","Facebook"),("t.me","Telegram"),("telegram.me","Telegram"),("tiktok.com","TikTok"),("youtube.com","YouTube"),("youtu.be","YouTube"),("x.com","X"),("twitter.com","X")]
 
 class SearchParser(HTMLParser):
@@ -156,7 +156,7 @@ def main():
     handles=[x.get("username","").strip() for x in social.get("sources",[]) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0}
+           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -196,6 +196,59 @@ def main():
     social_sources=[]
     social_video_posts=[]
     events={}
+    # First-party MORA/KHEU announcement pages are authoritative local sources.
+    # Read each listing page, then follow only its own announcement detail links.
+    official_pages=[
+        ("MORA","https://www.mora.gov.bn/SitePages/Pengumuman.aspx"),
+        ("KHEU","https://www.kheu.gov.bn/SitePages/Pengumuman.aspx")
+    ]
+    for publisher,listing_url in official_pages:
+        try:
+            listing_final,listing_raw=fetch(listing_url,timeout=18)
+            listing_text,listing_links=page_text(listing_raw)
+            stats["officialPagesRead"]+=1
+            detail_urls=[]
+            for href in listing_links:
+                absolute=urllib.parse.urljoin(listing_final,href)
+                parsed=urllib.parse.urlparse(absolute)
+                if parsed.hostname not in ("www.mora.gov.bn","mora.gov.bn","www.kheu.gov.bn","kheu.gov.bn"):continue
+                if "Pengumuman.aspx" not in parsed.path or "itemid=" not in parsed.query:continue
+                if absolute not in detail_urls:detail_urls.append(absolute)
+            social_sources.append({"platform":"Official website","url":listing_url,"discoveredFrom":"First-party government announcement listing","status":"public-listing-readable","publisher":publisher})
+            for detail_url in detail_urls[:45]:
+                try:
+                    detail_final,detail_raw=fetch(detail_url,timeout=15)
+                    detail_text,detail_links=page_text(detail_raw)
+                    stats["officialPagesRead"]+=1
+                    if not TERMS.search(detail_text):continue
+                    dates=[d for d in extract_dates(detail_text) if d>=TODAY]
+                    if not dates:continue
+                    # Official pages are Brunei sources; retain only mosque/community event content.
+                    if not re.search(r"masjid|surau|balai ibadat|ceramah|tazkirah|kuliah|munajat|majlis ilmu",detail_text,re.I):continue
+                    title_match=re.search(r"<title[^>]*>(.*?)</title>",detail_raw.decode("utf-8",errors="replace"),re.I|re.S)
+                    title=html.unescape(re.sub(r"<[^>]+>"," ",title_match.group(1))).strip() if title_match else ""
+                    if not title:
+                        title=next((x.strip() for x in detail_text.split("  ") if len(x.strip())>18 and TERMS.search(x)),publisher+" religious programme")
+                    start=dates[0]
+                    venue_match=re.search(r"(?:bertempat di|berlangsung di|diadakan di|di)\\s+((?:Masjid|Surau|Balai Ibadat)[^,.]{3,110})",detail_text,re.I)
+                    venue=venue_match.group(1).strip() if venue_match else ""
+                    identity=hashlib.sha256((title.lower()+"|"+start.isoformat()+"|"+detail_final).encode()).hexdigest()[:16]
+                    events["official-"+identity]={
+                        "id":"official-"+identity,"contentType":"event","published":True,
+                        "title":title[:220],"eventDate":start.isoformat(),"endDate":start.isoformat(),
+                        "venue":venue,"organiser":publisher+" — official announcement",
+                        "sourceName":publisher+" · Official announcement","sourceUrl":detail_final,
+                        "description":detail_text[:500],"sourceTier":"official-government",
+                        "verificationStatus":"official-source-date-needs-event-confirmation",
+                        "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
+                    }
+                    stats["officialEventsFound"]+=1
+                except Exception as detail_exc:
+                    stats["blockedOrUnavailable"]+=1
+                    print("Official announcement unavailable:",detail_url,str(detail_exc)[:120])
+        except Exception as official_exc:
+            stats["blockedOrUnavailable"]+=1
+            print("Official announcement listing unavailable:",listing_url,str(official_exc)[:140])
     try:
         hub_url,hub_raw=fetch("https://linktr.ee/pdi_kheu",timeout=15)
         hub_text,hub_links=page_text(hub_raw)
@@ -271,6 +324,18 @@ def main():
     for query in district_queries:
         stats["queries"]+=1
         for item in ddg_search(query,stats):add_result(item)
+    # Search for individual mosque/surau accounts by their MORA/JHEM directory names.
+    # Small batches keep queries useful and avoid inventing social handles.
+    for district in ("Brunei-Muara","Tutong","Belait","Temburong"):
+        district_names=[n for n in names if next((x.get("district") for x in entries if x.get("name","").strip()==n),None)==district]
+        for offset in range(0,len(district_names),8):
+            batch=district_names[offset:offset+8]
+            if not batch:continue
+            terms=" OR ".join('"'+n.replace('"','')+'"' for n in batch)
+            query=f"({terms}) (masjid OR surau OR belia) (site:facebook.com OR site:instagram.com)"
+            stats["queries"]+=1
+            stats["mosqueNameSearchQueries"]+=1
+            for item in ddg_search(query,stats):add_result(item)
     stats["profilesDiscovered"]=len(candidate_urls)
     # Convert only YouTube playlist items with an explicit future event date.
     for video in social_video_posts:
@@ -405,7 +470,7 @@ def main():
              "events":sorted(events.values(),key=lambda e:(e["eventDate"],e["title"])),
              "sources":social_sources,
              "status":"active","diagnostics":stats,
-             "note":"Seeds known public profiles and the official Pusat Da'wah Islamiah social hub, discovers public Telegram channels with district-specific Brunei searches, and reads Telegram /s/ previews without joining or following. Private groups, invite links and login-gated content are excluded. Reads direct public social URLs; search-engine redirect URLs are excluded so they cannot crowd out real profiles. No account following, login, cookies, likes, comments, or messaging. Search indexing and platform access vary; unavailable pages are reported, not bypassed. All social candidates require organiser confirmation."}
+             "note":"Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("MIMBAR public social discovery:",json.dumps(stats))
     print("Wrote",len(events),"dated public social event candidate(s).")
