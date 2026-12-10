@@ -4296,47 +4296,20 @@ renderNotes();
  async function searchLiveHadith(segment){
    const words=liveHadithTokens(segment);
    if(words.length<5)return;
-   const query=words.slice(-14).join(' ');
-   if(liveHadithState.seen.has(query))return;
-   liveHadithState.seen.add(query);
+   const query=words.slice(-10).join(' ');
+   if(liveHadithState.seen.has('jakim:'+query))return;
+   liveHadithState.seen.add('jakim:'+query);
    const panel=document.getElementById('liveHadithAlerts');
    const status=document.getElementById('liveHadithStatus');
    if(!panel||!status)return;
-   status.textContent='Checking a recent speech segment for possible Hadith matches. Confirm results with JAKIM myHadith.';
-   try{
-     const response=await fetch('https://ummahapi.com/api/hadith/search?q='+encodeURIComponent(query),{headers:{Accept:'application/json'}});
-     if(!response.ok)throw new Error('Index returned HTTP '+response.status);
-     const payload=await response.json();
-     let rows=payload?.data??payload?.results??payload?.hadiths??[];
-     if(!Array.isArray(rows))rows=Array.isArray(rows.hadiths)?rows.hadiths:Array.isArray(rows.results)?rows.results:rows&&typeof rows==='object'?[rows]:[];
-     const unique=new Map();
-     for(const r of rows){
-       const english=r.hadith_english||r.english||r.translation||r.text||r.text_en||'';
-       const malay=r.hadith_malay||r.malay||r.melayu||'';
-       const arabic=r.arabic||r.text_ar||r.arabic_text||'';
-       const candidate=liveHadithTokens(english+' '+malay+' '+arabic);
-       const matched=words.filter(w=>candidate.includes(w)).length;
-       const score=matched/Math.max(1,words.length);
-       const key=String(r.collection?.name||r.collection||r.book?.name||r.book||'')+'|'+String(r.hadith_number||r.number||r.reference||'');
-       if(key!=='|'&&matched>=4&&score>=0.45&&(!unique.has(key)||score>unique.get(key).score))unique.set(key,{r,score,english,malay,arabic});
-     }
-     const matches=[...unique.values()].sort((a,b)=>b.score-a.score).slice(0,3);
-     if(!matches.length){status.textContent='No strong Hadith candidate in the online test index for this speech segment. This is not evidence that the quotation is inauthentic.';return;}
-     status.textContent='Possible Hadith candidate(s) found. Verify the wording, collection and status in JAKIM myHadith before relying on them.';
-     const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-     for(const m of matches){
-       const r=m.r,collection=r.collection?.name||r.collection||r.book?.name||r.book||'Collection not specified';
-       const number=r.hadith_number||r.number||r.reference||'Number not supplied';
-       const key=collection+'|'+number;
-       if(liveHadithState.seen.has('result:'+key))continue;
-       liveHadithState.seen.add('result:'+key);
-       const grade=r.grade?.label||r.grade?.grade||r.grade||r.hadith_grade||'';
-       const gradeSource=r.grade?.grader||r.grade?.source||r.grader||r.grading_source||'';
-       const article=document.createElement('article');article.className='panel';article.style.cssText='padding:12px;margin:8px 0;border-left:3px solid #b8a16b';
-       article.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px"><b>Possible Hadith · '+esc(collection)+' '+esc(number)+'</b><span class="tag">UNVERIFIED CANDIDATE</span></div><p style="font-size:12px;margin:6px 0">'+esc((m.english||m.malay||m.arabic||'').slice(0,300))+'</p>'+(m.arabic?'<p class="arabic" dir="rtl" style="margin:6px 0">'+esc(m.arabic.slice(0,260))+'</p>':'')+'<small class="muted">Narrator: '+esc(r.narrator||r.rawi||r.hadith_narrator||'Not supplied')+' · Grade: '+esc(grade||'Unverified')+(gradeSource?' · Grading source: '+esc(gradeSource):' · Grading source not supplied')+'</small><p class="muted" style="font-size:10px;margin:6px 0 0">Candidate only. Check against JAKIM myHadith and its cited source record; this match is not independently authenticated.</p>';
-       panel.prepend(article);
-     }
-   }catch(e){status.textContent='Online Hadith test search unavailable: '+(e.message||e)+'. Live transcript continues normally.';}
+   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+   const searchUrl='https://www.google.com/search?q='+encodeURIComponent('site:myhadith.islam.gov.my '+query);
+   status.textContent='JAKIM myHadith search lead prepared from the latest speech segment. Open and confirm the matching record.';
+   const article=document.createElement('article');
+   article.className='panel';article.style.cssText='padding:12px;margin:8px 0;border-left:3px solid #b8a16b';
+   article.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>Hadith reference search</b><span class="tag">JAKIM SEARCH</span></div><p style="font-size:12px;margin:7px 0">'+esc(query)+'</p><a class="btn light" href="'+searchUrl+'" target="_blank" rel="noopener" style="display:inline-flex;margin:4px 0;text-decoration:none">Search JAKIM myHadith ↗</a><p class="muted" style="font-size:11px;margin:6px 0 0">Opens a web search restricted to myhadith.islam.gov.my. Check the original JAKIM record, wording, collection and status. Search results are leads, not verified matches.</p>';
+   panel.prepend(article);
+   while(panel.children.length>5)panel.lastElementChild.remove();
  }
  function queueLiveHadithLookup(segment){
    liveHadithState.queue.push(segment);
