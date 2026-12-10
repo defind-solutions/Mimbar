@@ -2936,8 +2936,10 @@ body.home-lock:before{
  background:#edf4eb!important;color:#24583f!important;font:800 14px/1 "Plus Jakarta Sans",sans-serif!important;
  box-shadow:0 2px 7px rgba(18,58,39,.12)!important;cursor:pointer!important;z-index:4!important;
 }
-.prayer-count-card{position:relative!important;padding-right:48px!important}
-.prayer-count-card>.mimbar-info-button{position:absolute!important;right:12px!important;top:12px!important}
+.prayer-count-card{position:relative!important;padding-right:24px!important}
+.prayer-count-card>.mimbar-info-button{position:static!important;vertical-align:middle!important;margin-left:8px!important}
+.prayer-eyebrow{display:flex!important;align-items:center!important;gap:7px!important}
+.prayer-eyebrow .mimbar-info-button{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;font-size:11px!important;box-shadow:none!important}
 .event-card{position:relative!important;padding-right:48px!important}
 .event-info-button{position:absolute!important;right:10px!important;top:10px!important}
 .event-source-link{display:inline-block!important;margin:6px 0 0 0!important;color:#416c52!important;font-size:10px!important;font-weight:800!important;text-decoration:none!important}
@@ -2948,7 +2950,7 @@ body.home-lock:before{
 #pip .pip-info-note{margin-top:10px;padding:10px 12px;border-radius:12px;background:#edf4eb;color:#42624e;font-size:10px;line-height:1.5}
 @media(max-width:700px){
  .mimbar-info-button{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}
- .prayer-count-card{padding-right:48px!important}
+ .prayer-count-card{padding-right:24px!important}
  #pip{left:12px!important;right:12px!important;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-height:65dvh!important;border-radius:20px!important}
 }
 </style>
@@ -2959,17 +2961,13 @@ function openMimbarInfoPip(title,body,sourceUrl){
  document.getElementById('pipTitle').textContent=title||'MIMBAR information';
  let link='';
  try{const u=new URL(String(sourceUrl||''));if(u.protocol==='https:')link='<p><a class="pip-info-source" href="'+escapeHtml(u.href)+'" target="_blank" rel="noopener noreferrer">Open original official announcement ↗</a></p>';}catch(_){}
- const action=title==='Prayer times & countdown'?'<p><button type="button" class="chip" onclick="closePip();MIMBAR_DAILY.open(\'prayer\')">Open full prayer timetable</button></p>':'';
- document.getElementById('pipBody').innerHTML='<div class="pip-info-copy">'+escapeHtml(body||'No additional information is available.')+'</div>'+link+action+'<div class="pip-info-note">Information shown here is provided for quick reference. Use the linked official source or full feature view when you need to verify details.</div>';
+ const action='';
+ document.getElementById('pipBody').innerHTML='<div class="pip-info-copy">'+escapeHtml(body||'No additional information is available.')+'</div>'+link;
  const foot=pip.querySelector('.pipfoot');if(foot)foot.style.display='none';
  pip.classList.add('show');
 }
 function mimbarPrayerInfo(){
- const name=document.getElementById('homeNextPrayer')?.textContent||'Not available';
- const time=document.getElementById('homePrayerTime')?.textContent||'Not available';
- const countdown=document.getElementById('homePrayerCountdown')?.textContent||'Not available';
- const status=document.getElementById('homePrayerStatus')?.textContent||'';
- return 'Next prayer: '+name+'\nPrayer time: '+time+'\nTime remaining: '+countdown+'\n'+status+'\n\nThe countdown updates automatically. Prayer timetable information is based on the MORA source indicated on the Home card. Open the full prayer timetable for the daily schedule and district settings.';
+ return 'Official MORA Taqwim 2026 · Brunei time.';
 }
 document.addEventListener('click',function(e){
  const b=e.target.closest('.event-info-button');
@@ -3040,10 +3038,9 @@ document.addEventListener('click',function(e){
   <article class="prayer-count-card" aria-label="Next prayer information">
    <div class="prayer-count-left">
     <span class="quick-icon">☼</span>
-    <div><div class="eyebrow">NEXT PRAYER</div><b id="homeNextPrayer">Prayer timetable</b><small id="homePrayerTime">Calculated local timings · verify with MORA</small></div>
+    <div><div class="eyebrow prayer-eyebrow">NEXT PRAYER <button type="button" class="mimbar-info-button" aria-label="Prayer time source" onclick="openMimbarInfoPip('Prayer time source',mimbarPrayerInfo())">i</button></div><b id="homeNextPrayer">Prayer timetable</b><small id="homePrayerTime">Prayer time unavailable</small></div>
    </div>
-   <div class="prayer-count-right"><small id="homePrayerCountdownLabel">COUNTDOWN</small><strong id="homePrayerCountdown">— — : — — : — —</strong><span id="homePrayerStatus">Tap ⓘ for prayer details</span></div>
-   <button type="button" class="mimbar-info-button" aria-label="Prayer time information" onclick="openMimbarInfoPip('Prayer times & countdown',mimbarPrayerInfo())">i</button>
+   <div class="prayer-count-right"><small id="homePrayerCountdownLabel">COUNTDOWN</small><strong id="homePrayerCountdown">— — : — — : — —</strong><span id="homePrayerStatus" aria-hidden="true"></span></div>
   </article>
   <button type="button" class="home-nearest-launch" id="homeNearestLaunch" onclick="MIMBAR_DAILY.openHomeNearest()" aria-haspopup="dialog" aria-controls="homeNearestModal">
    <span class="home-nearest-launch-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 39h32M12 39V23h24v16M18 23c0-5 2.7-8 6-8s6 3 6 8M24 7v4M9 23V15l3-4 3 4v8M33 23V15l3-4 3 4v8M19 39V29h10v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 4.5c1.8 1.5 2.7 2.8 2.7 4.2A2.7 2.7 0 0 1 24 11.4a2.7 2.7 0 0 1-2.7-2.7c0-1.4.9-2.7 2.7-4.2Z" fill="currentColor"/></svg></span>
@@ -4372,9 +4369,9 @@ function renderHomePrayer(records){
     const mm=String(Math.floor(total%3600/60)).padStart(2,"0");
     const ss=String(total%60).padStart(2,"0");
     nameEl.textContent=next.name;
-    timeEl.textContent=(next.tomorrow?"Tomorrow":"Today")+" · "+next.time+" · "+(source||"MORA timetable");
+    timeEl.textContent=(next.tomorrow?"Tomorrow":"Today")+" · "+next.time;
     countEl.textContent=hh+":"+mm+":"+ss;
-    statusEl.textContent=source||"Verified timetable record";
+    statusEl.textContent="";
   };
   update();
   if(window.__mimbarPrayerTimer)clearInterval(window.__mimbarPrayerTimer);
