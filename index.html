@@ -3011,6 +3011,20 @@ document.addEventListener('click',function(e){
  #homeEventsList .event-expand-body{padding:8px}
 }
 </style>
+
+<style id="mimbar-v110-semantic-feature-icons">
+.mimbar-feature-svg{display:block;width:1.12em;height:1.12em;flex:0 0 auto;overflow:visible}
+.home-photo-icon .mimbar-feature-svg{width:27px;height:27px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.home-explore-icon .mimbar-feature-svg,.home-explore-arrow .mimbar-feature-svg{width:23px;height:23px}
+.home-explore-item-icon .mimbar-feature-svg{width:25px;height:25px}
+.desk-feature-icon .mimbar-feature-svg{width:23px;height:23px}
+#home .home-explore-list button>span:last-child{color:#d8c28a!important;font-size:20px!important}
+#home .home-explore-list button>span:last-child .mimbar-feature-svg{width:21px;height:21px}
+#home .home-explore-launch .home-explore-arrow{color:#f0dfad!important;background:#174c38!important;border:1px solid rgba(244,226,178,.55)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 12px rgba(12,44,32,.2)!important}
+#home .home-explore-launch .home-explore-icon{color:#245b42!important}
+#home .home-photo-icon{color:#f6e8bd!important}
+@media(max-width:700px){.home-photo-icon .mimbar-feature-svg{width:25px;height:25px}.home-explore-item-icon .mimbar-feature-svg{width:23px;height:23px}}
+</style>
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -3109,13 +3123,13 @@ document.addEventListener('click',function(e){
     <span>Choose a feature to get started</span>
   </div>
   <div class="home-desktop-feature-cards">
-    <button type="button" onclick="go('live')"><span class="desk-feature-icon">◉</span><b>MIMBAR Live</b><small>Khutbah capture, translation and live notes</small><span class="desk-feature-arrow">↗</span></button>
-    <button type="button" onclick="go('verify')"><span class="desk-feature-icon lilac">✧</span><b>Quran & Hadith</b><small>Check quotations and trace references</small><span class="desk-feature-arrow">↗</span></button>
-    <button type="button" onclick="go('local')"><span class="desk-feature-icon blue">⌖</span><b>Masjid & Community</b><small>Find mosques, surau and local places</small><span class="desk-feature-arrow">↗</span></button>
-    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Ilm Library is coming soon.')"><span class="desk-feature-icon sand">▤</span><b>Ilm Library</b><small>Khutbahs and learning resources</small><span class="feature-status">Coming soon</span></button>
-    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Discover Deen is coming soon.')"><span class="desk-feature-icon lilac">✺</span><b>Discover Deen</b><small>Explore Islamic learning topics</small><span class="feature-status">Coming soon</span></button>
-    <button type="button" onclick="go('saved')"><span class="desk-feature-icon sand">♡</span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small><span class="desk-feature-arrow">↗</span></button>
-    <button type="button" onclick="go('help')"><span class="desk-feature-icon blue">ⓘ</span><b>Guidance & Help</b><small>Guides, FAQs and app information</small><span class="desk-feature-arrow">↗</span></button>
+    <button type="button" onclick="go('live')"><span class="desk-feature-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></span><b>MIMBAR Live</b><small>Khutbah capture, translation and live notes</small><span class="desk-feature-arrow">↗</span></button>
+    <button type="button" onclick="go('verify')"><span class="desk-feature-icon lilac"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.5 6 4.2 3 5v14c3-.8 6.5-.5 9 1.5 2.5-2 6-2.3 9-1.5V5c-3-.8-6.5-.5-9 1.5Z"/><path d="M12 6.5v14"/></svg></span><b>Quran & Hadith</b><small>Check quotations and trace references</small><span class="desk-feature-arrow">↗</span></button>
+    <button type="button" onclick="go('local')"><span class="desk-feature-icon blue"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M5 20.5V11l7-5 7 5v9.5M9 20.5v-5a3 3 0 0 1 6 0v5M12 6V3m-2 2a2 2 0 1 1 4 0"/></svg></span><b>Masjid & Community</b><small>Find mosques, surau and local places</small><span class="desk-feature-arrow">↗</span></button>
+    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Ilm Library is coming soon.')"><span class="desk-feature-icon sand"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v15H4zM8 4.5v15M11 8h6M11 12h6M11 16h6"/></svg></span><b>Ilm Library</b><small>Khutbahs and learning resources</small><span class="feature-status">Coming soon</span></button>
+    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Discover Deen is coming soon.')"><span class="desk-feature-icon lilac"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.5 9.5 21.5 12l-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5L12 2.5Z"/></svg></span><b>Discover Deen</b><small>Explore Islamic learning topics</small><span class="feature-status">Coming soon</span></button>
+    <button type="button" onclick="go('saved')"><span class="desk-feature-icon sand"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z"/><path d="m9 9 2 2 4-4"/></svg></span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small><span class="desk-feature-arrow">↗</span></button>
+    <button type="button" onclick="go('help')"><span class="desk-feature-icon blue"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-1.1.9-1.6 1.2-1.6 2.8M12 17.2h.01"/></svg></span><b>Guidance & Help</b><small>Guides, FAQs and app information</small><span class="desk-feature-arrow">↗</span></button>
   </div>
 </section>
 <section class="home-discover-compact" id="homeExploreSection" aria-label="Explore MIMBAR">
@@ -3127,22 +3141,22 @@ document.addEventListener('click',function(e){
 
   <div class="home-photo-discover-grid" aria-label="Featured MIMBAR spaces">
    <button type="button" class="home-photo-card photo-live" onclick="go('live')">
-    <span class="home-photo-icon">◉</span><span class="home-photo-copy"><b>MIMBAR Live</b><small>Khutbah capture & live notes</small></span><span class="home-photo-arrow">↗</span>
+    <span class="home-photo-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></span><span class="home-photo-copy"><b>MIMBAR Live</b><small>Khutbah capture & live notes</small></span><span class="home-photo-arrow">↗</span>
    </button>
    <button type="button" class="home-photo-card photo-quran" onclick="go('verify')">
-    <span class="home-photo-icon">✧</span><span class="home-photo-copy"><b>Quran & Hadith</b><small>Check and trace references</small></span><span class="home-photo-arrow">↗</span>
+    <span class="home-photo-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.5 6 4.2 3 5v14c3-.8 6.5-.5 9 1.5 2.5-2 6-2.3 9-1.5V5c-3-.8-6.5-.5-9 1.5Z"/><path d="M12 6.5v14"/></svg></span><span class="home-photo-copy"><b>Quran & Hadith</b><small>Check and trace references</small></span><span class="home-photo-arrow">↗</span>
    </button>
    <button type="button" class="home-photo-card photo-masjid" onclick="go('local')">
-    <span class="home-photo-icon">⌖</span><span class="home-photo-copy"><b>Masjid & Community</b><small>Find prayer places nearby</small></span><span class="home-photo-arrow">↗</span>
+    <span class="home-photo-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M5 20.5V11l7-5 7 5v9.5M9 20.5v-5a3 3 0 0 1 6 0v5M12 6V3m-2 2a2 2 0 1 1 4 0"/></svg></span><span class="home-photo-copy"><b>Masjid & Community</b><small>Find prayer places nearby</small></span><span class="home-photo-arrow">↗</span>
    </button>
    <button type="button" class="home-photo-card photo-library coming-soon-feature" aria-disabled="true" onclick="toast('Ilm Library is coming soon.')">
-    <span class="home-photo-icon">▤</span><span class="home-photo-copy"><b>Ilm Library</b><small>Khutbahs and learning resources</small><small class="feature-status">Coming soon</small></span>
+    <span class="home-photo-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v15H4zM8 4.5v15M11 8h6M11 12h6M11 16h6"/></svg></span><span class="home-photo-copy"><b>Ilm Library</b><small>Khutbahs and learning resources</small><small class="feature-status">Coming soon</small></span>
    </button>
   </div>
   <button type="button" class="home-explore-launch" id="homeExploreLaunch" aria-haspopup="dialog" aria-controls="homeExploreModal">
-   <span class="home-explore-icon" aria-hidden="true">✦</span>
+   <span class="home-explore-icon" aria-hidden="true"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><rect x="14.5" y="14.5" width="6" height="6" rx="1"/></svg></span>
    <span><b>Explore all features</b><small>7 Islamic spaces available</small></span>
-   <span class="home-explore-arrow" aria-hidden="true">✧</span>
+   <span class="home-explore-arrow" aria-hidden="true"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </button>
  </section>
  <div class="home-explore-modal" id="homeExploreModal" role="dialog" aria-modal="true" aria-labelledby="homeExploreTitle" hidden>
@@ -3150,13 +3164,13 @@ document.addEventListener('click',function(e){
   <div class="home-explore-dialog">
    <div class="home-explore-head"><div><div class="eyebrow">EXPLORE WHEN YOU NEED IT</div><h2 id="homeExploreTitle">MIMBAR features</h2></div><button type="button" class="home-explore-close" data-explore-close aria-label="Close features">×</button></div>
    <div class="home-explore-list">
-    <button type="button" onclick="closeHomeExplore();go('live')"><span class="home-explore-item-icon">◉</span><span><b>MIMBAR Live</b><small>Khutbah capture and translation</small></span><span>➜</span></button>
-    <button type="button" onclick="closeHomeExplore();go('verify')"><span class="home-explore-item-icon">✧</span><span><b>Quran & Hadith</b><small>Trace quotations and references</small></span><span>➜</span></button>
-    <button type="button" onclick="closeHomeExplore();go('local')"><span class="home-explore-item-icon">⌖</span><span><b>Masjid & Community</b><small>Masjid and surau directory</small></span><span>➜</span></button>
-    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Ilm Library is coming soon.')"><span class="home-explore-item-icon">▤</span><span><b>Ilm Library</b><small>Khutbahs and learning resources</small><em class="feature-status">Coming soon</em></span></button>
-    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Discover Deen is coming soon.')"><span class="home-explore-item-icon">✺</span><span><b>Discover Deen</b><small>Explore Islamic learning topics</small><em class="feature-status">Coming soon</em></span></button>
-    <button type="button" onclick="closeHomeExplore();go('saved')"><span class="home-explore-item-icon">♡</span><span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small></span><span>➜</span></button>
-    <button type="button" onclick="closeHomeExplore();go('help')"><span class="home-explore-item-icon">ⓘ</span><span><b>Guidance & Help</b><small>App guidance and frequently asked questions</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('live')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></span><span><b>MIMBAR Live</b><small>Khutbah capture and translation</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('verify')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.5 6 4.2 3 5v14c3-.8 6.5-.5 9 1.5 2.5-2 6-2.3 9-1.5V5c-3-.8-6.5-.5-9 1.5Z"/><path d="M12 6.5v14"/></svg></span><span><b>Quran & Hadith</b><small>Trace quotations and references</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('local')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M5 20.5V11l7-5 7 5v9.5M9 20.5v-5a3 3 0 0 1 6 0v5M12 6V3m-2 2a2 2 0 1 1 4 0"/></svg></span><span><b>Masjid & Community</b><small>Masjid and surau directory</small></span><span>➜</span></button>
+    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Ilm Library is coming soon.')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v15H4zM8 4.5v15M11 8h6M11 12h6M11 16h6"/></svg></span><span><b>Ilm Library</b><small>Khutbahs and learning resources</small><em class="feature-status">Coming soon</em></span></button>
+    <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Discover Deen is coming soon.')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.5 9.5 21.5 12l-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5L12 2.5Z"/></svg></span><span><b>Discover Deen</b><small>Explore Islamic learning topics</small><em class="feature-status">Coming soon</em></span></button>
+    <button type="button" onclick="closeHomeExplore();go('saved')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z"/><path d="m9 9 2 2 4-4"/></svg></span><span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('help')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-1.1.9-1.6 1.2-1.6 2.8M12 17.2h.01"/></svg></span><span><b>Guidance & Help</b><small>App guidance and frequently asked questions</small></span><span>➜</span></button>
    </div>
    <p class="home-image-credits">Mosque photograph: Jorge Láscar / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Qibla mat: Maqivi / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Images cropped/darkened for the interface.</p>
   </div>
