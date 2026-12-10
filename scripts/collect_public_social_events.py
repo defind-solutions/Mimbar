@@ -172,6 +172,7 @@ def main():
     # Read the public Linktree once and discover its directly linked public channels.
     social_sources=[]
     social_video_posts=[]
+    events={}
     try:
         hub_url,hub_raw=fetch("https://linktr.ee/pdi_kheu",timeout=15)
         hub_text,hub_links=page_text(hub_raw)
@@ -244,7 +245,6 @@ def main():
         stats["queries"]+=1
         for item in ddg_search(query,stats):add_result(item)
     stats["profilesDiscovered"]=len(candidate_urls)
-    events={}
     # Convert only YouTube playlist items with an explicit future event date.
     for video in social_video_posts:
         combined_video=(video.get("title","")+" "+video.get("description",""))
