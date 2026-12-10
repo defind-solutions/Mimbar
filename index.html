@@ -2804,6 +2804,50 @@ body.home-lock:before{
 }
 </style>
 
+
+<style id="mimbar-v144-compact-fixed-bottom-dock">
+/* v144: one compact bottom dock, fixed to the viewport rather than the scrolling content. */
+@media(max-width:700px){
+ body.home-lock{
+  padding-bottom:0!important;
+  scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;
+ }
+ body.home-lock .bottomnav{
+  position:fixed!important;
+  display:flex!important;
+  left:0!important;right:0!important;top:auto!important;
+  bottom:0!important;inset-block-end:0!important;
+  transform:none!important;
+  width:100%!important;height:calc(76px + env(safe-area-inset-bottom,0px))!important;
+  min-height:calc(76px + env(safe-area-inset-bottom,0px))!important;
+  max-height:calc(76px + env(safe-area-inset-bottom,0px))!important;
+  box-sizing:border-box!important;margin:0!important;
+  padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))!important;
+  gap:4px!important;align-items:center!important;justify-content:space-around!important;
+  overflow:hidden!important;z-index:99999!important;
+  border:1px solid #dce7dc!important;border-bottom:0!important;
+  border-radius:20px 20px 0 0!important;
+  background:rgba(255,254,250,.97)!important;
+  box-shadow:0 -8px 28px rgba(15,55,39,.12)!important;
+  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+ }
+ body.home-lock .bottomnav button{
+  flex:1 1 0!important;width:auto!important;min-width:0!important;
+  height:60px!important;min-height:60px!important;max-height:60px!important;
+  margin:0!important;padding:4px 2px!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:3px!important;
+  border:0!important;border-radius:13px!important;background:transparent!important;
+  font-size:11px!important;line-height:1.1!important;
+ }
+ body.home-lock .bottomnav button span{
+  display:block!important;font-size:21px!important;line-height:1!important;margin:0!important;
+ }
+ body.home-lock .bottomnav button.active{background:#edf3eb!important;color:#174c38!important}
+ body.home-lock main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
