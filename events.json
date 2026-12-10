@@ -1,7 +1,24 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T02:07:57.220716+00:00",
+  "generatedAt": "2026-12-10T02:30:00+00:00",
   "collector": "MIMBAR official-source event collector",
-  "events": [],
-  "note": "Only announcements with an explicit event date from a Brunei government domain are included. Social channels are not scraped without an authorised feed or confirmed account connection."
+  "events": [
+    {
+      "id": "web-survey-munajat-20261217",
+      "contentType": "event",
+      "published": true,
+      "title": "Majlis Munajat, Membaca Surah Yaasin dan Tahlil Kementerian Pembangunan",
+      "eventDate": "2026-12-17",
+      "time": "7.45 pagi",
+      "venue": "Surau, Tingkat 2, Kementerian Pembangunan",
+      "organiser": "Jabatan Alam Sekitar, Taman dan Rekreasi (JASTRE) bersama Jabatan Ukur",
+      "sourceName": "Jabatan Ukur (survey.gov.bn)",
+      "sourceUrl": "https://www.survey.gov.bn/majlis-munajat-membaca-surah-yaasin-dan-tahlilkementerian-pembangunan-bagi-bulan-disember-2026/",
+      "description": "Majlis Disember 2026; termasuk bacaan Surah Yaasin, Tahlil dan Doa Munajat.",
+      "sourceTier": "official-government",
+      "verificationStatus": "official",
+      "collectedAt": "2026-12-10T02:30:00+00:00"
+    }
+  ],
+  "note": "Official Brunei government announcements with explicit event dates. Social posts require organiser confirmation."
 }
