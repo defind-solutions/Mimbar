@@ -3164,13 +3164,13 @@ document.addEventListener('click',function(e){
   <div class="home-explore-dialog">
    <div class="home-explore-head"><div><div class="eyebrow">EXPLORE WHEN YOU NEED IT</div><h2 id="homeExploreTitle">MIMBAR features</h2></div><button type="button" class="home-explore-close" data-explore-close aria-label="Close features">×</button></div>
    <div class="home-explore-list">
-    <button type="button" onclick="closeHomeExplore();go('live')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></span><span><b>MIMBAR Live</b><small>Khutbah capture and translation</small></span><span>➜</span></button>
-    <button type="button" onclick="closeHomeExplore();go('verify')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.5 6 4.2 3 5v14c3-.8 6.5-.5 9 1.5 2.5-2 6-2.3 9-1.5V5c-3-.8-6.5-.5-9 1.5Z"/><path d="M12 6.5v14"/></svg></span><span><b>Quran & Hadith</b><small>Trace quotations and references</small></span><span>➜</span></button>
-    <button type="button" onclick="closeHomeExplore();go('local')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M5 20.5V11l7-5 7 5v9.5M9 20.5v-5a3 3 0 0 1 6 0v5M12 6V3m-2 2a2 2 0 1 1 4 0"/></svg></span><span><b>Masjid & Community</b><small>Masjid and surau directory</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('live')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></span><span><b>MIMBAR Live</b><small>Khutbah capture and translation</small></span><span class="feature-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span></button>
+    <button type="button" onclick="closeHomeExplore();go('verify')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.5 6 4.2 3 5v14c3-.8 6.5-.5 9 1.5 2.5-2 6-2.3 9-1.5V5c-3-.8-6.5-.5-9 1.5Z"/><path d="M12 6.5v14"/></svg></span><span><b>Quran & Hadith</b><small>Trace quotations and references</small></span><span class="feature-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span></button>
+    <button type="button" onclick="closeHomeExplore();go('local')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M5 20.5V11l7-5 7 5v9.5M9 20.5v-5a3 3 0 0 1 6 0v5M12 6V3m-2 2a2 2 0 1 1 4 0"/></svg></span><span><b>Masjid & Community</b><small>Masjid and surau directory</small></span><span class="feature-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span></button>
     <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Ilm Library is coming soon.')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v15H4zM8 4.5v15M11 8h6M11 12h6M11 16h6"/></svg></span><span><b>Ilm Library</b><small>Khutbahs and learning resources</small><em class="feature-status">Coming soon</em></span></button>
     <button type="button" class="coming-soon-feature" aria-disabled="true" onclick="toast('Discover Deen is coming soon.')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.5 9.5 21.5 12l-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5L12 2.5Z"/></svg></span><span><b>Discover Deen</b><small>Explore Islamic learning topics</small><em class="feature-status">Coming soon</em></span></button>
-    <button type="button" onclick="closeHomeExplore();go('saved')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z"/><path d="m9 9 2 2 4-4"/></svg></span><span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small></span><span>➜</span></button>
-    <button type="button" onclick="closeHomeExplore();go('help')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-1.1.9-1.6 1.2-1.6 2.8M12 17.2h.01"/></svg></span><span><b>Guidance & Help</b><small>App guidance and frequently asked questions</small></span><span>➜</span></button>
+    <button type="button" onclick="closeHomeExplore();go('saved')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z"/><path d="m9 9 2 2 4-4"/></svg></span><span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small></span><span class="feature-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span></button>
+    <button type="button" onclick="closeHomeExplore();go('help')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-1.1.9-1.6 1.2-1.6 2.8M12 17.2h.01"/></svg></span><span><b>Guidance & Help</b><small>App guidance and frequently asked questions</small></span><span class="feature-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span></button>
    </div>
    <p class="home-image-credits">Mosque photograph: Jorge Láscar / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Qibla mat: Maqivi / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Images cropped/darkened for the interface.</p>
   </div>
@@ -7627,3 +7627,42 @@ body.home-lock #home .home-discover-compact{display:none!important}
 #homePrayerStatus::before,#homePrayerStatus::after{display:none!important;content:none!important}
 </style>
 <!-- v148-prayer-source-in-info-only -->
+
+<style id="mimbar-v150-feature-icon-clarity">
+/* Consistent, legible feature icon system: semantic line icons, warm ivory contrast, no emoji-blue arrows. */
+#home .home-explore-item-icon,#home .home-photo-icon{
+ display:grid!important;place-items:center!important;flex:0 0 46px!important;
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ border:1px solid rgba(244,226,178,.72)!important;border-radius:14px!important;
+ background:linear-gradient(145deg,rgba(248,239,211,.24),rgba(19,72,52,.52))!important;
+ color:#f8e8b8!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 5px 12px rgba(7,34,24,.2)!important;
+}
+#home .home-explore-item-icon .mimbar-feature-svg,
+#home .home-photo-icon .mimbar-feature-svg{
+ display:block!important;width:26px!important;height:26px!important;min-width:26px!important;
+ stroke:currentColor!important;stroke-width:2.05!important;fill:none!important;opacity:1!important;
+}
+#home .home-explore-item-icon svg path,#home .home-explore-item-icon svg rect,
+#home .home-explore-item-icon svg circle,#home .home-photo-icon svg path,
+#home .home-photo-icon svg rect,#home .home-photo-icon svg circle{
+ vector-effect:non-scaling-stroke;
+}
+#home .home-explore-list button>span:last-child.feature-chevron{
+ display:grid!important;place-items:center!important;width:32px!important;height:32px!important;
+ border-radius:10px!important;background:#174c38!important;color:#f4e4b6!important;
+ border:1px solid rgba(244,226,178,.45)!important;font-size:0!important;flex:0 0 32px!important;
+}
+#home .feature-chevron svg{width:19px!important;height:19px!important;display:block!important}
+#home .home-explore-list button{gap:13px!important;min-height:82px!important}
+#home .home-explore-list button>span:nth-child(2){min-width:0!important}
+#home .home-explore-list b{font-size:14px!important;line-height:1.25!important;color:#203b31!important}
+#home .home-explore-list small{font-size:11px!important;line-height:1.35!important;color:#748279!important}
+#home .home-explore-list button.coming-soon-feature .home-explore-item-icon{opacity:.8!important}
+#home .home-photo-icon{width:48px!important;height:48px!important;flex-basis:48px!important}
+#home .home-photo-copy{min-width:0!important}
+@media(max-width:700px){
+ #home .home-explore-item-icon,#home .home-photo-icon{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex-basis:44px!important}
+ #home .home-explore-item-icon .mimbar-feature-svg,#home .home-photo-icon .mimbar-feature-svg{width:25px!important;height:25px!important}
+}
+</style>
+<!-- mimbar-v149-feature-icon-refresh -->
