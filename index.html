@@ -2977,6 +2977,36 @@ document.addEventListener('click',function(e){
 });
 </script>
 
+<style id="mimbar-event-compact-cards">
+/* Compact event cards: keep the date, full-width text and info action in distinct columns. */
+#homeEventsList .event-card{
+ display:grid!important;grid-template-columns:54px minmax(0,1fr) 30px!important;
+ grid-template-areas:"date content info"!important;align-items:start!important;
+ column-gap:11px!important;row-gap:0!important;padding:12px!important;
+ min-width:0!important;overflow:hidden!important;
+}
+#homeEventsList .event-date{grid-area:date!important;width:auto!important;min-width:0!important}
+#homeEventsList .event-card-content{grid-area:content!important;min-width:0!important;width:100%!important;padding:0!important}
+#homeEventsList .event-card-content .event-title{display:block!important;margin:4px 0 0!important;font-size:13px!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+#homeEventsList .event-card-content .event-meta{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;line-height:1.4!important}
+#homeEventsList .event-info-button{grid-area:info!important;position:static!important;align-self:start!important;justify-self:end!important;margin:0!important}
+#homeEventsList .event-expand{margin-top:7px!important}
+#homeEventsList .event-expand summary{width:max-content;max-width:100%;font-size:10px!important;font-weight:800!important;color:#37694f!important;cursor:pointer;list-style:none}
+#homeEventsList .event-expand summary::-webkit-details-marker{display:none}
+#homeEventsList .event-expand summary:after{content:"＋";display:inline-block;margin-left:5px;font-size:11px}
+#homeEventsList .event-expand[open] summary:after{content:"−"}
+#homeEventsList .event-expand-body{padding:8px 10px;margin-top:7px;border-radius:10px;background:#f3f6f0;border:1px solid #e5ebe2}
+#homeEventsList .event-expand-body p{margin:0 0 7px;font-size:10px;line-height:1.55;color:#65736a;overflow-wrap:anywhere}
+#homeEventsList .event-expand-body p:last-of-type{margin-bottom:5px}
+#homeEventsList .event-expand-body .event-source-name{font-weight:800;color:#456c53}
+#homeEventsList .event-expand-body .event-source-link{display:inline-block!important;margin:2px 0 0!important;font-size:10px!important;font-weight:800!important;color:#35694e!important;overflow-wrap:anywhere}
+#homeEventsList .event-source-unavailable{font-size:9px;color:#879188}
+@media(max-width:560px){
+ #homeEventsList .event-card{grid-template-columns:48px minmax(0,1fr) 28px!important;column-gap:9px!important;padding:11px!important}
+ #homeEventsList .event-card-content .event-title{font-size:12px!important}
+ #homeEventsList .event-expand-body{padding:8px}
+}
+</style>
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -4428,9 +4458,10 @@ function renderHomeEvents(records){
   const bucket=eventBucket(e,now),badge=bucket==="live"?"HAPPENING NOW":bucket==="past"?"PAST EVENT":"UPCOMING";
   const details=[e.organiser,e.description].filter(Boolean).join(" · ");
   const info=[e.title,"Date: "+(isDateRange?e.eventDate+" to "+endDateValue:e.eventDate),time?"Time: "+time:"",venue?"Venue: "+venue:"",e.organiser?"Organiser: "+e.organiser:"",e.description?"Details: "+e.description:"",e.sourceName?"Source: "+e.sourceName:""].filter(Boolean).join("\n");
-  const body='<div class="event-date'+(isDateRange?' event-date-range':'')+'"><b>'+day+'</b><small>'+month+'</small></div><div class="event-card-content"><span class="event-state '+bucket+'">'+badge+'</span><b>'+escapeHtml(e.title)+'</b><small>'+escapeHtml([time,venue].filter(Boolean).join(" · "))+'</small><small class="event-extra">'+escapeHtml(details)+'</small><span class="event-source-hint">'+escapeHtml(e.sourceName||"Source")+(safeUrl?" · Open original announcement ↗":" · Source link unavailable")+'</span></div><button type="button" class="mimbar-info-button event-info-button" aria-label="More information about '+escapeHtml(e.title)+'" data-info-title="'+escapeHtml(e.title)+'" data-info-body="'+escapeHtml(info)+'" data-info-url="'+escapeHtml(safeUrl)+'">i</button>';
-  const source=safeUrl?'<a class="event-source-link" href="'+escapeHtml(safeUrl)+'" target="_blank" rel="noopener noreferrer">Open original announcement ↗</a>':'';
-  return '<article class="event-card event-card-no-link">'+body+source+'</article>';
+  const source=safeUrl?'<a class="event-source-link" href="'+escapeHtml(safeUrl)+'" target="_blank" rel="noopener noreferrer">Open original announcement ↗</a>':'<span class="event-source-unavailable">Original source link unavailable</span>';
+  const expanded='<details class="event-expand"><summary>Read full details</summary><div class="event-expand-body">'+(e.organiser?'<p><b>Organiser</b><br>'+escapeHtml(e.organiser)+'</p>':'')+(e.description?'<p><b>About this event</b><br>'+escapeHtml(e.description)+'</p>':'')+'<p class="event-source-name">'+escapeHtml(e.sourceName||"Source")+'</p>'+source+'</div></details>';
+  const body='<div class="event-date'+(isDateRange?' event-date-range':'')+'"><b>'+day+'</b><small>'+month+'</small></div><div class="event-card-content"><span class="event-state '+bucket+'">'+badge+'</span><b class="event-title">'+escapeHtml(e.title)+'</b><small class="event-meta">'+escapeHtml([time,venue].filter(Boolean).join(" · "))+'</small>'+expanded+'</div><button type="button" class="mimbar-info-button event-info-button" aria-label="More information about '+escapeHtml(e.title)+'" data-info-title="'+escapeHtml(e.title)+'" data-info-body="'+escapeHtml(info)+'" data-info-url="'+escapeHtml(safeUrl)+'">i</button>';
+  return '<article class="event-card event-card-no-link">'+body+'</article>';
  }).join("");
 }
 document.querySelectorAll("[data-event-filter]").forEach(btn=>btn.addEventListener("click",()=>{
