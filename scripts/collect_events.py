@@ -16,16 +16,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "events.json"
 QUERIES = [
-    'site:mora.gov.bn (ceramah OR tazkirah OR kuliah OR "Malam Munajat" OR masjid)',
-    'site:kheu.gov.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
-    'site:gov.bn Brunei masjid (ceramah OR tazkirah OR kuliah)',
+    'site:mora.gov.bn (ceramah OR tazkirah OR kuliah OR "Malam Munajat" OR masjid OR surau)',
+    'site:gov.bn Brunei masjid (ceramah OR tazkirah OR kuliah OR munajat)',
     'site:survey.gov.bn (munajat OR tahlil OR surau OR ceramah OR tazkirah) Brunei',
-    'site:mod.gov.bn/events/list Brunei "Majlis Munajat" OR "Surau Kementerian Pembangunan"',
-    'site:ubd.edu.bn (ceramah OR tazkirah OR kuliah OR "Quranic Journey" OR masjid)',
     'site:unissa.edu.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
-    'site:pelitabrunei.gov.bn (ceramah OR tazkirah OR kuliah OR "forum perdana" OR "majlis ilmu")',
-    'site:mora.gov.bn ("ceramah khas" OR "tazkirah khas" OR "kuliah maghrib" OR "kuliah subuh" OR "forum perdana")',
-    'site:gov.bn Brunei ("kuliah maghrib" OR "kuliah subuh" OR "ceramah khas" OR "tazkirah khas" OR "majlis ilmu")',
+    'site:pelitabrunei.gov.bn (ceramah OR tazkirah OR kuliah OR "forum perdana" OR "majlis ilmu")'
 ]
 TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat|forum perdana|kuliah subuh|kuliah maghrib|ceramah khas|tazkirah khas|program belia|khatam al-quran|tadarus|tilawah al-quran|pengukuhan aqidah", re.I)
 MONTHS = {
@@ -75,7 +70,7 @@ class MoraNewsLinkParser(HTMLParser):
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent":"MIMBAR-Brunei-Events/1.0 (+https://defind-solutions.github.io/Mimbar/)"})
-    with urllib.request.urlopen(req, timeout=20) as res:
+    with urllib.request.urlopen(req, timeout=10) as res:
         return res.read()
 
 events = {}
@@ -229,7 +224,7 @@ for query in QUERIES:
             continue
         try:
             req = urllib.request.Request(link, headers={"User-Agent":"Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=15) as res:
+            with urllib.request.urlopen(req, timeout=8) as res:
                 final_url = res.geturl()
         except Exception:
             final_url = link
