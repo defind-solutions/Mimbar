@@ -173,7 +173,7 @@ except Exception as exc:
 
 # SharePoint's listing page can reject automated requests even when individual
 # public announcements remain readable. Fall back to recent, known item IDs.
-if not seen_mora_urls if "seen_mora_urls" in globals() else True:
+if "seen_mora_urls" not in locals():
     seen_mora_urls = set()
 for item_id in range(5098, 5103):
     article_url = "https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=" + str(item_id)
