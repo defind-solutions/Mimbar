@@ -29,8 +29,8 @@ TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|ba
 EVENT_CUE = re.compile(r"akan|berlangsung|diadakan|dijalankan|bermula|tarikh|pada|hingga|sehingga|sampai|jam|pukul|from|until|between|held|date|time|disember|december|januari|january", re.I)
 MONTHS = {"januari":1,"january":1,"februari":2,"february":2,"mac":3,"march":3,"april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,"ogos":8,"august":8,"september":9,"oktober":10,"october":10,"november":11,"disember":12,"december":12}
 DATE_RE = re.compile(r"\b(?:((?:20\d{2})[-/](?:\d{1,2})[-/](?:\d{1,2}))|(\d{1,2}[./-]\d{1,2}[./-]20\d{2})|(\d{1,2}\s+(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)\s+20\d{2}))\b", re.I)
-ALLOWED = ("instagram.com","facebook.com","t.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","linktr.ee")
-PLATFORMS = [("instagram.com","Instagram"),("facebook.com","Facebook"),("t.me","Telegram"),("tiktok.com","TikTok"),("youtube.com","YouTube"),("youtu.be","YouTube"),("x.com","X"),("twitter.com","X")]
+ALLOWED = ("instagram.com","facebook.com","t.me","telegram.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","linktr.ee")
+PLATFORMS = [("instagram.com","Instagram"),("facebook.com","Facebook"),("t.me","Telegram"),("telegram.me","Telegram"),("tiktok.com","TikTok"),("youtube.com","YouTube"),("youtu.be","YouTube"),("x.com","X"),("twitter.com","X")]
 
 class SearchParser(HTMLParser):
     def __init__(self):
@@ -181,6 +181,15 @@ def main():
         for url in (f"https://www.instagram.com/{username}/",f"https://www.facebook.com/{username}/"):
             add_result({"url":url,"title":"Known public-profile candidate"})
     add_result({"url":"https://linktr.ee/pdi_kheu","title":"Official Pusat Da'wah Islamiah social hub"})
+    # Verified public Brunei Telegram channels discovered during source research.
+    # Channel previews are publicly readable; posts remain unverified until organiser confirmation.
+    for channel,title in (
+        ("InfoMajlisIlmuBrunei","INFO Majlis Ilmu Masjid Brunei"),
+        ("bruneinegarazikir","Brunei Negara Zikir"),
+        ("govbnofficial","GOV.BN Official"),
+        ("infomaulid","Info Maulid")
+    ):
+        add_result({"url":"https://t.me/s/"+channel,"title":title})
     # Read the public Linktree once and discover its directly linked public channels.
     social_sources=[]
     social_video_posts=[]
