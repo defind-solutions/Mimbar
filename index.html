@@ -2944,6 +2944,7 @@ body.home-lock:before{
 .event-card-content{padding-right:2px!important}
 #pip{z-index:2147483100!important;max-height:min(70dvh,560px)!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important}
 #pip .pip-info-copy{white-space:pre-line;font-size:12px;line-height:1.65;color:#53675b}
+#pip .pip-info-source{color:#356c55;font-size:11px;font-weight:800;text-decoration:none}
 #pip .pip-info-note{margin-top:10px;padding:10px 12px;border-radius:12px;background:#edf4eb;color:#42624e;font-size:10px;line-height:1.5}
 @media(max-width:700px){
  .mimbar-info-button{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}
@@ -2952,11 +2953,15 @@ body.home-lock:before{
 }
 </style>
 <script id="mimbar-v147-contextual-info-pips-script">
-function openMimbarInfoPip(title,body){
+function openMimbarInfoPip(title,body,sourceUrl){
  const pip=document.getElementById('pip');
  if(!pip)return;
  document.getElementById('pipTitle').textContent=title||'MIMBAR information';
- document.getElementById('pipBody').innerHTML='<div class="pip-info-copy">'+escapeHtml(body||'No additional information is available.')+'</div><div class="pip-info-note">Information shown here is provided for quick reference. Use the linked official source or full feature view when you need to verify details.</div>';
+ let link='';
+ try{const u=new URL(String(sourceUrl||''));if(u.protocol==='https:')link='<p><a class="pip-info-source" href="'+escapeHtml(u.href)+'" target="_blank" rel="noopener noreferrer">Open original official announcement ↗</a></p>';}catch(_){}
+ const action=title==='Prayer times & countdown'?'<p><button type="button" class="chip" onclick="closePip();MIMBAR_DAILY.open(\'prayer\')">Open full prayer timetable</button></p>':'';
+ document.getElementById('pipBody').innerHTML='<div class="pip-info-copy">'+escapeHtml(body||'No additional information is available.')+'</div>'+link+action+'<div class="pip-info-note">Information shown here is provided for quick reference. Use the linked official source or full feature view when you need to verify details.</div>';
+ const foot=pip.querySelector('.pipfoot');if(foot)foot.style.display='none';
  pip.classList.add('show');
 }
 function mimbarPrayerInfo(){
@@ -2970,7 +2975,7 @@ document.addEventListener('click',function(e){
  const b=e.target.closest('.event-info-button');
  if(!b)return;
  e.preventDefault();e.stopPropagation();
- openMimbarInfoPip(b.getAttribute('data-info-title'),b.getAttribute('data-info-body'));
+ openMimbarInfoPip(b.getAttribute('data-info-title'),b.getAttribute('data-info-body'),b.getAttribute('data-info-url'));
 });
 </script>
 
@@ -4426,7 +4431,7 @@ function renderHomeEvents(records){
   const bucket=eventBucket(e,now),badge=bucket==="live"?"HAPPENING NOW":bucket==="past"?"PAST EVENT":"UPCOMING";
   const details=[e.organiser,e.description].filter(Boolean).join(" · ");
   const info=[e.title,"Date: "+(isDateRange?e.eventDate+" to "+endDateValue:e.eventDate),time?"Time: "+time:"",venue?"Venue: "+venue:"",e.organiser?"Organiser: "+e.organiser:"",e.description?"Details: "+e.description:"",e.sourceName?"Source: "+e.sourceName:""].filter(Boolean).join("\n");
-  const body='<div class="event-date'+(isDateRange?' event-date-range':'')+'"><b>'+day+'</b><small>'+month+'</small></div><div class="event-card-content"><span class="event-state '+bucket+'">'+badge+'</span><b>'+escapeHtml(e.title)+'</b><small>'+escapeHtml([time,venue].filter(Boolean).join(" · "))+'</small><small class="event-extra">'+escapeHtml(details)+'</small><span class="event-source-hint">'+escapeHtml(e.sourceName||"Source")+(safeUrl?" · Open original announcement ↗":" · Source link unavailable")+'</span></div><button type="button" class="mimbar-info-button event-info-button" aria-label="More information about '+escapeHtml(e.title)+'" data-info-title="'+escapeHtml(e.title)+'" data-info-body="'+escapeHtml(info)+'">i</button>';
+  const body='<div class="event-date'+(isDateRange?' event-date-range':'')+'"><b>'+day+'</b><small>'+month+'</small></div><div class="event-card-content"><span class="event-state '+bucket+'">'+badge+'</span><b>'+escapeHtml(e.title)+'</b><small>'+escapeHtml([time,venue].filter(Boolean).join(" · "))+'</small><small class="event-extra">'+escapeHtml(details)+'</small><span class="event-source-hint">'+escapeHtml(e.sourceName||"Source")+(safeUrl?" · Open original announcement ↗":" · Source link unavailable")+'</span></div><button type="button" class="mimbar-info-button event-info-button" aria-label="More information about '+escapeHtml(e.title)+'" data-info-title="'+escapeHtml(e.title)+'" data-info-body="'+escapeHtml(info)+'" data-info-url="'+escapeHtml(safeUrl)+'">i</button>';
   const source=safeUrl?'<a class="event-source-link" href="'+escapeHtml(safeUrl)+'" target="_blank" rel="noopener noreferrer">Open original announcement ↗</a>':'';
   return '<article class="event-card event-card-no-link">'+body+source+'</article>';
  }).join("");
