@@ -1,21 +1,29 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T02:43:34.904260+00:00",
-  "collector": "MIMBAR public profile and post reader",
+  "generatedAt": "2026-12-10T02:48:53.527931+00:00",
+  "collector": "MIMBAR public social profile and post reader",
   "events": [],
+  "sources": [
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/watch?v=UaO7o2Tcg34&list=PLe9E-_KqCjxXnYUJ35LJDwWDu5rvz5DYI",
+      "discoveredFrom": "https://linktr.ee/pdi_kheu",
+      "status": "public-link-discovered"
+    }
+  ],
   "status": "active",
   "diagnostics": {
     "mosquesInDirectory": 119,
-    "queries": 119,
-    "searchPagesRead": 51,
-    "rssSearches": 229,
-    "searchErrors": 77,
-    "profilesDiscovered": 2182,
-    "profilesRead": 0,
+    "queries": 4,
+    "searchPagesRead": 4,
+    "rssSearches": 0,
+    "searchErrors": 0,
+    "profilesDiscovered": 12,
+    "profilesRead": 3,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 2
+    "blockedOrUnavailable": 10
   },
-  "note": "Searches every mosque/facility name in MIMBAR's directory, discovers public social profiles/posts, and reads pages that permit anonymous public access. No account following, login, cookies, likes, comments, or messaging. Search indexing and platform access vary; unavailable pages are reported, not bypassed. All social candidates require organiser confirmation."
+  "note": "Seeds known public profiles and the official Pusat Da'wah Islamiah social hub before optional mosque-name discovery. Reads direct public social URLs; search-engine redirect URLs are excluded so they cannot crowd out real profiles. No account following, login, cookies, likes, comments, or messaging. Search indexing and platform access vary; unavailable pages are reported, not bypassed. All social candidates require organiser confirmation."
 }
