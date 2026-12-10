@@ -418,7 +418,7 @@ def main():
                 print("Telegram message parser warning:",str(parse_exc)[:120])
             channel=(urllib.parse.urlparse(final).path.split("/")[-1] or "Telegram")
             for message in parser.messages:
-                post_text=re.sub(r"\\s+"," ",message.get("text","")).strip()
+                post_text=re.sub(r"\s+"," ",message.get("text","")).strip()
                 if not post_text:continue
                 stats["telegramPostsRead"]+=1
                 if not TERMS.search(post_text):continue
@@ -430,13 +430,12 @@ def main():
                     continue
                 dates=extract_dates(post_text)
                 if not dates:continue
-                match=re.search(r"href=[\"'](https?://t\\.me/[^\\s\"']+/\\d+)",block,re.I)
-                data_post=re.search(r"data-post=[\"']([A-Za-z0-9_]+/\\d+)",block,re.I)
-                post_url=html.unescape(match.group(1)) if match else ("https://t.me/"+data_post.group(1) if data_post else final)
+                data_post=message.get("data_post","")
+                post_url=message.get("post_url") or ("https://t.me/"+data_post if data_post else final)
                 start=dates[0]
                 clean_post=re.split(r"Link Channel|Link Saluran|────────────────",post_text,1,flags=re.I)[0]
-                clean_post=re.sub(r"^\\s*(?:Info Maulid|INFO Majlis Ilmu Masjid Brunei|Brunei Negara Zikir|GOV\\.BN Official)\\s*","",clean_post,flags=re.I).strip()
-                title=re.sub(r"\\s+"," ",clean_post).strip(" |•-")[:180] or "Public Brunei mosque announcement"
+                clean_post=re.sub(r"^\s*(?:Info Maulid|INFO Majlis Ilmu Masjid Brunei|Brunei Negara Zikir|GOV\.BN Official)\s*","",clean_post,flags=re.I).strip()
+                title=re.sub(r"\s+"," ",clean_post).strip(" |•-")[:180]
                 identity=hashlib.sha256((title.lower()+"|"+start.isoformat()+"|"+post_url).encode()).hexdigest()[:16]
                 events["telegram-"+identity]={
                     "id":"telegram-"+identity,"contentType":"event","published":True,
