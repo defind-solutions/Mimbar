@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T10:22:07.692531+00:00",
+  "generatedAt": "2026-12-10T11:16:46.980540+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -210,11 +210,11 @@
     "rssSearches": 4,
     "searchErrors": 0,
     "profilesDiscovered": 23,
-    "profilesRead": 16,
+    "profilesRead": 6,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 5,
+    "blockedOrUnavailable": 15,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
     "telegramPostsRead": 0,
