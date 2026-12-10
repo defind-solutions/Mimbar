@@ -3158,6 +3158,55 @@ document.addEventListener('click',function(e){
 }
 </style>
 
+
+<style id="mimbar-v152-readability-radio-and-nearby-fixes">
+/* Explore modal uses dark photographic cards: keep every label readable over them. */
+#home .home-explore-list button{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ color:#fff!important;
+}
+#home .home-explore-list button:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ background:linear-gradient(135deg,rgba(5,29,22,.88),rgba(8,38,28,.64))!important;
+ pointer-events:none!important;
+}
+#home .home-explore-list button>*{position:relative!important;z-index:1!important}
+#home .home-explore-list button b,
+#home .home-explore-list button small,
+#home .home-explore-list button span:nth-child(2),
+#home .home-explore-list button span:last-child{
+ color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.35)!important;
+}
+#home .home-explore-list button small{color:#f2f5ef!important}
+#home .home-explore-list button .home-explore-item-icon{
+ background:rgba(255,255,255,.17)!important;
+ border:1px solid rgba(255,255,255,.55)!important;color:#f7e7bd!important;
+}
+#home .home-explore-list button.coming-soon-feature:before{
+ background:linear-gradient(135deg,rgba(24,38,32,.78),rgba(56,65,58,.7))!important;
+}
+#home .home-explore-list button.coming-soon-feature .feature-status{
+ color:#f6e7c2!important;background:rgba(255,255,255,.18)!important;
+}
+/* Put the radio player back into the hero's content flow so it cannot cover the Live CTA. */
+#home .home-hero-radio,
+#home .home-hero-radio.is-playing{
+ position:relative!important;inset:auto!important;
+ display:flex!important;box-sizing:border-box!important;
+ width:max-content!important;min-width:0!important;max-width:100%!important;
+ height:44px!important;min-height:44px!important;
+ margin:12px 0 0 auto!important;padding:5px 8px!important;
+}
+#home .home-hero-radio.is-playing{
+ width:min(190px,100%)!important;min-width:0!important;height:50px!important;min-height:50px!important;
+}
+@media(max-width:700px){
+ #home .home-hero-radio{margin:10px 0 0 auto!important}
+ #home .home-hero-radio.is-playing{width:min(190px,100%)!important}
+ #home>.home-compact-hero{padding-bottom:22px!important}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -5446,14 +5495,14 @@ console.info("MIMBAR Firebase connected", {
  }
  function findHomeNearest(){
   const n=$('homeNearestName'),m=$('homeNearestMeta'),b=$('homeNearestFind');
-  if(n)n.textContent="Finding nearby prayer places…";
-  if(m)m.textContent="Requesting precise device location and searching masjid, surau and musollah.";
+  if(n)n.textContent="Finding nearby masjid or surau…";
+  if(m)m.textContent="Requesting device location and searching nearby masjid and surau.";
   if(b){b.disabled=true;b.textContent="Locating…";}
   if(!navigator.geolocation){renderHomeNearest(null,"Location is not supported by this browser.");if(b){b.disabled=false;b.textContent="Try again";}return;}
   navigator.geolocation.getCurrentPosition(async pos=>{
    coords={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy};
    updateQibla();
-   if(m)m.textContent='GPS acquired · accuracy ±'+Math.round(coords.accuracy)+' m · searching nearby prayer places…';
+   if(m)m.textContent='GPS acquired · accuracy ±'+Math.round(coords.accuracy)+' m · searching nearby masjid and surau…';
    try{
     await nearby();
     // Compare every nearby result together. Previously, any OSM result won over a closer
