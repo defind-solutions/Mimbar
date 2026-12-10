@@ -3025,6 +3025,22 @@ document.addEventListener('click',function(e){
 #home .home-photo-icon{color:#f6e8bd!important}
 @media(max-width:700px){.home-photo-icon .mimbar-feature-svg{width:25px;height:25px}.home-explore-item-icon .mimbar-feature-svg{width:23px;height:23px}}
 </style>
+
+<style id="mimbar-v149-info-alignment-refinement">
+/* Align the event information control to its own grid track on narrow screens. */
+#homeEventsList .event-card{
+ grid-template-columns:54px minmax(0,1fr) 34px!important;
+}
+#homeEventsList .event-info-button{
+ width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;
+ justify-self:center!important;align-self:start!important;margin:1px 0 0!important;
+}
+@media(max-width:560px){
+ #homeEventsList .event-card{grid-template-columns:48px minmax(0,1fr) 34px!important}
+ #homeEventsList .event-info-button{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
