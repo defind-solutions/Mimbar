@@ -153,10 +153,10 @@ def main():
     if SOCIAL_REGISTRY.exists():
         try:social=json.loads(SOCIAL_REGISTRY.read_text(encoding="utf-8"))
         except Exception:pass
-    handles=[x.get("username","").strip() for x in social.get("sources",[]) if x.get("username")]
+    handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in social.get("sources",[]) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -179,9 +179,13 @@ def main():
         if clean not in candidate_urls:candidate_urls[clean]={"title":item.get("title",""),"snippet":item.get("snippet",""),"mosque":mosque}
     # Seed known public accounts and the official Pusat Da'wah social hub FIRST.
     # Previously, Google/Bing redirect URLs filled MAX_PAGES before these profiles.
-    for username in handles:
-        for url in (f"https://www.instagram.com/{username}/",f"https://www.facebook.com/{username}/"):
-            add_result({"url":url,"title":"Known public-profile candidate"})
+    for username,source_platform in handles:
+        if source_platform=="instagram":url=f"https://www.instagram.com/{username}/"
+        elif source_platform=="facebook":url=f"https://www.facebook.com/{username}/"
+        elif source_platform=="tiktok":url=f"https://www.tiktok.com/@{username}"
+        elif source_platform in ("x","twitter"):url=f"https://x.com/{username}"
+        else:continue
+        add_result({"url":url,"title":"Known public-profile candidate"})
     add_result({"url":"https://linktr.ee/pdi_kheu","title":"Official Pusat Da'wah Islamiah social hub"})
     # Verified public Brunei Telegram channels discovered during source research.
     # Channel previews are publicly readable; posts remain unverified until organiser confirmation.
@@ -342,7 +346,8 @@ def main():
                 if not TERMS.search(post_text):continue
                 # Keep the Brunei feed local: require a recognised Brunei locality
                 # or an exact mosque name from MORA/JHEM's 119-entry directory.
-                if not brunei_places.search(post_text) and not any(rx.search(post_text) for rx in brunei_mosque_names):
+                trusted_brunei_channels={"infomajlisilmubrunei","bruneinegarazikir"}
+                if not brunei_places.search(post_text) and not any(rx.search(post_text) for rx in brunei_mosque_names) and channel.lower() not in trusted_brunei_channels:
                     stats["telegramPostsRejectedNonBrunei"]+=1
                     continue
                 dates=extract_dates(post_text)
@@ -366,6 +371,7 @@ def main():
                 }
                 stats["telegramPostsRead"]+=1
                 stats["telegramEventsFound"]+=1
+                if channel.lower() in {"infomajlisilmubrunei","bruneinegarazikir"}:stats["telegramTrustedChannelPosts"]+=1
         except Exception as tg_exc:
             stats["blockedOrUnavailable"]+=1
             print("Public Telegram preview unavailable:",telegram_url,str(tg_exc)[:140])
