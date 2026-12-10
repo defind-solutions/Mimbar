@@ -63,6 +63,51 @@ class PageParser(HTMLParser):
     def handle_data(self,data):
         if data.strip(): self.parts.append(data.strip())
 
+
+class TelegramParser(HTMLParser):
+    """Extract Telegram public-preview message text and stable post URLs."""
+    def __init__(self):
+        super().__init__()
+        self.messages=[]
+        self.current=None
+        self.capture_depth=0
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        cls=a.get("class","")
+        if tag=="div" and "tgme_widget_message_wrap" in cls:
+            if self.current and self.current.get("text"):
+                self.messages.append(self.current)
+            self.current={"text_parts":[],"post_url":"","data_post":a.get("data-post","")}
+            self.capture_depth=0
+        elif self.current is not None and tag=="div" and "tgme_widget_message_text" in cls:
+            self.capture_depth=1
+        elif self.capture_depth and tag=="div":
+            self.capture_depth+=1
+        if self.current is not None and tag=="a":
+            href=a.get("href","")
+            if re.search(r"https?://t\\.me/[^\\s\"']+/\\d+",href,re.I):
+                self.current["post_url"]=href
+    def handle_data(self,data):
+        if self.current is not None and self.capture_depth and data.strip():
+            self.current["text_parts"].append(data.strip())
+    def handle_endtag(self,tag):
+        if self.capture_depth and tag=="div":
+            self.capture_depth-=1
+        if self.current is not None and tag=="div" and self.capture_depth==0:
+            text_value=" ".join(self.current["text_parts"]).strip()
+            if text_value:
+                self.current["text"]=html.unescape(text_value)
+                self.messages.append(self.current)
+            self.current=None
+    def close(self):
+        super().close()
+        if self.current and self.current.get("text_parts"):
+            text_value=" ".join(self.current["text_parts"]).strip()
+            if text_value:
+                self.current["text"]=html.unescape(text_value)
+                self.messages.append(self.current)
+            self.current=None
+
 def fetch(url,timeout=12):
     req=urllib.request.Request(url,headers={
         "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
@@ -365,14 +410,17 @@ def main():
             if not host_ok(final):continue
             stats["telegramChannelsRead"]+=1
             page=raw.decode("utf-8",errors="replace")
-            blocks=re.split(r"(?=<div[^>]+class=[\"'][^\"']*tgme_widget_message_wrap)",page,flags=re.I)
+            parser=TelegramParser()
+            try:
+                parser.feed(page)
+                parser.close()
+            except Exception as parse_exc:
+                print("Telegram message parser warning:",str(parse_exc)[:120])
             channel=(urllib.parse.urlparse(final).path.split("/")[-1] or "Telegram")
-            for block in blocks:
-                if "tgme_widget_message_text" not in block:continue
-                parser=PageParser()
-                try:parser.feed(block)
-                except Exception:pass
-                post_text=re.sub(r"\\s+"," ",html.unescape(" ".join(parser.parts+parser.meta))).strip()
+            for message in parser.messages:
+                post_text=re.sub(r"\\s+"," ",message.get("text","")).strip()
+                if not post_text:continue
+                stats["telegramPostsRead"]+=1
                 if not TERMS.search(post_text):continue
                 # Keep the Brunei feed local: require a recognised Brunei locality
                 # or an exact mosque name from MORA/JHEM's 119-entry directory.
@@ -399,7 +447,6 @@ def main():
                     "verificationStatus":"needs-confirmation",
                     "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
                 }
-                stats["telegramPostsRead"]+=1
                 stats["telegramEventsFound"]+=1
                 if channel.lower() in {"infomajlisilmubrunei","bruneinegarazikir"}:stats["telegramTrustedChannelPosts"]+=1
         except Exception as tg_exc:
