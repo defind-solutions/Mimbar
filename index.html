@@ -3207,6 +3207,28 @@ document.addEventListener('click',function(e){
 }
 </style>
 
+
+<style id="mimbar-v153-persistent-home-icons-and-mushaf-reference">
+#home .home-nearest-launch-icon,body.home-lock #home .home-nearest-launch-icon,
+#home .home-nearest-launch.has-result .home-nearest-launch-icon,
+body.home-lock #home .home-nearest-launch.has-result .home-nearest-launch-icon{
+ background:linear-gradient(145deg,#f3e6bd,#d9e9d9)!important;border:1.5px solid #f5e7c5!important;
+ color:#174b37!important;opacity:1!important;filter:none!important;box-shadow:0 3px 9px rgba(0,0,0,.18)!important}
+#home .home-nearest-launch-icon svg,body.home-lock #home .home-nearest-launch-icon svg{color:#174b37!important;stroke:currentColor!important;opacity:1!important}
+#home .home-shortcuts #homeCeramahShortcut .quick-icon,body.home-lock #home .home-shortcuts #homeCeramahShortcut .quick-icon{
+ background:linear-gradient(145deg,#f5e7c2,#e6d6a7)!important;border:1.5px solid #fff0c8!important;
+ color:#174b37!important;opacity:1!important;filter:none!important;box-shadow:0 3px 9px rgba(0,0,0,.16)!important}
+#home .home-shortcuts #homeCeramahShortcut,body.home-lock #home .home-shortcuts #homeCeramahShortcut{color:#fff!important}
+#home .home-shortcuts #homeCeramahShortcut b,body.home-lock #home .home-shortcuts #homeCeramahShortcut b{color:#fff!important}
+#home .home-shortcuts #homeCeramahShortcut small,body.home-lock #home .home-shortcuts #homeCeramahShortcut small{color:#f1f5ef!important}
+#verify .mushaf-brunei-source{display:flex;align-items:center;gap:13px;margin-top:12px;padding:14px;border:1px solid #d8e5d8;border-radius:16px;background:linear-gradient(120deg,#f0f6ed,#fffefa);color:#244638;text-decoration:none;box-shadow:0 5px 16px rgba(36,77,60,.06)}
+#verify .mushaf-brunei-source .mushaf-mark{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:#174b37;color:#f3e2b2;font-size:23px}
+#verify .mushaf-brunei-source .mushaf-copy{display:grid;gap:3px;min-width:0;flex:1}
+#verify .mushaf-brunei-source b{font-size:14px;color:#244638}
+#verify .mushaf-brunei-source small{font-size:11px;line-height:1.4;color:#718278}
+#verify .mushaf-brunei-source .mushaf-open{font-size:12px;font-weight:800;color:#315f49;white-space:nowrap}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -3474,6 +3496,12 @@ document.addEventListener('click',function(e){
   <div class="eyebrow">BRUNEI VERIFIED SOURCE NETWORK</div>
   <h2 style="margin:6px 0">Search MORA · UNISSA · KUPU SB</h2>
   <p class="muted" style="font-size:12px">Search links open the institutions' public resources or a targeted web search. These links are discovery tools, not proof that a source has confirmed the quotation. MIMBAR only labels a result institution-verified after an indexed document and its evidence are checked.</p>
+  <a class="mushaf-brunei-source" href="https://apps.apple.com/bn/app/mushaf-brunei/id1446375726" target="_blank" rel="noopener" aria-label="Open official Mushaf Brunei on the App Store">
+   <span class="mushaf-mark" aria-hidden="true">۞</span><span class="mushaf-copy"><b>Mushaf Brunei Darussalam</b><small>Official Brunei Quran app · MORA-approved Mushaf · E-Government National Centre</small></span><span class="mushaf-open">App Store ↗</span>
+  </a>
+  <a class="mushaf-brunei-source" href="https://play.google.com/store/apps/details?id=egnc.cirrustechbn.mushaf" target="_blank" rel="noopener" aria-label="Open official Mushaf Brunei on Google Play">
+   <span class="mushaf-mark" aria-hidden="true">۞</span><span class="mushaf-copy"><b>Mushaf Brunei for Android</b><small>Official app listing · E-Government National Centre</small></span><span class="mushaf-open">Google Play ↗</span>
+  </a>
   <div id="bruneiSourceSearchLinks" class="quickgrid" style="margin-top:12px">
    <a class="quick" href="https://www.mora.gov.bn/SitePages/Senarai%20Bahan%20Terbitan%20Yang%20Lulus.aspx" target="_blank" rel="noopener"><div class="qicon">🏛️</div><b>MORA approved publications</b><small>Official publication screening and Quran materials</small></a>
    <a class="quick" href="https://unissa.edu.bn/journal" target="_blank" rel="noopener"><div class="qicon">🎓</div><b>UNISSA journals</b><small>Peer-reviewed Islamic studies, Usuluddin and Hadith research</small></a>
