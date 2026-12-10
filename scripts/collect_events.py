@@ -261,6 +261,24 @@ for query in QUERIES:
             "sourceTier": "official-government", "collectedAt": dt.datetime.now(dt.timezone.utc).isoformat()
         }
 
+# Remove completed programmes from the active Upcoming/Current feed.
+today_local = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()
+active_events = {}
+expired_removed = 0
+for event in events.values():
+    try:
+        last_day = dt.date.fromisoformat(event.get("endDate") or event.get("eventDate") or "")
+    except ValueError:
+        try: last_day = dt.date.fromisoformat(event.get("eventDate") or "")
+        except ValueError:
+            continue
+    if last_day < today_local:
+        expired_removed += 1
+        continue
+    active_events[event.get("id") or str(len(active_events))] = event
+events = active_events
+print("Removed", expired_removed, "completed official event(s) from active feed")
+
 # Canonical de-duplication protects the feed when a search result and a
 # first-party seed refer to the same event through slightly different URLs.
 deduplicated = {}
