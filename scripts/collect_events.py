@@ -171,6 +171,48 @@ try:
 except Exception as exc:
     print("MORA latest-news listing unavailable:", str(exc)[:180])
 
+# SharePoint's listing page can reject automated requests even when individual
+# public announcements remain readable. Fall back to recent, known item IDs.
+if not seen_mora_urls if "seen_mora_urls" in globals() else True:
+    seen_mora_urls = set()
+for item_id in range(5098, 5103):
+    article_url = "https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=" + str(item_id)
+    if article_url in seen_mora_urls:
+        continue
+    try:
+        article_html = fetch(article_url).decode("utf-8", errors="replace")
+    except Exception as exc:
+        print("MORA item unavailable:", item_id, str(exc)[:100])
+        continue
+    article_text = unescape(re.sub(r"<[^>]+>", " ", article_html))
+    article_text = re.sub(r"\\s+", " ", article_text).strip()
+    title_match = re.search(r"<meta[^>]+(?:property|name)=[\"'](?:og:title|title)[\"'][^>]+content=[\"']([^\"']+)", article_html, re.I)
+    if not title_match:
+        title_match = re.search(r"<title[^>]*>(.*?)</title>", article_html, re.I | re.S)
+    title = unescape(re.sub(r"<[^>]+>", " ", title_match.group(1))).strip() if title_match else ""
+    if not title:
+        title = "MORA announcement " + str(item_id)
+    if not TERMS.search(title + " " + article_text[:1200]):
+        continue
+    event_date = parse_event_date(article_text[:9000])
+    if not event_date:
+        continue
+    event_id = "mora-" + str(item_id)
+    if item_id == 5100:
+        event_id = "mora-malam-munajat-258"
+    elif item_id == 5102:
+        event_id = "mora-belia-masjid-prihatin-20261206"
+    events[event_id] = {
+        "id": event_id, "contentType": "event", "published": True,
+        "title": title[:220], "eventDate": event_date,
+        "venue": "", "organiser": "Kementerian Hal Ehwal Ugama / Pusat Da'wah Islamiah",
+        "sourceName": "MORA / KHEU", "sourceUrl": article_url,
+        "description": article_text[:360],
+        "sourceTier": "official-mora-announcement",
+        "verificationStatus": "official-announcement",
+        "collectedAt": dt.datetime.now(dt.timezone.utc).isoformat()
+    }
+
 for query in QUERIES:
     rss = "https://news.google.com/rss/search?q=" + urllib.parse.quote(query) + "&hl=ms&gl=BN&ceid=BN:ms"
     try:
