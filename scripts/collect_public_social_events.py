@@ -491,6 +491,10 @@ def main():
             if not host_ok(final):continue
             text,links=page_text(raw)
             stats["profilesRead"]+=1
+            fetched_host=(urllib.parse.urlparse(final).hostname or "").lower()
+            is_official_page=fetched_host in ("mora.gov.bn","www.mora.gov.bn","kheu.gov.bn","www.kheu.gov.bn")
+            if is_official_page:
+                stats["officialPagesRead"]+=1
             title=meta.get("title") or text[:180]
             combined=(title+" "+meta.get("snippet","")+" "+text[:18000])
             # Page might be a profile, or the search result might point directly to a post.
@@ -536,6 +540,8 @@ def main():
                     "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
                 }
                 stats["postsRead"]+=1
+                if is_official:
+                    stats["officialEventsFound"]+=1
         except Exception as exc:
             stats["blockedOrUnavailable"]+=1
             print("Public page unavailable:",url,str(exc)[:160])
