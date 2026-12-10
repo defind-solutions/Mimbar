@@ -2413,6 +2413,71 @@ body.ceramah-open #homeEventsSection .event-source-watchlist{display:block!impor
 })();
 </script>
 
+
+<style id="mimbar-v136-remove-all-hero-gutters">
+/* v136: eliminate every cream/white gutter around the mobile brand header + welcome hero. */
+@media(max-width:700px){
+ html,body{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;overflow-x:hidden!important}
+ body.home-lock{background:#f4f3ec!important}
+ body.home-lock .app{
+  display:block!important;position:relative!important;width:100%!important;max-width:none!important;
+  min-height:100dvh!important;margin:0!important;padding:0!important;overflow:visible!important;
+  background:transparent!important;
+ }
+ body.home-lock main{
+  display:block!important;position:relative!important;isolation:isolate!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:0 0 calc(86px + env(safe-area-inset-bottom,0px))!important;
+  overflow:visible!important;background:transparent!important;
+ }
+ /* One continuous green backing under the entire top brand + welcome region. */
+ body.home-lock main:before{
+  content:""!important;position:absolute!important;z-index:-1!important;pointer-events:none!important;
+  top:0!important;left:0!important;right:0!important;width:100%!important;
+  height:calc(68px + env(safe-area-inset-top,0px) + clamp(405px,58svh,500px) + 2px)!important;
+  background:#103d2d!important;
+ }
+ body.home-lock .topbar{
+  box-sizing:border-box!important;display:flex!important;position:relative!important;
+  width:100%!important;max-width:none!important;min-height:calc(68px + env(safe-area-inset-top,0px))!important;
+  height:auto!important;margin:0!important;padding:calc(9px + env(safe-area-inset-top,0px)) 17px 9px!important;
+  border:0!important;border-radius:0!important;background:#103d2d!important;
+  box-shadow:none!important;
+ }
+ body.home-lock .crumb{display:flex!important;align-items:center!important;gap:11px!important;max-width:none!important}
+ body.home-lock #home.page.active{
+  display:flex!important;position:relative!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:0!important;overflow:visible!important;background:transparent!important;
+ }
+ body.home-lock #home>.home-compact-hero{
+  box-sizing:border-box!important;display:flex!important;position:relative!important;isolation:isolate!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  min-height:clamp(405px,58svh,500px)!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:24px 19px 28px!important;
+  border:0!important;border-radius:0!important;
+  background:#103d2d!important;box-shadow:none!important;overflow:hidden!important;
+ }
+ body.home-lock #home .home-compact-art{
+  position:absolute!important;inset:0!important;z-index:-2!important;width:100%!important;height:100%!important;
+  max-height:none!important;margin:0!important;border-radius:0!important;opacity:.9!important;overflow:hidden!important;
+ }
+ body.home-lock #home .home-compact-art img{
+  display:block!important;width:100%!important;height:100%!important;max-height:none!important;
+  object-fit:cover!important;object-position:center 53%!important;border-radius:0!important;
+ }
+ body.home-lock #home .home-compact-copy{position:relative!important;z-index:2!important;width:100%!important;max-width:100%!important}
+ body.home-lock #home>.home-info-row,
+ body.home-lock #home>.home-nearest-launch,
+ body.home-lock #home>.home-shortcuts,
+ body.home-lock #home>.home-quran-radio,
+ body.home-lock #home>#homeExploreSection,
+ body.home-lock #home>.home-discover-compact{
+  width:calc(100% - 28px)!important;max-width:none!important;margin-left:14px!important;margin-right:14px!important;
+ }
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
