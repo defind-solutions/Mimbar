@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#e8f0e5">
-<meta name="mimbar-build" content="v132-unified-welcome-event-sources">
+<meta name="mimbar-build" content="v134-edge-to-edge-hijri-wow">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3879,7 +3879,7 @@ function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;",
 
 async function loadCollectedEventFeed(){
  try{
-  const response=await fetch("./events.json?v=4",{cache:"no-store"});
+  const response=await fetch("./events.json?v=5",{cache:"no-store"});
   if(!response.ok)throw new Error("Event feed HTTP "+response.status);
   const payload=await response.json();
   const officialEvents=Array.isArray(payload.events)?payload.events.filter(e=>e&&e.contentType==="event"&&e.published===true&&e.title&&/^20\d{2}-\d{2}-\d{2}$/.test(e.eventDate)&&e.sourceUrl):[];
