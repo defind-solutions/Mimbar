@@ -341,6 +341,8 @@ def main():
             dates=extract_dates(combined_blog,title)
             if not dates or not link or not TERMS.search(combined_blog):continue
             start=dates[0]
+            if start < TODAY:
+                continue  # active feed only; never publish a completed social event as upcoming
             identity=hashlib.sha256((title.lower()+"|"+start.isoformat()+"|"+link).encode()).hexdigest()[:16]
             events["pdi-blog-"+identity]={
                 "id":"pdi-blog-"+identity,"contentType":"event","published":True,
@@ -546,6 +548,17 @@ def main():
             stats["blockedOrUnavailable"]+=1
             print("Public page unavailable:",url,str(exc)[:160])
         time.sleep(0.2)
+    # Final guard also covers blog/profile candidates: no past-dated items in active feed.
+    before_active_filter = len(events)
+    active_events = {}
+    for key, event in events.items():
+        try: event_day = dt.date.fromisoformat(event.get("endDate") or event.get("eventDate") or "")
+        except ValueError:
+            try: event_day = dt.date.fromisoformat(event.get("eventDate") or "")
+            except ValueError: continue
+        if event_day >= TODAY: active_events[key] = event
+    events = active_events
+    stats["pastEventsRemoved"] = before_active_filter - len(events)
     # Preserve only real discoveries; do not fabricate records when platforms block public access.
     stats["eventsFound"]=len(events)
     payload={"schemaVersion":3,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
