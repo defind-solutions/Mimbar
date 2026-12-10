@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T12:10:24.989514+00:00",
+  "generatedAt": "2026-12-10T13:00:56.277580+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -206,9 +206,9 @@
   "diagnostics": {
     "mosquesInDirectory": 119,
     "queries": 33,
-    "searchPagesRead": 17,
+    "searchPagesRead": 29,
     "rssSearches": 4,
-    "searchErrors": 12,
+    "searchErrors": 0,
     "profilesDiscovered": 23,
     "profilesRead": 6,
     "postsRead": 0,
@@ -217,9 +217,9 @@
     "blockedOrUnavailable": 15,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
-    "telegramPostsRead": 0,
+    "telegramPostsRead": 58,
     "telegramEventsFound": 0,
-    "telegramPostsRejectedNonBrunei": 0,
+    "telegramPostsRejectedNonBrunei": 11,
     "telegramTrustedChannelPosts": 0,
     "mosqueNameSearchQueries": 17,
     "officialPagesRead": 0,
