@@ -157,7 +157,9 @@ def main():
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
-        if not url or not host_ok(url):return
+        if not url:return
+        host=(urllib.parse.urlparse(url).hostname or "").lower()
+        if not host_ok(url) and not (host=="news.google.com" or host.endswith(".bing.com") or host=="bing.com"):return
         # Normalize tracking query strings to avoid duplicates.
         parsed=urllib.parse.urlsplit(url)
         clean=urllib.parse.urlunsplit((parsed.scheme,parsed.netloc,parsed.path,"",""))
@@ -166,16 +168,14 @@ def main():
     # Three platform-specific searches per mosque make small local accounts discoverable.
     for mosque in names:
         qbase='"'+mosque+'" Brunei'
-        for q in (f'site:instagram.com "{mosque}" (ceramah OR tazkirah OR kuliah OR majlis)',
-                  f'site:facebook.com "{mosque}" (ceramah OR tazkirah OR kuliah OR majlis)',
-                  f'("{mosque}") (ceramah OR tazkirah OR kuliah OR munajat) Brunei'):
-            stats["queries"]+=1
-            for item in ddg_search(q,stats):add_result(item,mosque)
-            # RSS provides an independent discovery path for indexed posts/news.
-            for template in ("https://news.google.com/rss/search?q={query}&hl=ms&gl=BN&ceid=BN:ms",
-                             "https://www.bing.com/news/search?q={query}&format=rss"):
-                for item in rss_search(q,template,stats):add_result(item,mosque)
-            time.sleep(0.15)
+        q=f'"{mosque}" Brunei (ceramah OR tazkirah OR kuliah OR majlis OR munajat) (site:instagram.com OR site:facebook.com OR site:tiktok.com OR site:youtube.com OR site:t.me OR site:x.com)'
+        stats["queries"]+=1
+        for item in ddg_search(q,stats):add_result(item,mosque)
+        # Two independent RSS indexes help surface posts from pages that DDG omits.
+        for template in ("https://news.google.com/rss/search?q={query}&hl=ms&gl=BN&ceid=BN:ms",
+                         "https://www.bing.com/news/search?q={query}&format=rss"):
+            for item in rss_search(q,template,stats):add_result(item,mosque)
+        time.sleep(0.15)
     # Known public-profile candidates are opened directly; following is not needed.
     for username in handles:
         for url in (f"https://www.instagram.com/{username}/",f"https://www.facebook.com/{username}/"):
@@ -238,13 +238,13 @@ def main():
             print("Public page unavailable:",url,str(exc)[:160])
         time.sleep(0.2)
     # Preserve only real discoveries; do not fabricate records when platforms block public access.
+    stats["eventsFound"]=len(events)
     payload={"schemaVersion":3,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
              "collector":"MIMBAR public profile and post reader",
              "events":sorted(events.values(),key=lambda e:(e["eventDate"],e["title"])),
              "status":"active","diagnostics":stats,
              "note":"Searches every mosque/facility name in MIMBAR's directory, discovers public social profiles/posts, and reads pages that permit anonymous public access. No account following, login, cookies, likes, comments, or messaging. Search indexing and platform access vary; unavailable pages are reported, not bypassed. All social candidates require organiser confirmation."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    stats["eventsFound"]=len(events)
     print("MIMBAR public social discovery:",json.dumps(stats))
     print("Wrote",len(events),"dated public social event candidate(s).")
 
