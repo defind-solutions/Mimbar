@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public-social-events.json"
 REGISTRY = ROOT / "data" / "mosque-source-registry.json"
 SOCIAL_REGISTRY = ROOT / "data" / "social-source-registry.json"
-TODAY = dt.datetime.now(dt.timezone.utc).date()
+TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()  # Brunei-local event date
 MAX_PAGES = 180
 MAX_PROFILE_PAGES = 80
 TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat|forum perdana|pengajian|daurah|kuliah maghrib|kuliah subuh|program belia|belia masjid|kuliah dhuha|kuliah zohor", re.I)
@@ -194,7 +194,7 @@ def extract_dates(text,title=""):
             d=date_value(raw)
             if not d:continue
             around=source[max(0,m.start()-130):min(len(source),m.end()+130)]
-            if (title_only and TERMS.search(title)) or EVENT_CUE.search(around):
+            if (title_only and TERMS.search(title)) or EVENT_CUE.search(around) or (not title_only and TERMS.search(source)):
                 if TODAY-dt.timedelta(days=14)<=d<=TODAY+dt.timedelta(days=180):out.append(d)
     return sorted(set(out))
 
