@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T03:20:49.072391+00:00",
+  "generatedAt": "2026-12-10T03:43:04.791Z",
   "collector": "MIMBAR official-source event collector",
   "events": [
     {
@@ -50,25 +50,7 @@
       "sourceTier": "official-government",
       "verificationStatus": "official",
       "collectedAt": "2026-12-10T03:19:56.430557+00:00"
-    },
-    {
-      "id": "mod-munajat-20261231",
-      "contentType": "event",
-      "published": true,
-      "title": "Majlis Munajat, Membaca Surah Yaa Siin dan Tahlil",
-      "eventDate": "2026-12-31",
-      "time": "8:30 pagi – 10:00 pagi",
-      "startTime": "08:30",
-      "endTime": "10:00",
-      "venue": "Surau Kementerian Pembangunan",
-      "organiser": "Kementerian Pembangunan",
-      "sourceName": "Kementerian Pembangunan — Events Calendar",
-      "sourceUrl": "https://www.mod.gov.bn/events/list/?tribe-bar-date=2026-12-10",
-      "description": "Majlis Munajat, Membaca Surah Yaa Siin dan Tahlil disenaraikan pada 31 Disember 2026, 8:30 pagi hingga 10:00 pagi.",
-      "sourceTier": "official-government-calendar",
-      "verificationStatus": "official-calendar",
-      "collectedAt": "2026-12-10T03:19:56.430561+00:00"
     }
   ],
-  "note": "Only announcements with an explicit event date from a Brunei government domain are included. Social channels are checked separately; anonymous access varies by platform."
+  "note": "Official MORA/KHEU announcements are collected directly where publicly readable, alongside Brunei government and education sources. Only events with explicit dates are listed; social-source availability varies by platform."
 }
