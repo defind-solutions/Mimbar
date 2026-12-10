@@ -2779,6 +2779,31 @@ body.home-lock:before{
 }
 </style>
 
+
+<style id="mimbar-v143-full-height-green-zone">
+/* Make the green zone part of the page canvas, not a short pseudo-element behind main.
+   It runs from the very top through the prayer panel and fades immediately before feature cards. */
+@media(max-width:700px){
+ html{background:#103d2d!important}
+ body.home-lock{
+  background:linear-gradient(180deg,
+   #103d2d 0,
+   #103d2d 132svh,
+   rgba(16,61,45,.97) 138svh,
+   rgba(16,61,45,.82) 143svh,
+   rgba(16,61,45,.48) 148svh,
+   #f4f3ec 155svh,
+   #f4f3ec 100%)!important;
+  background-attachment:scroll!important;
+ }
+ body.home-lock .topbar{background:transparent!important}
+ body.home-lock main{background:transparent!important}
+ body.home-lock main:before{display:none!important;content:none!important}
+ body.home-lock #home,
+ body.home-lock #home>.home-info-row{background:transparent!important}
+}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
