@@ -3355,6 +3355,49 @@ body.home-lock #home .home-nearest-launch.has-result .home-nearest-launch-icon{
 }
 </style>
 
+
+<style id="mimbar-v155-persistent-feature-icons-and-subtle-radio-meter">
+/* Keep the two shortcut glyphs crisp in every state, including after a location result loads. */
+body.home-lock #home button#homeNearestLaunch .home-nearest-launch-icon,
+#home.page.active button#homeNearestLaunch .home-nearest-launch-icon,
+body.home-lock #home #homeCeramahShortcut .quick-icon,
+#home.page.active #homeCeramahShortcut .quick-icon{
+ display:grid!important;place-items:center!important;
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ mix-blend-mode:normal!important;isolation:isolate!important;
+ background:linear-gradient(145deg,#fff0c9 0%,#ead9a8 100%)!important;
+ border:1.5px solid #fff2d0!important;
+ color:#174b37!important;
+ box-shadow:0 4px 10px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+body.home-lock #home button#homeNearestLaunch .home-nearest-launch-icon svg,
+#home.page.active button#homeNearestLaunch .home-nearest-launch-icon svg{
+ display:block!important;width:30px!important;height:30px!important;
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ stroke:#174b37!important;color:#174b37!important;
+}
+body.home-lock #home button#homeNearestLaunch .home-nearest-launch-icon svg path,
+#home.page.active button#homeNearestLaunch .home-nearest-launch-icon svg path{
+ stroke:#174b37!important;stroke-width:2.6!important;opacity:1!important;
+}
+body.home-lock #home #homeCeramahShortcut .quick-icon,
+#home.page.active #homeCeramahShortcut .quick-icon{
+ color:#174b37!important;font-size:21px!important;
+}
+body.home-lock #home #homeCeramahShortcut .quick-icon *,
+#home.page.active #homeCeramahShortcut .quick-icon *{opacity:1!important;filter:none!important}
+/* A quiet, static level indicator replaces the busy animated equalizer. */
+body.home-lock #home .home-hero-radio.is-playing:after,
+#home.page.active .home-hero-radio.is-playing:after{
+ content:""!important;position:absolute!important;left:12px!important;right:12px!important;
+ bottom:5px!important;height:2px!important;border-radius:4px!important;
+ background:linear-gradient(90deg,#e9d59e 0 38%,rgba(233,213,158,.25) 38% 100%)!important;
+ opacity:.75!important;transform:none!important;animation:none!important;
+}
+body.home-lock #home .home-hero-radio.is-playing .home-hero-radio-mark:after,
+#home.page.active .home-hero-radio.is-playing .home-hero-radio-mark:after{display:none!important;animation:none!important}
+</style>
+
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
