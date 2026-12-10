@@ -171,6 +171,7 @@ def main():
     add_result({"url":"https://linktr.ee/pdi_kheu","title":"Official Pusat Da'wah Islamiah social hub"})
     # Read the public Linktree once and discover its directly linked public channels.
     social_sources=[]
+    social_video_posts=[]
     try:
         hub_url,hub_raw=fetch("https://linktr.ee/pdi_kheu",timeout=15)
         hub_text,hub_links=page_text(hub_raw)
@@ -180,6 +181,23 @@ def main():
             if host_ok(absolute) and urllib.parse.urlparse(absolute).hostname not in ("linktr.ee","www.linktr.ee"):
                 add_result({"url":absolute,"title":"Linked from official Pusat Da'wah Islamiah social hub"})
                 social_sources.append({"platform":platform(absolute),"url":absolute,"discoveredFrom":hub_url,"status":"public-link-discovered"})
+                # YouTube public playlist RSS is readable without login or channel following.
+                parsed_social=urllib.parse.urlparse(absolute)
+                query_social=urllib.parse.parse_qs(parsed_social.query)
+                playlist_id=(query_social.get("list") or [""])[0]
+                if ("youtube.com" in (parsed_social.hostname or "") or "youtu.be" in (parsed_social.hostname or "")) and playlist_id:
+                    try:
+                        _,rss_raw=fetch("https://www.youtube.com/feeds/videos.xml?playlist_id="+urllib.parse.quote(playlist_id),timeout=12)
+                        rss_root=ET.fromstring(rss_raw)
+                        atom="{http://www.w3.org/2005/Atom}"
+                        media="{http://search.yahoo.com/mrss/}"
+                        for entry in rss_root.findall(atom+"entry"):
+                            video_title=entry.findtext(atom+"title") or ""
+                            video_link=next((x.get("href","") for x in entry.findall(atom+"link") if x.get("rel")=="alternate"),"")
+                            video_desc=entry.findtext(media+"group/"+media+"description") or ""
+                            social_video_posts.append({"title":video_title,"url":video_link,"description":video_desc})
+                    except Exception as rss_exc:
+                        print("Public YouTube playlist feed unavailable:",str(rss_exc)[:140])
     except Exception as exc:
         stats["blockedOrUnavailable"]+=1
         print("Official social hub unavailable:",str(exc)[:160])
@@ -196,6 +214,26 @@ def main():
         for item in ddg_search(query,stats):add_result(item)
     stats["profilesDiscovered"]=len(candidate_urls)
     events={}
+    # Convert only YouTube playlist items with an explicit future event date.
+    for video in social_video_posts:
+        combined_video=(video.get("title","")+" "+video.get("description",""))
+        if not TERMS.search(combined_video):continue
+        dates=extract_dates(combined_video,video.get("title",""))
+        if not dates or not video.get("url"):continue
+        start=dates[0]
+        key=(video.get("title","")[:180].lower(),start.isoformat(),video["url"])
+        identity=hashlib.sha256("|".join(key).encode()).hexdigest()[:16]
+        events["|".join(key)]={
+            "id":"public-social-"+identity,"contentType":"event","published":True,
+            "title":video.get("title","Public PDI YouTube announcement")[:220],
+            "eventDate":start.isoformat(),"endDate":start.isoformat(),"venue":"",
+            "organiser":"Pusat Da'wah Islamiah — verify with organiser",
+            "sourceName":"YouTube · Pusat Da'wah Islamiah","sourceUrl":video["url"],
+            "description":re.sub(r"\\s+"," ",combined_video)[:360],
+            "sourceTier":"public-social-page","verificationStatus":"needs-confirmation",
+            "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
+        }
+        stats["postsRead"]+=1
     pages=0
     for url,meta in list(candidate_urls.items()):
         if pages>=MAX_PAGES:break
