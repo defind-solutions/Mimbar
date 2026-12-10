@@ -7620,3 +7620,10 @@ body.home-lock #home .home-discover-compact{display:none!important}
  body.home-lock #home .home-shortcuts>button:first-child{min-height:78px!important}
 }
 </style>
+
+<style id="mimbar-v149-prayer-source-info-only">
+/* Final override: keep all source attribution out of the prayer card; expose it only via the i-button PIP. */
+#homePrayerStatus{display:none!important;visibility:hidden!important}
+#homePrayerStatus::before,#homePrayerStatus::after{display:none!important;content:none!important}
+</style>
+<!-- v148-prayer-source-in-info-only -->
