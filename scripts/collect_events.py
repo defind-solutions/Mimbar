@@ -179,6 +179,56 @@ try:
 except Exception as exc:
     print("MORA latest-news listing unavailable:", str(exc)[:180])
 
+# MORA's current WordPress news category is a separate, working discovery surface
+# from the legacy SharePoint "Semua Berita" listing. Use RSS to discover article URLs,
+# then require an explicit event date in the article body and keep the source URL.
+MORA_RSS = "https://www.mora.gov.bn/category/news/feed/"
+mora_rss_read = 0
+mora_rss_articles_read = 0
+try:
+    rss_root = ET.fromstring(fetch(MORA_RSS))
+    mora_rss_read = 1
+    for item in rss_root.findall(".//item")[:40]:
+        title = unescape(item.findtext("title") or "").strip()
+        article_url = (item.findtext("link") or "").strip()
+        if not article_url or not title or not TERMS.search(title):
+            continue
+        try:
+            article_html = fetch(article_url).decode("utf-8", errors="replace")
+        except Exception as exc:
+            print("MORA RSS article unavailable:", article_url, str(exc)[:100])
+            continue
+        mora_rss_articles_read += 1
+        article_text = unescape(re.sub(r"<[^>]+>", " ", article_html))
+        article_text = re.sub(r"\\s+", " ", article_text).strip()
+        if not TERMS.search(title + " " + article_text[:1800]):
+            continue
+        # A report about a completed event is not a future event listing.
+        if not re.search(r"akan\\s+(?:diadakan|berlangsung|dijalankan)|dijadualkan|bakal\\s+(?:diadakan|berlangsung)|will\\s+(?:be held|take place)", article_text, re.I):
+            continue
+        event_date = parse_event_date(article_text[:12000])
+        if not event_date:
+            continue
+        event_day = dt.date.fromisoformat(event_date)
+        if event_day < dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date():
+            continue
+        # Require a Brunei locality or an explicit national reference in the actual article.
+        if not re.search(r"Negara Brunei Darussalam|Brunei Darussalam|Bandar Seri Begawan|Temburong|Tutong|Kuala Belait|Belait|Berakas|Gadong|Katok|Pulaie", article_text, re.I):
+            continue
+        stable_id = hashlib.sha256((title.lower() + "|" + event_date + "|" + article_url).encode("utf-8")).hexdigest()[:16]
+        events["mora-rss-" + stable_id] = {
+            "id": "mora-rss-" + stable_id, "contentType": "event", "published": True,
+            "title": title[:220], "eventDate": event_date, "venue": "",
+            "organiser": "Kementerian Hal Ehwal Ugama / Pusat Da'wah Islamiah",
+            "sourceName": "MORA / KHEU — official news feed", "sourceUrl": article_url,
+            "description": article_text[:360], "sourceTier": "official-mora-rss",
+            "verificationStatus": "official-announcement", "collectedAt": dt.datetime.now(dt.timezone.utc).isoformat()
+        }
+except Exception as exc:
+    print("MORA official news RSS unavailable:", str(exc)[:160])
+
+print("MORA RSS diagnostics:", json.dumps({"feedRead": mora_rss_read, "articlePagesRead": mora_rss_articles_read}))
+
 # SharePoint's listing page can reject automated requests even when individual
 # public announcements remain readable. Fall back to recent, known item IDs.
 if "seen_mora_urls" not in locals():
