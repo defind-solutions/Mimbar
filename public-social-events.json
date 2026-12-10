@@ -1,8 +1,21 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-10T01:22:35.874223+00:00",
-  "collector": "MIMBAR public social search-index discovery",
+  "schemaVersion": 3,
+  "generatedAt": "2026-12-10T02:43:34.904260+00:00",
+  "collector": "MIMBAR public profile and post reader",
   "events": [],
   "status": "active",
-  "note": "Search-indexed public Instagram, Facebook, Telegram, TikTok, YouTube and X posts only. Not exhaustive. Explicit future event date required; confirm details with organiser."
+  "diagnostics": {
+    "mosquesInDirectory": 119,
+    "queries": 119,
+    "searchPagesRead": 51,
+    "rssSearches": 229,
+    "searchErrors": 77,
+    "profilesDiscovered": 2182,
+    "profilesRead": 0,
+    "postsRead": 0,
+    "postPagesRead": 0,
+    "eventsFound": 0,
+    "blockedOrUnavailable": 2
+  },
+  "note": "Searches every mosque/facility name in MIMBAR's directory, discovers public social profiles/posts, and reads pages that permit anonymous public access. No account following, login, cookies, likes, comments, or messaging. Search indexing and platform access vary; unavailable pages are reported, not bypassed. All social candidates require organiser confirmation."
 }
