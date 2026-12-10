@@ -1,12 +1,36 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-10T09:14:00.967207+00:00",
+  "generatedAt": "2026-12-10T09:18:00.182156+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
     {
+      "platform": "Public web",
+      "url": "https://www.mora.gov.bn/Muat%20Turun%20Library/PDI/TAQWIM%202026%20%C2%A9PDI2025.pdf",
+      "discoveredFrom": "https://linktr.ee/pdi_kheu",
+      "status": "public-link-discovered"
+    },
+    {
+      "platform": "Public web",
+      "url": "http://www.mora.gov.bn/",
+      "discoveredFrom": "https://linktr.ee/pdi_kheu",
+      "status": "public-link-discovered"
+    },
+    {
+      "platform": "Public web",
+      "url": "http://www.kheu.gov.bn/SitePages/Bahan%20Terbitan/TPDI_Utama.aspx",
+      "discoveredFrom": "https://linktr.ee/pdi_kheu",
+      "status": "public-link-discovered"
+    },
+    {
       "platform": "YouTube",
       "url": "https://www.youtube.com/watch?v=UaO7o2Tcg34&list=PLe9E-_KqCjxXnYUJ35LJDwWDu5rvz5DYI",
+      "discoveredFrom": "https://linktr.ee/pdi_kheu",
+      "status": "public-link-discovered"
+    },
+    {
+      "platform": "Public web",
+      "url": "http://www.kheu.gov.bn/Muat%20Turun%20Library/BUKU%20PANDUAN/Buku%20Panduan%20Sembahyang%20Sunat%20Tarawih%20dan%20Witir.pdf",
       "discoveredFrom": "https://linktr.ee/pdi_kheu",
       "status": "public-link-discovered"
     },
@@ -48,21 +72,24 @@
   "status": "active",
   "diagnostics": {
     "mosquesInDirectory": 119,
-    "queries": 8,
-    "searchPagesRead": 8,
+    "queries": 25,
+    "searchPagesRead": 25,
     "rssSearches": 0,
     "searchErrors": 0,
-    "profilesDiscovered": 16,
-    "profilesRead": 9,
+    "profilesDiscovered": 20,
+    "profilesRead": 5,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 5,
+    "blockedOrUnavailable": 15,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
     "telegramPostsRead": 0,
     "telegramEventsFound": 0,
-    "telegramPostsRejectedNonBrunei": 12
+    "telegramPostsRejectedNonBrunei": 12,
+    "mosqueNameSearchQueries": 17,
+    "officialPagesRead": 0,
+    "officialEventsFound": 0
   },
-  "note": "Seeds known public profiles and the official Pusat Da'wah Islamiah social hub, discovers public Telegram channels with district-specific Brunei searches, and reads Telegram /s/ previews without joining or following. Private groups, invite links and login-gated content are excluded. Reads direct public social URLs; search-engine redirect URLs are excluded so they cannot crowd out real profiles. No account following, login, cookies, likes, comments, or messaging. Search indexing and platform access vary; unavailable pages are reported, not bypassed. All social candidates require organiser confirmation."
+  "note": "Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."
 }
