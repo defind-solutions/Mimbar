@@ -8115,3 +8115,41 @@ body.ceramah-open #homeEventsList{
   }
 }
 </style>
+
+
+<style id="mimbar-v152-force-inner-event-scroll">
+/* v152: override the legacy expanded-grid rule with a real touch-scroll viewport. */
+body.ceramah-open.home-lock #home #homeEventsList,
+body.ceramah-open #home #homeEventsList{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  gap:11px!important;
+  box-sizing:border-box!important;
+  height:min(54dvh,470px)!important;
+  max-height:min(54dvh,470px)!important;
+  min-height:0!important;
+  overflow-y:scroll!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  align-content:initial!important;
+  padding:0 4px 8px 0!important;
+}
+body.ceramah-open.home-lock #home #homeEventsList>.event-card,
+body.ceramah-open #home #homeEventsList>.event-card{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-height:max-content!important;
+  box-sizing:border-box!important;
+}
+@media(min-width:701px){
+ body.ceramah-open.home-lock #home #homeEventsList,
+ body.ceramah-open #home #homeEventsList{
+  height:min(58vh,560px)!important;
+  max-height:min(58vh,560px)!important;
+ }
+}
+</style>
