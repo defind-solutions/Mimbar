@@ -26,7 +26,7 @@ TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()  # Brunei-loc
 MAX_PAGES = 180
 MAX_PROFILE_PAGES = 80
 TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat|forum perdana|pengajian|daurah|kuliah maghrib|kuliah subuh|program belia|belia masjid|kuliah dhuha|kuliah zohor", re.I)
-EVENT_CUE = re.compile(r"akan|berlangsung|diadakan|dijalankan|bermula|tarikh|pada|hingga|sehingga|sampai|jam|pukul|from|until|between|held|date|time|disember|december|januari|january", re.I)
+EVENT_CUE = re.compile(r"akan\s+(?:diadakan|berlangsung|dijalankan)|tarikh|masa|tempat|bermula|berlangsung|hingga|sehingga|sampai|pukul|jam|from|until|between|held|date|time", re.I)
 MONTHS = {"januari":1,"january":1,"februari":2,"february":2,"mac":3,"march":3,"april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,"ogos":8,"august":8,"september":9,"oktober":10,"october":10,"november":11,"disember":12,"december":12}
 DATE_RE = re.compile(r"\b(?:((?:20\d{2})[-/](?:\d{1,2})[-/](?:\d{1,2}))|(\d{1,2}[./-]\d{1,2}[./-]20\d{2})|((?:\d{1,2})\s*(?:hb\.?\s*)?(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)(?:\s+(20\d{2})M?)?)|(\d{1,2}[./-]\d{1,2}(?![./-]\d{2,4})))\b", re.I)
 ALLOWED = ("instagram.com","facebook.com","t.me","telegram.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","linktr.ee","mora.gov.bn","kheu.gov.bn")
@@ -52,16 +52,24 @@ class SearchParser(HTMLParser):
 
 class PageParser(HTMLParser):
     def __init__(self):
-        super().__init__(); self.parts=[]; self.meta=[]; self.links=[]
+        super().__init__(); self.parts=[]; self.meta=[]; self.links=[]; self.skip_depth=0
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag in ("script","style","noscript"):
+            self.skip_depth += 1
+            return
+        if self.skip_depth:
+            return
         if tag=="meta":
             key=(a.get("property") or a.get("name") or "").lower()
             if key in ("og:description","description","og:title","twitter:description","twitter:title","og:site_name"):
                 self.meta.append(a.get("content",""))
         if tag=="a" and a.get("href"): self.links.append(a["href"])
+    def handle_endtag(self,tag):
+        if tag in ("script","style","noscript") and self.skip_depth:
+            self.skip_depth -= 1
     def handle_data(self,data):
-        if data.strip(): self.parts.append(data.strip())
+        if not self.skip_depth and data.strip(): self.parts.append(data.strip())
 
 
 class TelegramParser(HTMLParser):
@@ -148,7 +156,9 @@ def is_event_post_url(url):
     host=(parsed.hostname or "").lower()
     path=parsed.path.lower()
     if host in ("mora.gov.bn","www.mora.gov.bn","kheu.gov.bn","www.kheu.gov.bn"):
-        return True
+        if path in ("/", "/ceramah-dan-kursus/", "/sitepages/pengumuman.aspx"):
+            return bool(urllib.parse.parse_qs(parsed.query).get("itemid"))
+        return len([part for part in path.split("/") if part]) >= 1
     if host.endswith("instagram.com"):
         return bool(re.search(r"/(?:p|reel|reels|tv)/[^/]+",path))
     if host.endswith("facebook.com"):
@@ -215,7 +225,10 @@ def extract_dates(text,title=""):
             d=date_value(raw)
             if not d:continue
             around=source[max(0,m.start()-130):min(len(source),m.end()+130)]
-            if (title_only and TERMS.search(title)) or EVENT_CUE.search(around) or (not title_only and TERMS.search(source)):
+            # Require an event-specific cue near the date. A religious keyword
+            # elsewhere on the page must not turn an article publication date
+            # or script metadata into an event date.
+            if (title_only and TERMS.search(title)) or EVENT_CUE.search(around):
                 if TODAY-dt.timedelta(days=14)<=d<=TODAY+dt.timedelta(days=180):out.append(d)
     return sorted(set(out))
 
