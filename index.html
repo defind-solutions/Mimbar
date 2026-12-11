@@ -8153,3 +8153,65 @@ body.ceramah-open #home #homeEventsList>.event-card{
  }
 }
 </style>
+
+
+<style id="mimbar-v153-compact-home-events">
+/* v153: compact event preview on Home; the list scrolls inside its own short viewport. */
+#home.page.active>.home-events{
+  padding:12px 13px 11px!important;
+  margin-bottom:8px!important;
+}
+#home.page.active>.home-events .home-section-heading{
+  margin-bottom:8px!important;
+}
+#home.page.active>.home-events .events-updated-note{
+  display:-webkit-box!important;
+  -webkit-line-clamp:2!important;
+  -webkit-box-orient:vertical!important;
+  overflow:hidden!important;
+  font-size:10px!important;
+  line-height:1.35!important;
+}
+#home.page.active #homeEventsList,
+body.ceramah-open.home-lock #home.page.active #homeEventsList,
+body.ceramah-open #home.page.active #homeEventsList{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  height:238px!important;
+  max-height:238px!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  padding:0 4px 6px 0!important;
+  box-sizing:border-box!important;
+}
+#home.page.active #homeEventsList>.event-card{
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-height:0!important;
+  padding:9px 10px!important;
+}
+#home.page.active #homeEventsList .event-card-content .event-title{
+  font-size:11px!important;
+  line-height:1.28!important;
+}
+#home.page.active #homeEventsList .event-card-content .event-meta{
+  -webkit-line-clamp:1!important;
+  font-size:9px!important;
+}
+#home.page.active #homeEventsList .event-expand{
+  margin-top:4px!important;
+}
+@media(min-width:701px){
+ #home.page.active #homeEventsList,
+ body.ceramah-open.home-lock #home.page.active #homeEventsList,
+ body.ceramah-open #home.page.active #homeEventsList{
+  height:270px!important;max-height:270px!important;
+ }
+}
+</style>
