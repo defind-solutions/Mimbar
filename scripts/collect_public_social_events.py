@@ -30,6 +30,16 @@ EVENT_CUE = re.compile(r"akan\s+(?:diadakan|berlangsung|dijalankan)|tarikh|masa|
 MONTHS = {"januari":1,"january":1,"februari":2,"february":2,"mac":3,"march":3,"april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,"ogos":8,"august":8,"september":9,"oktober":10,"october":10,"november":11,"disember":12,"december":12}
 DATE_RE = re.compile(r"\b(?:((?:20\d{2})[-/](?:\d{1,2})[-/](?:\d{1,2}))|(\d{1,2}[./-]\d{1,2}[./-]20\d{2})|((?:\d{1,2})\s*(?:hb\.?\s*)?(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)(?:\s+(20\d{2})M?)?)|(\d{1,2}[./-]\d{1,2}(?![./-]\d{2,4})))\b", re.I)
 ALLOWED = ("instagram.com","facebook.com","t.me","telegram.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","linktr.ee","mora.gov.bn","kheu.gov.bn")
+# Explicit foreign geography overrides a trusted channel's Brunei provenance.
+# Brunei channels can repost Malaysian/Singaporean announcements; channel identity
+# alone must never convert a clearly foreign venue into a Brunei event.
+FOREIGN_EVENT_PLACE = re.compile(
+    r"\b(?:Malaysia|Malaysian|Selangor|Kuala Lumpur|Putrajaya|Johor|Kedah|Kelantan|"
+    r"Terengganu|Perak|Pulau Pinang|Penang|Pahang|Perlis|Melaka|Negeri Sembilan|"
+    r"Sabah|Sarawak|Labuan|Taiping|Kota Kinabalu|Shah Alam|Petaling Jaya|"
+    r"Singapore|Singapura|Indonesia|Jakarta|Bandung|Surabaya)\b", re.I
+)
+
 PLATFORMS = [("instagram.com","Instagram"),("facebook.com","Facebook"),("t.me","Telegram"),("telegram.me","Telegram"),("tiktok.com","TikTok"),("youtube.com","YouTube"),("youtu.be","YouTube"),("x.com","X"),("twitter.com","X")]
 
 class SearchParser(HTMLParser):
@@ -555,6 +565,14 @@ def main():
                     "govbnofficial",
                     "infomaulid",
                 }
+                # Reject explicit foreign event locations even when a Brunei-based
+                # channel reposts the announcement. This prevents cross-posts from
+                # @infomaulid being mislabelled as Brunei mosque events.
+                if FOREIGN_EVENT_PLACE.search(post_text):
+                    stats["telegramPostsRejectedForeignPlace"] = stats.get("telegramPostsRejectedForeignPlace", 0) + 1
+                    if stats["telegramPostsRejectedForeignPlace"] <= 12:
+                        print("Telegram foreign-location event excluded:", channel, repr(post_text[:240]))
+                    continue
                 if not brunei_places.search(post_text) and not any(rx.search(post_text) for rx in brunei_mosque_names) and channel.lower() not in trusted_brunei_channels:
                     stats["telegramPostsRejectedNonBrunei"]+=1
                     continue
@@ -687,7 +705,7 @@ def main():
              "note":"Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("MIMBAR public social discovery:",json.dumps(stats))
-    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsAccepted","telegramEventsFound")}))
+    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedForeignPlace","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsAccepted","telegramEventsFound")}))
     print("Wrote",len(events),"dated public social event candidate(s).")
 
 if __name__=="__main__":main()
