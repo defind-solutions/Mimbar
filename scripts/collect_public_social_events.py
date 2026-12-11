@@ -545,7 +545,16 @@ def main():
                 stats["telegramPostsWithEventTerms"]+=1
                 # Keep the Brunei feed local: require a recognised Brunei locality
                 # or an exact mosque name from MORA/JHEM's 119-entry directory.
-                trusted_brunei_channels={"infomajlisilmubrunei","bruneinegarazikir"}
+                # All four channels below were deliberately seeded as public Brunei sources
+                # after source discovery. Treat channel identity as local context
+                # when a post omits a district/mosque name; event-date and event-term
+                # checks still apply, so general posts do not become events.
+                trusted_brunei_channels={
+                    "infomajlisilmubrunei",
+                    "bruneinegarazikir",
+                    "govbnofficial",
+                    "infomaulid",
+                }
                 if not brunei_places.search(post_text) and not any(rx.search(post_text) for rx in brunei_mosque_names) and channel.lower() not in trusted_brunei_channels:
                     stats["telegramPostsRejectedNonBrunei"]+=1
                     continue
