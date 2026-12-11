@@ -172,6 +172,30 @@ SEED_EVENTS = [
         "description": "Quranic Journey; 8 January 2027 occurrence explicitly listed on UBD's official series calendar.",
         "sourceTier": "official-university-calendar", "verificationStatus": "official-series-calendar-listing"
     },
+    # Additional occurrences explicitly displayed on UBD's live event calendar
+    # (not extrapolated from a weekly pattern).
+    *[
+        {
+            "id": f"ubd-quranic-journey-{day.replace('-', '')}",
+            "contentType": "event", "published": True,
+            "title": "Quranic Journey",
+            "eventDate": day, "endDate": day,
+            "time": "9:00 am – 11:00 am", "startTime": "09:00", "endTime": "11:00",
+            "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+            "organiser": "Universiti Brunei Darussalam",
+            "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+            "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?tribe-bar-date=" + day,
+            "description": f"Quranic Journey; {day} occurrence explicitly displayed on UBD's official events calendar.",
+            "sourceTier": "official-university-calendar",
+            "verificationStatus": "official-calendar-listing"
+        }
+        for day in (
+            "2027-01-15", "2027-01-22", "2027-01-29",
+            "2027-02-05", "2027-02-12", "2027-02-19", "2027-02-26",
+            "2027-03-05"
+        )
+    ],
+
 ]
 for seed in SEED_EVENTS:
     key = (seed["title"].lower(), seed["eventDate"], seed["sourceUrl"])
