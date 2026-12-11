@@ -124,6 +124,30 @@ SEED_EVENTS = [
         "sourceTier": "official-government",
         "verificationStatus": "official-report"
     }
+    {
+        "id": "ubd-quranic-journey-20261218", "contentType": "event", "published": True,
+        "title": "Quranic Journey",
+        "eventDate": "2026-12-18", "endDate": "2026-12-18",
+        "time": "9:00 pagi – 11:00 pagi", "startTime": "09:00", "endTime": "11:00",
+        "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+        "organiser": "Universiti Brunei Darussalam",
+        "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+        "sourceUrl": "https://ubd.edu.bn/event/quranic-journey-34/2026-12-18/",
+        "description": "Quranic Journey; weekly event listed by UBD at Masjid Universiti.",
+        "sourceTier": "official-university-calendar", "verificationStatus": "official-calendar-listing"
+    },
+    {
+        "id": "ubd-quranic-journey-20261225", "contentType": "event", "published": True,
+        "title": "Quranic Journey",
+        "eventDate": "2026-12-25", "endDate": "2026-12-25",
+        "time": "9:00 pagi – 11:00 pagi", "startTime": "09:00", "endTime": "11:00",
+        "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+        "organiser": "Universiti Brunei Darussalam",
+        "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+        "sourceUrl": "https://ubd.edu.bn/event/quranic-journey-34/2026-12-25/",
+        "description": "Quranic Journey; weekly event listed by UBD at Masjid Universiti.",
+        "sourceTier": "official-university-calendar", "verificationStatus": "official-calendar-listing"
+    },
 ]
 for seed in SEED_EVENTS:
     key = (seed["title"].lower(), seed["eventDate"], seed["sourceUrl"])
