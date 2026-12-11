@@ -162,7 +162,7 @@ def is_event_post_url(url):
     if host.endswith("instagram.com"):
         return bool(re.search(r"/(?:p|reel|reels|tv)/[^/]+",path))
     if host.endswith("facebook.com"):
-        return bool(re.search(r"/(?:posts|videos|photos|watch)/",path) or re.search(r"/permalink/\\d+",path))
+        return bool(re.search(r"/(?:posts|videos|photos|watch)/",path) or re.search(r"/permalink/\d+",path) or (path.endswith("/photo.php") and bool(urllib.parse.parse_qs(parsed.query).get("fbid"))) or (path.endswith("/story.php") and bool(urllib.parse.parse_qs(parsed.query).get("story_fbid"))))
     if host.endswith("tiktok.com"):
         return "/video/" in path
     if host.endswith(("x.com","twitter.com")):
@@ -599,7 +599,7 @@ def main():
             page_urls=[final] if direct_post else []
             for link in links:
                 absolute=urllib.parse.urljoin(final,link)
-                if host_ok(absolute) and absolute not in page_urls and re.search(r"/(p|reel|reels|tv|posts|videos|photo|status|shorts)/",urllib.parse.urlparse(absolute).path,re.I):
+                if host_ok(absolute) and absolute not in page_urls and (re.search(r"/(p|reel|reels|tv|posts|videos|photo|status|shorts|permalink)/",urllib.parse.urlparse(absolute).path,re.I) or (urllib.parse.urlparse(absolute).path.lower().endswith(("/photo.php","/story.php")) and bool(urllib.parse.parse_qs(urllib.parse.urlparse(absolute).query).get("fbid") or urllib.parse.parse_qs(urllib.parse.urlparse(absolute).query).get("story_fbid")))):
                     page_urls.append(absolute)
             # If this is a profile, follow a small number of public post links exposed in its HTML.
             for post_url in page_urls[:8]:
