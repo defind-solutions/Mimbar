@@ -4329,15 +4329,15 @@ renderNotes();
    const incoming=String(text||'').trim();
    if(!incoming)return;
    const normalize=v=>String(v||'').toLocaleLowerCase().normalize('NFKC')
-     .replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'')
-     .replace(/[^\\p{L}\\p{N}]+/gu,' ').replace(/\\s+/g,' ').trim();
-   const freshWords=incoming.split(/\\s+/).filter(Boolean);
+     .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+     .replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim();
+   const freshWords=incoming.split(/\s+/).filter(Boolean);
    const incomingNorm=normalize(incoming);
    const recentNorm=normalize(liveFinalText.slice(0,5000));
    // Browser speech engines can resend the same finalized phrase after reconnecting.
    if(incomingNorm&&recentNorm.includes(incomingNorm))return;
    // Remove a repeated leading overlap against the newest text already shown.
-   const newestWords=String(liveFinalText||'').split(/\\s+/).filter(Boolean).slice(0,80);
+   const newestWords=String(liveFinalText||'').split(/\s+/).filter(Boolean).slice(0,80);
    let overlap=0;
    for(let n=Math.min(18,newestWords.length,freshWords.length);n>0;n--){
      if(normalize(freshWords.slice(0,n).join(' '))===normalize(newestWords.slice(0,n).join(' '))){overlap=n;break;}
@@ -4345,7 +4345,7 @@ renderNotes();
    const fresh=freshWords.slice(overlap).join(' ').trim();
    if(!fresh||normalize(fresh).length<2)return;
    // Newest finalized speech is always placed first, with earlier notes below it.
-   liveFinalText=(liveFinalText?fresh+'\\n'+liveFinalText:fresh);
+   liveFinalText=(liveFinalText?fresh+'\n'+liveFinalText:fresh);
    if(transcript)transcript.textContent=liveFinalText;
    if(interimEl)interimEl.textContent='';
    const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='CAPTURED NOTES';
