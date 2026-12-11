@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-11T04:09:16.828964+00:00",
+  "generatedAt": "2026-12-11T06:00:46.175795+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -287,13 +287,13 @@
     "blockedOrUnavailable": 3,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
-    "telegramPostsRead": 59,
+    "telegramPostsRead": 58,
     "telegramEventsFound": 0,
     "telegramPostsRejectedNonBrunei": 11,
     "telegramTrustedChannelPosts": 0,
     "telegramPostsWithEventTerms": 19,
     "telegramPostsWithDates": 0,
-    "telegramPostsRejectedNoEventTerms": 40,
+    "telegramPostsRejectedNoEventTerms": 39,
     "telegramPostsRejectedNoDate": 8,
     "telegramPostsAccepted": 0,
     "mosqueNameSearchQueries": 17,
