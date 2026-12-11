@@ -123,7 +123,7 @@ SEED_EVENTS = [
         "description": "Program kebajikan belia masjid yang melibatkan penyertaan belia masjid dari keempat-empat daerah.",
         "sourceTier": "official-government",
         "verificationStatus": "official-report"
-    }
+    },
     {
         "id": "ubd-quranic-journey-20261218", "contentType": "event", "published": True,
         "title": "Quranic Journey",
