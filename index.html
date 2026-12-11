@@ -8088,3 +8088,30 @@ body.home-lock #home .home-discover-compact{display:none!important}
 }
 </style>
 <!-- mimbar-v149-feature-icon-refresh -->
+
+
+<style id="mimbar-v151-scrollable-ceramah-list">
+/* v151: keep the Ceramah panel compact; scroll its event cards inside the panel. */
+body.ceramah-open #homeEventsList{
+  max-height:min(58vh,560px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  align-content:start!important;
+  scrollbar-width:thin;
+  scrollbar-color:#b8c9b8 transparent;
+}
+@media(max-width:700px){
+  body.ceramah-open #homeEventsList{
+    max-height:min(54dvh,470px)!important;
+    padding-right:3px!important;
+    scroll-padding-block:10px;
+  }
+  body.ceramah-open #homeEventsSection .event-card{
+    width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
+</style>
