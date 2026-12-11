@@ -216,7 +216,8 @@ def date_value(raw):
     except (ValueError,KeyError):pass
     return None
 
-def extract_dates(text,title=""):
+def extract_dates(text,title="",include_out_of_window=False):
+    """Return cue-qualified dates; callers may inspect historical dates for diagnostics."""
     text=html.unescape(re.sub(r"<[^>]+>"," ",text or ""))
     out=[]
     for source,title_only in ((text,False),(title,True)):
@@ -229,7 +230,8 @@ def extract_dates(text,title=""):
             # elsewhere on the page must not turn an article publication date
             # or script metadata into an event date.
             if (title_only and TERMS.search(title)) or EVENT_CUE.search(around):
-                if TODAY-dt.timedelta(days=14)<=d<=TODAY+dt.timedelta(days=180):out.append(d)
+                if include_out_of_window or TODAY-dt.timedelta(days=14)<=d<=TODAY+dt.timedelta(days=180):
+                    out.append(d)
     return sorted(set(out))
 
 def ddg_search(query,stats):
@@ -295,7 +297,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in social.get("sources",[]) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -547,15 +549,22 @@ def main():
                 if not brunei_places.search(post_text) and not any(rx.search(post_text) for rx in brunei_mosque_names) and channel.lower() not in trusted_brunei_channels:
                     stats["telegramPostsRejectedNonBrunei"]+=1
                     continue
-                dates=extract_dates(post_text)
-                if not dates:
+                # Inspect cue-qualified historical dates too, so old announcements
+                # are not misleadingly counted as messages with no date at all.
+                detected_dates=extract_dates(post_text,include_out_of_window=True)
+                if not detected_dates:
                     stats["telegramPostsRejectedNoDate"]+=1
-                    # Bounded diagnostics expose public message formats rejected by the date parser.
                     if stats["telegramPostsRejectedNoDate"] <= 12:
                         sample=post_text[:320].replace("\n", " ")
-                        print("Telegram date-rejected public message:", channel, repr(sample))
+                        print("Telegram message with no recognised Gregorian event date:", channel, repr(sample))
                     continue
                 stats["telegramPostsWithDates"]+=1
+                dates=[d for d in detected_dates if TODAY<=d<=TODAY+dt.timedelta(days=180)]
+                if not dates:
+                    stats["telegramPostsRejectedPastOrOutsideWindow"]+=1
+                    if stats["telegramPostsRejectedPastOrOutsideWindow"] <= 12:
+                        print("Telegram historical/out-of-window event excluded:",channel,[d.isoformat() for d in detected_dates])
+                    continue
                 data_post=message.get("data_post","")
                 post_url=message.get("post_url") or ("https://t.me/"+data_post if data_post else final)
                 start=dates[0]
@@ -669,7 +678,7 @@ def main():
              "note":"Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("MIMBAR public social discovery:",json.dumps(stats))
-    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsAccepted","telegramEventsFound")}))
+    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsAccepted","telegramEventsFound")}))
     print("Wrote",len(events),"dated public social event candidate(s).")
 
 if __name__=="__main__":main()
