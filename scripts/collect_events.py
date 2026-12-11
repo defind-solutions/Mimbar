@@ -133,7 +133,7 @@ for seed in SEED_EVENTS:
 # Read MORA/KHEU's own latest-news listing directly, then open its public
 # announcement pages. This is independent of search-engine indexing and
 # preserves the original announcement URL for users to verify.
-MORA_NEWS = "https://www.mora.gov.bn/SitePages/Semua%20Berita.aspx"
+MORA_NEWS = "https://www.kheu.gov.bn/SitePages/Semua%20Berita.aspx"
 try:
     listing_html = fetch(MORA_NEWS).decode("utf-8", errors="replace")
     parser = MoraNewsLinkParser()
