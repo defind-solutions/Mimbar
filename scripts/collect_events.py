@@ -184,7 +184,7 @@ SEED_EVENTS = [
             "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
             "organiser": "Universiti Brunei Darussalam",
             "sourceName": "Universiti Brunei Darussalam — Events Calendar",
-            "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?tribe-bar-date=" + day,
+            "sourceUrl": "https://ubd.edu.bn/event/quranic-journey-34/" + day + "/",
             "description": f"Quranic Journey; {day} occurrence explicitly displayed on UBD's official events calendar.",
             "sourceTier": "official-university-calendar",
             "verificationStatus": "official-calendar-listing"
