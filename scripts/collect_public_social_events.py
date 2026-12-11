@@ -390,6 +390,45 @@ def main():
     except Exception as blog_exc:
         stats["blockedOrUnavailable"]+=1
         print("Official PDI blog RSS unavailable:",str(blog_exc)[:160])
+    # Discover individual announcements directly from the current official
+    # KHEU/MORA homepages; search indexing alone misses newly published items.
+    stats["officialListingPagesRead"] = 0
+    stats["officialAnnouncementLinksDiscovered"] = 0
+    for listing_url in ("https://www.kheu.gov.bn/", "https://www.mora.gov.bn/"):
+        try:
+            listing_final, listing_raw = fetch(listing_url, timeout=15)
+            if not host_ok(listing_final):
+                continue
+            listing_parser = PageParser()
+            listing_parser.feed(listing_raw.decode("utf-8", errors="replace"))
+            stats["officialListingPagesRead"] += 1
+            for href in listing_parser.links:
+                absolute = urllib.parse.urljoin(listing_final, href)
+                parsed_link = urllib.parse.urlparse(absolute)
+                host = (parsed_link.hostname or "").lower()
+                if host not in ("mora.gov.bn", "www.mora.gov.bn", "kheu.gov.bn", "www.kheu.gov.bn"):
+                    continue
+                path_lower = parsed_link.path.lower()
+                query_lower = parsed_link.query.lower()
+                is_announcement = (
+                    "pengumuman.aspx" in path_lower
+                    or "itemid=" in query_lower
+                    or any(term in path_lower for term in (
+                        "ceramah", "tazkirah", "kuliah", "munajat", "masjid",
+                        "surau", "dakwah", "da'wah", "program", "majlis"
+                    ))
+                )
+                if not is_announcement:
+                    continue
+                before = len(candidate_urls)
+                add_result({"url": absolute, "title": "Official KHEU/MORA homepage announcement"})
+                if len(candidate_urls) > before:
+                    stats["officialAnnouncementLinksDiscovered"] += 1
+
+        except Exception as listing_exc:
+            stats["blockedOrUnavailable"] += 1
+            print("Official KHEU/MORA homepage discovery unavailable:", listing_url, str(listing_exc)[:140])
+
     # Search-index fallback: four district-wide searches rather than 119
     # serially rate-limited requests. Only direct social URLs are accepted.
     district_queries=[
