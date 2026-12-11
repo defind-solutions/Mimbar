@@ -550,6 +550,10 @@ def main():
                 dates=extract_dates(post_text)
                 if not dates:
                     stats["telegramPostsRejectedNoDate"]+=1
+                    # Bounded diagnostics expose public message formats rejected by the date parser.
+                    if stats["telegramPostsRejectedNoDate"] <= 12:
+                        sample=post_text[:320].replace("\n", " ")
+                        print("Telegram date-rejected public message:", channel, repr(sample))
                     continue
                 stats["telegramPostsWithDates"]+=1
                 data_post=message.get("data_post","")
