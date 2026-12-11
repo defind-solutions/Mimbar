@@ -579,10 +579,9 @@ def main():
         if (urllib.parse.urlparse(url).hostname or "").lower() in ("t.me","www.t.me","telegram.me"):
             continue  # Telegram is parsed above at per-message granularity.
         if pages>=MAX_PAGES:break
-        # Profile and Linktree landing pages are discovery surfaces, not event announcements.
-        # Require a concrete post/video URL; official MORA/KHEU pages remain eligible.
-        if not is_event_post_url(url):
-            continue
+        # Read profile pages as discovery surfaces so their public post links can be
+        # extracted. A profile itself is NEVER eligible to become an event record.
+        direct_post = is_event_post_url(url)
         pages+=1
         try:
             final,raw=fetch(url,timeout=12)
@@ -595,8 +594,9 @@ def main():
                 stats["officialPagesRead"]+=1
             title=meta.get("title") or text[:180]
             combined=(title+" "+meta.get("snippet","")+" "+text[:18000])
-            # Page might be a profile, or the search result might point directly to a post.
-            page_urls=[final]
+            # Only a concrete post URL or an individual official announcement page
+            # is processed below; generic social profiles and link hubs are discovery-only.
+            page_urls=[final] if direct_post else []
             for link in links:
                 absolute=urllib.parse.urljoin(final,link)
                 if host_ok(absolute) and absolute not in page_urls and re.search(r"/(p|reel|reels|tv|posts|videos|photo|status|shorts)/",urllib.parse.urlparse(absolute).path,re.I):
