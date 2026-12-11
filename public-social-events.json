@@ -1,8 +1,57 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-11T02:07:08.332484+00:00",
+  "generatedAt": "2026-12-11T04:07:54.101890+00:00",
   "collector": "MIMBAR public social profile and post reader",
-  "events": [],
+  "events": [
+    {
+      "id": "public-social-d37448e72fa5187f",
+      "contentType": "event",
+      "published": true,
+      "title": "Official KHEU/MORA homepage announcement",
+      "eventDate": "2027-02-03",
+      "endDate": "2027-02-03",
+      "venue": "",
+      "organiser": "Public social announcement — verify with organiser",
+      "sourceName": "KHEU · Official announcement",
+      "sourceUrl": "https://www.kheu.gov.bn/ceramah-dan-kursus/",
+      "description": " Official KHEU/MORA homepage announcement document.documentElement.className = 'js'; Ceramah dan Kursus | KHEU let jqueryParams=[],jQuery=function(r){return jqueryParams=[...jqueryParams,r],jQuery},$=function(r){return jqueryParams=[...jqueryParams,r],$};window.jQuery=jQuery,window.$=jQuery;let customHeadScripts=!1;jQuery.fn=jQuery.prototype={},$.fn=jQuery.p",
+      "sourceTier": "official-government",
+      "verificationStatus": "official-source-date-needs-event-confirmation",
+      "collectedAt": "2026-12-11T04:07:31.757262+00:00"
+    },
+    {
+      "id": "public-social-49dd9c884e662ba5",
+      "contentType": "event",
+      "published": true,
+      "title": "Official KHEU/MORA homepage announcement",
+      "eventDate": "2027-02-03",
+      "endDate": "2027-02-03",
+      "venue": "",
+      "organiser": "Public social announcement — verify with organiser",
+      "sourceName": "MORA · Official announcement",
+      "sourceUrl": "https://www.mora.gov.bn/majlis-perasmian-program-belia-masjid-prihatin-4-0-tahaddu-tahabbu-edisi-khas-2026/",
+      "description": " Official KHEU/MORA homepage announcement document.documentElement.className = 'js'; MAJLIS PERASMIAN PROGRAM BELIA MASJID PRIHATIN 4.0: TAHADDU TAHABBU EDISI KHAS 2026 | KHEU let jqueryParams=[],jQuery=function(r){return jqueryParams=[...jqueryParams,r],jQuery},$=function(r){return jqueryParams=[...jqueryParams,r],$};window.jQuery=jQuery,window.$=jQuery;let",
+      "sourceTier": "official-government",
+      "verificationStatus": "official-source-date-needs-event-confirmation",
+      "collectedAt": "2026-12-11T04:07:37.917022+00:00"
+    },
+    {
+      "id": "public-social-1cd7f7c0b947f28b",
+      "contentType": "event",
+      "published": true,
+      "title": "Official KHEU/MORA homepage announcement",
+      "eventDate": "2027-02-03",
+      "endDate": "2027-02-03",
+      "venue": "",
+      "organiser": "Public social announcement — verify with organiser",
+      "sourceName": "MORA · Official announcement",
+      "sourceUrl": "https://www.mora.gov.bn/ceramah-dan-kursus/",
+      "description": " Official KHEU/MORA homepage announcement document.documentElement.className = 'js'; Ceramah dan Kursus | KHEU let jqueryParams=[],jQuery=function(r){return jqueryParams=[...jqueryParams,r],jQuery},$=function(r){return jqueryParams=[...jqueryParams,r],$};window.jQuery=jQuery,window.$=jQuery;let customHeadScripts=!1;jQuery.fn=jQuery.prototype={},$.fn=jQuery.p",
+      "sourceTier": "official-government",
+      "verificationStatus": "official-source-date-needs-event-confirmation",
+      "collectedAt": "2026-12-11T04:07:53.901697+00:00"
+    }
+  ],
   "sources": [
     {
       "platform": "Public web",
@@ -174,6 +223,76 @@
       "publisher": "KHEU"
     },
     {
+      "platform": "Official website",
+      "url": "https://www.kheu.gov.bn/ceramah-dan-kursus/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "KHEU"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.mora.gov.bn/majlis-penyerahan-projek-fathul-ilmi-2-0-bagi-daerah-brunei-dan-muara-1448h-2026m/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.mora.gov.bn/majlis-pengislaman-bagi-lyinna-anak-masing/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.mora.gov.bn/majlis-perasmian-program-belia-masjid-prihatin-4-0-tahaddu-tahabbu-edisi-khas-2026/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.mora.gov.bn/majlis-khatam-al-quran-sempena-tamat-pengajian-pelajar-pelajar-tahun-ii-sesi-pengajian-2025-2026-skim-tilawah-al-quran-remaja-star-tahun-1448h-2026m/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.mora.gov.bn/program-jelajah-muallaf-dan-belia-muallaf-prihatin-1448h-2026m/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.mora.gov.bn/majlis-penerimaan-sumbangan-projek-fathul-ilmi-2-0-1448h-2026m/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.mora.gov.bn/malam-munajat-anjuran-kementerian-hal-ehwal-ugama-kali-ke-257-khas-untuk-wanita-ke-43/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.mora.gov.bn/majlis-haflut-takharruj-dan-hari-pelajar-sekolah-arab-temburong-tahun-1448-2026/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.mora.gov.bn/ceramah-dan-kursus/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
       "platform": "Telegram",
       "url": "https://t.me/s/InfoMajlisIlmuBrunei",
       "discoveredFrom": "Public Brunei Telegram discovery",
@@ -209,27 +328,29 @@
     "searchPagesRead": 29,
     "rssSearches": 4,
     "searchErrors": 0,
-    "profilesDiscovered": 23,
-    "profilesRead": 4,
-    "postsRead": 0,
+    "profilesDiscovered": 33,
+    "profilesRead": 14,
+    "postsRead": 3,
     "postPagesRead": 0,
-    "eventsFound": 0,
+    "eventsFound": 3,
     "blockedOrUnavailable": 3,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
-    "telegramPostsRead": 58,
+    "telegramPostsRead": 59,
     "telegramEventsFound": 0,
     "telegramPostsRejectedNonBrunei": 11,
     "telegramTrustedChannelPosts": 0,
     "telegramPostsWithEventTerms": 19,
     "telegramPostsWithDates": 0,
-    "telegramPostsRejectedNoEventTerms": 39,
+    "telegramPostsRejectedNoEventTerms": 40,
     "telegramPostsRejectedNoDate": 8,
     "telegramPostsAccepted": 0,
     "mosqueNameSearchQueries": 17,
-    "officialPagesRead": 1,
-    "officialEventsFound": 0,
+    "officialPagesRead": 11,
+    "officialEventsFound": 3,
     "officialSearchQueries": 8,
+    "officialListingPagesRead": 2,
+    "officialAnnouncementLinksDiscovered": 10,
     "pastEventsRemoved": 0
   },
   "note": "Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."
