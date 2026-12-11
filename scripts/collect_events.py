@@ -148,6 +148,30 @@ SEED_EVENTS = [
         "description": "Quranic Journey; weekly event listed by UBD at Masjid Universiti.",
         "sourceTier": "official-university-calendar", "verificationStatus": "official-calendar-listing"
     },
+    {
+        "id": "ubd-quranic-journey-20270101", "contentType": "event", "published": True,
+        "title": "Quranic Journey",
+        "eventDate": "2027-01-01", "endDate": "2027-01-01",
+        "time": "9:00 am – 11:00 am", "startTime": "09:00", "endTime": "11:00",
+        "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+        "organiser": "Universiti Brunei Darussalam",
+        "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+        "sourceUrl": "https://ubd.edu.bn/series/quranic-journey/",
+        "description": "Quranic Journey; 1 January 2027 occurrence explicitly listed on UBD's official series calendar.",
+        "sourceTier": "official-university-calendar", "verificationStatus": "official-series-calendar-listing"
+    },
+    {
+        "id": "ubd-quranic-journey-20270108", "contentType": "event", "published": True,
+        "title": "Quranic Journey",
+        "eventDate": "2027-01-08", "endDate": "2027-01-08",
+        "time": "9:00 am – 11:00 am", "startTime": "09:00", "endTime": "11:00",
+        "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+        "organiser": "Universiti Brunei Darussalam",
+        "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+        "sourceUrl": "https://ubd.edu.bn/series/quranic-journey/",
+        "description": "Quranic Journey; 8 January 2027 occurrence explicitly listed on UBD's official series calendar.",
+        "sourceTier": "official-university-calendar", "verificationStatus": "official-series-calendar-listing"
+    },
 ]
 for seed in SEED_EVENTS:
     key = (seed["title"].lower(), seed["eventDate"], seed["sourceUrl"])
