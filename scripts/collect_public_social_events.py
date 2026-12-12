@@ -115,6 +115,12 @@ class TelegramParser(HTMLParser):
         if self.current is None:
             return
         if tag=="div":
+            # Telegram puts data-post on the nested .tgme_widget_message div,
+            # not consistently on the outer *_wrap container. Capture it here
+            # so the exclusive ?before=<oldest-id> cursor can advance.
+            nested_post=a.get("data-post","").strip()
+            if nested_post and not self.current.get("data_post"):
+                self.current["data_post"]=nested_post
             self.wrapper_depth+=1
             if "tgme_widget_message_text" in cls:
                 self.text_depth=self.wrapper_depth
