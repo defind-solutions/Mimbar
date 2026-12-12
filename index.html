@@ -3485,7 +3485,7 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
 </aside>
 <main>
- <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" onclick="toast('Notifications will appear here when enabled.')">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
+ <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" id="mimbarNotificationTest" onclick="mimbarTestNotification()" aria-label="Test MIMBAR notification" title="Test notification">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
  <section class="home-compact-hero">
@@ -7858,7 +7858,31 @@ body.home-lock #home .home-nearest-launch-copy small {
 }
 </style>
 
-<script>function setMimbarFontScale(value){const allowed=["1","1.1","1.2","1.3"];const scale=allowed.includes(String(value))?String(value):"1";document.documentElement.style.setProperty("--mimbar-font-scale",scale);try{localStorage.setItem("mimbarFontScale",scale)}catch(e){}document.querySelectorAll(".font-size-controls button").forEach(button=>button.setAttribute("aria-pressed",String(button.getAttribute("onclick")?.includes("'"+scale+"'"))));const labels={"1":"Default reading size","1.1":"Large reading size","1.2":"Extra large reading size","1.3":"Largest reading size"};const status=document.getElementById("fontScaleStatus");if(status)status.textContent=labels[scale]+" selected"}(function(){let saved="1";try{saved=localStorage.getItem("mimbarFontScale")||"1"}catch(e){}setMimbarFontScale(saved)})();</script></body></html>
+<script>function setMimbarFontScale(value){const allowed=["1","1.1","1.2","1.3"];const scale=allowed.includes(String(value))?String(value):"1";document.documentElement.style.setProperty("--mimbar-font-scale",scale);try{localStorage.setItem("mimbarFontScale",scale)}catch(e){}document.querySelectorAll(".font-size-controls button").forEach(button=>button.setAttribute("aria-pressed",String(button.getAttribute("onclick")?.includes("'"+scale+"'"))));const labels={"1":"Default reading size","1.1":"Large reading size","1.2":"Extra large reading size","1.3":"Largest reading size"};const status=document.getElementById("fontScaleStatus");if(status)status.textContent=labels[scale]+" selected"}(function(){let saved="1";try{saved=localStorage.getItem("mimbarFontScale")||"1"}catch(e){}setMimbarFontScale(saved)})();</script>
+<script id="mimbar-v154-notification-device-test">
+/* Device-level notification test. This confirms OS permission + service-worker display;
+   remote scheduled prayer push requires the separately configured sender. */
+window.mimbarTestNotification = async function(){
+  const say=(message)=>{if(typeof window.toast==="function")window.toast(message);else alert(message);};
+  if(!("Notification" in window)){say("Notifications are not supported by this browser.");return;}
+  if(!("serviceWorker" in navigator)){say("MIMBAR service worker is not available. Reopen the installed app online and try again.");return;}
+  try{
+    let permission=Notification.permission;
+    if(permission==="default") permission=await Notification.requestPermission();
+    if(permission!=="granted"){say(permission==="denied"?"Notifications are blocked. Enable them in your phone's app/site settings.":"Notification permission was not granted.");return;}
+    const registration=await navigator.serviceWorker.ready;
+    await registration.showNotification("MIMBAR notification test",{
+      body:"Success! This phone can display MIMBAR notifications. Prayer-time alerts still need the secure push sender to be configured.",
+      icon:"./icon-192.png?v=130",badge:"./icon-192.png?v=130",
+      tag:"mimbar-device-test",renotify:true,
+      data:{url:"./"}
+    });
+    say("Test notification sent to this device.");
+  }catch(error){console.error("MIMBAR notification test failed",error);say("Could not show notification: "+(error?.message||"unknown error"));}
+};
+</script>
+
+</body></html>
 <style id="mimbar-v104-spacious-home">
 /* v104: restore natural scrolling and give the home screen a calm, spacious hierarchy.
    Presentation-only overrides: existing controls, IDs, handlers, audio and Firebase code stay intact. */
