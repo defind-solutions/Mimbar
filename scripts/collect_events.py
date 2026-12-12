@@ -97,7 +97,7 @@ for event_date, source_url in JAMAAT_EVENTS:
             raise ValueError("Page date does not match the calendar occurrence")
         events["jamaat-halaqah-jumaat-" + event_date] = {
             "id": "jamaat-halaqah-jumaat-" + event_date.replace("-", ""),
-            "contentType": "event", "published": True,
+            "contentType": "event", "published": False,
             "title": "Halaqah Jumaat", "eventDate": event_date, "endDate": event_date,
             "venue": "",
             "organiser": "Jabatanarah Agama Angkatan Bersenjata Diraja Brunei (JAMA'AT RBAF), Kementerian Pertahanan",
