@@ -8,7 +8,7 @@ on:
       - "scripts/collect_events.py"
       - ".github/workflows/mimbar-events.yml"
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
 
 concurrency:
   group: mimbar-feed-collection
