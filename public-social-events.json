@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-12T02:05:58.409400+00:00",
+  "generatedAt": "2026-12-12T03:09:29.424764+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -175,13 +175,6 @@
     },
     {
       "platform": "Official website",
-      "url": "https://www.kheu.gov.bn/ceramah-dan-kursus/",
-      "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "KHEU"
-    },
-    {
-      "platform": "Official website",
       "url": "https://www.mora.gov.bn/majlis-penyerahan-projek-fathul-ilmi-2-0-bagi-daerah-brunei-dan-muara-1448h-2026m/",
       "discoveredFrom": "Official-domain announcement search",
       "status": "public-page-candidate",
@@ -238,6 +231,20 @@
     },
     {
       "platform": "Official website",
+      "url": "https://www.mora.gov.bn/forum-pengukuhan-aqidah-bagi-ahli-jawatankuasa-takmir-jemaah-muslimah-masjid-serta-pegawai-pegawai-kerajaan-dan-swasta-daerah-tutong-tahun-1448h-2026m/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "MORA"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.kheu.gov.bn/ceramah-dan-kursus/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "public-page-candidate",
+      "publisher": "KHEU"
+    },
+    {
+      "platform": "Official website",
       "url": "https://www.mora.gov.bn/ceramah-dan-kursus/",
       "discoveredFrom": "Official-domain announcement search",
       "status": "public-page-candidate",
@@ -279,12 +286,12 @@
     "searchPagesRead": 29,
     "rssSearches": 4,
     "searchErrors": 0,
-    "profilesDiscovered": 33,
-    "profilesRead": 26,
+    "profilesDiscovered": 34,
+    "profilesRead": 16,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 5,
+    "blockedOrUnavailable": 17,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
     "telegramPagesRead": 4,
@@ -299,11 +306,11 @@
     "telegramPostsRejectedPastOrOutsideWindow": 3,
     "telegramPostsAccepted": 0,
     "mosqueNameSearchQueries": 17,
-    "officialPagesRead": 11,
+    "officialPagesRead": 12,
     "officialEventsFound": 0,
     "officialSearchQueries": 8,
-    "officialListingPagesRead": 2,
-    "officialAnnouncementLinksDiscovered": 10,
+    "officialListingPagesRead": 3,
+    "officialAnnouncementLinksDiscovered": 11,
     "telegramPostsRejectedForeignPlace": 14,
     "pastEventsRemoved": 0
   },
