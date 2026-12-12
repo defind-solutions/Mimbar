@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-12T17:30:53.370649+00:00",
+  "generatedAt": "2026-12-12T18:08:55.538611+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -97,7 +97,7 @@
     },
     {
       "platform": "Facebook",
-      "url": "https://www.facebook.com/pdi_kheu/",
+      "url": "https://www.facebook.com/pusatdawahislamiah/",
       "discoveredFrom": "Mosque-name and district social search",
       "status": "public-page-candidate",
       "title": "Known public-profile candidate"
@@ -307,11 +307,11 @@
     "rssSearches": 4,
     "searchErrors": 0,
     "profilesDiscovered": 35,
-    "profilesRead": 28,
+    "profilesRead": 18,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 5,
+    "blockedOrUnavailable": 15,
     "whatsappChannelsDiscovered": 1,
     "whatsappChannelProfilesRead": 1,
     "whatsappChannelPostsRead": 0,
