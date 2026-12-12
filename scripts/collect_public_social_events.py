@@ -626,7 +626,7 @@ def main():
                 page_url="https://t.me/s/"+channel+"?before="+str(oldest)
                 if page_index==23:
                     stats["telegramPaginationStopPageCap"]+=1
-                    print("Telegram pagination reached eight-page cap",channel,"oldest message ID",oldest)
+                    print("Telegram pagination reached 24-page cap",channel,"oldest message ID",oldest)
             for message in channel_messages:
                 post_text=re.sub(r"\s+"," ",message.get("text","")).strip()
                 if not post_text:continue
@@ -637,10 +637,9 @@ def main():
                 stats["telegramPostsWithEventTerms"]+=1
                 # Keep the Brunei feed local: require a recognised Brunei locality
                 # or an exact mosque name from MORA/JHEM's 119-entry directory.
-                # All four channels below were deliberately seeded as public Brunei sources
-                # after source discovery. Treat channel identity as local context
-                # when a post omits a district/mosque name; event-date and event-term
-                # checks still apply, so general posts do not become events.
+                # Channel provenance is not locality evidence. Even an official
+                # Brunei channel may repost foreign events; require the announcement
+                # itself to identify Brunei or a directory-listed Brunei mosque.
                 if FOREIGN_EVENT_PLACE.search(post_text):
                     stats["telegramPostsRejectedForeignPlace"] = stats.get("telegramPostsRejectedForeignPlace", 0) + 1
                     if stats["telegramPostsRejectedForeignPlace"] <= 12:
