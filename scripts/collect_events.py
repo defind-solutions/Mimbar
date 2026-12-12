@@ -437,6 +437,19 @@ for event in events.values():
 events = active_events
 print("Removed", expired_removed, "completed official event(s) from active feed")
 
+# Publication safety gate: a date and an official publisher are not enough.
+# Every public event must also identify a concrete Brunei venue. MORA article
+# reports and search snippets often describe completed programmes without an
+# upcoming venue; retain those as unverified candidates instead of publishing.
+missing_venue_candidates = 0
+for event in events.values():
+    venue = re.sub(r"\\s+", " ", str(event.get("venue") or "")).strip()
+    if not venue:
+        event["published"] = False
+        event["verificationStatus"] = "unverified-missing-venue"
+        missing_venue_candidates += 1
+print("Retained", missing_venue_candidates, "dated record(s) as unpublished candidates because venue is missing")
+
 # Canonical de-duplication protects the feed when a search result and a
 # first-party seed refer to the same event through slightly different URLs.
 deduplicated = {}
