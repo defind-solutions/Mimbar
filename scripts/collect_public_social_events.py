@@ -307,7 +307,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in social.get("sources",[]) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -563,7 +563,10 @@ def main():
                 except Exception as parse_exc:
                     print("Telegram message parser warning:",str(parse_exc)[:120])
                 page_messages=parser.messages
-                if not page_messages:break
+                if not page_messages:
+                    stats["telegramPaginationStopEmptyPage"]+=1
+                    print("Telegram pagination stopped: empty parsed page",channel,"page",page_index+1)
+                    break
                 added=0
                 for item in page_messages:
                     post_key=item.get("data_post") or item.get("post_url")
@@ -577,9 +580,20 @@ def main():
                 for item in page_messages:
                     raw_id=(item.get("data_post") or "").rsplit("/",1)[-1]
                     if raw_id.isdigit():ids.append(int(raw_id))
-                if not ids or added==0:break
+                stats["telegramPageMessageIdCount"]+=len(ids)
+                if not ids:
+                    stats["telegramPaginationStopMissingIds"]+=1
+                    print("Telegram pagination stopped: parsed messages had no numeric data-post IDs",channel,"page",page_index+1,"messages",len(page_messages),"sample",repr(page_messages[0].get("data_post","")))
+                    break
+                if added==0:
+                    stats["telegramPaginationStopDuplicatePage"]+=1
+                    print("Telegram pagination stopped: page contained no new message IDs",channel,"page",page_index+1,"messages",len(page_messages))
+                    break
                 oldest=min(ids)
                 page_url="https://t.me/s/"+channel+"?before="+str(oldest)
+                if page_index==3:
+                    stats["telegramPaginationStopPageCap"]+=1
+                    print("Telegram pagination reached four-page cap",channel,"oldest message ID",oldest)
             for message in channel_messages:
                 post_text=re.sub(r"\s+"," ",message.get("text","")).strip()
                 if not post_text:continue
@@ -743,7 +757,7 @@ def main():
              "note":"Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("MIMBAR public social discovery:",json.dumps(stats))
-    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedForeignPlace","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsAccepted","telegramEventsFound")}))
+    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPagesRead","telegramPageMessageIdCount","telegramPaginationStopEmptyPage","telegramPaginationStopMissingIds","telegramPaginationStopDuplicatePage","telegramPaginationStopPageCap","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedForeignPlace","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsAccepted","telegramEventsFound")}))
     print("Wrote",len(events),"dated public social event candidate(s).")
 
 if __name__=="__main__":main()
