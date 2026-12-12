@@ -3485,7 +3485,7 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
 </aside>
 <main>
- <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="notification-button" id="mimbarNotificationTest" onclick="mimbarTestNotification()" aria-label="Test MIMBAR notification" title="Test notification"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button><button class="avatar" onclick="go('saved')">M</button></div></header>
+ <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button type="button" class="notification-button" id="mimbarNotificationTest" onclick="mimbarOpenNotificationSettings()" aria-label="Notification settings" title="Notification settings"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
  <section class="home-compact-hero">
@@ -7859,27 +7859,59 @@ body.home-lock #home .home-nearest-launch-copy small {
 </style>
 
 <script>function setMimbarFontScale(value){const allowed=["1","1.1","1.2","1.3"];const scale=allowed.includes(String(value))?String(value):"1";document.documentElement.style.setProperty("--mimbar-font-scale",scale);try{localStorage.setItem("mimbarFontScale",scale)}catch(e){}document.querySelectorAll(".font-size-controls button").forEach(button=>button.setAttribute("aria-pressed",String(button.getAttribute("onclick")?.includes("'"+scale+"'"))));const labels={"1":"Default reading size","1.1":"Large reading size","1.2":"Extra large reading size","1.3":"Largest reading size"};const status=document.getElementById("fontScaleStatus");if(status)status.textContent=labels[scale]+" selected"}(function(){let saved="1";try{saved=localStorage.getItem("mimbarFontScale")||"1"}catch(e){}setMimbarFontScale(saved)})();</script>
-<script id="mimbar-v154-notification-device-test">
-/* Device-level notification test. This confirms OS permission + service-worker display;
-   remote scheduled prayer push requires the separately configured sender. */
-window.mimbarTestNotification = async function(){
-  const say=(message)=>{if(typeof window.toast==="function")window.toast(message);else alert(message);};
-  if(!("Notification" in window)){say("Notifications are not supported by this browser.");return;}
-  if(!("serviceWorker" in navigator)){say("MIMBAR service worker is not available. Reopen the installed app online and try again.");return;}
+<script id="mimbar-v159-notification-settings">
+(function(){
+ const KEY="mimbarPrayerNotificationsEnabled";
+ const statusText=()=>("Notification" in window)?Notification.permission:"unsupported";
+ function notify(message){if(typeof window.toast==="function")window.toast(message);else window.alert(message);}
+ function panel(){
+  let el=document.getElementById("mimbarNotificationPanel");
+  if(el)return el;
+  el=document.createElement("div");el.id="mimbarNotificationPanel";
+  el.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarNotifTitle"><button type="button" class="mimbar-notif-close" aria-label="Close">×</button><div class="mimbar-notif-kicker">MIMBAR SETTINGS</div><h2 id="mimbarNotifTitle">Prayer notifications</h2><p class="mimbar-notif-copy">Manage notification permission on this phone and test that MIMBAR can display alerts.</p><div class="mimbar-notif-status" id="mimbarNotifStatus"></div><div class="mimbar-notif-actions"><button type="button" class="mimbar-notif-primary" id="mimbarNotifEnable">Enable on this phone</button><button type="button" class="mimbar-notif-secondary" id="mimbarNotifTest">Send test notification</button><button type="button" class="mimbar-notif-text" id="mimbarNotifDisable">Turn off in MIMBAR</button></div><p class="mimbar-notif-note">Note: prayer-time alerts are not connected to the remote push service yet. Phone permission alone does not activate scheduled alerts.</p></section>';
+  document.body.appendChild(el);
+  el.querySelector(".mimbar-notif-close").addEventListener("click",close);
+  el.querySelector(".mimbar-notif-backdrop").addEventListener("click",close);
+  el.querySelector("#mimbarNotifEnable").addEventListener("click",enable);
+  el.querySelector("#mimbarNotifTest").addEventListener("click",test);
+  el.querySelector("#mimbarNotifDisable").addEventListener("click",disable);
+  return el;
+ }
+ function refresh(){
+  const el=panel(),permission=statusText();let enabled=false;
+  try{enabled=localStorage.getItem(KEY)==="true"}catch(e){}
+  const state=el.querySelector("#mimbarNotifStatus");
+  const label=permission==="granted"?"Allowed by phone":permission==="denied"?"Blocked in phone settings":permission==="default"?"Not yet allowed": "Not supported in this browser";
+  state.textContent="Phone permission: "+label+" · MIMBAR preference: "+(enabled?"On":"Off");
+  el.querySelector("#mimbarNotifEnable").disabled=permission==="unsupported";
+  el.querySelector("#mimbarNotifTest").disabled=permission!=="granted";
+ }
+ function open(){const el=panel();el.classList.add("open");refresh();}
+ function close(){const el=document.getElementById("mimbarNotificationPanel");if(el)el.classList.remove("open");}
+ async function enable(){
+  if(!("Notification" in window)){notify("Notifications are not supported on this phone/browser.");return;}
   try{
-    let permission=Notification.permission;
-    if(permission==="default") permission=await Notification.requestPermission();
-    if(permission!=="granted"){say(permission==="denied"?"Notifications are blocked. Enable them in your phone's app/site settings.":"Notification permission was not granted.");return;}
-    const registration=await navigator.serviceWorker.ready;
-    await registration.showNotification("MIMBAR notification test",{
-      body:"Success! This phone can display MIMBAR notifications. Prayer-time alerts still need the secure push sender to be configured.",
-      icon:"./icon-192.png?v=130",badge:"./icon-192.png?v=130",
-      tag:"mimbar-device-test",renotify:true,
-      data:{url:"./"}
-    });
-    say("Test notification sent to this device.");
-  }catch(error){console.error("MIMBAR notification test failed",error);say("Could not show notification: "+(error?.message||"unknown error"));}
-};
+   let p=Notification.permission;
+   if(p==="default")p=await Notification.requestPermission();
+   if(p!=="granted"){notify(p==="denied"?"Notifications are blocked. Enable them in your phone's app/site settings.":"Permission was not granted.");refresh();return;}
+   try{localStorage.setItem(KEY,"true")}catch(e){}
+   refresh();
+   await test();
+  }catch(e){console.error(e);notify("Could not enable notifications: "+(e.message||"unknown error"));}
+ }
+ async function test(){
+  if(!("Notification" in window)||Notification.permission!=="granted"){notify("Allow notifications on this phone first.");refresh();return;}
+  try{
+   const reg=await navigator.serviceWorker.ready;
+   await reg.showNotification("MIMBAR notification test",{body:"Your phone can display MIMBAR notifications. Scheduled prayer reminders are not connected yet.",icon:"./icon-192.png?v=130",badge:"./icon-192.png?v=130",tag:"mimbar-device-test",renotify:true,data:{url:"./"}});
+   notify("Test notification sent to this phone.");
+  }catch(e){console.error(e);notify("Test failed: "+(e.message||"unknown error"));}
+ }
+ function disable(){try{localStorage.setItem(KEY,"false")}catch(e){}refresh();notify("Notifications turned off in MIMBAR. To revoke phone permission completely, use your phone's app/site settings.");}
+ window.mimbarOpenNotificationSettings=open;
+ window.mimbarTestNotification=test;
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+})();
 </script>
 
 
@@ -8330,3 +8362,24 @@ body.home-lock .topbar .topright #mimbarNotificationTest{
   #mimbarNotificationTest.notification-button{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
 }
 </style>
+
+<style id="mimbar-v159-notification-settings-style">
+#mimbarNotificationPanel{display:none;position:fixed;inset:0;z-index:9999}
+#mimbarNotificationPanel.open{display:block}
+.mimbar-notif-backdrop{position:absolute;inset:0;background:#071d16a8;backdrop-filter:blur(5px)}
+.mimbar-notif-dialog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(390px,calc(100vw - 34px));padding:25px;border:1px solid #d8e5d8;border-radius:25px;background:#fffefa;color:#203b31;box-shadow:0 25px 80px #061b1444}
+.mimbar-notif-close{position:absolute;right:13px;top:11px;width:34px;height:34px;border-radius:50%;background:#edf3ec;color:#24553f;font-size:23px}
+.mimbar-notif-kicker{font-size:10px;letter-spacing:1.8px;font-weight:900;color:#527b63}
+.mimbar-notif-dialog h2{margin:7px 0 8px;font-size:23px}
+.mimbar-notif-copy,.mimbar-notif-note{font-size:12px;line-height:1.55;color:#68786d}
+.mimbar-notif-status{padding:12px;margin:15px 0;border:1px solid #dce8dc;border-radius:13px;background:#f1f6ef;font-size:12px;font-weight:800;color:#24553f}
+.mimbar-notif-actions{display:grid;gap:9px}
+.mimbar-notif-actions button{min-height:43px;border-radius:12px;padding:10px 13px;font-size:13px;font-weight:850}
+.mimbar-notif-primary{background:#174c38;color:#fff}
+.mimbar-notif-secondary{background:#f0e4bd;color:#234a37}
+.mimbar-notif-text{background:transparent;color:#8b4d45}
+.mimbar-notif-actions button:disabled{opacity:.4;cursor:not-allowed}
+.mimbar-notif-note{margin:14px 0 0;font-size:10px}
+#mimbarNotificationTest{pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}
+</style>
+
