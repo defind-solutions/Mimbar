@@ -431,7 +431,6 @@ def main():
         # The legacy KHEU SharePoint listing was retired (HTTP 404). Prefer
         # the current MORA WordPress listing and its RSS discovery endpoint.
         "https://www.mora.gov.bn/all-news/",
-        "https://www.mora.gov.bn/SitePages/Semua%20Berita.aspx",
         "https://www.mora.gov.bn/category/news/",
         "https://www.mora.gov.bn/",
     ):
