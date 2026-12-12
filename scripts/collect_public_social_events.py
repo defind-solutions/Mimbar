@@ -29,7 +29,7 @@ TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|ba
 EVENT_CUE = re.compile(r"akan\s+(?:diadakan|berlangsung|dijalankan)|tarikh|masa|tempat|bermula|berlangsung|hingga|sehingga|sampai|pukul|jam|\bpada\b|from|until|between|held|date|time", re.I)
 MONTHS = {"januari":1,"january":1,"februari":2,"february":2,"mac":3,"march":3,"april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,"ogos":8,"august":8,"september":9,"oktober":10,"october":10,"november":11,"disember":12,"december":12}
 DATE_RE = re.compile(r"\b(?:((?:20\d{2})[-/](?:\d{1,2})[-/](?:\d{1,2}))|(\d{1,2}[./-]\d{1,2}[./-]20\d{2})|((?:\d{1,2})\s*(?:hb\.?\s*)?(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)(?:\s+(20\d{2})M?)?)|(\d{1,2}[./-]\d{1,2}(?![./-]\d{2,4})))\b", re.I)
-ALLOWED = ("instagram.com","facebook.com","t.me","telegram.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","linktr.ee","mora.gov.bn","kheu.gov.bn")
+ALLOWED = ("instagram.com","facebook.com","t.me","telegram.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","whatsapp.com","linktr.ee","mora.gov.bn","kheu.gov.bn")
 # Explicit foreign geography overrides a trusted channel's Brunei provenance.
 # Brunei channels can repost Malaysian/Singaporean announcements; channel identity
 # alone must never convert a clearly foreign venue into a Brunei event.
@@ -40,7 +40,7 @@ FOREIGN_EVENT_PLACE = re.compile(
     r"Singapore|Singapura|Indonesia|Jakarta|Bandung|Surabaya)\b", re.I
 )
 
-PLATFORMS = [("instagram.com","Instagram"),("facebook.com","Facebook"),("t.me","Telegram"),("telegram.me","Telegram"),("tiktok.com","TikTok"),("youtube.com","YouTube"),("youtu.be","YouTube"),("x.com","X"),("twitter.com","X")]
+PLATFORMS = [("instagram.com","Instagram"),("facebook.com","Facebook"),("t.me","Telegram"),("telegram.me","Telegram"),("tiktok.com","TikTok"),("youtube.com","YouTube"),("youtu.be","YouTube"),("x.com","X"),("twitter.com","X"),("whatsapp.com","WhatsApp")]
 
 class SearchParser(HTMLParser):
     def __init__(self):
@@ -307,7 +307,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in social.get("sources",[]) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -361,6 +361,8 @@ def main():
             absolute=urllib.parse.urljoin(hub_url,link)
             if host_ok(absolute) and urllib.parse.urlparse(absolute).hostname not in ("linktr.ee","www.linktr.ee"):
                 add_result({"url":absolute,"title":"Linked from official Pusat Da'wah Islamiah social hub"})
+                if (urllib.parse.urlparse(absolute).hostname or "").lower() in ("whatsapp.com","www.whatsapp.com") and "/channel/" in urllib.parse.urlparse(absolute).path:
+                    stats["whatsappChannelsDiscovered"]+=1
                 social_sources.append({"platform":platform(absolute),"url":absolute,"discoveredFrom":hub_url,"status":"public-link-discovered"})
                 # YouTube public playlist RSS is readable without login or channel following.
                 parsed_social=urllib.parse.urlparse(absolute)
@@ -662,6 +664,9 @@ def main():
             text,links=page_text(raw)
             stats["profilesRead"]+=1
             fetched_host=(urllib.parse.urlparse(final).hostname or "").lower()
+            if fetched_host in ("whatsapp.com","www.whatsapp.com"):
+                stats["whatsappChannelProfilesRead"]+=1
+                print("Public WhatsApp channel profile read; Meta web preview exposes channel identity but no post archive:", final)
             is_official_page=fetched_host in ("mora.gov.bn","www.mora.gov.bn","kheu.gov.bn","www.kheu.gov.bn")
             if is_official_page:
                 stats["officialPagesRead"]+=1
