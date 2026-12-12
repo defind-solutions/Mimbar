@@ -3485,7 +3485,7 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
 </aside>
 <main>
- <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" id="mimbarNotificationTest" onclick="mimbarTestNotification()" aria-label="Test MIMBAR notification" title="Test notification">♧</button><button class="avatar" onclick="go('saved')">M</button></div></header>
+ <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" id="mimbarNotificationTest" onclick="mimbarTestNotification()" aria-label="Test MIMBAR notification" title="Test notification"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
  <section class="home-compact-hero">
@@ -4201,7 +4201,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=122',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=156',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
@@ -7883,30 +7883,7 @@ window.mimbarTestNotification = async function(){
 </script>
 
 
-<style id="mimbar-v155-mobile-notification-and-prayer-info-position">
-/* v155: expose the notification control on the compact installed-app header. */
-@media(max-width:700px){
- body.home-lock .topright .roundbtn#mimbarNotificationTest{
-  display:grid!important;visibility:visible!important;opacity:1!important;
-  width:34px!important;height:34px!important;min-width:34px!important;
-  border:1px solid #e6d39e!important;border-radius:50%!important;
-  background:#fffefa!important;color:#174c38!important;
-  font-size:17px!important;line-height:1!important;
- }
-}
-/* Keep the prayer-source info control at the card's upper-right edge, not between the prayer and countdown. */
-#home .prayer-count-card{position:relative!important}
-#home .prayer-eyebrow{display:block!important;padding-right:0!important}
-#home .prayer-eyebrow .mimbar-info-button{
- position:absolute!important;top:12px!important;right:12px!important;
- display:grid!important;place-items:center!important;
- width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;
- margin:0!important;z-index:5!important;
-}
-@media(max-width:700px){
- #home .prayer-eyebrow .mimbar-info-button{top:10px!important;right:10px!important;width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important}
-}
-</style>
+
 
 </body></html>
 <style id="mimbar-v104-spacious-home">
@@ -8278,3 +8255,26 @@ body.home-lock #home #homeExploreSection .home-explore-intro h2{
   background:none!important;
 }
 </style>
+
+<style id="mimbar-v156-final-mobile-notification-and-prayer-info">
+@media(max-width:700px){
+ body.home-lock .topbar .topright .roundbtn#mimbarNotificationTest{
+  display:grid!important;visibility:visible!important;opacity:1!important;
+  flex:0 0 34px!important;width:34px!important;height:34px!important;
+  min-width:34px!important;min-height:34px!important;
+  border:1px solid #e6d39e!important;border-radius:50%!important;
+  background:#fffefa!important;color:#174c38!important;box-shadow:0 2px 5px #0002!important;
+ }
+ body.home-lock .topbar .topright .roundbtn#mimbarNotificationTest svg{display:block!important;width:19px!important;height:19px!important}
+}
+#home .prayer-count-card{position:relative!important}
+#home .prayer-count-card .prayer-eyebrow{display:block!important;padding-right:0!important}
+#home .prayer-count-card .prayer-eyebrow .mimbar-info-button{
+ position:absolute!important;top:10px!important;right:12px!important;display:grid!important;place-items:center!important;margin:0!important;
+ width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;z-index:6!important;
+}
+@media(max-width:700px){
+ #home .prayer-count-card .prayer-eyebrow .mimbar-info-button{top:10px!important;right:10px!important;width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important}
+}
+</style>
+
