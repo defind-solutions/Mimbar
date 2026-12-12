@@ -419,7 +419,12 @@ def main():
     # KHEU/MORA homepages; search indexing alone misses newly published items.
     stats["officialListingPagesRead"] = 0
     stats["officialAnnouncementLinksDiscovered"] = 0
-    for listing_url in ("https://www.kheu.gov.bn/", "https://www.mora.gov.bn/"):
+    for listing_url in (
+        "https://www.kheu.gov.bn/SitePages/Semua%20Berita.aspx",
+        "https://www.mora.gov.bn/all-news/",
+        "https://www.kheu.gov.bn/",
+        "https://www.mora.gov.bn/",
+    ):
         try:
             listing_final, listing_raw = fetch(listing_url, timeout=15)
             if not host_ok(listing_final):
