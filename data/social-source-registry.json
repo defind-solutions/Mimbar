@@ -102,6 +102,14 @@
       "url": "https://www.instagram.com/beliamasjidprihatin_2.0/",
       "status": "historical-candidate",
       "sourceEvidence": "Mentioned in an official MORA news article in 2021; current ownership/activity not re-verified."
+    },
+    {
+      "id": "pdi-pppq-mabims-telegram",
+      "platform": "telegram",
+      "username": "pppq_mabims",
+      "url": "https://t.me/s/pppq_mabims",
+      "status": "institutional-channel-candidate",
+      "sourceEvidence": "Public Telegram channel identifies itself as Pusat Pengajian dan Penyebaran Al-Quran MABIMS, Kementerian Hal Ehwal Ugama, Negara Brunei Darussalam. Individual event posts still require explicit date and Brunei venue evidence."
     }
   ]
 }
