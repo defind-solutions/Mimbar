@@ -110,6 +110,14 @@
       "url": "https://t.me/s/pppq_mabims",
       "status": "institutional-channel-candidate",
       "sourceEvidence": "Public Telegram channel identifies itself as Pusat Pengajian dan Penyebaran Al-Quran MABIMS, Kementerian Hal Ehwal Ugama, Negara Brunei Darussalam. Individual event posts still require explicit date and Brunei venue evidence."
+    },
+    {
+      "id": "kheu-brunei-instagram",
+      "platform": "instagram",
+      "username": "kheu.brunei",
+      "url": "https://www.instagram.com/kheu.brunei/",
+      "status": "official-government-source-confirmed",
+      "sourceEvidence": "KHEU/MORA official announcements identify @kheu.brunei as the Ministry's official Instagram livestream account; see https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=5060 and https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=5067."
     }
   ]
 }
