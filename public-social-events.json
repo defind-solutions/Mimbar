@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-12T08:15:06.072876+00:00",
+  "generatedAt": "2026-12-12T09:47:11.209989+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -296,9 +296,9 @@
   "diagnostics": {
     "mosquesInDirectory": 119,
     "queries": 33,
-    "searchPagesRead": 0,
+    "searchPagesRead": 29,
     "rssSearches": 4,
-    "searchErrors": 29,
+    "searchErrors": 0,
     "profilesDiscovered": 35,
     "profilesRead": 18,
     "postsRead": 0,
@@ -311,8 +311,8 @@
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
     "telegramPagesRead": 14,
-    "telegramPostsRead": 226,
-    "telegramPageMessageIdCount": 226,
+    "telegramPostsRead": 225,
+    "telegramPageMessageIdCount": 225,
     "telegramPaginationStopEmptyPage": 1,
     "telegramPaginationStopMissingIds": 0,
     "telegramPaginationStopDuplicatePage": 0,
@@ -320,9 +320,9 @@
     "telegramEventsFound": 0,
     "telegramPostsRejectedNonBrunei": 0,
     "telegramTrustedChannelPosts": 0,
-    "telegramPostsWithEventTerms": 59,
+    "telegramPostsWithEventTerms": 61,
     "telegramPostsWithDates": 6,
-    "telegramPostsRejectedNoEventTerms": 167,
+    "telegramPostsRejectedNoEventTerms": 164,
     "telegramPostsRejectedNoDate": 10,
     "telegramPostsRejectedPastOrOutsideWindow": 6,
     "telegramPostsAccepted": 0,
@@ -332,7 +332,7 @@
     "officialSearchQueries": 8,
     "officialListingPagesRead": 3,
     "officialAnnouncementLinksDiscovered": 11,
-    "telegramPostsRejectedForeignPlace": 43,
+    "telegramPostsRejectedForeignPlace": 45,
     "pastEventsRemoved": 0
   },
   "note": "Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."
