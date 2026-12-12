@@ -428,9 +428,10 @@ def main():
     stats["officialListingPagesRead"] = 0
     stats["officialAnnouncementLinksDiscovered"] = 0
     for listing_url in (
-        "https://www.kheu.gov.bn/SitePages/Semua%20Berita.aspx",
+        # The legacy KHEU SharePoint listing was retired (HTTP 404). Prefer
+        # the current MORA WordPress listing and its RSS discovery endpoint.
         "https://www.mora.gov.bn/all-news/",
-        "https://www.kheu.gov.bn/",
+        "https://www.mora.gov.bn/category/news/",
         "https://www.mora.gov.bn/",
     ):
         try:
@@ -466,6 +467,30 @@ def main():
         except Exception as listing_exc:
             stats["blockedOrUnavailable"] += 1
             print("Official KHEU/MORA homepage discovery unavailable:", listing_url, str(listing_exc)[:140])
+
+    # Read the current first-party MORA news RSS separately. This avoids
+    # depending on the retired KHEU SharePoint listing or search-engine indexing.
+    mora_rss_url = "https://www.mora.gov.bn/category/news/feed/"
+    try:
+        rss_final, rss_raw = fetch(mora_rss_url, timeout=15)
+        root = ET.fromstring(rss_raw)
+        rss_items = root.findall(".//item")
+        social_sources.append({"platform":"Official MORA RSS","url":mora_rss_url,
+                               "discoveredFrom":"https://www.mora.gov.bn/all-news/",
+                               "status":"public-feed-readable","itemsRead":len(rss_items)})
+        stats["moraRssItemsRead"] = len(rss_items)
+        for item in rss_items[:50]:
+            link = (item.findtext("link") or "").strip()
+            title = (item.findtext("title") or "").strip()
+            if link and host_ok(link):
+                before = len(candidate_urls)
+                add_result({"url":link,"title":title or "MORA official news announcement"})
+                if len(candidate_urls) > before:
+                    stats["officialAnnouncementLinksDiscovered"] += 1
+    except Exception as rss_exc:
+        stats["moraRssItemsRead"] = 0
+        stats["blockedOrUnavailable"] += 1
+        print("Official MORA RSS unavailable:",str(rss_exc)[:160])
 
     # Search-index fallback: four district-wide searches rather than 119
     # serially rate-limited requests. Only direct social URLs are accepted.
@@ -555,7 +580,7 @@ def main():
             channel_messages=[]
             seen_message_ids=set()
             page_url=telegram_url
-            for page_index in range(4):
+            for page_index in range(8):
                 page_final,raw=fetch(page_url,timeout=15)
                 if not host_ok(page_final):break
                 if page_index==0:
@@ -597,9 +622,9 @@ def main():
                     break
                 oldest=min(ids)
                 page_url="https://t.me/s/"+channel+"?before="+str(oldest)
-                if page_index==3:
+                if page_index==7:
                     stats["telegramPaginationStopPageCap"]+=1
-                    print("Telegram pagination reached four-page cap",channel,"oldest message ID",oldest)
+                    print("Telegram pagination reached eight-page cap",channel,"oldest message ID",oldest)
             for message in channel_messages:
                 post_text=re.sub(r"\s+"," ",message.get("text","")).strip()
                 if not post_text:continue
