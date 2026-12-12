@@ -341,6 +341,8 @@ def main():
         elif source_platform=="facebook":url=f"https://www.facebook.com/{username}/"
         elif source_platform=="tiktok":url=f"https://www.tiktok.com/@{username}"
         elif source_platform in ("x","twitter"):url=f"https://x.com/{username}"
+        elif source_platform=="telegram":url=f"https://t.me/s/{username}"
+        elif source_platform=="youtube":url=f"https://www.youtube.com/@{username}"
         else:continue
         add_result({"url":url,"title":"Known public-profile candidate"})
     add_result({"url":"https://linktr.ee/pdi_kheu","title":"Official Pusat Da'wah Islamiah social hub"})
