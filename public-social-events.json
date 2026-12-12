@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-12T09:47:11.209989+00:00",
+  "generatedAt": "2026-12-12T12:08:57.845594+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -45,6 +45,13 @@
       "url": "https://unitceramah.blogspot.com/",
       "discoveredFrom": "https://linktr.ee/pdi_kheu",
       "status": "public-feed-readable"
+    },
+    {
+      "platform": "Official MORA RSS",
+      "url": "https://www.mora.gov.bn/category/news/feed/",
+      "discoveredFrom": "https://www.mora.gov.bn/all-news/",
+      "status": "public-feed-readable",
+      "itemsRead": 10
     },
     {
       "platform": "Instagram",
@@ -251,14 +258,14 @@
     },
     {
       "platform": "Official website",
-      "url": "https://www.kheu.gov.bn/ceramah-dan-kursus/",
+      "url": "https://www.mora.gov.bn/ceramah-dan-kursus/",
       "discoveredFrom": "Official-domain announcement search",
       "status": "public-page-candidate",
-      "publisher": "KHEU"
+      "publisher": "MORA"
     },
     {
       "platform": "Official website",
-      "url": "https://www.mora.gov.bn/ceramah-dan-kursus/",
+      "url": "https://www.mora.gov.bn/musabaqah-the-33rd-international-quran-competition-iqc-kaherah-republik-arab-mesir-05-09-disember-2026/",
       "discoveredFrom": "Official-domain announcement search",
       "status": "public-page-candidate",
       "publisher": "MORA"
@@ -304,15 +311,15 @@
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 16,
+    "blockedOrUnavailable": 15,
     "whatsappChannelsDiscovered": 1,
     "whatsappChannelProfilesRead": 1,
     "whatsappChannelPostsRead": 0,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
-    "telegramPagesRead": 14,
-    "telegramPostsRead": 225,
-    "telegramPageMessageIdCount": 225,
+    "telegramPagesRead": 26,
+    "telegramPostsRead": 446,
+    "telegramPageMessageIdCount": 446,
     "telegramPaginationStopEmptyPage": 1,
     "telegramPaginationStopMissingIds": 0,
     "telegramPaginationStopDuplicatePage": 0,
@@ -320,11 +327,11 @@
     "telegramEventsFound": 0,
     "telegramPostsRejectedNonBrunei": 0,
     "telegramTrustedChannelPosts": 0,
-    "telegramPostsWithEventTerms": 61,
-    "telegramPostsWithDates": 6,
-    "telegramPostsRejectedNoEventTerms": 164,
-    "telegramPostsRejectedNoDate": 10,
-    "telegramPostsRejectedPastOrOutsideWindow": 6,
+    "telegramPostsWithEventTerms": 116,
+    "telegramPostsWithDates": 10,
+    "telegramPostsRejectedNoEventTerms": 330,
+    "telegramPostsRejectedNoDate": 26,
+    "telegramPostsRejectedPastOrOutsideWindow": 10,
     "telegramPostsAccepted": 0,
     "mosqueNameSearchQueries": 17,
     "officialPagesRead": 12,
@@ -332,7 +339,8 @@
     "officialSearchQueries": 8,
     "officialListingPagesRead": 3,
     "officialAnnouncementLinksDiscovered": 11,
-    "telegramPostsRejectedForeignPlace": 45,
+    "moraRssItemsRead": 10,
+    "telegramPostsRejectedForeignPlace": 80,
     "pastEventsRemoved": 0
   },
   "note": "Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."
