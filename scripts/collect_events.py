@@ -74,6 +74,42 @@ def fetch(url):
         return res.read()
 
 events = {}
+
+# Official JAMA'AT RBAF calendar: dated Halaqah Jumaat entries published by
+# the Brunei Ministry of Defence's Religious Affairs Directorate. The detail
+# pages do not state a venue or speaker, so those fields are deliberately blank.
+JAMAAT_EVENTS = [
+    ("2026-12-18", "https://agamaabdb.mindef.gov.bn/mc-events/halaqah-jumaat/?mc_id=6"),
+    ("2026-12-25", "https://agamaabdb.mindef.gov.bn/mc-events/halaqah-jumaat/?mc_id=7"),
+    ("2027-01-01", "https://agamaabdb.mindef.gov.bn/mc-events/halaqah-jumaat/?mc_id=8"),
+]
+for event_date, source_url in JAMAAT_EVENTS:
+    try:
+        response = fetch(source_url).decode("utf-8", errors="replace")
+        title_match = re.search(r"<title[^>]*>(.*?)</title>", response, re.I | re.S)
+        page_title = unescape(re.sub(r"<[^>]+>", " ", title_match.group(1))).strip() if title_match else ""
+        date_match = re.search(r"(\d{1,2})/(\d{1,2})/(20\d{2})", page_title)
+        if "Halaqah Jumaat" not in page_title or not date_match:
+            raise ValueError("Expected Halaqah Jumaat title and explicit date not found")
+        month_day = tuple(map(int, date_match.groups()))
+        day, month, year = month_day
+        if dt.date(year, month, day).isoformat() != event_date:
+            raise ValueError("Page date does not match the calendar occurrence")
+        events["jamaat-halaqah-jumaat-" + event_date] = {
+            "id": "jamaat-halaqah-jumaat-" + event_date.replace("-", ""),
+            "contentType": "event", "published": True,
+            "title": "Halaqah Jumaat", "eventDate": event_date, "endDate": event_date,
+            "venue": "",
+            "organiser": "Jabatanarah Agama Angkatan Bersenjata Diraja Brunei (JAMA'AT RBAF), Kementerian Pertahanan",
+            "sourceName": "JAMA'AT RBAF — official Ministry of Defence calendar",
+            "sourceUrl": source_url,
+            "description": "Dated Halaqah Jumaat listing on the official JAMA'AT RBAF calendar. Venue and speaker are not specified on the event detail page.",
+            "sourceTier": "official-government-calendar",
+            "verificationStatus": "official-calendar-listing-venue-unspecified",
+            "collectedAt": dt.datetime.now(dt.timezone.utc).isoformat()
+        }
+    except Exception as jamaat_exc:
+        print("JAMA'AT calendar occurrence unavailable or unverified:", event_date, str(jamaat_exc)[:140])
 # Explicitly verified event-calendar entries are kept as seeds so a temporary
 # search-index outage cannot erase them from the published feed.
 SEED_EVENTS = [
