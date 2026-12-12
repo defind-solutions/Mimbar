@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-12T05:56:46.697890+00:00",
+  "generatedAt": "2026-12-12T06:08:00.588528+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -13,6 +13,12 @@
     {
       "platform": "Public web",
       "url": "http://www.mora.gov.bn/",
+      "discoveredFrom": "https://linktr.ee/pdi_kheu",
+      "status": "public-link-discovered"
+    },
+    {
+      "platform": "WhatsApp",
+      "url": "https://whatsapp.com/channel/0029VbAW8DxGzzKKDzszhX0m",
       "discoveredFrom": "https://linktr.ee/pdi_kheu",
       "status": "public-link-discovered"
     },
@@ -153,6 +159,13 @@
       "publisher": "MORA"
     },
     {
+      "platform": "WhatsApp",
+      "url": "https://whatsapp.com/channel/0029VbAW8DxGzzKKDzszhX0m",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Linked from official Pusat Da'wah Islamiah social hub"
+    },
+    {
       "platform": "Official website",
       "url": "http://www.kheu.gov.bn/SitePages/Bahan%20Terbitan/TPDI_Utama.aspx",
       "discoveredFrom": "Official-domain announcement search",
@@ -286,12 +299,15 @@
     "searchPagesRead": 29,
     "rssSearches": 4,
     "searchErrors": 0,
-    "profilesDiscovered": 34,
-    "profilesRead": 17,
+    "profilesDiscovered": 35,
+    "profilesRead": 18,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
     "blockedOrUnavailable": 16,
+    "whatsappChannelsDiscovered": 1,
+    "whatsappChannelProfilesRead": 1,
+    "whatsappChannelPostsRead": 0,
     "telegramChannelsDiscovered": 4,
     "telegramChannelsRead": 4,
     "telegramPagesRead": 4,
