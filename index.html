@@ -3485,7 +3485,7 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
 </aside>
 <main>
- <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="roundbtn" id="mimbarNotificationTest" onclick="mimbarTestNotification()" aria-label="Test MIMBAR notification" title="Test notification"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button><button class="avatar" onclick="go('saved')">M</button></div></header>
+ <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button class="notification-button" id="mimbarNotificationTest" onclick="mimbarTestNotification()" aria-label="Test MIMBAR notification" title="Test notification"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
  <section class="home-compact-hero">
@@ -4201,7 +4201,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=156',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=158',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
@@ -8307,5 +8307,26 @@ body.home-lock .topbar .topright #mimbarNotificationTest{
     flex-basis:34px!important;width:34px!important;height:34px!important;
     min-width:34px!important;min-height:34px!important;
   }
+}
+</style>
+
+
+<style id="mimbar-v158-notification-test-control">
+/* v158: the notification test control must not inherit the header's hidden roundbtn rule. */
+#mimbarNotificationTest.notification-button{
+  appearance:none!important;-webkit-appearance:none!important;
+  display:inline-grid!important;visibility:visible!important;opacity:1!important;
+  place-items:center!important;flex:0 0 40px!important;
+  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+  padding:0!important;margin:0!important;position:relative!important;z-index:50!important;
+  border:1px solid #e6d39e!important;border-radius:50%!important;
+  background:#fffefa!important;color:#174c38!important;
+  box-shadow:0 2px 7px #0002!important;cursor:pointer!important;
+}
+#mimbarNotificationTest.notification-button svg{display:block!important;width:20px!important;height:20px!important}
+#mimbarNotificationTest.notification-button:focus-visible{outline:3px solid #c8a85c!important;outline-offset:3px!important}
+@media(max-width:700px){
+  .topbar .topright{gap:6px!important;flex-wrap:nowrap!important}
+  #mimbarNotificationTest.notification-button{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
 }
 </style>
