@@ -55,9 +55,28 @@ def graph_get(path, params):
 
 def main():
     if not TOKEN or not IG_USER_ID:
-        print("Social collector skipped: configure META_IG_ACCESS_TOKEN and META_IG_USER_ID secrets.")
-        if not OUT.exists():
-            OUT.write_text(json.dumps({"schemaVersion":1,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"events":[],"status":"awaiting_meta_credentials","note":"Instagram sources are configured as candidates; authorised Meta API credentials are required for automated ingestion."}, indent=2)+"\n",encoding="utf-8")
+        missing = [name for name, value in (("META_IG_ACCESS_TOKEN", TOKEN), ("META_IG_USER_ID", IG_USER_ID)) if not value]
+        checked_at = dt.datetime.now(dt.timezone.utc).isoformat()
+        source_status = [
+            {"sourceId": source.get("id"), "platform": source.get("platform"),
+             "username": source.get("username"), "url": source.get("url"),
+             "status": "blocked_missing_meta_credentials",
+             "missingCredentials": missing}
+            for source in REGISTRY.get("sources", []) if source.get("platform") == "instagram"
+        ]
+        payload = {
+            "schemaVersion": 1, "generatedAt": checked_at,
+            "collector": "MIMBAR authorised Meta Instagram Business Discovery",
+            "events": [], "status": "awaiting_meta_credentials",
+            "diagnostics": {"instagramSourcesConfigured": len(source_status),
+                            "instagramProfilesRead": 0, "postsRead": 0,
+                            "eventsFound": 0, "blockedOrUnavailable": len(source_status),
+                            "missingCredentials": missing},
+            "sourceChecks": source_status,
+            "note": "No Instagram accounts were queried. Configure the missing GitHub Actions secrets and grant the token-owning professional Instagram account the required Meta Business Discovery access. A successful workflow exit does not mean Instagram posts were collected."
+        }
+        OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+        print("Social collector blocked:", json.dumps(payload["diagnostics"]))
         return
     events = {}
     for source in REGISTRY["sources"]:
