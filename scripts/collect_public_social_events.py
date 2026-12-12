@@ -307,7 +307,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in social.get("sources",[]) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -534,18 +534,46 @@ def main():
         channel_name=urllib.parse.urlparse(telegram_url).path.split("/")[-1] or "Telegram"
         social_sources.append({"platform":"Telegram","url":telegram_url,"discoveredFrom":"Public Brunei Telegram discovery","status":"public-preview-candidate","channel":channel_name})
         try:
-            final,raw=fetch(telegram_url,timeout=15)
-            if not host_ok(final):continue
-            stats["telegramChannelsRead"]+=1
-            page=raw.decode("utf-8",errors="replace")
-            parser=TelegramParser()
-            try:
-                parser.feed(page)
-                parser.close()
-            except Exception as parse_exc:
-                print("Telegram message parser warning:",str(parse_exc)[:120])
-            channel=(urllib.parse.urlparse(final).path.split("/")[-1] or "Telegram")
-            for message in parser.messages:
+            # Telegram's public preview is paginated. Reading only /s/<channel>
+            # sees the newest page and can miss still-upcoming announcements posted
+            # earlier. Walk back by the oldest message ID, with a strict page cap.
+            final=telegram_url
+            channel=urllib.parse.urlparse(telegram_url).path.split("/")[-1] or "Telegram"
+            channel_messages=[]
+            seen_message_ids=set()
+            page_url=telegram_url
+            for page_index in range(4):
+                page_final,raw=fetch(page_url,timeout=15)
+                if not host_ok(page_final):break
+                if page_index==0:
+                    final=page_final
+                    stats["telegramChannelsRead"]+=1
+                stats["telegramPagesRead"]=stats.get("telegramPagesRead",0)+1
+                parser=TelegramParser()
+                try:
+                    parser.feed(raw.decode("utf-8",errors="replace"))
+                    parser.close()
+                except Exception as parse_exc:
+                    print("Telegram message parser warning:",str(parse_exc)[:120])
+                page_messages=parser.messages
+                if not page_messages:break
+                added=0
+                for item in page_messages:
+                    post_key=item.get("data_post") or item.get("post_url")
+                    if not post_key or post_key in seen_message_ids:continue
+                    seen_message_ids.add(post_key)
+                    channel_messages.append(item)
+                    added+=1
+                # data-post is channel/message-id; use the oldest numeric ID
+                # from this page as Telegram's exclusive before cursor.
+                ids=[]
+                for item in page_messages:
+                    raw_id=(item.get("data_post") or "").rsplit("/",1)[-1]
+                    if raw_id.isdigit():ids.append(int(raw_id))
+                if not ids or added==0:break
+                oldest=min(ids)
+                page_url="https://t.me/s/"+channel+"?before="+str(oldest)
+            for message in channel_messages:
                 post_text=re.sub(r"\s+"," ",message.get("text","")).strip()
                 if not post_text:continue
                 stats["telegramPostsRead"]+=1
