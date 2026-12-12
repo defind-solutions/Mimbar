@@ -580,7 +580,7 @@ def main():
             channel_messages=[]
             seen_message_ids=set()
             page_url=telegram_url
-            for page_index in range(8):
+            for page_index in range(24):
                 page_final,raw=fetch(page_url,timeout=15)
                 if not host_ok(page_final):break
                 if page_index==0:
@@ -622,7 +622,7 @@ def main():
                     break
                 oldest=min(ids)
                 page_url="https://t.me/s/"+channel+"?before="+str(oldest)
-                if page_index==7:
+                if page_index==23:
                     stats["telegramPaginationStopPageCap"]+=1
                     print("Telegram pagination reached eight-page cap",channel,"oldest message ID",oldest)
             for message in channel_messages:
@@ -639,21 +639,12 @@ def main():
                 # after source discovery. Treat channel identity as local context
                 # when a post omits a district/mosque name; event-date and event-term
                 # checks still apply, so general posts do not become events.
-                trusted_brunei_channels={
-                    "infomajlisilmubrunei",
-                    "bruneinegarazikir",
-                    "govbnofficial",
-                    "infomaulid",
-                }
-                # Reject explicit foreign event locations even when a Brunei-based
-                # channel reposts the announcement. This prevents cross-posts from
-                # @infomaulid being mislabelled as Brunei mosque events.
                 if FOREIGN_EVENT_PLACE.search(post_text):
                     stats["telegramPostsRejectedForeignPlace"] = stats.get("telegramPostsRejectedForeignPlace", 0) + 1
                     if stats["telegramPostsRejectedForeignPlace"] <= 12:
                         print("Telegram foreign-location event excluded:", channel, repr(post_text[:240]))
                     continue
-                if not brunei_places.search(post_text) and not any(rx.search(post_text) for rx in brunei_mosque_names) and channel.lower() not in trusted_brunei_channels:
+                if not brunei_places.search(post_text) and not any(rx.search(post_text) for rx in brunei_mosque_names):
                     stats["telegramPostsRejectedNonBrunei"]+=1
                     continue
                 # Inspect cue-qualified historical dates too, so old announcements
@@ -680,7 +671,7 @@ def main():
                 title=re.sub(r"\s+"," ",clean_post).strip(" |•-")[:180]
                 identity=hashlib.sha256((title.lower()+"|"+start.isoformat()+"|"+post_url).encode()).hexdigest()[:16]
                 events["telegram-"+identity]={
-                    "id":"telegram-"+identity,"contentType":"event","published":True,
+                    "id":"telegram-"+identity,"contentType":"event","published":False,
                     "title":title[:220],"eventDate":start.isoformat(),"endDate":start.isoformat(),
                     "venue":"","organiser":"Public Telegram announcement — verify with organiser",
                     "sourceName":"Telegram · @"+channel,"sourceUrl":post_url,
@@ -690,7 +681,6 @@ def main():
                 }
                 stats["telegramEventsFound"]+=1
                 stats["telegramPostsAccepted"]+=1
-                if channel.lower() in {"infomajlisilmubrunei","bruneinegarazikir"}:stats["telegramTrustedChannelPosts"]+=1
         except Exception as tg_exc:
             stats["blockedOrUnavailable"]+=1
             print("Public Telegram preview unavailable:",telegram_url,str(tg_exc)[:140])
