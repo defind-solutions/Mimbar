@@ -8278,3 +8278,34 @@ body.home-lock #home #homeExploreSection .home-explore-intro h2{
 }
 </style>
 
+
+<style id="mimbar-v157-notification-button-visibility-fix">
+/* Keep the notification test control visible in the compact installed-PWA header. */
+#mimbarNotificationTest,
+body.home-lock #mimbarNotificationTest,
+body.home-lock .topbar .topright #mimbarNotificationTest{
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  flex:0 0 38px!important;
+  width:38px!important;height:38px!important;
+  min-width:38px!important;min-height:38px!important;
+  place-items:center!important;
+  z-index:20!important;
+  border:1px solid #e6d39e!important;
+  border-radius:50%!important;
+  background:#fffefa!important;
+  color:#174c38!important;
+  box-shadow:0 2px 6px #0002!important;
+}
+#mimbarNotificationTest svg{display:block!important;width:19px!important;height:19px!important;visibility:visible!important;opacity:1!important}
+@media(max-width:700px){
+  #mimbarNotificationTest,
+  body.home-lock #mimbarNotificationTest,
+  body.home-lock .topbar .topright #mimbarNotificationTest{
+    flex-basis:34px!important;width:34px!important;height:34px!important;
+    min-width:34px!important;min-height:34px!important;
+  }
+}
+</style>
