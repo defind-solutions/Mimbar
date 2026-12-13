@@ -1,0 +1,1034 @@
+{
+  "schemaVersion": 1,
+  "registryName": "MIMBAR Individual Mosque & Mosque-Community Social Source Registry",
+  "generatedAt": "2026-12-13",
+  "districts": [
+    "Brunei-Muara",
+    "Tutong",
+    "Belait",
+    "Temburong"
+  ],
+  "directorySource": {
+    "name": "MORA/JHEM 2026 supplemental facility list",
+    "url": "https://www.mora.gov.bn/SiteCollectionDocuments/Senarai%20masjid%20yang%20ada%20pengurusan%20jenazah.pdf",
+    "note": "119 named facilities are carried forward from the existing directory registry; this supplemental facilities list is not treated as a live master register."
+  },
+  "discoveryPolicy": "Do not invent or infer social handles. An account is official only after an official website cross-link or direct confirmation. Candidate pages remain candidates. Never publish an event without an explicit event date and Brunei venue evidence. Private groups and login-gated content are excluded.",
+  "facilities": [
+    {
+      "id": "masjid-omar-ali-saifuddien",
+      "name": "Masjid Omar Ali Saifuddien",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [
+        {
+          "sourceId": "mosas-instagram",
+          "platform": "instagram",
+          "url": "https://www.instagram.com/official_moas/",
+          "status": "user-confirmed-public-profile"
+        },
+        {
+          "sourceId": "info-majlis-ilmu-masjid-brunei-telegram",
+          "platform": "telegram",
+          "url": "https://t.me/s/InfoMajlisIlmuBrunei",
+          "status": "public-preview-discovered"
+        }
+      ],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "jame-asr-hassanil-bolkiah",
+      "name": "Jame’ ‘Asr Hassanil Bolkiah",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidalameerahalhajjahmaryamkampongjerudong",
+      "name": "Masjid Al-Ameerah Al-Hajjah Maryam, Kampong Jerudong",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidmohamedbolkiahkampongserusop",
+      "name": "Masjid Mohamed Bolkiah, Kampong Serusop",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-perpindahan-lambak-kanan",
+      "name": "Masjid Perpindahan Lambak Kanan",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidsultansharifalimukimsengkurong",
+      "name": "Masjid Sultan Sharif Ali, Mukim Sengkurong",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-al-muhtadee-billah-kampong-sungai-kebun",
+      "name": "Masjid Al-Muhtadee Billah, Kampong Sungai Kebun",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-setia-ali-pekan-muara",
+      "name": "Masjid Setia Ali, Pekan Muara",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-duli-raja-isteri-pengiran-anak-damit-mukim-kilanas",
+      "name": "Masjid Duli Raja Isteri Pengiran Anak Damit, Mukim Kilanas",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-ash-shaliheen",
+      "name": "Masjid Ash-Shaliheen",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidpengiranmudaabdulmalikkampongtungkukatok",
+      "name": "Masjid Pengiran Muda ‘Abdul Malik, Kampong Tungku/Katok",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidpengiranmudaabdulmateenkampongmulaut",
+      "name": "Masjid Pengiran Muda ‘Abdul Mateen, Kampong Mulaut",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongbelimbingsubok",
+      "name": "Masjid Kampong Belimbing, Subok",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkamponglambak",
+      "name": "Masjid Kampong Lambak",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-salambigar",
+      "name": "Masjid Kampong Salambigar",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidsufribolkiahperpindahanberakas",
+      "name": "Masjid Sufri Bolkiah, Perpindahan Berakas",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjiddulipengiranmudamahkotapengiranmudahajialmuhtadeebillahkam",
+      "name": "Masjid Duli Pengiran Muda Mahkota Pengiran Muda Haji Al-Muhtadee Billah, Kampong Tamoi",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-universiti-brunei-darussalam",
+      "name": "Masjid Universiti Brunei Darussalam",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-limau-manis",
+      "name": "Masjid Kampong Limau Manis",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-bunut",
+      "name": "Masjid Kampong Bunut",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-jubli-perak-sultan-haji-hassanal-bolkiah-kampong-jangsak",
+      "name": "Masjid Jubli Perak Sultan Haji Hassanal Bolkiah, Kampong Jangsak",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidperdanawangsahajimohammadkampongsetia",
+      "name": "Masjid Perdana Wangsa Haji Mohammad, Kampong Setia",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongserdang",
+      "name": "Masjid Kampong Serdang",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongpintumalim",
+      "name": "Masjid Kampong Pintu Malim",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-kapok",
+      "name": "Masjid Kampong Kapok",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-batu-marang",
+      "name": "Masjid Kampong Batu Marang",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-hassanal-bolkiah-kampong-mentiri",
+      "name": "Masjid Hassanal Bolkiah, Kampong Mentiri",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-lumapas",
+      "name": "Masjid Kampong Lumapas",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-sungai-hanching",
+      "name": "Masjid Kampong Sungai Hanching",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-pulaie",
+      "name": "Masjid Kampong Pulaie",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-skim-tanah-kurnia-rakyat-jati-kampong-lambak-kiri",
+      "name": "Masjid Skim Tanah Kurnia Rakyat Jati Kampong Lambak Kiri",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongperpindahanmatamatagadong",
+      "name": "Masjid Kampong Perpindahan Mata-Mata, Gadong",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongberibi",
+      "name": "Masjid Kampong Beribi",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongmasin",
+      "name": "Masjid Kampong Masin",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidassalaamkampongjunjongan",
+      "name": "Masjid As Salaam, Kampong Junjongan",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-pengkalan-batu",
+      "name": "Masjid Kampong Pengkalan Batu",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-panchor-murai",
+      "name": "Masjid Kampong Panchor Murai",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-paduka-seri-begawan-sultan-omar-ali-saifuddien-kampong-katimahar",
+      "name": "Masjid Paduka Seri Begawan Sultan Omar Ali Saifuddien, Kampong Katimahar",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-kilanas",
+      "name": "Masjid Kampong Kilanas",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-bengkurong",
+      "name": "Masjid Kampong Bengkurong",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidyayasansultanhajihassanalbolkiahkampongbolkiah",
+      "name": "Masjid Yayasan Sultan Haji Hassanal Bolkiah, Kampong Bolkiah",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongkasat",
+      "name": "Masjid Kampong Kasat",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongputat",
+      "name": "Masjid Kampong Putat",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-menunggol",
+      "name": "Masjid Kampong Menunggol",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidpehindatuimamhajiabdulmoktikampongburongpingaiayer",
+      "name": "Masjid Pehin Datu Imam Haji Abdul Mokti, Kampong Burong Pingai Ayer",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongpelambayan",
+      "name": "Masjid Kampong Pelambayan",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongpudak",
+      "name": "Masjid Kampong Pudak",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongsungaibesar",
+      "name": "Masjid Kampong Sungai Besar",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongsungaibunga",
+      "name": "Masjid Kampong Sungai Bunga",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-perpindahan-serasa",
+      "name": "Masjid Kampong Perpindahan Serasa",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-tanah-jambu",
+      "name": "Masjid Kampong Tanah Jambu",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-sungai-buloh",
+      "name": "Masjid Kampong Sungai Buloh",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-mentiri",
+      "name": "Masjid Kampong Mentiri",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-raja-isteri-pengiran-anak-hajah-saleha-kampong-rimba-gadong",
+      "name": "Masjid Raja Isteri Pengiran Anak Hajah Saleha, Kampong Rimba, Gadong",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-rashidah-sa-adatul-bolkiah-kampong-sungai-akar",
+      "name": "Masjid Rashidah Sa’adatul Bolkiah, Kampong Sungai Akar",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-jefri-bolkiah-kampong-batong",
+      "name": "Masjid Jefri Bolkiah, Kampong Batong",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidsuriseribegawanrajapengirananakdamitkampongmanggismadang",
+      "name": "Masjid Suri Seri Begawan Raja Pengiran Anak Damit, Kampong Manggis Madang",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-pehin-khatib-abdullah-kampong-kulapis",
+      "name": "Masjid Pehin Khatib Abdullah, Kampong Kulapis",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-ar-rahman-kampong-tanjong-bunut",
+      "name": "Masjid Ar-Rahman Kampong Tanjong Bunut",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidazzakireenmeragang",
+      "name": "Masjid Az-Zakireen Meragang",
+      "district": "Brunei-Muara",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "surau-maktab-teknik-sultan-saiful-rijal",
+      "name": "Surau Maktab Teknik Sultan Saiful Rijal",
+      "district": "Brunei-Muara",
+      "facilityType": "surau",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "surau-polis-gadong",
+      "name": "Surau Polis Gadong",
+      "district": "Brunei-Muara",
+      "facilityType": "surau",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "balai-ibadat-kampong-mata-mata-gadong",
+      "name": "Balai Ibadat Kampong Mata-Mata, Gadong",
+      "district": "Brunei-Muara",
+      "facilityType": "balai-ibadat",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "balaiibadatmukimsaba",
+      "name": "Balai Ibadat Mukim Saba",
+      "district": "Brunei-Muara",
+      "facilityType": "balai-ibadat",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "balai-ibadat-kampong-sungai-pandan",
+      "name": "Balai Ibadat Kampong Sungai Pandan",
+      "district": "Brunei-Muara",
+      "facilityType": "balai-ibadat",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "balaiibadatnurtaqwakampongsungaisiamasujongkelinik",
+      "name": "Balai Ibadat Nur Taqwa Kampong Sungai Siamas/Ujong Kelinik",
+      "district": "Brunei-Muara",
+      "facilityType": "balai-ibadat",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "balaiibadatkampongperamu",
+      "name": "Balai Ibadat Kampong Peramu",
+      "district": "Brunei-Muara",
+      "facilityType": "balai-ibadat",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidhassanalbolkiahpekantutong",
+      "name": "Masjid Hassanal Bolkiah, Pekan Tutong",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidhajiabdulazimkampongluagandudok",
+      "name": "Masjid Haji Abdul Azim, Kampong Luagan Dudok",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkamponglubokpulau",
+      "name": "Masjid Kampong Lubok Pulau",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongkeriam",
+      "name": "Masjid Kampong Keriam",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongsinaut",
+      "name": "Masjid Kampong Sinaut",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-kupang",
+      "name": "Masjid Kampong Kupang",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongbirau",
+      "name": "Masjid Kampong Birau",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidpengiranmudaabdulwakeelmukimkiudang",
+      "name": "Masjid Pengiran Muda ‘Abdul Wakeel, Mukim Kiudang",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidarrahimkampongbukitpanggal",
+      "name": "Masjid Ar-Rahim, Kampong Bukit Panggal",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongpenanjong",
+      "name": "Masjid Kampong Penanjong",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongpenabai",
+      "name": "Masjid Kampong Penabai",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongbukitudal",
+      "name": "Masjid Kampong Bukit Udal",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidrancanganperumahannegarakampongbukitberuang",
+      "name": "Masjid Rancangan Perumahan Negara Kampong Bukit Beruang",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongtelisai",
+      "name": "Masjid Kampong Telisai",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongdanau",
+      "name": "Masjid Kampong Danau",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongtanjongmaya",
+      "name": "Masjid Kampong Tanjong Maya",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongpenapar",
+      "name": "Masjid Kampong Penapar",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkamponglayong",
+      "name": "Masjid Kampong Layong",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongmenengah",
+      "name": "Masjid Kampong Menengah",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkamponglamunin",
+      "name": "Masjid Kampong Lamunin",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongbenutan",
+      "name": "Masjid Kampong Benutan",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongbukit",
+      "name": "Masjid Kampong Bukit",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongbangdalam",
+      "name": "Masjid Kampong Bang Dalam",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidpengirananakisteripengirananaksarahkampongsungaikelugos",
+      "name": "Masjid Pengiran Anak Isteri Pengiran Anak Sarah, Kampong Sungai Kelugos",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-pengiran-anak-haji-mohamed-alam-kampong-sengkarai",
+      "name": "Masjid Pengiran Anak Haji Mohamed Alam, Kampong Sengkarai",
+      "district": "Tutong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "suraukampongbelabauditutupsementara",
+      "name": "Surau Kampong Belabau (Ditutup sementara)",
+      "district": "Tutong",
+      "facilityType": "surau",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "suraukampongmapolditutupsementara",
+      "name": "Surau Kampong Mapol (Ditutup sementara)",
+      "district": "Tutong",
+      "facilityType": "surau",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "balaiibadathajahaminahkamponglongmayan",
+      "name": "Balai Ibadat Hajah Aminah, Kampong Long Mayan",
+      "district": "Tutong",
+      "facilityType": "balai-ibadat",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-mohammad-jamalul-alam-kuala-belait",
+      "name": "Masjid Mohammad Jamalul Alam, Kuala Belait",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-pekan-seria",
+      "name": "Masjid Pekan Seria",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidrancanganperumahannegarakampongpandan",
+      "name": "Masjid Rancangan Perumahan Negara Kampong Pandan",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-zainab-lumut",
+      "name": "Masjid Zainab, Lumut",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-sungai-teraban",
+      "name": "Masjid Kampong Sungai Teraban",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkampongsungailiang",
+      "name": "Masjid Kampong Sungai Liang",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidalmashorkampongsungaimau",
+      "name": "Masjid Al-Mashor, Kampong Sungai Mau",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-bukit-sawat",
+      "name": "Masjid Kampong Bukit Sawat",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidkamponglabi",
+      "name": "Masjid Kampong Labi",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjidskimtanahkurniarakyatjatilorong3selatanseria",
+      "name": "Masjid Skim Tanah Kurnia Rakyat Jati Lorong 3 Selatan Seria",
+      "district": "Belait",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "balaiibadatkampongmelilas",
+      "name": "Balai Ibadat Kampong Melilas",
+      "district": "Belait",
+      "facilityType": "balai-ibadat",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "balaiibadatkampongsukang",
+      "name": "Balai Ibadat Kampong Sukang",
+      "district": "Belait",
+      "facilityType": "balai-ibadat",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "balaiibadatkampongmerangking",
+      "name": "Balai Ibadat Kampong Merangking",
+      "district": "Belait",
+      "facilityType": "balai-ibadat",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-utama-mohammad-salleh-pekan-bangar",
+      "name": "Masjid Utama Mohammad Salleh, Pekan Bangar",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-belais",
+      "name": "Masjid Kampong Belais",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-pengiran-haji-abu-bakar-kampong-bokok",
+      "name": "Masjid Pengiran Haji Abu Bakar, Kampong Bokok",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-batu-apoi",
+      "name": "Masjid Kampong Batu Apoi",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-labu-estate",
+      "name": "Masjid Kampong Labu Estate",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-selangan",
+      "name": "Masjid Kampong Selangan",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-kampong-puni",
+      "name": "Masjid Kampong Puni",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "masjid-rancangan-perumahan-negara-kampong-rataie",
+      "name": "Masjid Rancangan Perumahan Negara Kampong Rataie",
+      "district": "Temburong",
+      "facilityType": "masjid",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "suraukampongpiasaupiasau",
+      "name": "Surau Kampong Piasau-Piasau",
+      "district": "Temburong",
+      "facilityType": "surau",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "balaiibadatkampongsemabat",
+      "name": "Balai Ibadat Kampong Semabat",
+      "district": "Temburong",
+      "facilityType": "balai-ibadat",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    },
+    {
+      "id": "balaiibadatkampongsibut",
+      "name": "Balai Ibadat Kampong Sibut",
+      "district": "Temburong",
+      "facilityType": "balai-ibadat",
+      "socialAccounts": [],
+      "discoveryStatus": "not-yet-discovered"
+    }
+  ],
+  "sources": [
+    {
+      "id": "mosas-instagram",
+      "platform": "instagram",
+      "username": "official_moas",
+      "url": "https://www.instagram.com/official_moas/",
+      "facilityId": "masjid-omar-ali-saifuddien",
+      "facilityName": "Masjid Omar Ali Saifuddien",
+      "district": "Brunei-Muara",
+      "sourceType": "individual-mosque-account",
+      "status": "user-confirmed-public-profile",
+      "evidence": "User-provided public profile screenshot identifies @official_moas with mosque programme posters. Individual posts and dates still require retrieval and verification."
+    },
+    {
+      "id": "masjid-hassanal-bolkiah-pekan-tutong-facebook",
+      "platform": "facebook",
+      "username": "masjidhbt",
+      "url": "https://www.facebook.com/masjidhbt",
+      "facilityId": null,
+      "facilityName": "Masjid Hassanal Bolkiah, Pekan Tutong",
+      "district": "Tutong",
+      "sourceType": "individual-mosque-account",
+      "status": "public-page-candidate",
+      "evidence": "Public page candidate discovered through a Waze listing. Ownership and current activity are not yet confirmed by an official cross-link."
+    },
+    {
+      "id": "info-majlis-ilmu-masjid-brunei-telegram",
+      "platform": "telegram",
+      "username": "InfoMajlisIlmuBrunei",
+      "url": "https://t.me/s/InfoMajlisIlmuBrunei",
+      "facilityId": "masjid-omar-ali-saifuddien",
+      "facilityName": "Masjid Omar Ali Saifuddien / national mosque community",
+      "district": "Brunei-Muara",
+      "sourceType": "mosque-community-channel",
+      "status": "public-preview-discovered",
+      "evidence": "Public Telegram channel description says it shares majlis ilmu information at Masjid Negara Brunei Darussalam and related Islamic activities. Treat individual posts as candidates until dates and venue are checked."
+    }
+  ],
+  "coverage": {
+    "totalFacilities": 119,
+    "facilitiesByDistrict": {
+      "Brunei-Muara": 67,
+      "Tutong": 28,
+      "Belait": 13,
+      "Temburong": 11
+    },
+    "accountsDiscovered": 3,
+    "verifiedOfficialAccounts": 0,
+    "notes": "The 119-facility coverage is a discovery checklist, not proof that all social accounts have been found. Current seeds comprise one user-confirmed public mosque profile, one unverified Facebook page candidate, and one public mosque-community Telegram channel."
+  }
+}
