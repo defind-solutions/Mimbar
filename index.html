@@ -7876,7 +7876,17 @@ body.home-lock #home .home-nearest-launch-copy small {
   document.body.appendChild(el);
   el.querySelector(".mimbar-notif-close").addEventListener("click",close);
   el.querySelector(".mimbar-notif-backdrop").addEventListener("click",close);
-  el.querySelector("#mimbarNotifEnable").addEventListener("click",enable);
+  const enableBtn=el.querySelector("#mimbarNotifEnable");
+  let lastEnableTap=0;
+  const runEnableFromGesture=(event)=>{
+   const now=Date.now();
+   if(now-lastEnableTap<700)return;
+   lastEnableTap=now;
+   if(event&&event.cancelable)event.preventDefault();
+   enable();
+  };
+  enableBtn.addEventListener("pointerup",runEnableFromGesture,{passive:false});
+  enableBtn.addEventListener("click",runEnableFromGesture);
   el.querySelector("#mimbarNotifTest").addEventListener("click",test);
   el.querySelector("#mimbarNotifLocalTest").addEventListener("click",localTest);
   el.querySelector("#mimbarNotifDisable").addEventListener("click",disable);
@@ -8430,3 +8440,11 @@ body.home-lock .topbar .topright #mimbarNotificationTest{
 #mimbarNotificationPanel #mimbarNotifDisable[hidden],#mimbarNotificationPanel #mimbarNotifTest[hidden],#mimbarNotificationPanel #mimbarNotifLocalTest[hidden]{display:none!important}
 </style>
 
+
+<style id="mimbar-notification-tap-target-fix-v2">
+#mimbarNotificationPanel{z-index:2147483000!important;touch-action:pan-y}
+#mimbarNotificationPanel .mimbar-notif-backdrop{z-index:0!important}
+#mimbarNotificationPanel .mimbar-notif-dialog{position:absolute!important;z-index:2!important;pointer-events:auto!important;isolation:isolate}
+#mimbarNotificationPanel .mimbar-notif-actions{position:relative!important;z-index:3!important;pointer-events:auto!important}
+#mimbarNotificationPanel #mimbarNotifEnable{position:relative!important;z-index:4!important;display:block!important;width:100%!important;min-height:58px!important;pointer-events:auto!important;touch-action:manipulation!important;-webkit-user-select:none;user-select:none;cursor:pointer!important}
+</style>
