@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function validPrayerPreferences(data) {
+      return data.prayerPreferences is list
+        && data.prayerPreferences.size() <= 5
+        && data.prayerPreferences.hasOnly(['Subuh', 'Zohor', 'Asar', 'Maghrib', 'Isyak']);
+    }
+    function validDevice(data) {
+      return data.keys().hasOnly([
+          'uid', 'token', 'platform', 'districtOffset', 'appUrl',
+          'timezone', 'prayerPreferences', 'enabled', 'updatedAt'
+        ])
+        && data.uid == request.auth.uid
+        && data.token is string && data.token.size() >= 40 && data.token.size() <= 8192
+        && data.platform in ['Android', 'iOS', 'Desktop', 'Other']
+        && data.districtOffset in [0, 1, 3]
+        && data.appUrl is string && data.appUrl.matches('https://.*')
+        && data.timezone == 'Asia/Brunei'
+        && data.enabled is bool
+        && validPrayerPreferences(data);
+    }
+
+    match /pushDevices/{deviceId} {
+      allow get, list: if false;
+      allow create: if signedIn() && validDevice(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && validDevice(request.resource.data)
+        && request.resource.data.uid == resource.data.uid;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /pushTestRequests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'deviceId', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.deviceId is string
+        && request.resource.data.deviceId.matches('[a-f0-9]{64}')
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt is timestamp;
+      allow get: if signedIn() && resource.data.uid == request.auth.uid;
+      allow list, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
