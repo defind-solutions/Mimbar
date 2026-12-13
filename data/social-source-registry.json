@@ -118,6 +118,14 @@
       "url": "https://www.instagram.com/kheu.brunei/",
       "status": "official-government-source-confirmed",
       "sourceEvidence": "KHEU/MORA official announcements identify @kheu.brunei as the Ministry's official Instagram livestream account; see https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=5060 and https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=5067."
+    },
+    {
+      "id": "pdi-pppq-mabims-youtube",
+      "platform": "youtube",
+      "username": "pppq.mabims",
+      "url": "https://www.youtube.com/@pppq.mabims",
+      "status": "official-telegram-linked",
+      "sourceEvidence": "The official Pusat Pengajian dan Penyebaran Al-Quran MABIMS Telegram channel @pppq_mabims links directly to https://www.youtube.com/@pppq.mabims in its public post and identifies it as the institution's official YouTube account. Individual videos still require explicit event date and Brunei venue evidence."
     }
   ]
 }
