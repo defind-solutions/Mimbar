@@ -27,6 +27,7 @@ async function setup() {
   state.configured = typeof config.vapidPublicKey === "string" && config.vapidPublicKey.length > 30;
   app = getApps().length ? getApp() : initializeApp(firebaseConfig);
   auth = getAuth(app);
+  if (typeof auth.authStateReady === "function") await auth.authStateReady();
   if (!auth.currentUser) await signInAnonymously(auth);
   functions = getFunctions(app, config.functionRegion || "asia-southeast1");
   if (!state.configured) {
