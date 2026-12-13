@@ -7868,7 +7868,7 @@ body.home-lock #home .home-nearest-launch-copy small {
   let el=document.getElementById("mimbarNotificationPanel");
   if(el)return el;
   el=document.createElement("div");el.id="mimbarNotificationPanel";
-  el.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarNotifTitle"><button type="button" class="mimbar-notif-close" aria-label="Close">×</button><div class="mimbar-notif-kicker">MIMBAR SETTINGS</div><h2 id="mimbarNotifTitle">Prayer notifications</h2><p class="mimbar-notif-copy">Register this phone for remote alerts. Remote push can reach your installed app when MIMBAR is closed.</p><div class="mimbar-notif-status" id="mimbarNotifStatus"></div><div class="mimbar-notif-status" id="mimbarNotifRemoteStatus">Checking remote push setup…</div><div class="mimbar-notif-actions"><button type="button" class="mimbar-notif-primary" id="mimbarNotifEnable">Enable & register this phone</button><button type="button" class="mimbar-notif-secondary" id="mimbarNotifTest">Send remote test notification</button><button type="button" class="mimbar-notif-text" id="mimbarNotifLocalTest">Send on-device test</button><button type="button" class="mimbar-notif-text" id="mimbarNotifDisable">Turn off notifications</button></div><p class="mimbar-notif-note">Prayer reminders use the official MORA timetable available in MIMBAR. Missing timetable dates are never estimated.</p></section>';
+  el.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarNotifTitle"><button type="button" class="mimbar-notif-close" aria-label="Close">×</button><div class="mimbar-notif-kicker">MIMBAR SETTINGS</div><h2 id="mimbarNotifTitle">Prayer notifications</h2><p class="mimbar-notif-copy">Register this phone for remote alerts. Remote push can reach your installed app when MIMBAR is closed.</p><div class="mimbar-notif-status" id="mimbarNotifStatus"></div><div class="mimbar-notif-status" id="mimbarNotifRemoteStatus">Checking Firebase push setup…</div><div class="mimbar-prayer-pref" id="mimbarPrayerPreferenceList"><div class="mimbar-prayer-pref-title">Choose prayer alerts</div><label><span>Subuh</span><input type="checkbox" data-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-prayer="Isyak" checked></label></div><div class="mimbar-notif-actions"><button type="button" class="mimbar-notif-primary" id="mimbarNotifEnable">Enable & register this phone</button><button type="button" class="mimbar-notif-secondary" id="mimbarNotifTest">Send remote test notification</button><button type="button" class="mimbar-notif-text" id="mimbarNotifLocalTest">Send on-device test</button><button type="button" class="mimbar-notif-text" id="mimbarNotifDisable">Turn off notifications</button></div><p class="mimbar-notif-note">Prayer reminders use the official MORA timetable available in MIMBAR. Missing timetable dates are never estimated.</p></section>';
   document.body.appendChild(el);
   el.querySelector(".mimbar-notif-close").addEventListener("click",close);
   el.querySelector(".mimbar-notif-backdrop").addEventListener("click",close);
@@ -7876,6 +7876,7 @@ body.home-lock #home .home-nearest-launch-copy small {
   el.querySelector("#mimbarNotifTest").addEventListener("click",test);
   el.querySelector("#mimbarNotifLocalTest").addEventListener("click",localTest);
   el.querySelector("#mimbarNotifDisable").addEventListener("click",disable);
+  el.querySelector("#mimbarPrayerPreferenceList").addEventListener("change",async()=>{try{const selected=[...el.querySelectorAll("[data-prayer]:checked")].map(x=>x.dataset.prayer);if(window.MIMBAR_REMOTE_PUSH)await window.MIMBAR_REMOTE_PUSH.setPrayerPreferences(selected);refresh();}catch(error){console.error(error);notify(error.message||"Could not save prayer preferences.");}});
   return el;
  }
  function refresh(){
@@ -7887,6 +7888,8 @@ body.home-lock #home .home-nearest-launch-copy small {
   el.querySelector("#mimbarNotifRemoteStatus").textContent=remote?(remote.status||"Remote push setup is loading…"):"Remote push client is loading…";
   el.querySelector("#mimbarNotifEnable").disabled=p==="unsupported";
   el.querySelector("#mimbarNotifTest").disabled=p!=="granted"||!remote||!remote.configured;
+  const selected=remote&&Array.isArray(remote.preferences)?remote.preferences:(()=>{try{return JSON.parse(localStorage.getItem("mimbarPrayerPreferences")||'["Subuh","Zohor","Asar","Maghrib","Isyak"]')}catch(e){return ["Subuh","Zohor","Asar","Maghrib","Isyak"]}})();
+  el.querySelectorAll("[data-prayer]").forEach(input=>input.checked=selected.includes(input.dataset.prayer));
  }
  function open(){const el=panel();el.classList.add("open");refresh();}
  function close(){const el=document.getElementById("mimbarNotificationPanel");if(el)el.classList.remove("open");}
@@ -7904,7 +7907,7 @@ body.home-lock #home .home-nearest-launch-copy small {
   try{
    if(!window.MIMBAR_REMOTE_PUSH)throw new Error("Remote push client has not loaded yet.");
    const result=await window.MIMBAR_REMOTE_PUSH.test();
-   refresh();notify("Remote test sent by Firebase to "+result.sent+" registered device(s).");
+   refresh();notify(result.queued?"Remote test is queued. Keep MIMBAR open; it will update when Firebase sends it.":"Remote test sent successfully by Firebase.");
   }catch(e){console.error(e);notify(e.message||"Remote test failed.");refresh();}
  }
  async function localTest(){
