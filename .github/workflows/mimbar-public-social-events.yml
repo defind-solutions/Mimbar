@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/collect_public_social_events.py"
+      - "tests/test_social_venue_filter.py"
       - "data/social-source-registry.json"
       - "data/individual-mosque-social-registry.json"
       - ".github/workflows/mimbar-public-social-events.yml"
