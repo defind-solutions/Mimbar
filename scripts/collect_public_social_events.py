@@ -271,7 +271,7 @@ def has_only_past_explicit_gregorian_dates(text):
     explicit = []
     for match in DATE_RE.finditer(value):
         raw = next((part for part in match.groups() if part), "")
-        if not re.search(r"20\\d{2}", raw):
+        if not re.search(r"20\d{2}", raw):
             continue
         parsed = date_value(raw)
         if parsed:
@@ -281,8 +281,8 @@ def has_only_past_explicit_gregorian_dates(text):
     # loses its year and can be misread as a day/month fragment.
     month_names = r"(?:september|februari|february|november|disember|december|januari|january|oktober|october|august|march|april|julai|june|july|ogos|mac|mei|may|jun)"
     range_re = re.compile(
-        r"\\b(\\d{1,2})\\s*(?:-|–|—|hingga|to)\\s*"
-        r"(\\d{1,2})\\s+(" + month_names + r")\\s+(20\\d{2})M?\\b",
+        r"\b(\d{1,2})\s*(?:-|–|—|hingga|to)\s*"
+        r"(\d{1,2})\s+(" + month_names + r")\s+(20\d{2})M?\b",
         re.I,
     )
     for match in range_re.finditer(value):
