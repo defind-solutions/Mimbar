@@ -7876,9 +7876,7 @@ body.home-lock #home .home-nearest-launch-copy small {
   document.body.appendChild(el);
   el.querySelector(".mimbar-notif-close").addEventListener("click",close);
   el.querySelector(".mimbar-notif-backdrop").addEventListener("click",close);
-  const enableButton=el.querySelector("#mimbarNotifEnable");
-  enableButton.onclick=enable;
-  enableButton.addEventListener("touchend",function(event){if(event.cancelable)event.preventDefault();enable();},{passive:false});
+  el.querySelector("#mimbarNotifEnable").addEventListener("click",enable);
   el.querySelector("#mimbarNotifTest").addEventListener("click",test);
   el.querySelector("#mimbarNotifLocalTest").addEventListener("click",localTest);
   el.querySelector("#mimbarNotifDisable").addEventListener("click",disable);
@@ -8432,9 +8430,3 @@ body.home-lock .topbar .topright #mimbarNotificationTest{
 #mimbarNotificationPanel #mimbarNotifDisable[hidden],#mimbarNotificationPanel #mimbarNotifTest[hidden],#mimbarNotificationPanel #mimbarNotifLocalTest[hidden]{display:none!important}
 </style>
 
-<style id="mimbar-notification-button-touch-fix">
-#mimbarNotificationPanel .mimbar-notif-backdrop{z-index:0;pointer-events:auto}
-#mimbarNotificationPanel .mimbar-notif-dialog{z-index:1;pointer-events:auto;isolation:isolate}
-#mimbarNotificationPanel .mimbar-notif-actions{position:relative;z-index:5;pointer-events:auto}
-#mimbarNotificationPanel #mimbarNotifEnable{position:relative;z-index:6;display:block;width:100%;pointer-events:auto!important;touch-action:manipulation;-webkit-tap-highlight-color:rgba(23,76,56,.18);cursor:pointer}
-</style>
