@@ -1,13 +1,15 @@
-import admin from "firebase-admin";
+import { initializeApp, cert } from "firebase-admin/app";
+import { getFirestore, FieldValue, Timestamp } from "firebase-admin/firestore";
+import { getMessaging } from "firebase-admin/messaging";
 import { readFile } from "node:fs/promises";
 
 const projectId = process.env.FIREBASE_PROJECT_ID || "mimbar-6c060";
 const serviceAccountRaw = process.env.FIREBASE_SERVICE_ACCOUNT;
 if (!serviceAccountRaw) throw new Error("Missing FIREBASE_SERVICE_ACCOUNT GitHub Actions secret.");
 const serviceAccount = JSON.parse(serviceAccountRaw);
-admin.initializeApp({ credential: admin.credential.cert(serviceAccount), projectId });
-const db = admin.firestore();
-const messaging = admin.messaging();
+initializeApp({ credential: cert(serviceAccount), projectId });
+const db = getFirestore();
+const messaging = getMessaging();
 const timetable = JSON.parse(await readFile(new URL("../functions/data/mora-taqwim-2026-12.json", import.meta.url), "utf8"));
 const PRAYERS = ["Subuh", "Zohor", "Asar", "Maghrib", "Isyak"];
 const APP_FALLBACK = "https://defind-solutions.github.io/Mimbar/";
@@ -59,11 +61,11 @@ async function processTests() {
       const device = deviceSnap.data();
       if (!device.enabled || device.uid !== request.uid) throw new Error("This device is not enabled for this account.");
       await sendToDevice(device, "MIMBAR remote test", "Success — this alert was sent through Firebase Cloud Messaging.", "mimbar-remote-test-" + requestDoc.id);
-      await requestDoc.ref.update({ status: "sent", sentAt: admin.firestore.FieldValue.serverTimestamp(), result: "FCM accepted the message." });
+      await requestDoc.ref.update({ status: "sent", sentAt: FieldValue.serverTimestamp(), result: "FCM accepted the message." });
       console.log("Remote test sent to", device.platform || "device", requestDoc.id);
     } catch (error) {
       if (isInvalidToken(error)) await deviceRef.update({ enabled: false, disabledReason: error.code });
-      await requestDoc.ref.update({ status: "failed", error: error.message || error.code || "Unknown error", finishedAt: admin.firestore.FieldValue.serverTimestamp() });
+      await requestDoc.ref.update({ status: "failed", error: error.message || error.code || "Unknown error", finishedAt: FieldValue.serverTimestamp() });
       console.error("Remote test failed", requestDoc.id, error.code || error.message);
     }
   }
@@ -80,7 +82,7 @@ async function processPrayerReminders() {
   let sent = 0, skipped = 0, failed = 0;
 
   if (devicesSnap.empty) {
-    await stateRef.set({ lastCheckedAt: admin.firestore.Timestamp.fromDate(now), updatedAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    await stateRef.set({ lastCheckedAt: Timestamp.fromDate(now), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
     console.log("No enabled devices.");
     return;
   }
@@ -88,7 +90,7 @@ async function processPrayerReminders() {
   const day = clock.day;
   const row = timetable.days[day];
   if (!row) {
-    await stateRef.set({ lastCheckedAt: admin.firestore.Timestamp.fromDate(now), updatedAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    await stateRef.set({ lastCheckedAt: Timestamp.fromDate(now), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
     console.log("No official MORA timetable row for", day, "— prayer notifications skipped.");
     return;
   }
@@ -110,26 +112,26 @@ async function processPrayerReminders() {
         if (existing.exists) return false;
         tx.create(logRef, {
           status: "sending", prayer, date: day, deviceId: deviceDoc.id,
-          scheduledAt: admin.firestore.Timestamp.fromDate(dueAt),
-          createdAt: admin.firestore.FieldValue.serverTimestamp()
+          scheduledAt: Timestamp.fromDate(dueAt),
+          createdAt: FieldValue.serverTimestamp()
         });
         return true;
       });
       if (!acquired) { skipped++; continue; }
       try {
         await sendToDevice(device, "Waktu " + prayer, "Sudah masuk waktu solat " + prayer + ".", "mimbar-prayer-" + day + "-" + prayer);
-        await logRef.update({ status: "sent", sentAt: admin.firestore.FieldValue.serverTimestamp() });
+        await logRef.update({ status: "sent", sentAt: FieldValue.serverTimestamp() });
         sent++;
         console.log("Prayer alert sent:", day, prayer, deviceDoc.id);
       } catch (error) {
-        await logRef.update({ status: "failed", errorCode: error.code || "unknown", failedAt: admin.firestore.FieldValue.serverTimestamp() });
+        await logRef.update({ status: "failed", errorCode: error.code || "unknown", failedAt: FieldValue.serverTimestamp() });
         if (isInvalidToken(error)) await deviceDoc.ref.update({ enabled: false, disabledReason: error.code });
         failed++;
         console.error("Prayer alert failed:", day, prayer, deviceDoc.id, error.code || error.message);
       }
     }
   }
-  await stateRef.set({ lastCheckedAt: admin.firestore.Timestamp.fromDate(now), updatedAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
+  await stateRef.set({ lastCheckedAt: Timestamp.fromDate(now), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
   console.log(JSON.stringify({ day, currentMinute: clock.minute, devices: devicesSnap.size, sent, skipped, failed }));
 }
 
