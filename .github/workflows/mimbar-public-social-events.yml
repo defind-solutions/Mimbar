@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/collect_public_social_events.py"
       - "data/social-source-registry.json"
+      - "data/individual-mosque-social-registry.json"
       - ".github/workflows/mimbar-public-social-events.yml"
   schedule:
     - cron: "23 */4 * * *"
