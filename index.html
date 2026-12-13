@@ -7901,7 +7901,11 @@ body.home-lock #home .home-nearest-launch-copy small {
   el.querySelector("#mimbarNotifEnable").textContent=enabled?(localStorage.getItem("mimbarLanguage")==="ms"?"Simpan pilihan":"Save preferences"):(localStorage.getItem("mimbarLanguage")==="ms"?"Hidupkan peringatan":"Turn on notifications");
   el.querySelector("#mimbarNotifDisable").hidden=!enabled;
   el.querySelector("#mimbarNotifDisable").textContent=localStorage.getItem("mimbarLanguage")==="ms"?"Matikan semua peringatan":"Turn off all alerts";
-  el.querySelector("#mimbarNotifTest").disabled=p!=="granted"||!remote||!remote.configured;
+  // Show the remote test action after successful device registration.
+  // Delivery is processed by the free GitHub scheduler, independently of prayer times.
+  const remoteTestButton=el.querySelector("#mimbarNotifTest");
+  remoteTestButton.hidden=!enabled;
+  remoteTestButton.disabled=p!=="granted"||!remote||!remote.configured;
   const selected=remote&&Array.isArray(remote.preferences)?remote.preferences:(()=>{try{return JSON.parse(localStorage.getItem("mimbarPrayerPreferences")||'["Subuh","Zohor","Asar","Maghrib","Isyak"]')}catch(e){return ["Subuh","Zohor","Asar","Maghrib","Isyak"]}})();
   el.querySelectorAll("[data-prayer]").forEach(input=>input.checked=selected.includes(input.dataset.prayer));
  }
