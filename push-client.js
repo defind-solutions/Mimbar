@@ -72,6 +72,7 @@ async function setup() {
   app = getApps().length ? getApp() : initializeApp(firebaseConfig);
   auth = getAuth(app);
   db = getFirestore(app);
+  if (typeof auth.authStateReady === "function") await auth.authStateReady();
   await ensureUser();
   if (!state.configured) {
     showStatus("Remote push is waiting for the Firebase Web Push public key.");
