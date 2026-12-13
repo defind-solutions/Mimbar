@@ -41,14 +41,14 @@ FOREIGN_EVENT_PLACE = re.compile(
     r"Singapore|Singapura|Indonesia|Jakarta|Bandung|Surabaya)\b", re.I
 )
 FOREIGN_VENUE_CONTEXT = re.compile(
-    r"(?:\\bmasjid\\b|\\bsurau\\b|\\bbalai ibadat\\b|\\bmosque\\b|"
-    r"\\bdewan\\b|\\btempat\\b|\\blokasi\\b|\\bvenue\\b|"
-    r"\\blocation\\b|📍|\\bbertempat\\b)", re.I
+    r"(?:\bmasjid\b|\bsurau\b|\bbalai ibadat\b|\bmosque\b|"
+    r"\bdewan\b|\btempat\b|\blokasi\b|\bvenue\b|"
+    r"\blocation\b|📍|\bbertempat\b)", re.I
 )
 
 def has_foreign_venue(text):
     """Reject foreign place names only when they occur in an event-venue context."""
-    for line in re.split(r"[\\r\\n]+|(?<=[.!?])\\s+", text or ""):
+    for line in re.split(r"[\r\n]+|(?<=[.!?])\s+", text or ""):
         if FOREIGN_EVENT_PLACE.search(line) and FOREIGN_VENUE_CONTEXT.search(line):
             return True
     return False
