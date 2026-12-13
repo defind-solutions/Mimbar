@@ -91,8 +91,10 @@ for event_date, source_url in JAMAAT_EVENTS:
         date_match = re.search(r"(\d{1,2})/(\d{1,2})/(20\d{2})", page_title)
         if "Halaqah Jumaat" not in page_title or not date_match:
             raise ValueError("Expected Halaqah Jumaat title and explicit date not found")
-        month_day = tuple(map(int, date_match.groups()))
-        day, month, year = month_day
+        # The WordPress calendar renders dates in US order (MM/DD/YYYY),
+        # e.g. 12/18/2026. Treating the first field as day made every
+        # December occurrence fail with "month must be in 1..12".
+        month, day, year = map(int, date_match.groups())
         if dt.date(year, month, day).isoformat() != event_date:
             raise ValueError("Page date does not match the calendar occurrence")
         events["jamaat-halaqah-jumaat-" + event_date] = {
