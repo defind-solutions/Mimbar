@@ -142,6 +142,14 @@
       "url": "https://t.me/s/hepunissa",
       "status": "institutional-channel-candidate",
       "sourceEvidence": "Public channel identifies itself as INFO HEP UNISSA and states it is for official announcements; contact email hep@unissa.edu.bn appears in channel posts. Relevant for university religious programmes and mosque events; verify individual event date and Brunei venue before publication."
+    },
+    {
+      "id": "jabatan-mufti-kerajaan-youtube",
+      "platform": "youtube",
+      "username": "JMKBrunei",
+      "url": "https://www.youtube.com/@JMKBrunei",
+      "status": "official-government-channel-confirmed",
+      "sourceEvidence": "YouTube channel identifies itself as the official channel for Jabatan Mufti Kerajaan, Jabatan Perdana Menteri, Negara Brunei Darussalam. Treat videos as source material; only publish an event when the video/post explicitly announces a future date and Brunei venue."
     }
   ]
 }
