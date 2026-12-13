@@ -1,8 +1,25 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-13T19:06:53.649Z",
+  "generatedAt": "2026-12-13T21:32:34.514757+00:00",
   "collector": "MIMBAR public social profile and post reader",
-  "events": [],
+  "events": [
+    {
+      "id": "telegram-1d66cee8faf6053f",
+      "contentType": "event",
+      "published": false,
+      "title": "🇧🇳 🇵🇸 SEMUA DIJEMPUT HADIR!! 🇵🇸 🇧🇳 RAMADHAN KAREEM 🌙 Program Brunei Peduli Palestin kembali lagi buat edisi ketiga, dengan tema \"Bersama Al-Qur'an Membina Negara\" . Mari kitani ber",
+      "eventDate": "2027-06-05",
+      "endDate": "2027-06-05",
+      "venue": "",
+      "organiser": "Public Telegram announcement — organiser confirmation recommended",
+      "sourceName": "Telegram · @hepunissa",
+      "sourceUrl": "https://t.me/hepunissa/4378",
+      "description": "🇧🇳 🇵🇸 SEMUA DIJEMPUT HADIR!! 🇵🇸 🇧🇳 RAMADHAN KAREEM 🌙 Program Brunei Peduli Palestin kembali lagi buat edisi ketiga, dengan tema \"Bersama Al-Qur'an Membina Negara\" . Mari kitani bersama-sama bersolidariti dengan Palestin, ambil tahu dan sebarkan kesedaran mengenainya. Maritah datang bersama keluarga, kawan² pada 5-6 Ramadhan 1445H bersamaan 16-17 Mac 2024 di Dewan Mahkota, Times Hotel, Tingkat 1 Times Square . - Pelbagai aktiviti disediakan seperti perkongsian & persembahan menarik berkait Palest",
+      "sourceTier": "public-telegram-channel",
+      "verificationStatus": "unverified-missing-brunei-venue",
+      "collectedAt": "2026-12-13T21:27:17.092241+00:00"
+    }
+  ],
   "sources": [
     {
       "platform": "Public web",
@@ -168,6 +185,13 @@
     {
       "platform": "YouTube",
       "url": "https://www.youtube.com/@JMKBrunei",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/hepunissa/",
       "discoveredFrom": "Mosque-name and district social search",
       "status": "public-page-candidate",
       "title": "Known public-profile candidate"
@@ -355,12 +379,12 @@
     "searchPagesRead": 29,
     "rssSearches": 4,
     "searchErrors": 0,
-    "profilesDiscovered": 42,
-    "profilesRead": 31,
+    "profilesDiscovered": 43,
+    "profilesRead": 20,
     "postsRead": 0,
     "postPagesRead": 0,
-    "eventsFound": 0,
-    "blockedOrUnavailable": 7,
+    "eventsFound": 1,
+    "blockedOrUnavailable": 19,
     "whatsappChannelsDiscovered": 1,
     "whatsappChannelProfilesRead": 1,
     "whatsappChannelPostsRead": 0,
@@ -373,16 +397,16 @@
     "telegramPaginationStopMissingIds": 0,
     "telegramPaginationStopDuplicatePage": 0,
     "telegramPaginationStopPageCap": 2,
-    "telegramEventsFound": 0,
+    "telegramEventsFound": 1,
     "telegramPostsRejectedNonBrunei": 624,
     "telegramTrustedChannelPosts": 0,
     "telegramPostsWithEventTerms": 1693,
-    "telegramPostsWithDates": 38,
+    "telegramPostsWithDates": 2,
     "telegramPostsRejectedNoEventTerms": 5112,
-    "telegramPostsRejectedNoDate": 45,
-    "telegramPostsRejectedPastOrOutsideWindow": 134,
+    "telegramPostsRejectedNoDate": 35,
+    "telegramPostsRejectedPastOrOutsideWindow": 145,
     "telegramPostsRejectedForeignVenue": 888,
-    "telegramPostsAccepted": 0,
+    "telegramPostsAccepted": 1,
     "mosqueNameSearchQueries": 17,
     "officialPagesRead": 12,
     "officialEventsFound": 0,
@@ -391,7 +415,7 @@
     "officialAnnouncementLinksDiscovered": 11,
     "moraRssItemsRead": 10,
     "telegramPostsRejectedForeignPlace": 888,
-    "pastEventsRemoved": 2
+    "pastEventsRemoved": 0
   },
   "note": "Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."
 }
