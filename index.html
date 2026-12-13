@@ -8033,7 +8033,7 @@ body.home-lock #home .home-nearest-launch-copy small {
  window.mimbarNotificationFallbackOpen=openFallback;
  document.addEventListener("click",function(event){
   const button=event.target&&event.target.closest?event.target.closest("#mimbarNotificationTest"):null;
-  if(button&&typeof window.mimbarOpenNotificationSettings!=="function"){event.preventDefault();event.stopImmediatePropagation();openFallback();}
+  if(button){event.preventDefault();event.stopImmediatePropagation();openFallback();}
  },true);
 })();
 </script>
