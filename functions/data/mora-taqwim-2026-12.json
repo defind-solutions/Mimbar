@@ -1,0 +1,263 @@
+{
+  "year": 2026,
+  "month": 12,
+  "timezone": "Asia/Brunei",
+  "source": "https://www.mora.gov.bn/Muat%20Turun%20Library/PDI/TAQWIM%202026%20%C2%A9PDI2025.pdf",
+  "sourceNote": "Exact daily values transcribed from the MORA Taqwim 2026 December table embedded in MIMBAR. District offsets: Brunei-Muara/Temburong +0, Tutong +1 minute, Belait +3 minutes.",
+  "districtOffsets": {
+    "BruneiMuara": 0,
+    "Temburong": 0,
+    "Tutong": 1,
+    "Belait": 3
+  },
+  "days": {
+    "2026-12-01": {
+      "Subuh": "4:51",
+      "Syuruk": "6:13",
+      "Zohor": "12:10",
+      "Asar": "3:32",
+      "Maghrib": "6:05",
+      "Isyak": "7:19"
+    },
+    "2026-12-02": {
+      "Subuh": "4:51",
+      "Syuruk": "6:14",
+      "Zohor": "12:11",
+      "Asar": "3:32",
+      "Maghrib": "6:05",
+      "Isyak": "7:19"
+    },
+    "2026-12-03": {
+      "Subuh": "4:51",
+      "Syuruk": "6:14",
+      "Zohor": "12:11",
+      "Asar": "3:33",
+      "Maghrib": "6:06",
+      "Isyak": "7:20"
+    },
+    "2026-12-04": {
+      "Subuh": "4:52",
+      "Syuruk": "6:15",
+      "Zohor": "12:11",
+      "Asar": "3:33",
+      "Maghrib": "6:06",
+      "Isyak": "7:20"
+    },
+    "2026-12-05": {
+      "Subuh": "4:52",
+      "Syuruk": "6:15",
+      "Zohor": "12:12",
+      "Asar": "3:34",
+      "Maghrib": "6:06",
+      "Isyak": "7:21"
+    },
+    "2026-12-06": {
+      "Subuh": "4:53",
+      "Syuruk": "6:16",
+      "Zohor": "12:12",
+      "Asar": "3:34",
+      "Maghrib": "6:07",
+      "Isyak": "7:21"
+    },
+    "2026-12-07": {
+      "Subuh": "4:53",
+      "Syuruk": "6:16",
+      "Zohor": "12:13",
+      "Asar": "3:34",
+      "Maghrib": "6:07",
+      "Isyak": "7:21"
+    },
+    "2026-12-08": {
+      "Subuh": "4:53",
+      "Syuruk": "6:16",
+      "Zohor": "12:13",
+      "Asar": "3:35",
+      "Maghrib": "6:07",
+      "Isyak": "7:22"
+    },
+    "2026-12-09": {
+      "Subuh": "4:54",
+      "Syuruk": "6:17",
+      "Zohor": "12:13",
+      "Asar": "3:35",
+      "Maghrib": "6:08",
+      "Isyak": "7:22"
+    },
+    "2026-12-10": {
+      "Subuh": "4:54",
+      "Syuruk": "6:17",
+      "Zohor": "12:14",
+      "Asar": "3:36",
+      "Maghrib": "6:08",
+      "Isyak": "7:23"
+    },
+    "2026-12-11": {
+      "Subuh": "4:55",
+      "Syuruk": "6:18",
+      "Zohor": "12:14",
+      "Asar": "3:36",
+      "Maghrib": "6:09",
+      "Isyak": "7:23"
+    },
+    "2026-12-12": {
+      "Subuh": "4:55",
+      "Syuruk": "6:18",
+      "Zohor": "12:15",
+      "Asar": "3:37",
+      "Maghrib": "6:09",
+      "Isyak": "7:24"
+    },
+    "2026-12-13": {
+      "Subuh": "4:55",
+      "Syuruk": "6:19",
+      "Zohor": "12:15",
+      "Asar": "3:37",
+      "Maghrib": "6:09",
+      "Isyak": "7:24"
+    },
+    "2026-12-14": {
+      "Subuh": "4:56",
+      "Syuruk": "6:19",
+      "Zohor": "12:16",
+      "Asar": "3:38",
+      "Maghrib": "6:10",
+      "Isyak": "7:25"
+    },
+    "2026-12-15": {
+      "Subuh": "4:56",
+      "Syuruk": "6:20",
+      "Zohor": "12:16",
+      "Asar": "3:38",
+      "Maghrib": "6:10",
+      "Isyak": "7:25"
+    },
+    "2026-12-16": {
+      "Subuh": "4:57",
+      "Syuruk": "6:20",
+      "Zohor": "12:17",
+      "Asar": "3:39",
+      "Maghrib": "6:11",
+      "Isyak": "7:26"
+    },
+    "2026-12-17": {
+      "Subuh": "4:57",
+      "Syuruk": "6:21",
+      "Zohor": "12:17",
+      "Asar": "3:39",
+      "Maghrib": "6:11",
+      "Isyak": "7:26"
+    },
+    "2026-12-18": {
+      "Subuh": "4:58",
+      "Syuruk": "6:21",
+      "Zohor": "12:18",
+      "Asar": "3:39",
+      "Maghrib": "6:12",
+      "Isyak": "7:27"
+    },
+    "2026-12-19": {
+      "Subuh": "4:58",
+      "Syuruk": "6:22",
+      "Zohor": "12:18",
+      "Asar": "3:40",
+      "Maghrib": "6:12",
+      "Isyak": "7:27"
+    },
+    "2026-12-20": {
+      "Subuh": "4:59",
+      "Syuruk": "6:22",
+      "Zohor": "12:19",
+      "Asar": "3:40",
+      "Maghrib": "6:13",
+      "Isyak": "7:28"
+    },
+    "2026-12-21": {
+      "Subuh": "4:59",
+      "Syuruk": "6:23",
+      "Zohor": "12:19",
+      "Asar": "3:41",
+      "Maghrib": "6:13",
+      "Isyak": "7:28"
+    },
+    "2026-12-22": {
+      "Subuh": "5:00",
+      "Syuruk": "6:23",
+      "Zohor": "12:20",
+      "Asar": "3:41",
+      "Maghrib": "6:14",
+      "Isyak": "7:29"
+    },
+    "2026-12-23": {
+      "Subuh": "5:00",
+      "Syuruk": "6:24",
+      "Zohor": "12:20",
+      "Asar": "3:42",
+      "Maghrib": "6:14",
+      "Isyak": "7:29"
+    },
+    "2026-12-24": {
+      "Subuh": "5:01",
+      "Syuruk": "6:24",
+      "Zohor": "12:21",
+      "Asar": "3:42",
+      "Maghrib": "6:15",
+      "Isyak": "7:30"
+    },
+    "2026-12-25": {
+      "Subuh": "5:01",
+      "Syuruk": "6:25",
+      "Zohor": "12:21",
+      "Asar": "3:43",
+      "Maghrib": "6:15",
+      "Isyak": "7:30"
+    },
+    "2026-12-26": {
+      "Subuh": "5:02",
+      "Syuruk": "6:25",
+      "Zohor": "12:22",
+      "Asar": "3:43",
+      "Maghrib": "6:16",
+      "Isyak": "7:31"
+    },
+    "2026-12-27": {
+      "Subuh": "5:02",
+      "Syuruk": "6:26",
+      "Zohor": "12:22",
+      "Asar": "3:44",
+      "Maghrib": "6:16",
+      "Isyak": "7:31"
+    },
+    "2026-12-28": {
+      "Subuh": "5:03",
+      "Syuruk": "6:26",
+      "Zohor": "12:23",
+      "Asar": "3:44",
+      "Maghrib": "6:17",
+      "Isyak": "7:32"
+    },
+    "2026-12-29": {
+      "Subuh": "5:03",
+      "Syuruk": "6:27",
+      "Zohor": "12:23",
+      "Asar": "3:45",
+      "Maghrib": "6:17",
+      "Isyak": "7:32"
+    },
+    "2026-12-30": {
+      "Subuh": "5:04",
+      "Syuruk": "6:27",
+      "Zohor": "12:24",
+      "Asar": "3:45",
+      "Maghrib": "6:18",
+      "Isyak": "7:33"
+    },
+    "2026-12-31": {
+      "Subuh": "5:04",
+      "Syuruk": "6:28",
+      "Zohor": "12:24",
+      "Asar": "3:46",
+      "Maghrib": "6:18",
+      "Isyak": "7:33"
+    }
+  }
+}
