@@ -94,6 +94,9 @@ async function setup() {
       data: { url: data.url || "./" }
     })).catch(error => console.error("MIMBAR foreground notification:", error));
   });
+  if (localStorage.getItem(DEVICE_KEY) && Notification.permission === "granted") {
+    syncPreferences().catch(error => console.warn("Could not refresh registered device language/preferences:", error));
+  }
   showStatus("Firebase push is configured. Enable this phone to register it.");
 }
 async function register() {
