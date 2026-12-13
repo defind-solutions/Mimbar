@@ -117,18 +117,17 @@ async function register() {
     try {
       await setDoc(doc(db, "pushDevices", id), await devicePayload(token, true), { merge: true });
     } catch (writeError) {
-      // A previous installation may have left this FCM token linked to an old
-      // anonymous UID. Firestore correctly rejects that update. Rotate the
-      // token once so this signed-in installation can create its own record.
+      // A previous install can leave the token-hash document owned by a
+      // different anonymous UID. Do not overwrite that private record. Create
+      // a fresh random document ID for this installation while keeping the
+      // valid FCM token unchanged.
       const permissionDenied = writeError?.code === "permission-denied"
         || /Missing or insufficient permissions/i.test(writeError?.message || "");
       if (!permissionDenied) throw writeError;
-      showStatus("Refreshing this phone's push registration…");
-      await deleteToken(messaging);
-      token = await getDeviceToken();
-      if (!token) throw new Error("Firebase could not refresh the phone's push token after a registration conflict.");
-      id = await tokenId(token);
-      await setDoc(doc(db, "pushDevices", id), await devicePayload(token, true), { merge: true });
+      showStatus("Creating a fresh private registration for this phone…");
+      const freshIdBytes = crypto.getRandomValues(new Uint8Array(32));
+      id = [...freshIdBytes].map(byte => byte.toString(16).padStart(2, "0")).join("");
+      await setDoc(doc(db, "pushDevices", id), await devicePayload(token, true));
     }
     localStorage.setItem(DEVICE_KEY, id);
     localStorage.setItem("mimbarPrayerNotificationsEnabled", "true");
@@ -138,7 +137,7 @@ async function register() {
     const code = error && error.code ? String(error.code) : "";
     console.error("MIMBAR registration failed at: " + stage, error);
     if (code === "permission-denied" || /Missing or insufficient permissions/i.test(error.message || "")) {
-      throw new Error("Firebase blocked the device registration while " + stage + ". Please check that the latest Firestore rules are published and that Anonymous Authentication is enabled.");
+      throw new Error("Firestore denied " + stage + " (" + code + "). The rules are published, so this is likely a device-record ownership or authentication mismatch. Please retry once; if it persists, send this exact error to support.");
     }
     if (code) throw new Error("Could not complete " + stage + " (" + code + "): " + (error.message || "Please try again."));
     throw new Error("Could not complete " + stage + ": " + (error.message || "Please try again."));
