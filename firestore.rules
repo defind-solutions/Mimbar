@@ -24,6 +24,35 @@ service cloud.firestore {
         && validPrayerPreferences(data);
     }
 
+    // Public Quran and Hadith reference data is read-only in the app.
+    match /quranReferences/{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /hadithReferences/{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /quranRecords/{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /hadithRecords/{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /publicContent/{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Saved live transcripts are private to the anonymous account that created them.
+    match /users/{userId}/liveTranscripts/{transcriptId} {
+      allow read, create, delete: if signedIn() && request.auth.uid == userId;
+      allow update: if false;
+    }
+
+    // Device tokens are private: a client may only create/update/delete its own record.
     match /pushDevices/{deviceId} {
       allow get, list: if false;
       allow create: if signedIn() && validDevice(request.resource.data);
@@ -34,6 +63,7 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
+    // A device can queue a test and read only that test's result.
     match /pushTestRequests/{requestId} {
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['uid', 'deviceId', 'status', 'createdAt'])
@@ -44,10 +74,6 @@ service cloud.firestore {
         && request.resource.data.createdAt is timestamp;
       allow get: if signedIn() && resource.data.uid == request.auth.uid;
       allow list, update, delete: if false;
-    }
-
-    match /{document=**} {
-      allow read, write: if false;
     }
   }
 }
