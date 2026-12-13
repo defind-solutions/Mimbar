@@ -104,17 +104,29 @@ async function register() {
   if (!("Notification" in window) || Notification.permission !== "granted") throw new Error("Allow notifications on this phone first.");
   if (state.busy) throw new Error("Please wait for the current notification setup to finish.");
   state.busy = true;
+  let stage = "checking Firebase sign-in";
   try {
-    showStatus("Registering this phone with Firebase…");
+    showStatus("Preparing notification registration…");
     await ensureUser();
+    stage = "requesting the phone's push token";
+    showStatus("Connecting this phone to notification service…");
     const token = await getDeviceToken();
     if (!token) throw new Error("Firebase did not return a push token for this device.");
+    stage = "saving this phone's registration in Firestore";
     const id = await tokenId(token);
     await setDoc(doc(db, "pushDevices", id), await devicePayload(token, true), { merge: true });
     localStorage.setItem(DEVICE_KEY, id);
     localStorage.setItem("mimbarPrayerNotificationsEnabled", "true");
-    showStatus("This " + platformName() + " device is registered with Firebase. Prayer alerts are managed by the free GitHub scheduler.");
+    showStatus("This " + platformName() + " device is registered. Prayer alerts are ready.");
     return { registered: true, deviceId: id };
+  } catch (error) {
+    const code = error && error.code ? String(error.code) : "";
+    console.error("MIMBAR registration failed at: " + stage, error);
+    if (code === "permission-denied" || /Missing or insufficient permissions/i.test(error.message || "")) {
+      throw new Error("Firebase blocked the device registration while " + stage + ". Please check that the latest Firestore rules are published and that Anonymous Authentication is enabled.");
+    }
+    if (code) throw new Error("Could not complete " + stage + " (" + code + "): " + (error.message || "Please try again."));
+    throw new Error("Could not complete " + stage + ": " + (error.message || "Please try again."));
   } finally { state.busy = false; }
 }
 async function syncPreferences() {
