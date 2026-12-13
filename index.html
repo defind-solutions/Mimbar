@@ -8006,6 +8006,44 @@ body.home-lock #home .home-nearest-launch-copy small {
 
 
 <script type="module" src="./push-client.js?v=9"></script>
+<script id="mimbar-notification-fallback-v177">
+(function(){
+ function openFallback(){
+  let panel=document.getElementById("mimbarNotificationPanel");
+  if(!panel){
+   panel=document.createElement("div");panel.id="mimbarNotificationPanel";
+   panel.innerHTML='<div class="mimbar-notif-backdrop"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true"><button type="button" class="mimbar-notif-close">×</button><h2>Prayer notifications</h2><p class="mimbar-notif-copy">Choose which prayer times you would like alerts for.</p><div class="mimbar-notif-status" id="mimbarFallbackStatus" role="status">Notification settings</div><div class="mimbar-prayer-pref"><label><span>Subuh</span><input type="checkbox" data-fallback-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-fallback-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-fallback-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-fallback-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-fallback-prayer="Isyak" checked></label></div><div class="mimbar-notif-actions"><button type="button" id="mimbarFallbackEnable" class="mimbar-notif-primary">Turn on notifications</button><button type="button" id="mimbarFallbackTest" class="mimbar-notif-secondary">Send remote test notification</button></div></section>';
+   document.body.appendChild(panel);
+   const close=()=>panel.classList.remove("open");
+   panel.querySelector(".mimbar-notif-close").addEventListener("click",close);
+   panel.querySelector(".mimbar-notif-backdrop").addEventListener("click",close);
+   panel.querySelector("#mimbarFallbackEnable").addEventListener("click",async()=>{
+    const status=panel.querySelector("#mimbarFallbackStatus");
+    try{const permission=await Notification.requestPermission();if(permission!=="granted")throw new Error("Notification permission was not granted.");if(!window.MIMBAR_REMOTE_PUSH)throw new Error("Push service is still loading. Close and reopen MIMBAR.");const prefs=[...panel.querySelectorAll("[data-fallback-prayer]:checked")].map(x=>x.dataset.fallbackPrayer);await window.MIMBAR_REMOTE_PUSH.setPrayerPreferences(prefs);await window.MIMBAR_REMOTE_PUSH.register();localStorage.setItem("mimbarPrayerNotificationsEnabled","true");status.textContent="Prayer alerts are turned on. This phone is registered.";}
+    catch(e){status.textContent=e.message||"Could not enable notifications.";console.error(e);}
+   });
+   panel.querySelector("#mimbarFallbackTest").addEventListener("click",async()=>{
+    const status=panel.querySelector("#mimbarFallbackStatus");
+    try{if(!window.MIMBAR_REMOTE_PUSH)throw new Error("Push service is not loaded.");const result=await window.MIMBAR_REMOTE_PUSH.test();status.textContent=result?.queued?"Remote test queued.":"Remote test requested.";}
+    catch(e){status.textContent=e.message||"Remote test failed.";console.error(e);}
+   });
+  }
+  panel.classList.add("open");
+ }
+ window.mimbarNotificationFallbackOpen=openFallback;
+ document.addEventListener("click",function(event){
+  const button=event.target&&event.target.closest?event.target.closest("#mimbarNotificationTest"):null;
+  if(button&&typeof window.mimbarOpenNotificationSettings!=="function"){event.preventDefault();event.stopImmediatePropagation();openFallback();}
+ },true);
+})();
+</script>
+<style id="mimbar-v177-fallback-panel">
+#mimbarNotificationPanel{position:fixed!important;inset:0!important;z-index:2147483647!important;display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+#mimbarNotificationPanel.open{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#mimbarNotificationPanel .mimbar-notif-backdrop{position:absolute!important;inset:0!important;z-index:0!important}
+#mimbarNotificationPanel .mimbar-notif-dialog{z-index:1!important;pointer-events:auto!important}
+#mimbarNotificationPanel button,#mimbarNotificationPanel input{pointer-events:auto!important;touch-action:manipulation!important}
+</style>
 </body></html>
 <style id="mimbar-v104-spacious-home">
 /* v104: restore natural scrolling and give the home screen a calm, spacious hierarchy.
