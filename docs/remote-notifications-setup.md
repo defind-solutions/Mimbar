@@ -1,33 +1,31 @@
-# MIMBAR remote notifications — deployment and test
+# MIMBAR remote notifications — free Firebase + GitHub Actions setup
 
-## What is implemented in this repository
-- Firebase Cloud Messaging device-token registration for the signed-in anonymous MIMBAR user.
-- A callable remote-test function that sends a data-only push to that user's registered devices.
-- A scheduled prayer-reminder function running every minute in `Asia/Brunei`.
-- A Firebase Messaging service-worker handler for background notifications and a foreground handler in the app.
-- Device disable/unregister support.
-- Official MORA December 2026 prayer times transcribed from the existing MIMBAR timetable, with the district offsets already documented in the app: Brunei-Muara/Temburong +0, Tutong +1 minute, Belait +3 minutes.
+## Architecture
+- Firebase Cloud Messaging remains the push delivery service.
+- Firebase Anonymous Authentication identifies each installation.
+- Cloud Firestore stores private device tokens and prayer preferences.
+- GitHub Actions runs the scheduler every five minutes and sends FCM HTTP v1 messages using the repository Actions secret.
+- This avoids deploying scheduled Firebase Cloud Functions and does not require Cloudflare or a Firebase billing upgrade.
 
-## Required setup before remote testing
-1. In Firebase Console for project `mimbar-6c060`, open Project settings → Cloud Messaging → Web configuration / Web Push certificates. Generate or copy the Web Push certificate **public VAPID key**.
-2. Put that public key in `push-config.json` as `vapidPublicKey`. This key is public and may be committed. Never put a VAPID private key or service-account JSON in the repository.
-3. Enable Anonymous sign-in in Firebase Authentication (the app already uses anonymous Firebase Auth).
-4. Upgrade the Firebase project to the Blaze billing plan and enable the Cloud Functions, Cloud Scheduler, Cloud Build, Artifact Registry, Eventarc and Cloud Run services required by Firebase Functions v2 and scheduled functions. Scheduled Cloud Functions require a billing-enabled project; charges depend on actual usage.
-5. Add a deployment service-account JSON as the GitHub repository Actions secret named `FIREBASE_SERVICE_ACCOUNT_MIMBAR_6C060`. The service account needs permission to deploy Cloud Functions and related build/run/scheduler resources and to act as the Functions runtime service account. Do not paste this JSON into chat or commit it.
-6. Run the GitHub Actions workflow **Deploy MIMBAR Firebase push backend** manually. Confirm all three functions deploy: `registerPushDevice`, `sendPushTest`, and `sendPrayerReminders`.
+## One-time Firebase setup
+1. Confirm Firebase Authentication → Sign-in method → Anonymous is enabled.
+2. Confirm a default Cloud Firestore database exists for project `mimbar-6c060`. Firestore has a no-cost Spark quota; keep the project on Spark and do not link a billing account.
+3. In Firestore → Rules, publish the contents of `firestore.rules` from this repository. These rules let an anonymous signed-in device write only its own device record and create/read its own test request. Device-token documents cannot be read by web clients.
+4. In Google Cloud IAM, confirm the service account stored in GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT_MIMBAR_6C060` has permission `cloudmessaging.messages.create` (Firebase Cloud Messaging API Admin role). Do not share or commit its JSON key.
+5. Keep the Web Push public VAPID key in `push-config.json`; it is public. Never put the VAPID private key in the repository.
 
-## Device test
-1. Open the deployed MIMBAR site on the phone and refresh it after the Pages deployment.
-2. Install/update the Home Screen app if the service worker update prompt does not refresh it automatically.
-3. Open the bell → Prayer notifications → **Enable & register this phone**. Allow the operating system permission.
-4. Confirm the panel says the phone is registered.
-5. Tap **Send remote test notification**. This must be sent by Firebase Cloud Messaging, not by the local `showNotification` test.
-6. Repeat on the other phone. Each phone registers its own token.
-7. Test again with MIMBAR closed. Verify that tapping the notification opens MIMBAR.
+## GitHub Actions
+- Workflow: **MIMBAR Firebase prayer notifications (free scheduler)**.
+- It runs every five minutes and can also be run manually with **Run workflow**.
+- Standard GitHub-hosted runner usage is free for public repositories.
+- The app's remote-test button queues a request in Firestore; the next workflow run processes it. A scheduled test can therefore take up to about five minutes, and manual workflow dispatch can be used for immediate troubleshooting.
 
-## Prayer schedule scope and safety
-- The scheduled function currently has an official MORA data row for December 2026 only, copied from the same MORA Taqwim table already embedded in the app.
-- It sends Subuh, Zohor, Asar, Maghrib and Isyak reminders at the official time adjusted by the selected district offset. Syuruk is not a prayer reminder.
-- No estimate is substituted when an official row is missing. The function logs and skips dates outside the loaded official timetable.
-- Add the next official MORA timetable before expecting scheduled prayer alerts beyond December 2026.
-- The scheduler runs once per minute. Delivery can be delayed by scheduler and FCM processing; it is not a guaranteed second-accurate alarm.
+## Prayer notifications
+- All five prayers are available independently: Subuh, Zohor, Asar, Maghrib and Isyak.
+- Each device stores its own enabled-prayer list and district offset.
+- The runner deduplicates each prayer/device/day and never sends Syuruk as a prayer alert.
+- The currently committed official MORA data file covers December 2026 only. Add the next official MORA timetable before expecting alerts in January 2027. No prayer times are invented when a date is missing.
+
+## Important
+- Keep the Firebase project on Spark. Do not run the old **Deploy MIMBAR Firebase push backend** workflow; it deploys Cloud Functions and requires billing-enabled Google Cloud services.
+- The old Cloud Functions source is retained for reference but the new client path does not call it.
