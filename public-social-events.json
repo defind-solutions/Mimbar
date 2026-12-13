@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-13T13:14:54.771212+00:00",
+  "generatedAt": "2026-12-13T13:56:46.173413+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -339,8 +339,8 @@
     "mosquesInDirectory": 119,
     "queries": 33,
     "searchPagesRead": 29,
-    "rssSearches": 3,
-    "searchErrors": 1,
+    "rssSearches": 4,
+    "searchErrors": 0,
     "profilesDiscovered": 40,
     "profilesRead": 30,
     "postsRead": 0,
