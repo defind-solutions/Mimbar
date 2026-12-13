@@ -1,0 +1,5 @@
+{
+  "vapidPublicKey": "",
+  "functionRegion": "asia-southeast1",
+  "note": "Add the Firebase Console Web Push certificate public key here. Never place the private key or service-account JSON in this file."
+}
