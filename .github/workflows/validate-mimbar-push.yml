@@ -1,0 +1,27 @@
+name: Validate MIMBAR push implementation
+on:
+  push:
+    branches: [main]
+    paths:
+      - "functions/**"
+      - "push-client.js"
+      - "sw.js"
+      - "push-config.json"
+      - ".github/workflows/validate-mimbar-push.yml"
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check Cloud Functions syntax
+        run: node --check functions/index.js
+      - name: Check browser module syntax
+        run: node --check --input-type=module < push-client.js
+      - name: Install Functions dependencies
+        run: npm install --prefix functions
+      - name: Confirm Functions package scripts
+        run: npm --prefix functions run lint
