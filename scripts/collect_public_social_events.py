@@ -40,16 +40,25 @@ FOREIGN_EVENT_PLACE = re.compile(
     r"Sabah|Sarawak|Labuan|Taiping|Kota Kinabalu|Shah Alam|Petaling Jaya|"
     r"Singapore|Singapura|Indonesia|Jakarta|Bandung|Surabaya)\b", re.I
 )
-FOREIGN_VENUE_CONTEXT = re.compile(
-    r"(?:\bmasjid\b|\bsurau\b|\bbalai ibadat\b|\bmosque\b|"
-    r"\bdewan\b|\btempat\b|\blokasi\b|\bvenue\b|"
-    r"\blocation\b|📍|\bbertempat\b)", re.I
+# A foreign place is disqualifying only when it belongs to the venue field.
+# Telegram captions are flattened during extraction, so checking an entire caption
+# for both a venue word and a country name falsely rejects Brunei events featuring
+# overseas speakers. Restrict the check to explicitly labelled venue segments.
+VENUE_SEGMENT_RE = re.compile(
+    r"(?:📍\s*|(?:tempat|lokasi|venue|location|bertempat(?:\s+di)?)\s*[:：-]\s*)"
+    r"([^.!?\n]{1,180})",
+    re.I
+)
+VENUE_STOP_RE = re.compile(
+    r"\s+(?:bersama|penceramah|speaker|tetamu kehormat|anjuran|disampaikan oleh)\s*[:：-]",
+    re.I
 )
 
 def has_foreign_venue(text):
-    """Reject foreign place names only when they occur in an event-venue context."""
-    for line in re.split(r"[\r\n]+|(?<=[.!?])\s+", text or ""):
-        if FOREIGN_EVENT_PLACE.search(line) and FOREIGN_VENUE_CONTEXT.search(line):
+    """Reject explicit foreign locations in a labelled venue segment only."""
+    for match in VENUE_SEGMENT_RE.finditer(text or ""):
+        segment = VENUE_STOP_RE.split(match.group(1), maxsplit=1)[0]
+        if FOREIGN_EVENT_PLACE.search(segment):
             return True
     return False
 
