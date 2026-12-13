@@ -110,11 +110,26 @@ async function register() {
     await ensureUser();
     stage = "requesting the phone's push token";
     showStatus("Connecting this phone to notification service…");
-    const token = await getDeviceToken();
+    let token = await getDeviceToken();
     if (!token) throw new Error("Firebase did not return a push token for this device.");
     stage = "saving this phone's registration in Firestore";
-    const id = await tokenId(token);
-    await setDoc(doc(db, "pushDevices", id), await devicePayload(token, true), { merge: true });
+    let id = await tokenId(token);
+    try {
+      await setDoc(doc(db, "pushDevices", id), await devicePayload(token, true), { merge: true });
+    } catch (writeError) {
+      // A previous installation may have left this FCM token linked to an old
+      // anonymous UID. Firestore correctly rejects that update. Rotate the
+      // token once so this signed-in installation can create its own record.
+      const permissionDenied = writeError?.code === "permission-denied"
+        || /Missing or insufficient permissions/i.test(writeError?.message || "");
+      if (!permissionDenied) throw writeError;
+      showStatus("Refreshing this phone's push registration…");
+      await deleteToken(messaging);
+      token = await getDeviceToken();
+      if (!token) throw new Error("Firebase could not refresh the phone's push token after a registration conflict.");
+      id = await tokenId(token);
+      await setDoc(doc(db, "pushDevices", id), await devicePayload(token, true), { merge: true });
+    }
     localStorage.setItem(DEVICE_KEY, id);
     localStorage.setItem("mimbarPrayerNotificationsEnabled", "true");
     showStatus("This " + platformName() + " device is registered. Prayer alerts are ready.");
