@@ -1,6 +1,6 @@
 import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
+import { getFirestore, doc, setDoc, addDoc, collection, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import { getMessaging, getToken, deleteToken, isSupported, onMessage } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging.js";
 
 const firebaseConfig = {
@@ -13,13 +13,57 @@ const firebaseConfig = {
   measurementId: "G-ELLGB21C33"
 };
 const DEVICE_KEY = "mimbarRemotePushDeviceId";
+const PREF_KEY = "mimbarPrayerPreferences";
+const PRAYERS = ["Subuh", "Zohor", "Asar", "Maghrib", "Isyak"];
 const state = { configured: false, status: "Loading remote notification setup…", busy: false };
 function showStatus(message) {
   state.status = message;
   const el = document.getElementById("mimbarNotifRemoteStatus");
   if (el) el.textContent = message;
 }
-let config = null, app = null, auth = null, messaging = null, functions = null;
+function preferences() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PREF_KEY) || "null");
+    if (Array.isArray(saved)) return PRAYERS.filter(p => saved.includes(p));
+  } catch (_) {}
+  return [...PRAYERS];
+}
+function saveLocalPreferences(value) {
+  const selected = PRAYERS.filter(p => value.includes(p));
+  localStorage.setItem(PREF_KEY, JSON.stringify(selected));
+  return selected;
+}
+let config = null, app = null, auth = null, messaging = null, db = null;
+async function ensureUser() {
+  if (!auth.currentUser) await signInAnonymously(auth);
+  return auth.currentUser;
+}
+async function getDeviceToken() {
+  const registration = await navigator.serviceWorker.ready;
+  return getToken(messaging, { vapidKey: config.vapidPublicKey, serviceWorkerRegistration: registration });
+}
+function platformName() {
+  const ua = (navigator.userAgent || "").toLowerCase();
+  return /iphone|ipad|ipod/.test(ua) ? "iOS" : /android/.test(ua) ? "Android" : /windows|macintosh|linux/.test(ua) ? "Desktop" : "Other";
+}
+async function tokenId(token) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  return [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+async function devicePayload(token, enabled = true) {
+  const districtOffset = Number(document.getElementById("mdDistrict")?.value || 0);
+  return {
+    uid: auth.currentUser.uid,
+    token,
+    platform: platformName(),
+    districtOffset: [0, 1, 3].includes(districtOffset) ? districtOffset : 0,
+    appUrl: new URL("./", location.href).href,
+    timezone: "Asia/Brunei",
+    prayerPreferences: preferences(),
+    enabled,
+    updatedAt: serverTimestamp()
+  };
+}
 async function setup() {
   const response = await fetch("./push-config.json", { cache: "no-store" });
   if (!response.ok) throw new Error("Could not load MIMBAR push configuration.");
@@ -27,11 +71,10 @@ async function setup() {
   state.configured = typeof config.vapidPublicKey === "string" && config.vapidPublicKey.length > 30;
   app = getApps().length ? getApp() : initializeApp(firebaseConfig);
   auth = getAuth(app);
-  if (typeof auth.authStateReady === "function") await auth.authStateReady();
-  if (!auth.currentUser) await signInAnonymously(auth);
-  functions = getFunctions(app, config.functionRegion || "asia-southeast1");
+  db = getFirestore(app);
+  await ensureUser();
   if (!state.configured) {
-    showStatus("Remote push is prepared but waiting for the Firebase Web Push public key.");
+    showStatus("Remote push is waiting for the Firebase Web Push public key.");
     return;
   }
   if (!(await isSupported())) {
@@ -48,61 +91,98 @@ async function setup() {
       data: { url: data.url || "./" }
     })).catch(error => console.error("MIMBAR foreground notification:", error));
   });
-  showStatus("Push configuration loaded. Enable this device to register it.");
+  showStatus("Firebase push is configured. Enable this phone to register it.");
 }
 async function register() {
-  if (!state.configured) throw new Error("Remote push setup is waiting for the Firebase Web Push public key in push-config.json.");
-  if (!("Notification" in window) || Notification.permission !== "granted") {
-    throw new Error("Allow notifications on this phone first.");
-  }
+  if (!state.configured) throw new Error("Firebase Web Push is not configured.");
+  if (!("Notification" in window) || Notification.permission !== "granted") throw new Error("Allow notifications on this phone first.");
   if (state.busy) throw new Error("Please wait for the current notification setup to finish.");
   state.busy = true;
   try {
-    showStatus("Registering this phone with MIMBAR…");
-    if (!auth.currentUser) await signInAnonymously(auth);
-    const registration = await navigator.serviceWorker.ready;
-    const token = await getToken(messaging, {
-      vapidKey: config.vapidPublicKey,
-      serviceWorkerRegistration: registration
-    });
+    showStatus("Registering this phone with Firebase…");
+    await ensureUser();
+    const token = await getDeviceToken();
     if (!token) throw new Error("Firebase did not return a push token for this device.");
-    const platformText = (navigator.userAgent || "").toLowerCase();
-    const platform = /iphone|ipad|ipod/.test(platformText) ? "iOS" : /android/.test(platformText) ? "Android" : /windows|macintosh|linux/.test(platformText) ? "Desktop" : "Other";
-    const districtOffset = Number(document.getElementById("mdDistrict")?.value || 0);
-    const appUrl = new URL("./", location.href).href;
-    const call = httpsCallable(functions, "registerPushDevice");
-    const result = await call({ token, platform, districtOffset, appUrl, timezone: "Asia/Brunei" });
-    localStorage.setItem(DEVICE_KEY, result.data.deviceId);
+    const id = await tokenId(token);
+    await setDoc(doc(db, "pushDevices", id), await devicePayload(token, true), { merge: true });
+    localStorage.setItem(DEVICE_KEY, id);
     localStorage.setItem("mimbarPrayerNotificationsEnabled", "true");
-    showStatus("This " + platform + " device is registered for remote notifications.");
-    return result.data;
-  } finally {
-    state.busy = false;
-  }
+    showStatus("This " + platformName() + " device is registered with Firebase. Prayer alerts are managed by the free GitHub scheduler.");
+    return { registered: true, deviceId: id };
+  } finally { state.busy = false; }
+}
+async function syncPreferences() {
+  const id = localStorage.getItem(DEVICE_KEY);
+  if (!id || !state.configured || Notification.permission !== "granted") return { savedLocally: true };
+  await ensureUser();
+  const token = await getDeviceToken();
+  if (!token) throw new Error("Could not refresh this device's Firebase token.");
+  const actualId = await tokenId(token);
+  await setDoc(doc(db, "pushDevices", actualId), await devicePayload(token, true), { merge: true });
+  localStorage.setItem(DEVICE_KEY, actualId);
+  return { saved: true };
+}
+async function setPrayerPreferences(value) {
+  const selected = saveLocalPreferences(value);
+  await syncPreferences();
+  showStatus("Prayer preferences saved: " + (selected.length ? selected.join(", ") : "all prayer alerts muted") + ".");
+  return selected;
 }
 async function sendTest() {
-  if (!state.configured) throw new Error("Remote push is not configured yet. The Firebase Web Push public key is still missing.");
+  if (!state.configured) throw new Error("Firebase remote push is not configured.");
+  if (Notification.permission !== "granted") throw new Error("Allow notifications on this phone first.");
   if (!localStorage.getItem(DEVICE_KEY)) await register();
-  showStatus("Sending a remote test through Firebase…");
-  const call = httpsCallable(functions, "sendPushTest");
-  const result = await call({});
-  showStatus("Remote test accepted by Firebase for " + result.data.sent + " device(s). Check the notification tray.");
-  return result.data;
+  await ensureUser();
+  const requestRef = await addDoc(collection(db, "pushTestRequests"), {
+    uid: auth.currentUser.uid,
+    deviceId: localStorage.getItem(DEVICE_KEY),
+    status: "pending",
+    createdAt: serverTimestamp()
+  });
+  showStatus("Remote test queued. Waiting for the next free scheduler run…");
+  const deadline = Date.now() + 6 * 60 * 1000;
+  while (Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 5000));
+    const snap = await getDoc(requestRef);
+    if (!snap.exists()) continue;
+    const result = snap.data();
+    if (result.status === "sent") {
+      showStatus("Remote test sent successfully through Firebase Cloud Messaging.");
+      return { sent: 1, failed: 0 };
+    }
+    if (result.status === "failed") {
+      const reason = result.error || "Firebase could not send the test.";
+      showStatus("Remote test failed: " + reason);
+      throw new Error(reason);
+    }
+  }
+  showStatus("Test is still queued. The free scheduler may be delayed; check again shortly.");
+  return { queued: true };
 }
 async function disable() {
-  const deviceId = localStorage.getItem(DEVICE_KEY);
-  if (deviceId && functions) {
-    const call = httpsCallable(functions, "disablePushDevice");
-    await call({ deviceId });
+  const id = localStorage.getItem(DEVICE_KEY);
+  if (id && messaging) {
+    try {
+      await ensureUser();
+      const token = await getDeviceToken();
+      if (token) await setDoc(doc(db, "pushDevices", id), await devicePayload(token, false), { merge: true });
+    } catch (error) { console.warn("Could not update remote device state:", error); }
   }
-  if (messaging) {
-    try { await deleteToken(messaging); } catch (_) {}
-  }
+  if (messaging) { try { await deleteToken(messaging); } catch (_) {} }
   localStorage.removeItem(DEVICE_KEY);
   localStorage.setItem("mimbarPrayerNotificationsEnabled", "false");
   showStatus("Remote notifications are disabled on this device.");
 }
-window.MIMBAR_REMOTE_PUSH = { get configured(){ return state.configured; }, get status(){ return state.status; }, register, test: sendTest, disable, refreshStatus: () => state.status };
+window.MIMBAR_REMOTE_PUSH = {
+  get configured() { return state.configured; },
+  get status() { return state.status; },
+  get preferences() { return preferences(); },
+  register,
+  test: sendTest,
+  disable,
+  setPrayerPreferences,
+  refreshStatus: () => state.status
+};
 setup().catch(error => {
   console.error("MIMBAR remote push setup:", error);
   showStatus("Remote push setup error: " + (error.message || "unknown error"));
