@@ -62,6 +62,16 @@ def has_foreign_venue(text):
             return True
     return False
 
+def extract_brunei_venue(text, brunei_places, mosque_patterns):
+    """Return a labelled venue only when that venue itself proves Brunei locality."""
+    for match in VENUE_SEGMENT_RE.finditer(text or ""):
+        venue = VENUE_STOP_RE.split(match.group(1), maxsplit=1)[0].strip(" \t,;|")
+        if not venue or FOREIGN_EVENT_PLACE.search(venue):
+            continue
+        if brunei_places.search(venue) or any(rx.search(venue) for rx in mosque_patterns):
+            return venue[:220]
+    return ""
+
 
 PLATFORMS = [("instagram.com","Instagram"),("facebook.com","Facebook"),("t.me","Telegram"),("telegram.me","Telegram"),("tiktok.com","TikTok"),("youtube.com","YouTube"),("youtu.be","YouTube"),("x.com","X"),("twitter.com","X"),("whatsapp.com","WhatsApp")]
 
@@ -698,14 +708,16 @@ def main():
                 clean_post=re.split(r"Link Channel|Link Saluran|────────────────",post_text,1,flags=re.I)[0]
                 clean_post=re.sub(r"^\s*(?:Info Maulid|INFO Majlis Ilmu Masjid Brunei|Brunei Negara Zikir|GOV\.BN Official)\s*","",clean_post,flags=re.I).strip()
                 title=re.sub(r"\s+"," ",clean_post).strip(" |•-")[:180]
+                venue=extract_brunei_venue(post_text,brunei_places,brunei_mosque_names)
+                verified_venue=bool(venue) and not has_foreign_venue(post_text)
                 identity=hashlib.sha256((title.lower()+"|"+start.isoformat()+"|"+post_url).encode()).hexdigest()[:16]
                 events["telegram-"+identity]={
-                    "id":"telegram-"+identity,"contentType":"event","published":False,
+                    "id":"telegram-"+identity,"contentType":"event","published":verified_venue,
                     "title":title[:220],"eventDate":start.isoformat(),"endDate":start.isoformat(),
-                    "venue":"","organiser":"Public Telegram announcement — verify with organiser",
+                    "venue":venue,"organiser":"Public Telegram announcement — organiser confirmation recommended",
                     "sourceName":"Telegram · @"+channel,"sourceUrl":post_url,
                     "description":post_text[:500],"sourceTier":"public-telegram-channel",
-                    "verificationStatus":"needs-confirmation",
+                    "verificationStatus":"brunei-venue-explicit" if verified_venue else "unverified-missing-brunei-venue",
                     "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
                 }
                 stats["telegramEventsFound"]+=1
