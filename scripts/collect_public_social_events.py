@@ -266,17 +266,31 @@ def date_value(raw):
     return None
 
 def has_only_past_explicit_gregorian_dates(text):
-    """Prevent a stale post's explicit past Gregorian date being replaced by an inferred future date."""
-    explicit=[]
-    for match in DATE_RE.finditer(text or ""):
-        raw=next((value for value in match.groups() if value),"")
-        if not re.search(r"20\d{2}",raw):
+    """Reject stale posts, including explicit day ranges such as 16-17 Mac 2024."""
+    value = text or ""
+    explicit = []
+    for match in DATE_RE.finditer(value):
+        raw = next((part for part in match.groups() if part), "")
+        if not re.search(r"20\\d{2}", raw):
             continue
-        parsed=date_value(raw)
+        parsed = date_value(raw)
         if parsed:
             explicit.append(parsed)
-    return bool(explicit) and not any(day >= TODAY for day in explicit)
 
+    # DATE_RE parses single dates; a range like "16-17 Mac 2024" otherwise
+    # loses its year and can be misread as a day/month fragment.
+    month_names = r"(?:september|februari|february|november|disember|december|januari|january|oktober|october|august|march|april|julai|june|july|ogos|mac|mei|may|jun)"
+    range_re = re.compile(
+        r"\\b(\\d{1,2})\\s*(?:-|–|—|hingga|to)\\s*"
+        r"(\\d{1,2})\\s+(" + month_names + r")\\s+(20\\d{2})M?\\b",
+        re.I,
+    )
+    for match in range_re.finditer(value):
+        try:
+            explicit.append(dt.date(int(match.group(4)), MONTHS[match.group(3).lower()], int(match.group(2))))
+        except (ValueError, KeyError):
+            continue
+    return bool(explicit) and not any(day >= TODAY for day in explicit)
 
 def extract_dates(text,title="",include_out_of_window=False):
     """Return cue-qualified dates; callers may inspect historical dates for diagnostics."""
