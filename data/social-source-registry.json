@@ -134,6 +134,14 @@
       "url": "https://www.facebook.com/kheu.brunei/",
       "status": "official-government-source-confirmed",
       "sourceEvidence": "KHEU/MORA official announcement identifies www.facebook.com/kheu.brunei as the Ministry's Facebook account: https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=3668. Public post retrieval remains subject to Facebook access restrictions."
+    },
+    {
+      "id": "unissa-hep-telegram",
+      "platform": "telegram",
+      "username": "hepunissa",
+      "url": "https://t.me/s/hepunissa",
+      "status": "institutional-channel-candidate",
+      "sourceEvidence": "Public channel identifies itself as INFO HEP UNISSA and states it is for official announcements; contact email hep@unissa.edu.bn appears in channel posts. Relevant for university religious programmes and mosque events; verify individual event date and Brunei venue before publication."
     }
   ]
 }
