@@ -43,7 +43,7 @@ function isInvalidToken(error) {
 async function sendToDevice(device, title, body, tag) {
   return messaging.send({
     token: device.token,
-    data: { title, body, url: device.appUrl || APP_FALLBACK, tag },
+    data: { title, body, url: device.appUrl || APP_FALLBACK, tag, icon: new URL("./icon-192.png?v=130", device.appUrl || APP_FALLBACK).href },
     webpush: {
       headers: { TTL: "3600", Urgency: "high" },
       fcmOptions: { link: device.appUrl || APP_FALLBACK }
@@ -119,7 +119,18 @@ async function processPrayerReminders() {
       });
       if (!acquired) { skipped++; continue; }
       try {
-        await sendToDevice(device, "Waktu " + prayer, "Sudah masuk waktu solat " + prayer + ".", "mimbar-prayer-" + day + "-" + prayer);
+        const englishNames = { Subuh: "Fajr", Zohor: "Dhuhr", Asar: "Asr", Maghrib: "Maghrib", Isyak: "Isha" };
+        const prayerName = device.language === "ms" ? prayer : englishNames[prayer];
+        const hour24 = Number(minute.split(":")[0]);
+        const hour12 = hour24 % 12 || 12;
+        const suffix = hour24 >= 12 ? (device.language === "ms" ? "petang" : "pm") : (device.language === "ms" ? "pagi" : "am");
+        const displayTime = hour12 + ":" + minute.split(":")[1] + " " + suffix;
+        const district = ({ 0: "Brunei-Muara / Temburong", 1: "Tutong", 3: "Belait" })[offset];
+        const title = device.language === "ms" ? "Peringatan Azan " + prayerName + " 🕌" : prayerName + " prayer time 🕌";
+        const body = device.language === "ms"
+          ? "Waktu Solat " + prayerName + " telah masuk pada " + displayTime + ". Daerah " + district + "."
+          : "It is now time for " + prayerName + " prayer at " + displayTime + ". " + district + " district.";
+        await sendToDevice(device, title, body, "mimbar-prayer-" + day + "-" + prayer);
         await logRef.update({ status: "sent", sentAt: FieldValue.serverTimestamp() });
         sent++;
         console.log("Prayer alert sent:", day, prayer, deviceDoc.id);
