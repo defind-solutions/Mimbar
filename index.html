@@ -7877,16 +7877,12 @@ body.home-lock #home .home-nearest-launch-copy small {
   el.querySelector(".mimbar-notif-close").addEventListener("click",close);
   el.querySelector(".mimbar-notif-backdrop").addEventListener("click",close);
   const enableBtn=el.querySelector("#mimbarNotifEnable");
-  let lastEnableTap=0;
-  const runEnableFromGesture=(event)=>{
-   const now=Date.now();
-   if(now-lastEnableTap<700)return;
-   lastEnableTap=now;
-   if(event&&event.cancelable)event.preventDefault();
+  // Keep permission prompting on the native click activation. Do not cancel
+  // pointer events: mobile browsers require Notification.requestPermission()
+  // to run directly from a trusted user click/tap.
+  enableBtn.addEventListener("click",function(){
    enable();
-  };
-  enableBtn.addEventListener("pointerup",runEnableFromGesture,{passive:false});
-  enableBtn.addEventListener("click",runEnableFromGesture);
+  });
   el.querySelector("#mimbarNotifTest").addEventListener("click",test);
   el.querySelector("#mimbarNotifLocalTest").addEventListener("click",localTest);
   el.querySelector("#mimbarNotifDisable").addEventListener("click",disable);
