@@ -1,24 +1,8 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-13T17:40:13.610388+00:00",
+  "generatedAt": "2026-12-13T18:15:58.209031+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [
-    {
-      "id": "telegram-3a41fc136bdc4ad9",
-      "contentType": "event",
-      "published": false,
-      "title": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّهِ وَبَرَكاتُهُ‎ MAJLIS FORUM BAGI PROGRAM ACARA SAMPINGAN MAJLIS ILMU 2020, NEGARA BRUNEI DARUSSALAM ..",
-      "eventDate": "2027-01-07",
-      "endDate": "2027-01-07",
-      "venue": "",
-      "organiser": "Public Telegram announcement — organiser confirmation recommended",
-      "sourceName": "Telegram · @hepunissa",
-      "sourceUrl": "https://t.me/hepunissa/2497",
-      "description": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّهِ وَبَرَكاتُهُ‎ MAJLIS FORUM BAGI PROGRAM ACARA SAMPINGAN MAJLIS ILMU 2020, NEGARA BRUNEI DARUSSALAM .............................................................. Dengan penuh hormat dan sukacita memaklumkan bahawa satu Majlis Ilmu 2020 akan diadakan sebagai salah satu majlis utama. Disamping itu, satu Program Acara Sampingan/Sektorial Majlis Ilmu 2020 juga akan dilaksanakan mulai 7 Januari hingga 11 Februari 2021. Tem",
-      "sourceTier": "public-telegram-channel",
-      "verificationStatus": "unverified-missing-brunei-venue",
-      "collectedAt": "2026-12-13T17:33:15.419732+00:00"
-    },
     {
       "id": "telegram-774fd69c88aec7ce",
       "contentType": "event",
@@ -26,14 +10,14 @@
       "title": "بسم الله الرحمن الرحيم السلام عليكم ورحمة الله وبركاته PROGRAM CERAMAH KHAS KALAM ILAHI: SYIFA UNTUK PENYAKIT HATI Sukacita memaklumkan bahawa majlis tersebut akan berlangsung pada",
       "eventDate": "2027-05-01",
       "endDate": "2027-05-01",
-      "venue": ": Masjid Omar Ali Saifuddien, Bandar Seri Begawan 👔 : Cara Melayu Bersongkok (siswa) & Baju Kurong (siswi) 📌 Sehubungan dengan itu, semua mahasiswa/i Tahun 1-5 adalah dijemput hadi",
+      "venue": "Masjid Omar Ali Saifuddien, Bandar Seri Begawan 👔 : Cara Melayu Bersongkok (siswa) & Baju Kurong (siswi) 📌 Sehubungan dengan itu, semua mahasiswa/i Tahun 1-5 adalah dijemput hadi",
       "organiser": "Public Telegram announcement — organiser confirmation recommended",
       "sourceName": "Telegram · @hepunissa",
       "sourceUrl": "https://t.me/hepunissa/5137",
       "description": "بسم الله الرحمن الرحيم السلام عليكم ورحمة الله وبركاته PROGRAM CERAMAH KHAS KALAM ILAHI: SYIFA UNTUK PENYAKIT HATI Sukacita memaklumkan bahawa majlis tersebut akan berlangsung pada: 🗓️ : Khamis, 15 Ramadan 1447H bersamaan 05 Mac 2026M 🕗 : 9:00 hingga selesai 📍 : Masjid Omar Ali Saifuddien, Bandar Seri Begawan 👔 : Cara Melayu Bersongkok (siswa) & Baju Kurong (siswi) 📌 Sehubungan dengan itu, semua mahasiswa/i Tahun 1-5 adalah dijemput hadir bagi sama-sama mengambil manfaat dari ceramah tersebut ‼️",
       "sourceTier": "public-telegram-channel",
       "verificationStatus": "brunei-venue-explicit",
-      "collectedAt": "2026-12-13T17:33:15.054724+00:00"
+      "collectedAt": "2026-12-13T18:10:32.751581+00:00"
     },
     {
       "id": "telegram-1d66cee8faf6053f",
@@ -49,7 +33,7 @@
       "description": "🇧🇳 🇵🇸 SEMUA DIJEMPUT HADIR!! 🇵🇸 🇧🇳 RAMADHAN KAREEM 🌙 Program Brunei Peduli Palestin kembali lagi buat edisi ketiga, dengan tema \"Bersama Al-Qur'an Membina Negara\" . Mari kitani bersama-sama bersolidariti dengan Palestin, ambil tahu dan sebarkan kesedaran mengenainya. Maritah datang bersama keluarga, kawan² pada 5-6 Ramadhan 1445H bersamaan 16-17 Mac 2024 di Dewan Mahkota, Times Hotel, Tingkat 1 Times Square . - Pelbagai aktiviti disediakan seperti perkongsian & persembahan menarik berkait Palest",
       "sourceTier": "public-telegram-channel",
       "verificationStatus": "unverified-missing-brunei-venue",
-      "collectedAt": "2026-12-13T17:33:15.152752+00:00"
+      "collectedAt": "2026-12-13T18:10:32.835850+00:00"
     }
   ],
   "sources": [
@@ -405,11 +389,11 @@
     "rssSearches": 4,
     "searchErrors": 0,
     "profilesDiscovered": 42,
-    "profilesRead": 20,
+    "profilesRead": 31,
     "postsRead": 0,
     "postPagesRead": 0,
-    "eventsFound": 3,
-    "blockedOrUnavailable": 18,
+    "eventsFound": 2,
+    "blockedOrUnavailable": 7,
     "whatsappChannelsDiscovered": 1,
     "whatsappChannelProfilesRead": 1,
     "whatsappChannelPostsRead": 0,
@@ -422,16 +406,16 @@
     "telegramPaginationStopMissingIds": 0,
     "telegramPaginationStopDuplicatePage": 0,
     "telegramPaginationStopPageCap": 2,
-    "telegramEventsFound": 3,
+    "telegramEventsFound": 2,
     "telegramPostsRejectedNonBrunei": 624,
     "telegramTrustedChannelPosts": 0,
     "telegramPostsWithEventTerms": 1693,
-    "telegramPostsWithDates": 123,
+    "telegramPostsWithDates": 38,
     "telegramPostsRejectedNoEventTerms": 5112,
-    "telegramPostsRejectedNoDate": 58,
-    "telegramPostsRejectedPastOrOutsideWindow": 120,
+    "telegramPostsRejectedNoDate": 45,
+    "telegramPostsRejectedPastOrOutsideWindow": 134,
     "telegramPostsRejectedForeignVenue": 888,
-    "telegramPostsAccepted": 3,
+    "telegramPostsAccepted": 2,
     "mosqueNameSearchQueries": 17,
     "officialPagesRead": 12,
     "officialEventsFound": 0,
