@@ -27,7 +27,7 @@ try {
   console.error('MIMBAR Firebase Messaging is unavailable in this browser:', error);
 }
 
-const CACHE='mimbar-pwa-v171-remote-test-tap-fix';
+const CACHE='mimbar-pwa-v172-direct-test-button';
 const CORE=['./','./index.html','./manifest.json?v=130','./icon-192.png?v=130','./icon-512.png?v=130','./apple-touch-icon.png?v=130','./mimbar-icon.svg?v=130','./mimbar-hero.jpg','./mimbar-hero-learning.png','./push-client.js?v=9','./push-config.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mimbar-pwa-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
