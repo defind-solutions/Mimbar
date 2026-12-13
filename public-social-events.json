@@ -1,41 +1,8 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-13T18:15:58.209031+00:00",
+  "generatedAt": "2026-12-13T19:06:53.649Z",
   "collector": "MIMBAR public social profile and post reader",
-  "events": [
-    {
-      "id": "telegram-774fd69c88aec7ce",
-      "contentType": "event",
-      "published": true,
-      "title": "بسم الله الرحمن الرحيم السلام عليكم ورحمة الله وبركاته PROGRAM CERAMAH KHAS KALAM ILAHI: SYIFA UNTUK PENYAKIT HATI Sukacita memaklumkan bahawa majlis tersebut akan berlangsung pada",
-      "eventDate": "2027-05-01",
-      "endDate": "2027-05-01",
-      "venue": "Masjid Omar Ali Saifuddien, Bandar Seri Begawan 👔 : Cara Melayu Bersongkok (siswa) & Baju Kurong (siswi) 📌 Sehubungan dengan itu, semua mahasiswa/i Tahun 1-5 adalah dijemput hadi",
-      "organiser": "Public Telegram announcement — organiser confirmation recommended",
-      "sourceName": "Telegram · @hepunissa",
-      "sourceUrl": "https://t.me/hepunissa/5137",
-      "description": "بسم الله الرحمن الرحيم السلام عليكم ورحمة الله وبركاته PROGRAM CERAMAH KHAS KALAM ILAHI: SYIFA UNTUK PENYAKIT HATI Sukacita memaklumkan bahawa majlis tersebut akan berlangsung pada: 🗓️ : Khamis, 15 Ramadan 1447H bersamaan 05 Mac 2026M 🕗 : 9:00 hingga selesai 📍 : Masjid Omar Ali Saifuddien, Bandar Seri Begawan 👔 : Cara Melayu Bersongkok (siswa) & Baju Kurong (siswi) 📌 Sehubungan dengan itu, semua mahasiswa/i Tahun 1-5 adalah dijemput hadir bagi sama-sama mengambil manfaat dari ceramah tersebut ‼️",
-      "sourceTier": "public-telegram-channel",
-      "verificationStatus": "brunei-venue-explicit",
-      "collectedAt": "2026-12-13T18:10:32.751581+00:00"
-    },
-    {
-      "id": "telegram-1d66cee8faf6053f",
-      "contentType": "event",
-      "published": false,
-      "title": "🇧🇳 🇵🇸 SEMUA DIJEMPUT HADIR!! 🇵🇸 🇧🇳 RAMADHAN KAREEM 🌙 Program Brunei Peduli Palestin kembali lagi buat edisi ketiga, dengan tema \"Bersama Al-Qur'an Membina Negara\" . Mari kitani ber",
-      "eventDate": "2027-06-05",
-      "endDate": "2027-06-05",
-      "venue": "",
-      "organiser": "Public Telegram announcement — organiser confirmation recommended",
-      "sourceName": "Telegram · @hepunissa",
-      "sourceUrl": "https://t.me/hepunissa/4378",
-      "description": "🇧🇳 🇵🇸 SEMUA DIJEMPUT HADIR!! 🇵🇸 🇧🇳 RAMADHAN KAREEM 🌙 Program Brunei Peduli Palestin kembali lagi buat edisi ketiga, dengan tema \"Bersama Al-Qur'an Membina Negara\" . Mari kitani bersama-sama bersolidariti dengan Palestin, ambil tahu dan sebarkan kesedaran mengenainya. Maritah datang bersama keluarga, kawan² pada 5-6 Ramadhan 1445H bersamaan 16-17 Mac 2024 di Dewan Mahkota, Times Hotel, Tingkat 1 Times Square . - Pelbagai aktiviti disediakan seperti perkongsian & persembahan menarik berkait Palest",
-      "sourceTier": "public-telegram-channel",
-      "verificationStatus": "unverified-missing-brunei-venue",
-      "collectedAt": "2026-12-13T18:10:32.835850+00:00"
-    }
-  ],
+  "events": [],
   "sources": [
     {
       "platform": "Public web",
@@ -392,7 +359,7 @@
     "profilesRead": 31,
     "postsRead": 0,
     "postPagesRead": 0,
-    "eventsFound": 2,
+    "eventsFound": 0,
     "blockedOrUnavailable": 7,
     "whatsappChannelsDiscovered": 1,
     "whatsappChannelProfilesRead": 1,
@@ -406,7 +373,7 @@
     "telegramPaginationStopMissingIds": 0,
     "telegramPaginationStopDuplicatePage": 0,
     "telegramPaginationStopPageCap": 2,
-    "telegramEventsFound": 2,
+    "telegramEventsFound": 0,
     "telegramPostsRejectedNonBrunei": 624,
     "telegramTrustedChannelPosts": 0,
     "telegramPostsWithEventTerms": 1693,
@@ -415,7 +382,7 @@
     "telegramPostsRejectedNoDate": 45,
     "telegramPostsRejectedPastOrOutsideWindow": 134,
     "telegramPostsRejectedForeignVenue": 888,
-    "telegramPostsAccepted": 2,
+    "telegramPostsAccepted": 0,
     "mosqueNameSearchQueries": 17,
     "officialPagesRead": 12,
     "officialEventsFound": 0,
@@ -424,7 +391,7 @@
     "officialAnnouncementLinksDiscovered": 11,
     "moraRssItemsRead": 10,
     "telegramPostsRejectedForeignPlace": 888,
-    "pastEventsRemoved": 0
+    "pastEventsRemoved": 2
   },
   "note": "Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."
 }
