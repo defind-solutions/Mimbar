@@ -5,7 +5,7 @@ from pathlib import Path
 # Make the repository root importable when this file is executed directly by Actions.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.collect_public_social_events import has_foreign_venue, extract_brunei_venue
+from scripts.collect_public_social_events import (has_foreign_venue, extract_brunei_venue, has_only_past_explicit_gregorian_dates)
 
 
 class ForeignVenueFilterTests(unittest.TestCase):
@@ -46,6 +46,19 @@ class ForeignVenueFilterTests(unittest.TestCase):
             []
         )
         self.assertIn("Masjid Omar Ali Saifuddien", venue)
+
+    def test_stale_gregorian_date_blocks_inferred_future_date(self):
+        post = (
+            "PROGRAM CERAMAH KHAS KALAM ILAHI: SYIFA UNTUK PENYAKIT HATI "
+            "Khamis, 15 Ramadan 1447H bersamaan 05 Mac 2026M "
+            "9:00 hingga selesai. Tempat: Masjid Omar Ali Saifuddien, "
+            "Bandar Seri Begawan, Brunei."
+        )
+        self.assertTrue(has_only_past_explicit_gregorian_dates(post))
+
+    def test_future_explicit_gregorian_date_is_not_blocked(self):
+        post = "Ceramah pada 17 Disember 2026M di Masjid, Brunei."
+        self.assertFalse(has_only_past_explicit_gregorian_dates(post))
 
     def test_foreign_venue_is_not_extracted_as_brunei(self):
         venue = extract_brunei_venue(
