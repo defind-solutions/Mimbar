@@ -140,8 +140,8 @@
       "platform": "telegram",
       "username": "hepunissa",
       "url": "https://t.me/s/hepunissa",
-      "status": "institutional-channel-candidate",
-      "sourceEvidence": "Public channel identifies itself as INFO HEP UNISSA and states it is for official announcements; contact email hep@unissa.edu.bn appears in channel posts. Relevant for university religious programmes and mosque events; verify individual event date and Brunei venue before publication."
+      "status": "official-institutional-source-confirmed",
+      "sourceEvidence": "UNISSA's official Student Affairs staff directory lists Telegram @hepunissa and Instagram @hepunissa with the official HEP contact email hep@unissa.edu.bn: https://unissa.edu.bn/offices/students-affairs/staff-directory/"
     },
     {
       "id": "jabatan-mufti-kerajaan-youtube",
@@ -150,6 +150,14 @@
       "url": "https://www.youtube.com/@JMKBrunei",
       "status": "official-government-channel-confirmed",
       "sourceEvidence": "YouTube channel identifies itself as the official channel for Jabatan Mufti Kerajaan, Jabatan Perdana Menteri, Negara Brunei Darussalam. Treat videos as source material; only publish an event when the video/post explicitly announces a future date and Brunei venue."
+    },
+    {
+      "id": "unissa-hep-instagram",
+      "platform": "instagram",
+      "username": "hepunissa",
+      "url": "https://www.instagram.com/hepunissa/",
+      "status": "official-institutional-source-confirmed",
+      "sourceEvidence": "UNISSA's official Student Affairs staff directory lists Instagram @hepunissa and Telegram @hepunissa with the official HEP contact email hep@unissa.edu.bn: https://unissa.edu.bn/offices/students-affairs/staff-directory/"
     }
   ]
 }
