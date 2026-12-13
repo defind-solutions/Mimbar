@@ -270,7 +270,7 @@ def has_only_past_explicit_gregorian_dates(text):
     explicit=[]
     for match in DATE_RE.finditer(text or ""):
         raw=next((value for value in match.groups() if value),"")
-        if not re.search(r"\b20\d{2}\b",raw):
+        if not re.search(r"20\d{2}",raw):
             continue
         parsed=date_value(raw)
         if parsed:
