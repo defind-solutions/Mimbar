@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Test social event venue filtering
-        run: python -m unittest tests/test_social_venue_filter.py -v
+        run: python tests/test_social_venue_filter.py -v
       - name: Discover explicitly dated public social posts
         run: python scripts/collect_public_social_events.py
       - name: Publish public social feed
