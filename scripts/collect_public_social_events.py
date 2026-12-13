@@ -40,6 +40,19 @@ FOREIGN_EVENT_PLACE = re.compile(
     r"Sabah|Sarawak|Labuan|Taiping|Kota Kinabalu|Shah Alam|Petaling Jaya|"
     r"Singapore|Singapura|Indonesia|Jakarta|Bandung|Surabaya)\b", re.I
 )
+FOREIGN_VENUE_CONTEXT = re.compile(
+    r"(?:\\bmasjid\\b|\\bsurau\\b|\\bbalai ibadat\\b|\\bmosque\\b|"
+    r"\\bdewan\\b|\\btempat\\b|\\blokasi\\b|\\bvenue\\b|"
+    r"\\blocation\\b|📍|\\bbertempat\\b)", re.I
+)
+
+def has_foreign_venue(text):
+    """Reject foreign place names only when they occur in an event-venue context."""
+    for line in re.split(r"[\\r\\n]+|(?<=[.!?])\\s+", text or ""):
+        if FOREIGN_EVENT_PLACE.search(line) and FOREIGN_VENUE_CONTEXT.search(line):
+            return True
+    return False
+
 
 PLATFORMS = [("instagram.com","Instagram"),("facebook.com","Facebook"),("t.me","Telegram"),("telegram.me","Telegram"),("tiktok.com","TikTok"),("youtube.com","YouTube"),("youtu.be","YouTube"),("x.com","X"),("twitter.com","X"),("whatsapp.com","WhatsApp")]
 
@@ -318,7 +331,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in (social.get("sources",[])+individual_social.get("sources",[])) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -645,10 +658,11 @@ def main():
                 # Channel provenance is not locality evidence. Even an official
                 # Brunei channel may repost foreign events; require the announcement
                 # itself to identify Brunei or a directory-listed Brunei mosque.
-                if FOREIGN_EVENT_PLACE.search(post_text):
+                if has_foreign_venue(post_text):
                     stats["telegramPostsRejectedForeignPlace"] = stats.get("telegramPostsRejectedForeignPlace", 0) + 1
-                    if stats["telegramPostsRejectedForeignPlace"] <= 12:
-                        print("Telegram foreign-location event excluded:", channel, repr(post_text[:240]))
+                    stats["telegramPostsRejectedForeignVenue"] += 1
+                    if stats["telegramPostsRejectedForeignVenue"] <= 12:
+                        print("Telegram explicit foreign-venue event excluded:", channel, repr(post_text[:240]))
                     continue
                 if not brunei_places.search(post_text) and not any(rx.search(post_text) for rx in brunei_mosque_names):
                     stats["telegramPostsRejectedNonBrunei"]+=1
@@ -784,7 +798,7 @@ def main():
              "note":"Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("MIMBAR public social discovery:",json.dumps(stats))
-    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPagesRead","telegramPageMessageIdCount","telegramPaginationStopEmptyPage","telegramPaginationStopMissingIds","telegramPaginationStopDuplicatePage","telegramPaginationStopPageCap","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedForeignPlace","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsAccepted","telegramEventsFound")}))
+    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPagesRead","telegramPageMessageIdCount","telegramPaginationStopEmptyPage","telegramPaginationStopMissingIds","telegramPaginationStopDuplicatePage","telegramPaginationStopPageCap","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedForeignPlace","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsRejectedForeignVenue","telegramPostsAccepted","telegramEventsFound")}))
     print("Wrote",len(events),"dated public social event candidate(s).")
 
 if __name__=="__main__":main()
