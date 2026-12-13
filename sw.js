@@ -1,27 +1,30 @@
-importScripts('https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js');
-importScripts('https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging-compat.js');
-
-firebase.initializeApp({
-  apiKey:'AIzaSyBuv2QA2MUUsxdevgVn7Ln6LTNHl8rQhiY',
-  authDomain:'mimbar-6c060.firebaseapp.com',
-  projectId:'mimbar-6c060',
-  storageBucket:'mimbar-6c060.firebasestorage.app',
-  messagingSenderId:'651543083972',
-  appId:'1:651543083972:web:744d52fdc6458e11274291',
-  measurementId:'G-ELLGB21C33'
-});
-const messaging=firebase.messaging();
-messaging.onBackgroundMessage(payload=>{
-  const data=payload.data||{};
-  return self.registration.showNotification(data.title||'MIMBAR',{
-    body:data.body||'A MIMBAR reminder is ready.',
-    icon:'./icon-192.png?v=130',
-    badge:'./icon-192.png?v=130',
-    tag:data.tag||'mimbar-push',
-    renotify:true,
-    data:{url:data.url||'./'}
+try {
+  importScripts('https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js');
+  importScripts('https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging-compat.js');
+  firebase.initializeApp({
+    apiKey:'AIzaSyBuv2QA2MUUsxdevgVn7Ln6LTNHl8rQhiY',
+    authDomain:'mimbar-6c060.firebaseapp.com',
+    projectId:'mimbar-6c060',
+    storageBucket:'mimbar-6c060.firebasestorage.app',
+    messagingSenderId:'651543083972',
+    appId:'1:651543083972:web:744d52fdc6458e11274291',
+    measurementId:'G-ELLGB21C33'
   });
-});
+  const messaging=firebase.messaging();
+  messaging.onBackgroundMessage(payload=>{
+    const data=payload.data||{};
+    return self.registration.showNotification(data.title||'MIMBAR',{
+      body:data.body||'A MIMBAR reminder is ready.',
+      icon:'./icon-192.png?v=130',
+      badge:'./icon-192.png?v=130',
+      tag:data.tag||'mimbar-push',
+      renotify:true,
+      data:{url:data.url||'./'}
+    });
+  });
+} catch(error) {
+  console.error('MIMBAR Firebase Messaging is unavailable in this browser:', error);
+}
 
 const CACHE='mimbar-pwa-v159-firebase-push';
 const CORE=['./','./index.html','./manifest.json?v=130','./icon-192.png?v=130','./icon-512.png?v=130','./apple-touch-icon.png?v=130','./mimbar-icon.svg?v=130','./mimbar-hero.jpg','./mimbar-hero-learning.png','./push-client.js?v=1','./push-config.json'];
