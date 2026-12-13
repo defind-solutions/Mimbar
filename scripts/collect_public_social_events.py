@@ -65,7 +65,7 @@ def has_foreign_venue(text):
 def extract_brunei_venue(text, brunei_places, mosque_patterns):
     """Return a labelled venue only when that venue itself proves Brunei locality."""
     for match in VENUE_SEGMENT_RE.finditer(text or ""):
-        venue = VENUE_STOP_RE.split(match.group(1), maxsplit=1)[0].strip(" \t,;|")
+        venue = VENUE_STOP_RE.split(match.group(1), maxsplit=1)[0].strip(" \t,;|:")
         if not venue or FOREIGN_EVENT_PLACE.search(venue):
             continue
         if brunei_places.search(venue) or any(rx.search(venue) for rx in mosque_patterns):
@@ -265,6 +265,19 @@ def date_value(raw):
     except (ValueError,KeyError):pass
     return None
 
+def has_only_past_explicit_gregorian_dates(text):
+    """Prevent a stale post's explicit past Gregorian date being replaced by an inferred future date."""
+    explicit=[]
+    for match in DATE_RE.finditer(text or ""):
+        raw=next((value for value in match.groups() if value),"")
+        if not re.search(r"\b20\d{2}\b",raw):
+            continue
+        parsed=date_value(raw)
+        if parsed:
+            explicit.append(parsed)
+    return bool(explicit) and not any(day >= TODAY for day in explicit)
+
+
 def extract_dates(text,title="",include_out_of_window=False):
     """Return cue-qualified dates; callers may inspect historical dates for diagnostics."""
     text=html.unescape(re.sub(r"<[^>]+>"," ",text or ""))
@@ -450,12 +463,12 @@ def main():
                 continue  # active feed only; never publish a completed social event as upcoming
             identity=hashlib.sha256((title.lower()+"|"+start.isoformat()+"|"+link).encode()).hexdigest()[:16]
             events["pdi-blog-"+identity]={
-                "id":"pdi-blog-"+identity,"contentType":"event","published":True,
+                "id":"pdi-blog-"+identity,"contentType":"event","published":False,
                 "title":title[:220],"eventDate":start.isoformat(),"endDate":start.isoformat(),
                 "venue":"","organiser":"Pusat Da'wah Islamiah — verify with organiser",
                 "sourceName":"Minda Islami · Pusat Da'wah Islamiah",
                 "sourceUrl":link,"description":re.sub(r"\\s+"," ",desc)[:360],
-                "sourceTier":"official-social-linked-blog","verificationStatus":"needs-confirmation",
+                "sourceTier":"official-social-linked-blog","verificationStatus":"unverified-missing-brunei-venue",
                 "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
             }
             stats["postsRead"]+=1
@@ -689,6 +702,11 @@ def main():
                 # Inspect cue-qualified historical dates too, so old announcements
                 # are not misleadingly counted as messages with no date at all.
                 detected_dates=extract_dates(post_text,include_out_of_window=True)
+                if has_only_past_explicit_gregorian_dates(post_text):
+                    stats["telegramPostsRejectedPastOrOutsideWindow"]+=1
+                    if stats["telegramPostsRejectedPastOrOutsideWindow"] <= 12:
+                        print("Telegram post has an explicit past Gregorian event date; inferred future dates suppressed:",channel)
+                    continue
                 if not detected_dates:
                     stats["telegramPostsRejectedNoDate"]+=1
                     if stats["telegramPostsRejectedNoDate"] <= 12:
