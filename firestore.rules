@@ -7,7 +7,7 @@ service cloud.firestore {
     function validPrayerPreferences(data) {
       return data.prayerPreferences is list
         && data.prayerPreferences.size() <= 5
-        && data.prayerPreferences.hasOnly(['Subuh', 'Zohor', 'Asar', 'Maghrib', 'Isyak']);
+        && data.prayerPreferences.toSet().hasOnly(['Subuh', 'Zohor', 'Asar', 'Maghrib', 'Isyak']);
     }
     function validDevice(data) {
       return data.keys().hasOnly([
