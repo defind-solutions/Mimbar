@@ -557,13 +557,13 @@ def main():
         key=(video.get("title","")[:180].lower(),start.isoformat(),video["url"])
         identity=hashlib.sha256("|".join(key).encode()).hexdigest()[:16]
         events["|".join(key)]={
-            "id":"public-social-"+identity,"contentType":"event","published":True,
+            "id":"public-social-"+identity,"contentType":"event","published":False,
             "title":video.get("title","Public PDI YouTube announcement")[:220],
             "eventDate":start.isoformat(),"endDate":start.isoformat(),"venue":"",
             "organiser":"Pusat Da'wah Islamiah — verify with organiser",
             "sourceName":"YouTube · Pusat Da'wah Islamiah","sourceUrl":video["url"],
             "description":re.sub(r"\\s+"," ",combined_video)[:360],
-            "sourceTier":"public-social-page","verificationStatus":"needs-confirmation",
+            "sourceTier":"public-social-page","verificationStatus":"unverified-missing-venue",
             "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
         }
         stats["postsRead"]+=1
@@ -742,13 +742,13 @@ def main():
                 key=(re.sub(r"\s+"," ",title_candidate.lower())[:180],start.isoformat(),source_url)
                 identity=hashlib.sha256("|".join(key).encode()).hexdigest()[:16]
                 events["|".join(key)]={
-                    "id":"public-social-"+identity,"contentType":"event","published":True,
+                    "id":"public-social-"+identity,"contentType":"event","published":False,
                     "title":(title_candidate or next((line[:180] for line in post_text.split(".") if TERMS.search(line)), "Public mosque/community announcement"))[:220],
                     "eventDate":start.isoformat(),"endDate":end.isoformat(),
                     "venue":"","organiser":"Public social announcement — verify with organiser",
                     "sourceName":(("MORA" if "mora.gov.bn" in source_host else "KHEU")+" · Official announcement") if is_official else platform(source_url),"sourceUrl":source_url,
                     "description":re.sub(r"\s+"," ",(meta.get("snippet","")+" "+post_text))[:360],
-                    "sourceTier":"official-government" if is_official else "public-social-page","verificationStatus":"official-source-date-needs-event-confirmation" if is_official else "needs-confirmation",
+                    "sourceTier":"official-government" if is_official else "public-social-page","verificationStatus":"unverified-missing-venue" if not is_official else "official-source-date-needs-venue",
                     "collectedAt":dt.datetime.now(dt.timezone.utc).isoformat()
                 }
                 stats["postsRead"]+=1
