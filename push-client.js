@@ -88,7 +88,7 @@ async function setup() {
     const data = payload.data || {};
     navigator.serviceWorker.ready.then(reg => reg.showNotification(data.title || "MIMBAR", {
       body: data.body || "A MIMBAR reminder is ready.", icon: "./icon-192.png?v=130",
-      badge: "./icon-192.png?v=130", tag: data.tag || "mimbar-foreground-push",
+      badge: "./icon-192.png?v=130", tag: data.tag || "mimbar-foreground-push", silent: false,
       data: { url: data.url || "./" }
     })).catch(error => console.error("MIMBAR foreground notification:", error));
   });
