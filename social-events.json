@@ -1,8 +1,142 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T00:00:00Z",
+  "generatedAt": "2026-12-13T02:25:54.087701+00:00",
   "collector": "MIMBAR authorised Meta Instagram Business Discovery",
   "events": [],
   "status": "awaiting_meta_credentials",
-  "note": "Social source registry is active. Configure META_IG_ACCESS_TOKEN and META_IG_USER_ID GitHub Actions secrets and ensure Meta has granted Business Discovery access before posts can be collected."
+  "diagnostics": {
+    "instagramSourcesConfigured": 11,
+    "instagramProfilesRead": 0,
+    "postsRead": 0,
+    "eventsFound": 0,
+    "blockedOrUnavailable": 11,
+    "missingCredentials": [
+      "META_IG_ACCESS_TOKEN",
+      "META_IG_USER_ID"
+    ]
+  },
+  "sourceChecks": [
+    {
+      "sourceId": "belia-masjid-senegara",
+      "platform": "instagram",
+      "username": "beliamasjidsenegara.bn",
+      "url": "https://www.instagram.com/beliamasjidsenegara.bn/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "masjid-omar-ali-saifuddien",
+      "platform": "instagram",
+      "username": "official_moas",
+      "url": "https://www.instagram.com/official_moas/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "masjid-bengkurong",
+      "platform": "instagram",
+      "username": "masjidbengkurong",
+      "url": "https://www.instagram.com/masjidbengkurong/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "masjid-ash-shaliheen",
+      "platform": "instagram",
+      "username": "beliamasjidashshaliheen",
+      "url": "https://www.instagram.com/beliamasjidashshaliheen/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "masjid-rashidah-saadatul-bolkiah",
+      "platform": "instagram",
+      "username": "masjid_rashidah_s.bolkiah",
+      "url": "https://www.instagram.com/masjid_rashidah_s.bolkiah/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "pdi-kheu-instagram",
+      "platform": "instagram",
+      "username": "pdi_kheu",
+      "url": "https://www.instagram.com/pdi_kheu/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "bikmmgadong-historical",
+      "platform": "instagram",
+      "username": "bikmmgadong",
+      "url": "https://www.instagram.com/bikmmgadong/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "syababul-iman-historical",
+      "platform": "instagram",
+      "username": "syababul_iman",
+      "url": "https://www.instagram.com/syababul_iman/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "khalifah-tech-historical",
+      "platform": "instagram",
+      "username": "khalifah.tech",
+      "url": "https://www.instagram.com/khalifah.tech/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "belia-masjid-prihatin",
+      "platform": "instagram",
+      "username": "beliamasjidprihatin_2.0",
+      "url": "https://www.instagram.com/beliamasjidprihatin_2.0/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "kheu-brunei-instagram",
+      "platform": "instagram",
+      "username": "kheu.brunei",
+      "url": "https://www.instagram.com/kheu.brunei/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    }
+  ],
+  "note": "No Instagram accounts were queried. Configure the missing GitHub Actions secrets and grant the token-owning professional Instagram account the required Meta Business Discovery access. A successful workflow exit does not mean Instagram posts were collected."
 }
