@@ -15,6 +15,7 @@ const firebaseConfig = {
 const DEVICE_KEY = "mimbarRemotePushDeviceId";
 const PREF_KEY = "mimbarPrayerPreferences";
 const PRAYERS = ["Subuh", "Zohor", "Asar", "Maghrib", "Isyak"];
+function selectedLanguage() { return localStorage.getItem("mimbarLanguage") === "ms" ? "ms" : "en"; }
 const state = { configured: false, status: "Loading remote notification setup…", busy: false };
 function showStatus(message) {
   state.status = message;
@@ -59,6 +60,7 @@ async function devicePayload(token, enabled = true) {
     districtOffset: [0, 1, 3].includes(districtOffset) ? districtOffset : 0,
     appUrl: new URL("./", location.href).href,
     timezone: "Asia/Brunei",
+    language: selectedLanguage(),
     prayerPreferences: preferences(),
     enabled,
     updatedAt: serverTimestamp()
