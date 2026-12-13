@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public-social-events.json"
 REGISTRY = ROOT / "data" / "mosque-source-registry.json"
 SOCIAL_REGISTRY = ROOT / "data" / "social-source-registry.json"
+INDIVIDUAL_SOCIAL_REGISTRY = ROOT / "data" / "individual-mosque-social-registry.json"
 TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()  # Brunei-local event date
 MAX_PAGES = 180
 MAX_PROFILE_PAGES = 80
@@ -310,7 +311,11 @@ def main():
     if SOCIAL_REGISTRY.exists():
         try:social=json.loads(SOCIAL_REGISTRY.read_text(encoding="utf-8"))
         except Exception:pass
-    handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in social.get("sources",[]) if x.get("username")]
+    individual_social={}
+    if INDIVIDUAL_SOCIAL_REGISTRY.exists():
+        try: individual_social=json.loads(INDIVIDUAL_SOCIAL_REGISTRY.read_text(encoding="utf-8"))
+        except Exception as exc: print("Individual mosque social registry unavailable:",str(exc)[:160])
+    handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in (social.get("sources",[])+individual_social.get("sources",[])) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
            "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
