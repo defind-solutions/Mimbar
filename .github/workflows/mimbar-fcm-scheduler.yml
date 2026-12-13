@@ -1,0 +1,32 @@
+name: MIMBAR Firebase prayer notifications (free scheduler)
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mimbar-fcm-scheduler
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FIREBASE_PROJECT_ID: mimbar-6c060
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MIMBAR_6C060 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check deployment secret
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::Missing FIREBASE_SERVICE_ACCOUNT_MIMBAR_6C060 repository secret."
+            exit 1
+          fi
+      - name: Install push runner dependencies
+        run: npm install --prefix push-runner --omit=dev
+      - name: Process queued test requests and prayer reminders
+        run: node push-runner/send.mjs
