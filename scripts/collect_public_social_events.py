@@ -587,7 +587,7 @@ def main():
             channel_messages=[]
             seen_message_ids=set()
             page_url=telegram_url
-            for page_index in range(120):
+            for page_index in range(180):
                 page_final,raw=fetch(page_url,timeout=15)
                 if not host_ok(page_final):break
                 if page_index==0:
@@ -629,9 +629,9 @@ def main():
                     break
                 oldest=min(ids)
                 page_url="https://t.me/s/"+channel+"?before="+str(oldest)
-                if page_index==119:
+                if page_index==179:
                     stats["telegramPaginationStopPageCap"]+=1
-                    print("Telegram pagination reached 120-page safety cap",channel,"oldest message ID",oldest)
+                    print("Telegram pagination reached 180-page safety cap",channel,"oldest message ID",oldest)
             for message in channel_messages:
                 post_text=re.sub(r"\s+"," ",message.get("text","")).strip()
                 if not post_text:continue
