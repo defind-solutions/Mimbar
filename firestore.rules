@@ -12,7 +12,7 @@ service cloud.firestore {
     function validDevice(data) {
       return data.keys().hasOnly([
           'uid', 'token', 'platform', 'districtOffset', 'appUrl',
-          'timezone', 'prayerPreferences', 'enabled', 'updatedAt'
+          'timezone', 'language', 'prayerPreferences', 'enabled', 'updatedAt'
         ])
         && data.uid == request.auth.uid
         && data.token is string && data.token.size() >= 40 && data.token.size() <= 8192
@@ -20,6 +20,7 @@ service cloud.firestore {
         && data.districtOffset in [0, 1, 3]
         && data.appUrl is string && data.appUrl.matches('https://.*')
         && data.timezone == 'Asia/Brunei'
+        && data.language in ['en', 'ms']
         && data.enabled is bool
         && validPrayerPreferences(data);
     }
