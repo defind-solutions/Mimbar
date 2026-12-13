@@ -3455,6 +3455,11 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
 #home .home-hero-radio-mark:after{content:none!important;display:none!important;animation:none!important}
 #home .home-hero-radio.is-playing .home-hero-radio-mark:after{content:none!important;display:none!important}
 </style>
+<style id="mimbar-remote-test-tap-fix">
+#mimbarNotificationPanel #mimbarNotifTest{position:relative!important;z-index:10!important;display:block!important;width:100%!important;min-height:58px!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+#mimbarNotificationPanel .mimbar-notif-actions{position:relative!important;z-index:9!important;isolation:isolate!important}
+#mimbarNotificationPanel .mimbar-notif-dialog{pointer-events:auto!important}
+</style>
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -7956,6 +7961,22 @@ body.home-lock #home .home-nearest-launch-copy small {
   event.preventDefault();
   event.stopImmediatePropagation();
   open();
+ },true);
+ document.addEventListener("click",function(event){
+  const target=event.target;
+  const testButton=target&&typeof target.closest==="function"?target.closest("#mimbarNotifTest"):null;
+  if(!testButton)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if(testButton.disabled){
+   const remote=window.MIMBAR_REMOTE_PUSH;
+   const reason=!remote?"Notification service is still loading.":!remote.configured?"Remote push is not configured for this browser.":permission()!=="granted"?"Allow notifications in iPhone settings first.":"The remote test is temporarily unavailable.";
+   const status=document.getElementById("mimbarNotifRemoteStatus");
+   if(status)status.textContent=reason;
+   notify(reason);
+   return;
+  }
+  test();
  },true);
  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 })();
