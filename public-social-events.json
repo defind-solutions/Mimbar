@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-13T00:09:09.880113+00:00",
+  "generatedAt": "2026-12-13T01:10:21.338658+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -147,6 +147,13 @@
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/kheu.brunei/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/@pppq.mabims",
       "discoveredFrom": "Mosque-name and district social search",
       "status": "public-page-candidate",
       "title": "Known public-profile candidate"
@@ -318,14 +325,14 @@
     "mosquesInDirectory": 119,
     "queries": 33,
     "searchPagesRead": 29,
-    "rssSearches": 2,
-    "searchErrors": 2,
-    "profilesDiscovered": 37,
-    "profilesRead": 18,
+    "rssSearches": 4,
+    "searchErrors": 0,
+    "profilesDiscovered": 38,
+    "profilesRead": 30,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 16,
+    "blockedOrUnavailable": 5,
     "whatsappChannelsDiscovered": 1,
     "whatsappChannelProfilesRead": 1,
     "whatsappChannelPostsRead": 0,
