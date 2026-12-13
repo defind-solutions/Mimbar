@@ -7877,7 +7877,7 @@ body.home-lock #home .home-nearest-launch-copy small {
   }:{
    title:"Prayer notifications",description:"Choose which prayer times you would like to receive alerts for.",status:"Notifications are allowed on this device.",choose:"Prayer times",sound:"Alerts use your device’s notification sound.",enable:"Turn on notifications",disable:"Turn off all alerts",close:"Close"
   };
-  el.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarNotifTitle"><button type="button" class="mimbar-notif-close" aria-label="'+copy.close+'">×</button><h2 id="mimbarNotifTitle">'+copy.title+'</h2><p class="mimbar-notif-copy">'+copy.description+'</p><div class="mimbar-notif-status" id="mimbarNotifStatus" role="status" aria-live="polite">'+copy.status+'</div><div class="mimbar-notif-status" id="mimbarNotifRemoteStatus" role="status" aria-live="polite"></div><div class="mimbar-prayer-pref" id="mimbarPrayerPreferenceList"><div class="mimbar-prayer-pref-title">'+copy.choose+'</div><label><span>Subuh</span><input type="checkbox" data-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-prayer="Isyak" checked></label></div><p class="mimbar-notif-note">'+copy.sound+'</p><div class="mimbar-notif-actions"><button type="button" class="mimbar-notif-primary" id="mimbarNotifEnable">'+copy.enable+'</button><button type="button" class="mimbar-notif-text" id="mimbarNotifDisable" hidden>'+copy.disable+'</button><button type="button" class="mimbar-notif-secondary" id="mimbarNotifTest" onclick="window.mimbarTestNotification && window.mimbarTestNotification()">Send remote test notification</button><button type="button" class="mimbar-notif-text" id="mimbarNotifLocalTest" hidden>Send on-device test</button></div></section>';
+  el.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarNotifTitle"><button type="button" class="mimbar-notif-close" aria-label="'+copy.close+'">×</button><h2 id="mimbarNotifTitle">'+copy.title+'</h2><p class="mimbar-notif-copy">'+copy.description+'</p><div class="mimbar-notif-status" id="mimbarNotifStatus" role="status" aria-live="polite">'+copy.status+'</div><div class="mimbar-notif-status" id="mimbarNotifRemoteStatus" role="status" aria-live="polite"></div><div class="mimbar-prayer-pref" id="mimbarPrayerPreferenceList"><div class="mimbar-prayer-pref-title">'+copy.choose+'</div><label><span>Subuh</span><input type="checkbox" data-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-prayer="Isyak" checked></label></div><p class="mimbar-notif-note">'+copy.sound+'</p><div class="mimbar-notif-actions"><button type="button" class="mimbar-notif-primary" id="mimbarNotifEnable">'+copy.enable+'</button><button type="button" class="mimbar-notif-text" id="mimbarNotifDisable" hidden>'+copy.disable+'</button><button type="button" class="mimbar-notif-secondary" id="mimbarNotifTest" onclick="window.mimbarTestNotification && window.mimbarTestNotification()" onpointerdown="this.dataset.tapSeen='1';this.textContent='Sending test…';" ontouchstart="this.dataset.tapSeen='1';this.textContent='Sending test…';">Send remote test notification</button><button type="button" class="mimbar-notif-text" id="mimbarNotifLocalTest" hidden>Send on-device test</button></div></section>';
   document.body.appendChild(el);
   el.querySelector(".mimbar-notif-close").addEventListener("click",close);
   el.querySelector(".mimbar-notif-backdrop").addEventListener("click",close);
@@ -7929,12 +7929,20 @@ body.home-lock #home .home-nearest-launch-copy small {
    localStorage.setItem(KEY,"true");refresh();notify("Prayer reminders are now enabled on this phone.");
   }catch(e){console.error("MIMBAR notification enable failed:",e);const status=document.getElementById("mimbarNotifStatus");if(status)status.textContent=e.message||"Could not enable prayer notifications. Please try again.";notify(e.message||"Could not enable prayer notifications.");refresh();const statusAfter=document.getElementById("mimbarNotifStatus");if(statusAfter)statusAfter.textContent=e.message||"Could not enable prayer notifications. Please try again."; }
  }
+ let mimbarTestInFlight=false;
  async function test(){
+  if(mimbarTestInFlight)return;
+  mimbarTestInFlight=true;
+  const testButton=document.getElementById("mimbarNotifTest");
+  if(testButton){testButton.textContent="Sending test…";testButton.disabled=true;}
+  const status=document.getElementById("mimbarNotifRemoteStatus");
+  if(status)status.textContent="Tap received. Contacting the remote notification service…";
   try{
    if(!window.MIMBAR_REMOTE_PUSH)throw new Error("Remote push client has not loaded yet.");
    const result=await window.MIMBAR_REMOTE_PUSH.test();
    refresh();notify(result.queued?"Remote test is queued. Keep MIMBAR open; it will update when Firebase sends it.":"Remote test sent successfully by Firebase.");
-  }catch(e){console.error(e);notify(e.message||"Remote test failed.");refresh();}
+  }catch(e){console.error(e);notify(e.message||"Remote test failed.");refresh();if(status)status.textContent=e.message||"Remote test failed.";}
+  finally{mimbarTestInFlight=false;if(testButton){testButton.disabled=false;testButton.textContent="Send remote test notification";}}
  }
  async function localTest(){
   if(permission()!=="granted"){notify("Allow notifications on this phone first.");return;}
