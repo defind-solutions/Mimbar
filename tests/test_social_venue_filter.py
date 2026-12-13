@@ -1,4 +1,9 @@
 import unittest
+import sys
+from pathlib import Path
+
+# Make the repository root importable when this file is executed directly by Actions.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.collect_public_social_events import has_foreign_venue, extract_brunei_venue
 
