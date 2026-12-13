@@ -3460,6 +3460,11 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
 #mimbarNotificationPanel .mimbar-notif-actions{position:relative!important;z-index:9!important;isolation:isolate!important}
 #mimbarNotificationPanel .mimbar-notif-dialog{pointer-events:auto!important}
 </style>
+<style id="mimbar-v176-bell-direct-touch">
+#mimbarNotificationTest{position:relative!important;z-index:2147483001!important;pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
+#mimbarNotificationTest svg{pointer-events:none!important}
+#mimbarNotificationPanel.open{display:block!important;visibility:visible!important;opacity:1!important}
+</style>
 </head>
 <body class="home-lock">
 <svg class="mimbar-watermark" viewBox="0 0 360 560" aria-hidden="true">
@@ -7959,6 +7964,14 @@ body.home-lock #home .home-nearest-launch-copy small {
  }
  window.mimbarOpenNotificationSettings=open;
  window.mimbarTestNotification=test;
+ // Bind directly to the actual header control as well as the delegated handler.
+ // iOS installed PWAs can miss delegated click activation on SVG hit targets.
+ const headerBell=document.getElementById("mimbarNotificationTest");
+ if(headerBell){
+  headerBell.addEventListener("pointerup",function(event){event.preventDefault();open();},{passive:false});
+  headerBell.addEventListener("touchend",function(event){event.preventDefault();open();},{passive:false});
+  headerBell.addEventListener("click",function(event){event.preventDefault();open();});
+ }
  // Use a capture-phase delegated click handler for the header bell. This avoids
  // missed inline-handler taps in installed mobile PWAs and SVG hit targets.
  document.addEventListener("click",function(event){
