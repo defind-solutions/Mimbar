@@ -56,6 +56,13 @@ class ForeignVenueFilterTests(unittest.TestCase):
         )
         self.assertTrue(has_only_past_explicit_gregorian_dates(post))
 
+    def test_past_gregorian_date_range_blocks_inferred_future_date(self):
+        post = (
+            "Program Brunei Peduli Palestin 5-6 Ramadhan 1445H "
+            "bersamaan 16-17 Mac 2024 di Dewan Mahkota, Times Hotel."
+        )
+        self.assertTrue(has_only_past_explicit_gregorian_dates(post))
+
     def test_future_explicit_gregorian_date_is_not_blocked(self):
         post = "Ceramah pada 17 Disember 2026M di Masjid, Brunei."
         self.assertFalse(has_only_past_explicit_gregorian_dates(post))
