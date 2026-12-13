@@ -4201,7 +4201,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=158',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=159',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
@@ -7859,55 +7859,67 @@ body.home-lock #home .home-nearest-launch-copy small {
 </style>
 
 <script>function setMimbarFontScale(value){const allowed=["1","1.1","1.2","1.3"];const scale=allowed.includes(String(value))?String(value):"1";document.documentElement.style.setProperty("--mimbar-font-scale",scale);try{localStorage.setItem("mimbarFontScale",scale)}catch(e){}document.querySelectorAll(".font-size-controls button").forEach(button=>button.setAttribute("aria-pressed",String(button.getAttribute("onclick")?.includes("'"+scale+"'"))));const labels={"1":"Default reading size","1.1":"Large reading size","1.2":"Extra large reading size","1.3":"Largest reading size"};const status=document.getElementById("fontScaleStatus");if(status)status.textContent=labels[scale]+" selected"}(function(){let saved="1";try{saved=localStorage.getItem("mimbarFontScale")||"1"}catch(e){}setMimbarFontScale(saved)})();</script>
-<script id="mimbar-v159-notification-settings">
+<script id="mimbar-v160-remote-push-settings">
 (function(){
  const KEY="mimbarPrayerNotificationsEnabled";
- const statusText=()=>("Notification" in window)?Notification.permission:"unsupported";
+ const permission=()=>("Notification" in window)?Notification.permission:"unsupported";
  function notify(message){if(typeof window.toast==="function")window.toast(message);else window.alert(message);}
  function panel(){
   let el=document.getElementById("mimbarNotificationPanel");
   if(el)return el;
   el=document.createElement("div");el.id="mimbarNotificationPanel";
-  el.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarNotifTitle"><button type="button" class="mimbar-notif-close" aria-label="Close">×</button><div class="mimbar-notif-kicker">MIMBAR SETTINGS</div><h2 id="mimbarNotifTitle">Prayer notifications</h2><p class="mimbar-notif-copy">Manage notification permission on this phone and test that MIMBAR can display alerts.</p><div class="mimbar-notif-status" id="mimbarNotifStatus"></div><div class="mimbar-notif-actions"><button type="button" class="mimbar-notif-primary" id="mimbarNotifEnable">Enable on this phone</button><button type="button" class="mimbar-notif-secondary" id="mimbarNotifTest">Send test notification</button><button type="button" class="mimbar-notif-text" id="mimbarNotifDisable">Turn off in MIMBAR</button></div><p class="mimbar-notif-note">Note: prayer-time alerts are not connected to the remote push service yet. Phone permission alone does not activate scheduled alerts.</p></section>';
+  el.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarNotifTitle"><button type="button" class="mimbar-notif-close" aria-label="Close">×</button><div class="mimbar-notif-kicker">MIMBAR SETTINGS</div><h2 id="mimbarNotifTitle">Prayer notifications</h2><p class="mimbar-notif-copy">Register this phone for remote alerts. Remote push can reach your installed app when MIMBAR is closed.</p><div class="mimbar-notif-status" id="mimbarNotifStatus"></div><div class="mimbar-notif-status" id="mimbarNotifRemoteStatus">Checking remote push setup…</div><div class="mimbar-notif-actions"><button type="button" class="mimbar-notif-primary" id="mimbarNotifEnable">Enable & register this phone</button><button type="button" class="mimbar-notif-secondary" id="mimbarNotifTest">Send remote test notification</button><button type="button" class="mimbar-notif-text" id="mimbarNotifLocalTest">Send on-device test</button><button type="button" class="mimbar-notif-text" id="mimbarNotifDisable">Turn off notifications</button></div><p class="mimbar-notif-note">Prayer reminders use the official MORA timetable available in MIMBAR. Missing timetable dates are never estimated.</p></section>';
   document.body.appendChild(el);
   el.querySelector(".mimbar-notif-close").addEventListener("click",close);
   el.querySelector(".mimbar-notif-backdrop").addEventListener("click",close);
   el.querySelector("#mimbarNotifEnable").addEventListener("click",enable);
   el.querySelector("#mimbarNotifTest").addEventListener("click",test);
+  el.querySelector("#mimbarNotifLocalTest").addEventListener("click",localTest);
   el.querySelector("#mimbarNotifDisable").addEventListener("click",disable);
   return el;
  }
  function refresh(){
-  const el=panel(),permission=statusText();let enabled=false;
+  const el=panel(),p=permission();let enabled=false;
   try{enabled=localStorage.getItem(KEY)==="true"}catch(e){}
-  const state=el.querySelector("#mimbarNotifStatus");
-  const label=permission==="granted"?"Allowed by phone":permission==="denied"?"Blocked in phone settings":permission==="default"?"Not yet allowed": "Not supported in this browser";
-  state.textContent="Phone permission: "+label+" · MIMBAR preference: "+(enabled?"On":"Off");
-  el.querySelector("#mimbarNotifEnable").disabled=permission==="unsupported";
-  el.querySelector("#mimbarNotifTest").disabled=permission!=="granted";
+  const label=p==="granted"?"Allowed by phone":p==="denied"?"Blocked in phone settings":p==="default"?"Not yet allowed":"Not supported in this browser";
+  el.querySelector("#mimbarNotifStatus").textContent="Phone permission: "+label+" · MIMBAR preference: "+(enabled?"On":"Off");
+  const remote=window.MIMBAR_REMOTE_PUSH;
+  el.querySelector("#mimbarNotifRemoteStatus").textContent=remote?(remote.status||"Remote push setup is loading…"):"Remote push client is loading…";
+  el.querySelector("#mimbarNotifEnable").disabled=p==="unsupported";
+  el.querySelector("#mimbarNotifTest").disabled=p!=="granted"||!remote||!remote.configured;
  }
  function open(){const el=panel();el.classList.add("open");refresh();}
  function close(){const el=document.getElementById("mimbarNotificationPanel");if(el)el.classList.remove("open");}
  async function enable(){
-  if(!("Notification" in window)){notify("Notifications are not supported on this phone/browser.");return;}
+  if(permission()==="unsupported"){notify("Notifications are not supported in this browser.");return;}
   try{
-   let p=Notification.permission;
-   if(p==="default")p=await Notification.requestPermission();
-   if(p!=="granted"){notify(p==="denied"?"Notifications are blocked. Enable them in your phone's app/site settings.":"Permission was not granted.");refresh();return;}
-   try{localStorage.setItem(KEY,"true")}catch(e){}
-   refresh();
-   await test();
-  }catch(e){console.error(e);notify("Could not enable notifications: "+(e.message||"unknown error"));}
+   let p=permission();if(p==="default")p=await Notification.requestPermission();
+   if(p!=="granted"){notify(p==="denied"?"Notifications are blocked in phone settings.":"Permission was not granted.");refresh();return;}
+   if(!window.MIMBAR_REMOTE_PUSH)throw new Error("Remote push client has not loaded yet. Reload MIMBAR and try again.");
+   await window.MIMBAR_REMOTE_PUSH.register();
+   localStorage.setItem(KEY,"true");refresh();notify("This phone is registered for remote MIMBAR notifications.");
+  }catch(e){console.error(e);notify(e.message||"Could not register this phone.");refresh();}
  }
  async function test(){
-  if(!("Notification" in window)||Notification.permission!=="granted"){notify("Allow notifications on this phone first.");refresh();return;}
+  try{
+   if(!window.MIMBAR_REMOTE_PUSH)throw new Error("Remote push client has not loaded yet.");
+   const result=await window.MIMBAR_REMOTE_PUSH.test();
+   refresh();notify("Remote test sent by Firebase to "+result.sent+" registered device(s).");
+  }catch(e){console.error(e);notify(e.message||"Remote test failed.");refresh();}
+ }
+ async function localTest(){
+  if(permission()!=="granted"){notify("Allow notifications on this phone first.");return;}
   try{
    const reg=await navigator.serviceWorker.ready;
-   await reg.showNotification("MIMBAR notification test",{body:"Your phone can display MIMBAR notifications. Scheduled prayer reminders are not connected yet.",icon:"./icon-192.png?v=130",badge:"./icon-192.png?v=130",tag:"mimbar-device-test",renotify:true,data:{url:"./"}});
-   notify("Test notification sent to this phone.");
-  }catch(e){console.error(e);notify("Test failed: "+(e.message||"unknown error"));}
+   await reg.showNotification("MIMBAR on-device test",{body:"This confirms local notification permission only. It is not a remote push.",icon:"./icon-192.png?v=130",badge:"./icon-192.png?v=130",tag:"mimbar-local-test",renotify:true,data:{url:"./"}});
+   notify("On-device test notification displayed.");
+  }catch(e){console.error(e);notify("On-device test failed: "+(e.message||"unknown error"));}
  }
- function disable(){try{localStorage.setItem(KEY,"false")}catch(e){}refresh();notify("Notifications turned off in MIMBAR. To revoke phone permission completely, use your phone's app/site settings.");}
+ async function disable(){
+  try{if(window.MIMBAR_REMOTE_PUSH)await window.MIMBAR_REMOTE_PUSH.disable();}catch(e){console.error(e);}
+  try{localStorage.setItem(KEY,"false")}catch(e){}
+  refresh();notify("MIMBAR notifications are disabled on this device.");
+ }
  window.mimbarOpenNotificationSettings=open;
  window.mimbarTestNotification=test;
  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
@@ -7917,6 +7929,7 @@ body.home-lock #home .home-nearest-launch-copy small {
 
 
 
+<script type="module" src="./push-client.js?v=1"></script>
 </body></html>
 <style id="mimbar-v104-spacious-home">
 /* v104: restore natural scrolling and give the home screen a calm, spacious hierarchy.
