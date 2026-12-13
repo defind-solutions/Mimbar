@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.collect_public_social_events import has_foreign_venue
+from scripts.collect_public_social_events import has_foreign_venue, extract_brunei_venue
 
 
 class ForeignVenueFilterTests(unittest.TestCase):
@@ -32,6 +32,23 @@ class ForeignVenueFilterTests(unittest.TestCase):
             "Ceramah di Masjid Kampong Kilanas, Brunei. "
             "Speaker: Malaysian scholar"
         ))
+
+    def test_brunei_venue_is_extracted_from_labelled_segment(self):
+        venue = extract_brunei_venue(
+            "Kuliah Maghrib 📍 Masjid Omar Ali Saifuddien, Bandar Seri Begawan, Brunei. "
+            "Bersama: Ustaz jemputan dari Malaysia",
+            __import__("re").compile(r"Brunei|Bandar Seri Begawan", __import__("re").I),
+            []
+        )
+        self.assertIn("Masjid Omar Ali Saifuddien", venue)
+
+    def test_foreign_venue_is_not_extracted_as_brunei(self):
+        venue = extract_brunei_venue(
+            "Ceramah 📍 Surau Nurul Ehsan, Selangor",
+            __import__("re").compile(r"Brunei|Bandar Seri Begawan", __import__("re").I),
+            []
+        )
+        self.assertEqual(venue, "")
 
 
 if __name__ == "__main__":
