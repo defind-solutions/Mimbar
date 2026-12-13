@@ -1,7 +1,7 @@
 import { initializeApp, getApp, getApps } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
-import { getMessaging, getToken, deleteToken, isSupported } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging.js";
+import { getMessaging, getToken, deleteToken, isSupported, onMessage } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBuv2QA2MUUsxdevgVN7Ln6LTNHl8rQhiY",
@@ -39,6 +39,14 @@ async function setup() {
     return;
   }
   messaging = getMessaging(app);
+  onMessage(messaging, payload => {
+    const data = payload.data || {};
+    navigator.serviceWorker.ready.then(reg => reg.showNotification(data.title || "MIMBAR", {
+      body: data.body || "A MIMBAR reminder is ready.", icon: "./icon-192.png?v=130",
+      badge: "./icon-192.png?v=130", tag: data.tag || "mimbar-foreground-push",
+      data: { url: data.url || "./" }
+    })).catch(error => console.error("MIMBAR foreground notification:", error));
+  });
   showStatus("Push configuration loaded. Enable this device to register it.");
 }
 async function register() {
@@ -93,7 +101,7 @@ async function disable() {
   localStorage.setItem("mimbarPrayerNotificationsEnabled", "false");
   showStatus("Remote notifications are disabled on this device.");
 }
-window.MIMBAR_REMOTE_PUSH = { ...state, register, test: sendTest, disable, refreshStatus: () => state.status };
+window.MIMBAR_REMOTE_PUSH = { get configured(){ return state.configured; }, get status(){ return state.status; }, register, test: sendTest, disable, refreshStatus: () => state.status };
 setup().catch(error => {
   console.error("MIMBAR remote push setup:", error);
   showStatus("Remote push setup error: " + (error.message || "unknown error"));
