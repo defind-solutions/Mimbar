@@ -7868,7 +7868,7 @@ body.home-lock #home .home-nearest-launch-copy small {
   let el=document.getElementById("mimbarNotificationPanel");
   if(el)return el;
   el=document.createElement("div");el.id="mimbarNotificationPanel";
-  el.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarNotifTitle"><button type="button" class="mimbar-notif-close" aria-label="Close">×</button><div class="mimbar-notif-kicker">MIMBAR SETTINGS</div><h2 id="mimbarNotifTitle">Prayer notifications</h2><p class="mimbar-notif-copy">Register this phone for remote alerts. Remote push can reach your installed app when MIMBAR is closed.</p><div class="mimbar-notif-status" id="mimbarNotifStatus"></div><div class="mimbar-notif-status" id="mimbarNotifRemoteStatus">Checking Firebase push setup…</div><div class="mimbar-prayer-pref" id="mimbarPrayerPreferenceList"><div class="mimbar-prayer-pref-title">Choose prayer alerts</div><label><span>Subuh</span><input type="checkbox" data-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-prayer="Isyak" checked></label></div><div class="mimbar-notif-actions"><button type="button" class="mimbar-notif-primary" id="mimbarNotifEnable">Enable & register this phone</button><button type="button" class="mimbar-notif-secondary" id="mimbarNotifTest">Send remote test notification</button><button type="button" class="mimbar-notif-text" id="mimbarNotifLocalTest">Send on-device test</button><button type="button" class="mimbar-notif-text" id="mimbarNotifDisable">Turn off notifications</button></div><p class="mimbar-notif-note">Prayer reminders use the official MORA timetable available in MIMBAR. Missing timetable dates are never estimated.</p></section>';
+  el.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarNotifTitle"><button type="button" class="mimbar-notif-close" aria-label="Close">×</button><div class="mimbar-notif-kicker">MIMBAR SETTINGS</div><h2 id="mimbarNotifTitle">Prayer reminders</h2><p class="mimbar-notif-copy">Choose the prayers you want to be reminded about. You can change these choices anytime.</p><div class="mimbar-notif-status" id="mimbarNotifStatus" role="status" aria-live="polite">Notifications are not enabled yet.</div><div class="mimbar-notif-status" id="mimbarNotifRemoteStatus" role="status" aria-live="polite">Preparing notification service…</div><div class="mimbar-prayer-pref" id="mimbarPrayerPreferenceList"><div class="mimbar-prayer-pref-title">Select prayer reminders</div><label><span>Subuh</span><input type="checkbox" data-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-prayer="Isyak" checked></label></div><p class="mimbar-notif-note">Alerts use your phone’s normal notification sound. Your phone’s silent mode and notification settings still apply.</p><div class="mimbar-notif-actions"><button type="button" class="mimbar-notif-primary" id="mimbarNotifEnable">Enable prayer reminders</button><button type="button" class="mimbar-notif-text" id="mimbarNotifDisable" hidden>Turn off all reminders</button><button type="button" class="mimbar-notif-secondary" id="mimbarNotifTest" hidden>Send remote test notification</button><button type="button" class="mimbar-notif-text" id="mimbarNotifLocalTest" hidden>Send on-device test</button></div></section>';
   document.body.appendChild(el);
   el.querySelector(".mimbar-notif-close").addEventListener("click",close);
   el.querySelector(".mimbar-notif-backdrop").addEventListener("click",close);
@@ -7876,17 +7876,19 @@ body.home-lock #home .home-nearest-launch-copy small {
   el.querySelector("#mimbarNotifTest").addEventListener("click",test);
   el.querySelector("#mimbarNotifLocalTest").addEventListener("click",localTest);
   el.querySelector("#mimbarNotifDisable").addEventListener("click",disable);
-  el.querySelector("#mimbarPrayerPreferenceList").addEventListener("change",async()=>{try{const selected=[...el.querySelectorAll("[data-prayer]:checked")].map(x=>x.dataset.prayer);if(window.MIMBAR_REMOTE_PUSH)await window.MIMBAR_REMOTE_PUSH.setPrayerPreferences(selected);refresh();}catch(error){console.error(error);notify(error.message||"Could not save prayer preferences.");}});
+  el.querySelector("#mimbarPrayerPreferenceList").addEventListener("change",async()=>{try{const selected=[...el.querySelectorAll("[data-prayer]:checked")].map(x=>x.dataset.prayer);if(window.MIMBAR_REMOTE_PUSH)await window.MIMBAR_REMOTE_PUSH.setPrayerPreferences(selected);else localStorage.setItem("mimbarPrayerPreferences",JSON.stringify(selected));refresh();}catch(error){console.error(error);notify("Could not save your prayer choices. Please try again.");}});
   return el;
  }
  function refresh(){
   const el=panel(),p=permission();let enabled=false;
   try{enabled=localStorage.getItem(KEY)==="true"}catch(e){}
-  const label=p==="granted"?"Allowed by phone":p==="denied"?"Blocked in phone settings":p==="default"?"Not yet allowed":"Not supported in this browser";
-  el.querySelector("#mimbarNotifStatus").textContent="Phone permission: "+label+" · MIMBAR preference: "+(enabled?"On":"Off");
+  const label=p==="granted"?"Phone permission allowed":p==="denied"?"Notifications are blocked in your phone settings":p==="default"?"Allow notifications when your phone asks":"This browser does not support notifications";
+  el.querySelector("#mimbarNotifStatus").textContent=enabled?"Prayer reminders are on for this phone.":label+".";
   const remote=window.MIMBAR_REMOTE_PUSH;
-  el.querySelector("#mimbarNotifRemoteStatus").textContent=remote?(remote.status||"Remote push setup is loading…"):"Remote push client is loading…";
-  el.querySelector("#mimbarNotifEnable").disabled=p==="unsupported";
+  el.querySelector("#mimbarNotifRemoteStatus").textContent=remote?(remote.status||"Getting things ready…"):"Getting things ready…";
+  el.querySelector("#mimbarNotifEnable").disabled=p==="unsupported"||!!(remote&&remote.busy);
+  el.querySelector("#mimbarNotifEnable").textContent=enabled?"Update prayer reminders":"Enable prayer reminders";
+  el.querySelector("#mimbarNotifDisable").hidden=!enabled;
   el.querySelector("#mimbarNotifTest").disabled=p!=="granted"||!remote||!remote.configured;
   const selected=remote&&Array.isArray(remote.preferences)?remote.preferences:(()=>{try{return JSON.parse(localStorage.getItem("mimbarPrayerPreferences")||'["Subuh","Zohor","Asar","Maghrib","Isyak"]')}catch(e){return ["Subuh","Zohor","Asar","Maghrib","Isyak"]}})();
   el.querySelectorAll("[data-prayer]").forEach(input=>input.checked=selected.includes(input.dataset.prayer));
@@ -7899,8 +7901,10 @@ body.home-lock #home .home-nearest-launch-copy small {
    let p=permission();if(p==="default")p=await Notification.requestPermission();
    if(p!=="granted"){notify(p==="denied"?"Notifications are blocked in phone settings.":"Permission was not granted.");refresh();return;}
    if(!window.MIMBAR_REMOTE_PUSH)throw new Error("Remote push client has not loaded yet. Reload MIMBAR and try again.");
+   const selected=window.MIMBAR_REMOTE_PUSH.preferences||[];
+   if(!selected.length)throw new Error("Please switch on at least one prayer reminder.");
    await window.MIMBAR_REMOTE_PUSH.register();
-   localStorage.setItem(KEY,"true");refresh();notify("This phone is registered for remote MIMBAR notifications.");
+   localStorage.setItem(KEY,"true");refresh();notify("Prayer reminders are now enabled on this phone.");
   }catch(e){console.error(e);notify(e.message||"Could not register this phone.");refresh();}
  }
  async function test(){
@@ -8410,4 +8414,12 @@ body.home-lock .topbar .topright #mimbarNotificationTest{
 #mimbarPrayerPreferenceList input:checked:before{transform:translateX(16px)}
 #mimbarPrayerPreferenceList input:focus-visible{outline:3px solid #c8a85c;outline-offset:3px}
 @media(max-width:420px){#mimbarPrayerPreferenceList{grid-template-columns:1fr}}
+</style>
+<style id="mimbar-notification-user-friendly-v1">
+#mimbarNotificationPanel .mimbar-notif-status:empty{display:none}
+#mimbarNotificationPanel #mimbarNotifRemoteStatus{display:none!important}
+#mimbarNotificationPanel .mimbar-notif-note{font-size:13px;line-height:1.5;color:#64766c;margin:12px 0 16px}
+#mimbarNotificationPanel #mimbarNotifEnable{min-height:54px;font-size:16px;font-weight:750;cursor:pointer;pointer-events:auto;position:relative;z-index:2}
+#mimbarNotificationPanel #mimbarNotifEnable:disabled{opacity:.55;cursor:not-allowed}
+#mimbarNotificationPanel #mimbarNotifDisable[hidden],#mimbarNotificationPanel #mimbarNotifTest[hidden],#mimbarNotificationPanel #mimbarNotifLocalTest[hidden]{display:none!important}
 </style>
