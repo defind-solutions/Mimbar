@@ -3614,17 +3614,17 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
     <div><div class="eyebrow">MIMBAR · MASJID & COMMUNITY</div><h2 id="homeNearestModalTitle">Nearest Masjid</h2></div>
     <button type="button" class="home-nearest-close" data-nearest-close aria-label="Close nearest masjid">×</button>
    </div>
-   <p class="home-nearest-modal-intro">Find the closest available mosque or prayer place and preview its location.</p>
+   <p class="home-nearest-modal-intro">Find a nearby masjid or surau and view its location.</p>
   <section class="home-nearest-card home-nearest-card-modal" id="homeNearestCard" aria-label="Nearest masjid spotlight">
-   <div class="home-nearest-top"><span class="home-nearest-kicker">NEAR YOUR AREA</span><span class="home-nearest-pulse" aria-hidden="true"></span></div>
-   <div class="home-nearest-main"><span class="home-nearest-icon">🕌</span><div class="home-nearest-copy"><b id="homeNearestName">Find your nearest masjid</b><small id="homeNearestMeta">Allow location access to calculate the closest prayer place.</small></div></div>
+   <div class="home-nearest-top"><span class="home-nearest-kicker">NEARBY</span><span class="home-nearest-pulse" aria-hidden="true"></span></div>
+   <div class="home-nearest-main"><span class="home-nearest-icon">🕌</span><div class="home-nearest-copy"><b id="homeNearestName">Find a nearby masjid</b><small id="homeNearestMeta">Allow location access to see the nearest masjid or surau.</small></div></div>
    <div class="home-nearest-actions">
-    <button type="button" id="homeNearestFind" onclick="MIMBAR_DAILY.findHomeNearest()">Find nearest masjid</button>
-    <button type="button" id="homeNearestMapToggle" onclick="MIMBAR_DAILY.toggleHomeNearestMap()" disabled>Map PIP</button>
+    <button type="button" id="homeNearestFind" onclick="MIMBAR_DAILY.findHomeNearest()">Find nearby masjid</button>
+    <button type="button" id="homeNearestMapToggle" onclick="MIMBAR_DAILY.toggleHomeNearestMap()" disabled>View map</button>
    </div>
    <div id="homeNearestMapWrap" class="home-nearest-map" hidden>
     <iframe id="homeNearestMap" title="Map preview of nearest masjid" loading="lazy"></iframe>
-    <a id="homeNearestDirections" href="#" target="_blank" rel="noopener">Directions ↗</a>
+    <a id="homeNearestDirections" href="#" target="_blank" rel="noopener">Get directions ↗</a>
    </div>
   </section>
   </div>
@@ -5722,11 +5722,9 @@ console.info("MIMBAR Firebase connected", {
  function renderHomeNearest(item,message){
   const n=$('homeNearestName'),m=$('homeNearestMeta'),btn=$('homeNearestMapToggle');
   if(!n||!m)return;
-  if(!item){n.textContent="Find your nearest masjid";m.textContent=message||"Allow location access to calculate the closest prayer place.";if(btn)btn.disabled=true;const launch=$('homeNearestLaunchMeta'),launchCard=$('homeNearestLaunch');if(launch)launch.textContent="Find a nearby prayer place";if(launchCard)launchCard.classList.remove('has-result');return;}
+  if(!item){n.textContent="Find a nearby masjid";m.textContent=message||"Allow location access to see nearby masjid and surau.";if(btn)btn.disabled=true;const launch=$('homeNearestLaunchMeta'),launchCard=$('homeNearestLaunch');if(launch)launch.textContent="Find a nearby masjid";if(launchCard)launchCard.classList.remove('has-result');return;}
   homeNearestItem=item;n.textContent=item.name;
-  const accuracy=Number.isFinite(coords?.accuracy)?' · GPS ±'+Math.round(coords.accuracy)+' m':'';
-  const sourceNote=item.source==='OpenStreetMap'?' · Map data': ' · Reference listing';
-  m.textContent=(Number.isFinite(item.distance)?item.distance.toFixed(1)+" km away":"Distance unavailable")+" · "+(item.kampong||item.district||"Brunei")+accuracy+sourceNote;
+  m.textContent=(Number.isFinite(item.distance)?item.distance.toFixed(1)+" km away":"Distance unavailable")+" · "+(item.kampong||item.district||"Brunei");
   if(btn)btn.disabled=false;
   const launch=$('homeNearestLaunchMeta'),launchCard=$('homeNearestLaunch');if(launch)launch.textContent=(Number.isFinite(item.distance)?item.distance.toFixed(1)+' km away · ':'')+item.name;if(launchCard)launchCard.classList.add('has-result');
   const wrap=$('homeNearestMapWrap'),frame=$('homeNearestMap'),dir=$('homeNearestDirections');
@@ -5735,14 +5733,14 @@ console.info("MIMBAR Firebase connected", {
  }
  function findHomeNearest(){
   const n=$('homeNearestName'),m=$('homeNearestMeta'),b=$('homeNearestFind');
-  if(n)n.textContent="Finding nearby masjid or surau…";
-  if(m)m.textContent="Requesting device location and searching nearby masjid and surau.";
-  if(b){b.disabled=true;b.textContent="Locating…";}
-  if(!navigator.geolocation){renderHomeNearest(null,"Location is not supported by this browser.");if(b){b.disabled=false;b.textContent="Try again";}return;}
+  if(n)n.textContent="Searching for nearby masjid and surau…";
+  if(m)m.textContent="Checking your location…";
+  if(b){b.disabled=true;b.textContent="Searching…";}
+  if(!navigator.geolocation){renderHomeNearest(null,"Location services are not available in this browser.");if(b){b.disabled=false;b.textContent="Search again";}return;}
   navigator.geolocation.getCurrentPosition(async pos=>{
    coords={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy};
    updateQibla();
-   if(m)m.textContent='GPS acquired · accuracy ±'+Math.round(coords.accuracy)+' m · searching nearby masjid and surau…';
+   if(m)m.textContent='Searching nearby masjid and surau…';
    try{
     await nearby();
     // Compare every nearby result together. Previously, any OSM result won over a closer
@@ -5750,29 +5748,29 @@ console.info("MIMBAR Firebase connected", {
     const nearest=liveMosques.filter(x=>Number.isFinite(x.distance)).sort((a,b)=>a.distance-b.distance)[0];
     if(nearest&&nearest.distance<=10){
      renderHomeNearest(nearest);
-     if(m&&nearest.source!=='OpenStreetMap')m.textContent+=' · Brunei directory fallback; please verify details before travelling.';
-     if(m&&coords.accuracy>500)m.textContent+=' · GPS signal is approximate; refresh outdoors for better accuracy.';
+     if(m&&nearest.source!=='OpenStreetMap')m.textContent+=' · Directory listing; confirm details before visiting.';
+     if(m&&coords.accuracy>500)m.textContent+=' · Location accuracy is limited; try again outdoors.';
     }else{
      homeNearestItem=null;
-     if(n)n.textContent='No nearby mapped prayer place found';
-     if(m)m.textContent='GPS ±'+Math.round(coords.accuracy)+' m · Map coverage may be incomplete around your location. Try the directory or report a missing surau.';
-     const launch=$('homeNearestLaunchMeta');if(launch)launch.textContent='No reliable nearby result';
+     if(n)n.textContent='No nearby masjid found';
+     if(m)m.textContent='No nearby location was found. Try the masjid directory or search again in a more open area.';
+     const launch=$('homeNearestLaunchMeta');if(launch)launch.textContent='No nearby masjid found';
      const mapBtn=$('homeNearestMapToggle');if(mapBtn)mapBtn.disabled=true;
     }
    }catch(e){renderHomeNearest(null,'Could not complete the nearby search. Check your connection and try again.');}
-   if(b){b.disabled=false;b.textContent="Refresh nearest";}
+   if(b){b.disabled=false;b.textContent="Search again";}
   },err=>{
-   const messages={1:"Location permission denied. Enable location access in your browser or phone settings.",2:"Your device could not determine its location. Turn on GPS/location services and try again.",3:"Location request timed out. Try again outdoors with location services enabled."};
+   const messages={1:"Location access is off. Allow location access in your device settings and try again.",2:"Your location could not be found. Check that Location Services are turned on.",3:"Location check timed out. Please try again."};
    renderHomeNearest(null,messages[err.code]||"Unable to obtain device location.");
    if(b){b.disabled=false;b.textContent="Try again";}
   },{enableHighAccuracy:true,timeout:20000,maximumAge:15000});
  }
  function toggleHomeNearestMap(){
-  if(!homeNearestItem){toast('Find your nearest masjid first to open the map preview.');return;}
+  if(!homeNearestItem){toast('Find a nearby masjid first to view its map.');return;}
   if(typeof window.openMimbarFeaturePip==='function'){
    window.openMimbarFeaturePip('masjid',homeNearestItem);
   }
-  const toggle=$('homeNearestMapToggle');if(toggle)toggle.textContent='Map PiP open';
+  const toggle=$('homeNearestMapToggle');if(toggle)toggle.textContent='Map opened';
  }
  function openQiblaPip(){
   if(!coords){open('qibla');$('mdLocationStatus').textContent='Use my location to calculate your Qibla bearing.';return;}
@@ -5785,7 +5783,7 @@ console.info("MIMBAR Firebase connected", {
   const modal=$('homeNearestModal');if(!modal)return;
   modal.hidden=false;document.body.style.overflow='hidden';
   const mapWrap=$('homeNearestMapWrap');if(mapWrap)mapWrap.hidden=true;
-  const mapToggle=$('homeNearestMapToggle');if(mapToggle)mapToggle.textContent='Map PIP';
+  const mapToggle=$('homeNearestMapToggle');if(mapToggle)mapToggle.textContent='View map';
   if(homeNearestItem)renderHomeNearest(homeNearestItem);
  }
  function closeHomeNearest(){
