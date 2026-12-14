@@ -739,11 +739,11 @@ def main():
                 # Never substitute the channel preview URL for an individual post.
                 # A channel URL is not the source of this announcement and cannot
                 # be used as an event permalink in MIMBAR.
-                if not post_url and re.fullmatch(re.escape(channel)+r"/\\d+",data_post):
+                if not post_url and re.fullmatch(re.escape(channel)+r"/\d+",data_post):
                     post_url="https://t.me/"+data_post
                 parsed_post=urllib.parse.urlparse(post_url)
                 valid_post_host=(parsed_post.hostname or "").lower() in ("t.me","www.t.me","telegram.me")
-                valid_post_path=bool(re.fullmatch(r"/"+re.escape(channel)+r"/\\d+",parsed_post.path))
+                valid_post_path=bool(re.fullmatch(r"/"+re.escape(channel)+r"/\d+",parsed_post.path))
                 if not (valid_post_host and valid_post_path):
                     stats["telegramPostsRejectedMissingPermalink"]+=1
                     if stats["telegramPostsRejectedMissingPermalink"]<=12:
