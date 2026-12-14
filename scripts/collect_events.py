@@ -54,19 +54,38 @@ def parse_event_date(text):
 
 
 class MoraNewsLinkParser(HTMLParser):
+    """Read first-party MORA WordPress article links and legacy announcement links."""
+    NON_ARTICLE_PATHS = {
+        "", "all-news", "category", "tag", "author", "page", "search",
+        "ceramah-dan-kursus", "wp-admin", "wp-content", "wp-json",
+    }
+
     def __init__(self):
         super().__init__(); self.links=[]; self.current=None
+
     def handle_starttag(self, tag, attrs):
-        if tag=="a":
-            a=dict(attrs); href=a.get("href","")
-            if "Pengumuman.aspx?itemid=" in href or "Pengumuman.aspx%3fitemid=" in href:
-                self.current={"url":href,"title":""}
+        if tag != "a":
+            return
+        a=dict(attrs); href=a.get("href","").strip()
+        parsed=urllib.parse.urlparse(href)
+        host=(parsed.hostname or "").lower()
+        parts=[part for part in parsed.path.split("/") if part]
+        is_legacy=("Pengumuman.aspx?itemid=" in href or "Pengumuman.aspx%3fitemid=" in href)
+        is_mora_article=(host in ("", "mora.gov.bn", "www.mora.gov.bn")
+                         and len(parts)==1 and parts[0].lower() not in self.NON_ARTICLE_PATHS
+                         and not parts[0].lower().startswith(("wp-", "feed")))
+        if is_legacy or is_mora_article:
+            self.current={"url":href,"title":""}
+
     def handle_data(self,data):
         if self.current is not None and data.strip():
             self.current["title"]=(self.current["title"]+" "+data.strip()).strip()
+
     def handle_endtag(self,tag):
         if tag=="a" and self.current is not None:
-            self.links.append(self.current); self.current=None
+            if self.current["title"]:
+                self.links.append(self.current)
+            self.current=None
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent":"MIMBAR-Brunei-Events/1.0 (+https://defind-solutions.github.io/Mimbar/)"})
@@ -243,7 +262,7 @@ for seed in SEED_EVENTS:
 # Read MORA/KHEU's own latest-news listing directly, then open its public
 # announcement pages. This is independent of search-engine indexing and
 # preserves the original announcement URL for users to verify.
-MORA_NEWS = "https://www.kheu.gov.bn/SitePages/Semua%20Berita.aspx"
+MORA_NEWS = "https://www.mora.gov.bn/all-news/"
 try:
     listing_html = fetch(MORA_NEWS).decode("utf-8", errors="replace")
     parser = MoraNewsLinkParser()
