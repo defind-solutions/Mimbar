@@ -29,7 +29,7 @@ MAX_PROFILE_PAGES = 80
 TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat|forum perdana|pengajian|daurah|kuliah maghrib|kuliah subuh|program belia|belia masjid|kuliah dhuha|kuliah zohor", re.I)
 EVENT_CUE = re.compile(r"akan\s+(?:diadakan|berlangsung|dijalankan)|tarikh|masa|tempat|bermula|berlangsung|hingga|sehingga|sampai|pukul|jam|\bpada\b|from|until|between|held|date|time", re.I)
 MONTHS = {"januari":1,"january":1,"februari":2,"february":2,"mac":3,"march":3,"april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,"ogos":8,"august":8,"september":9,"oktober":10,"october":10,"november":11,"disember":12,"december":12}
-DATE_RE = re.compile(r"\b(?:((?:20\d{2})[-/](?:\d{1,2})[-/](?:\d{1,2}))|(\d{1,2}[./-]\d{1,2}[./-]20\d{2})|((?:\d{1,2})\s*(?:hb\.?\s*)?(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)(?:\s+(20\d{2})M?)?)|(\d{1,2}[./-]\d{1,2}(?![./-]\d{2,4})))\b", re.I)
+DATE_RE = re.compile(r"\b(?:((?:20\d{2})[-/](?:\d{1,2})[-/](?:\d{1,2}))|(\d{1,2}[./-]\d{1,2}[./-]20\d{2})|((?:\d{1,2})\s*(?:(?:st|nd|rd|th|hb\.?)\s*)?(?:Januari|January|Februari|February|Mac|March|April|Mei|May|Jun|June|Julai|July|Ogos|August|September|Oktober|October|November|Disember|December)(?:\s+(20\d{2})M?)?)|(\d{1,2}[./-]\d{1,2}(?![./-]\d{2,4})))\b", re.I)
 ALLOWED = ("instagram.com","facebook.com","t.me","telegram.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","whatsapp.com","linktr.ee","mora.gov.bn","kheu.gov.bn")
 # Explicit foreign geography overrides a trusted channel's Brunei provenance.
 # Brunei channels can repost Malaysian/Singaporean announcements; channel identity
@@ -236,7 +236,7 @@ def date_value(raw):
             return dt.date.fromisoformat(raw.replace("/","-"))
         m=re.fullmatch(r"(\d{1,2})[./-](\d{1,2})[./-](20\d{2})",raw)
         if m:return dt.date(int(m.group(3)),int(m.group(2)),int(m.group(1)))
-        m=re.fullmatch(r"(\d{1,2})\s*(?:hb\.?\s*)?([A-Za-z]+)(?:\s+(20\d{2})M?)?",raw,re.I)
+        m=re.fullmatch(r"(\d{1,2})\s*(?:(?:st|nd|rd|th|hb\.?)\s*)?([A-Za-z]+)(?:\s+(20\d{2})M?)?",raw,re.I)
         if m:
             day=int(m.group(1)); month=MONTHS[m.group(2).lower()]
             if m.group(3):
@@ -250,7 +250,7 @@ def date_value(raw):
                 except ValueError:pass
             future=[d for d in candidates if d>=today]
             return min(future) if future else max(candidates)
-        # Brunei announcements commonly use day/month (DD/MM) without a year.
+        # Brunei announcements commonly use day/month (DD/MM) without a year. English ordinal dates (e.g. 18th December 2026) are accepted above.
         # The surrounding event-cue and 180-day checks remain mandatory.
         m=re.fullmatch(r"(\d{1,2})[./-](\d{1,2})",raw)
         if m:
