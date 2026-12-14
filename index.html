@@ -8012,22 +8012,32 @@ body.home-lock #home .home-nearest-launch-copy small {
   let panel=document.getElementById("mimbarNotificationPanel");
   if(!panel){
    panel=document.createElement("div");panel.id="mimbarNotificationPanel";
-   panel.innerHTML='<div class="mimbar-notif-backdrop"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true"><button type="button" class="mimbar-notif-close">×</button><h2>Prayer notifications</h2><p class="mimbar-notif-copy">Choose which prayer times you would like alerts for.</p><div class="mimbar-notif-status" id="mimbarFallbackStatus" role="status">Notification settings</div><div class="mimbar-prayer-pref"><label><span>Subuh</span><input type="checkbox" data-fallback-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-fallback-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-fallback-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-fallback-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-fallback-prayer="Isyak" checked></label></div><div class="mimbar-notif-actions"><button type="button" id="mimbarFallbackEnable" class="mimbar-notif-primary">Turn on notifications</button><button type="button" id="mimbarFallbackTest" class="mimbar-notif-secondary">Send remote test notification</button></div></section>';
+   panel.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarFallbackTitle"><div class="mimbar-notif-kicker">MIMBAR · PRAYER ALERTS</div><button type="button" class="mimbar-notif-close" aria-label="Close">×</button><h2 id="mimbarFallbackTitle">Prayer notifications</h2><p class="mimbar-notif-copy">Choose which prayer times you would like to receive alerts for.</p><div class="mimbar-notif-status" id="mimbarFallbackStatus" role="status" aria-live="polite">Checking notification settings…</div><div class="mimbar-prayer-pref" id="mimbarPrayerPreferenceList"><div class="mimbar-prayer-pref-title">PRAYER TIMES</div><label><span>Subuh</span><input type="checkbox" data-fallback-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-fallback-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-fallback-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-fallback-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-fallback-prayer="Isyak" checked></label></div><p class="mimbar-notif-note">Alerts use your device’s notification sound. Remote test requests are processed by the free scheduler, usually within five minutes.</p><div class="mimbar-notif-actions"><button type="button" id="mimbarFallbackEnable" class="mimbar-notif-primary">Save preferences</button><button type="button" id="mimbarFallbackDisable" class="mimbar-notif-text">Turn off all alerts</button><button type="button" id="mimbarFallbackTest" class="mimbar-notif-secondary">Send remote test notification</button></div></section>'
    document.body.appendChild(panel);
    const close=()=>panel.classList.remove("open");
    panel.querySelector(".mimbar-notif-close").addEventListener("click",close);
    panel.querySelector(".mimbar-notif-backdrop").addEventListener("click",close);
    panel.querySelector("#mimbarFallbackEnable").addEventListener("click",async()=>{
-    const status=panel.querySelector("#mimbarFallbackStatus");
-    try{const permission=await Notification.requestPermission();if(permission!=="granted")throw new Error("Notification permission was not granted.");if(!window.MIMBAR_REMOTE_PUSH)throw new Error("Push service is still loading. Close and reopen MIMBAR.");const prefs=[...panel.querySelectorAll("[data-fallback-prayer]:checked")].map(x=>x.dataset.fallbackPrayer);await window.MIMBAR_REMOTE_PUSH.setPrayerPreferences(prefs);await window.MIMBAR_REMOTE_PUSH.register();localStorage.setItem("mimbarPrayerNotificationsEnabled","true");status.textContent="Prayer alerts are turned on. This phone is registered.";}
-    catch(e){status.textContent=e.message||"Could not enable notifications.";console.error(e);}
+    const status=panel.querySelector("#mimbarFallbackStatus"),button=panel.querySelector("#mimbarFallbackEnable");
+    button.disabled=true;status.textContent="Saving your prayer preferences…";
+    try{if(!window.MIMBAR_REMOTE_PUSH)throw new Error("Push service is still loading. Close and reopen MIMBAR.");const prefs=[...panel.querySelectorAll("[data-fallback-prayer]:checked")].map(x=>x.dataset.fallbackPrayer);if(Notification.permission==="granted"&&localStorage.getItem("mimbarPrayerNotificationsEnabled")==="true"){await window.MIMBAR_REMOTE_PUSH.setPrayerPreferences(prefs);status.textContent="Your prayer preferences have been saved.";}else{const permission=await Notification.requestPermission();if(permission!=="granted")throw new Error("Notification permission was not granted.");await window.MIMBAR_REMOTE_PUSH.setPrayerPreferences(prefs);await window.MIMBAR_REMOTE_PUSH.register();localStorage.setItem("mimbarPrayerNotificationsEnabled","true");status.textContent="Prayer alerts are turned on. This phone is registered.";}}
+    catch(e){status.textContent=e.message||"Could not save notification settings.";console.error(e);}finally{button.disabled=false;}
    });
+   panel.querySelector("#mimbarFallbackDisable").addEventListener("click",async()=>{const status=panel.querySelector("#mimbarFallbackStatus");try{if(window.MIMBAR_REMOTE_PUSH)await window.MIMBAR_REMOTE_PUSH.disable();localStorage.setItem("mimbarPrayerNotificationsEnabled","false");status.textContent="All prayer alerts are turned off.";}catch(e){status.textContent=e.message||"Could not turn alerts off.";}});
    panel.querySelector("#mimbarFallbackTest").addEventListener("click",async()=>{
-    const status=panel.querySelector("#mimbarFallbackStatus");
-    try{if(!window.MIMBAR_REMOTE_PUSH)throw new Error("Push service is not loaded.");const result=await window.MIMBAR_REMOTE_PUSH.test();status.textContent=result?.queued?"Remote test queued.":"Remote test requested.";}
+    const status=panel.querySelector("#mimbarFallbackStatus"),button=panel.querySelector("#mimbarFallbackTest");
+    button.disabled=true;button.textContent="Queuing test…";status.textContent="Sending your test request to MIMBAR…";
+    try{if(!window.MIMBAR_REMOTE_PUSH)throw new Error("Push service is not loaded.");const result=await window.MIMBAR_REMOTE_PUSH.test();status.textContent=result?.queued?"Test request queued successfully. The free scheduler will attempt delivery within five minutes. Keep notifications allowed on this device.":"Remote test sent by Firebase.";}
     catch(e){status.textContent=e.message||"Remote test failed.";console.error(e);}
+    finally{button.disabled=false;button.textContent="Send remote test notification";}
    });
   }
+  const saved=(()=>{try{return JSON.parse(localStorage.getItem("mimbarPrayerPreferences")||"null")}catch(_){return null}})();
+  if(Array.isArray(saved))panel.querySelectorAll("[data-fallback-prayer]").forEach(input=>input.checked=saved.includes(input.dataset.fallbackPrayer));
+  const active=localStorage.getItem("mimbarPrayerNotificationsEnabled")==="true";
+  panel.querySelector("#mimbarFallbackEnable").textContent=active?"Save preferences":"Turn on notifications";
+  panel.querySelector("#mimbarFallbackDisable").hidden=!active;
+  panel.querySelector("#mimbarFallbackStatus").textContent=active?"Prayer alerts are turned on. This phone is registered.":"Choose your prayer alerts below.";
   panel.classList.add("open");
  }
  window.mimbarNotificationFallbackOpen=openFallback;
@@ -8037,12 +8047,27 @@ body.home-lock #home .home-nearest-launch-copy small {
  },true);
 })();
 </script>
-<style id="mimbar-v177-fallback-panel">
+<style id="mimbar-v178-polished-fallback-panel">
 #mimbarNotificationPanel{position:fixed!important;inset:0!important;z-index:2147483647!important;display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 #mimbarNotificationPanel.open{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-#mimbarNotificationPanel .mimbar-notif-backdrop{position:absolute!important;inset:0!important;z-index:0!important}
-#mimbarNotificationPanel .mimbar-notif-dialog{z-index:1!important;pointer-events:auto!important}
-#mimbarNotificationPanel button,#mimbarNotificationPanel input{pointer-events:auto!important;touch-action:manipulation!important}
+#mimbarNotificationPanel .mimbar-notif-backdrop{position:absolute!important;inset:0!important;z-index:0!important;background:rgba(5,28,20,.72)!important;backdrop-filter:blur(9px)!important}
+#mimbarNotificationPanel .mimbar-notif-dialog{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(430px,calc(100vw - 30px))!important;max-height:calc(100dvh - 42px)!important;overflow-y:auto!important;box-sizing:border-box!important;padding:26px 22px 24px!important;border:1px solid #d8e5d8!important;border-radius:28px!important;background:#fffefa!important;color:#203b31!important;box-shadow:0 25px 80px rgba(6,27,20,.28)!important;z-index:2!important;pointer-events:auto!important}
+#mimbarNotificationPanel .mimbar-notif-dialog h2{margin:8px 0 10px!important;font-size:clamp(24px,6vw,32px)!important;line-height:1.12!important;color:#203b31!important}
+#mimbarNotificationPanel .mimbar-notif-kicker{font-size:10px!important;letter-spacing:1.8px!important;font-weight:900!important;color:#527b63!important}
+#mimbarNotificationPanel .mimbar-notif-copy{font-size:15px!important;line-height:1.5!important;color:#68786d!important;margin:0 0 16px!important}
+#mimbarNotificationPanel .mimbar-notif-status{padding:13px 15px!important;margin:14px 0 16px!important;border:1px solid #dce8dc!important;border-radius:15px!important;background:#f1f6ef!important;font-size:13px!important;font-weight:750!important;line-height:1.45!important;color:#24553f!important}
+#mimbarNotificationPanel #mimbarPrayerPreferenceList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:16px 0!important;padding:14px!important;border:1px solid rgba(122,157,130,.32)!important;border-radius:18px!important;background:#f2f6f1!important}
+#mimbarNotificationPanel #mimbarPrayerPreferenceList .mimbar-prayer-pref-title{grid-column:1/-1!important;font-size:13px!important;font-weight:850!important;color:#28523f!important;margin-bottom:2px!important}
+#mimbarNotificationPanel #mimbarPrayerPreferenceList label{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:48px!important;padding:8px 11px!important;border-radius:13px!important;background:#fff!important;color:#244738!important;font-size:15px!important;font-weight:700!important}
+#mimbarNotificationPanel #mimbarPrayerPreferenceList input{width:22px!important;height:22px!important;accent-color:#287653!important;margin:0!important}
+#mimbarNotificationPanel .mimbar-notif-note{font-size:12px!important;line-height:1.5!important;color:#718077!important;margin:13px 0 16px!important}
+#mimbarNotificationPanel .mimbar-notif-actions{display:grid!important;gap:10px!important;position:relative!important;z-index:3!important}
+#mimbarNotificationPanel .mimbar-notif-actions button{width:100%!important;min-height:52px!important;border:0!important;border-radius:15px!important;padding:12px 14px!important;font-size:15px!important;font-weight:850!important;pointer-events:auto!important;touch-action:manipulation!important}
+#mimbarNotificationPanel .mimbar-notif-primary{background:#174c38!important;color:#fff!important}
+#mimbarNotificationPanel .mimbar-notif-secondary{background:#f0e4bd!important;color:#234a37!important}
+#mimbarNotificationPanel .mimbar-notif-text{background:transparent!important;color:#8b4d45!important}
+#mimbarNotificationPanel button:disabled{opacity:.55!important}
+#mimbarNotificationPanel .mimbar-notif-close{position:absolute!important;right:16px!important;top:16px!important;width:40px!important;height:40px!important;border:0!important;border-radius:50%!important;background:#edf3ec!important;color:#24553f!important;font-size:25px!important;z-index:4!important}
 </style>
 </body></html>
 <style id="mimbar-v104-spacious-home">
