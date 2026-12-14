@@ -377,7 +377,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in (social.get("sources",[])+individual_social.get("sources",[])) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -734,8 +734,21 @@ def main():
                     if stats["telegramPostsRejectedPastOrOutsideWindow"] <= 12:
                         print("Telegram historical/out-of-window event excluded:",channel,[d.isoformat() for d in detected_dates])
                     continue
-                data_post=message.get("data_post","")
-                post_url=message.get("post_url") or ("https://t.me/"+data_post if data_post else final)
+                data_post=message.get("data_post","").strip().lstrip("/")
+                post_url=(message.get("post_url") or "").strip()
+                # Never substitute the channel preview URL for an individual post.
+                # A channel URL is not the source of this announcement and cannot
+                # be used as an event permalink in MIMBAR.
+                if not post_url and re.fullmatch(re.escape(channel)+r"/\\d+",data_post):
+                    post_url="https://t.me/"+data_post
+                parsed_post=urllib.parse.urlparse(post_url)
+                valid_post_host=(parsed_post.hostname or "").lower() in ("t.me","www.t.me","telegram.me")
+                valid_post_path=bool(re.fullmatch(r"/"+re.escape(channel)+r"/\\d+",parsed_post.path))
+                if not (valid_post_host and valid_post_path):
+                    stats["telegramPostsRejectedMissingPermalink"]+=1
+                    if stats["telegramPostsRejectedMissingPermalink"]<=12:
+                        print("Telegram dated announcement skipped: no individual post permalink",channel,repr(data_post),repr(post_url))
+                    continue
                 start=dates[0]
                 clean_post=re.split(r"Link Channel|Link Saluran|────────────────",post_text,1,flags=re.I)[0]
                 clean_post=re.sub(r"^\s*(?:Info Maulid|INFO Majlis Ilmu Masjid Brunei|Brunei Negara Zikir|GOV\.BN Official)\s*","",clean_post,flags=re.I).strip()
@@ -851,7 +864,7 @@ def main():
              "note":"Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("MIMBAR public social discovery:",json.dumps(stats))
-    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPagesRead","telegramPageMessageIdCount","telegramPaginationStopEmptyPage","telegramPaginationStopMissingIds","telegramPaginationStopDuplicatePage","telegramPaginationStopPageCap","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedForeignPlace","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsRejectedForeignVenue","telegramPostsAccepted","telegramEventsFound")}))
+    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPagesRead","telegramPageMessageIdCount","telegramPaginationStopEmptyPage","telegramPaginationStopMissingIds","telegramPaginationStopDuplicatePage","telegramPaginationStopPageCap","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedForeignPlace","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsRejectedForeignVenue","telegramPostsRejectedMissingPermalink","telegramPostsAccepted","telegramEventsFound")}))
     print("Wrote",len(events),"dated public social event candidate(s).")
 
 if __name__=="__main__":main()
