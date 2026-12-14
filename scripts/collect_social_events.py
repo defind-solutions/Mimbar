@@ -97,16 +97,26 @@ def main():
             event_date = parse_date(caption)
             if not event_date:
                 continue
-            permalink = post.get("permalink") or source["url"]
+            # A post date is not an event date, and an Instagram profile is not
+            # an original post URL. Keep dated captions as unverified candidates
+            # until Brunei venue evidence and the individual permalink are present.
+            event_day = dt.date.fromisoformat(event_date)
+            brunei_today = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()
+            if event_day < brunei_today:
+                continue
+            permalink = (post.get("permalink") or "").strip()
+            if not permalink or permalink == source["url"]:
+                continue
             title = next((line.strip(" •-\t") for line in caption.splitlines() if line.strip()), f"Event at @{username}")[:180]
             stable = hashlib.sha256(f"{source['id']}|{post.get('id')}|{event_date}".encode()).hexdigest()[:16]
             events[stable] = {
-                "id":"social-"+stable,"contentType":"event","published":True,
+                "id":"social-"+stable,"contentType":"event","published":False,
                 "title":title,"eventDate":event_date,"time":"",
                 "venue":"","organiser":profile.get("username",username),
                 "sourceName":"Instagram @"+username,"sourceUrl":permalink,
                 "description":caption[:500],"sourceTier":"community-social",
-                "needsVerification":True,"verificationNote":"Date found in post caption; confirm time and venue from original post."
+                "verificationStatus":"unverified-needs-brunei-venue",
+                "needsVerification":True,"verificationNote":"Explicit event date and original post URL found; venue must independently establish a Brunei location before publication."
             }
     payload = {
         "schemaVersion":1,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
