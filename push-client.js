@@ -19,8 +19,10 @@ function selectedLanguage() { return localStorage.getItem("mimbarLanguage") === 
 const state = { configured: false, status: "Loading remote notification setup…", busy: false };
 function showStatus(message) {
   state.status = message;
-  const el = document.getElementById("mimbarNotifRemoteStatus");
-  if (el) el.textContent = message;
+  ["mimbarNotifRemoteStatus", "mimbarFallbackStatus"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = message;
+  });
 }
 function preferences() {
   try {
