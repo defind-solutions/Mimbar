@@ -84,5 +84,21 @@ class ForeignVenueFilterTests(unittest.TestCase):
         self.assertEqual(venue, "")
 
 
+    def test_telegram_calendar_emoji_cue_recognises_past_event_date(self):
+        post = "Peringatan 📆 25hb Nov 2023. Majlis Ilmu 2023 di Dewan Plenary, Berakas."
+        self.assertEqual(
+            extract_dates(post, include_out_of_window=True),
+            [__import__("datetime").date(2023, 11, 25)]
+        )
+        self.assertTrue(has_only_past_explicit_gregorian_dates(post))
+
+    def test_telegram_calendar_emoji_cue_recognises_future_event_date(self):
+        post = "Kuliah Maghrib 📅 17 Disember 2026, 7:30 malam di Masjid, Brunei."
+        self.assertEqual(
+            extract_dates(post),
+            [__import__("datetime").date(2026, 12, 17)]
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
