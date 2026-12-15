@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T10:24:52.197783+00:00",
+  "generatedAt": "2026-12-15T14:34:42.277330+00:00",
   "collector": "MIMBAR authorised Meta Instagram Business Discovery",
   "events": [],
   "status": "awaiting_meta_credentials",
   "diagnostics": {
-    "instagramSourcesConfigured": 12,
+    "instagramSourcesConfigured": 15,
     "instagramProfilesRead": 0,
     "postsRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 12,
+    "blockedOrUnavailable": 15,
     "missingCredentials": [
       "META_IG_ACCESS_TOKEN",
       "META_IG_USER_ID"
@@ -142,6 +142,39 @@
       "platform": "instagram",
       "username": "hepunissa",
       "url": "https://www.instagram.com/hepunissa/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "belia-daie-brunei-instagram",
+      "platform": "instagram",
+      "username": "beliadaie",
+      "url": "https://www.instagram.com/beliadaie/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "program-keugamaan-belia-instagram",
+      "platform": "instagram",
+      "username": "programkeugamaanbelia",
+      "url": "https://www.instagram.com/programkeugamaanbelia/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "asy-syahadah-brunei-instagram",
+      "platform": "instagram",
+      "username": "as.syahadah",
+      "url": "https://www.instagram.com/as.syahadah/",
       "status": "blocked_missing_meta_credentials",
       "missingCredentials": [
         "META_IG_ACCESS_TOKEN",
