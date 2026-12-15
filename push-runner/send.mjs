@@ -105,6 +105,25 @@ async function processPrayerReminders() {
       if (!minute) continue;
       const dueAt = parseBruneiMinute(day, minute);
       if (!(dueAt > cursor && dueAt <= now)) continue;
+      // GitHub-hosted cron is best-effort. Send only within a short grace window;
+      // a reminder arriving an hour late is worse than recording it as missed.
+      const latenessMs = now.getTime() - dueAt.getTime();
+      const maxLatenessMs = 12 * 60 * 1000;
+      if (latenessMs > maxLatenessMs) {
+        const staleId = [day, prayer, deviceDoc.id].join("_");
+        const staleRef = db.collection("prayerNotificationLog").doc(staleId);
+        await db.runTransaction(async tx => {
+          const existing = await tx.get(staleRef);
+          if (!existing.exists) tx.create(staleRef, {
+            status: "missed", prayer, date: day, deviceId: deviceDoc.id,
+            scheduledAt: Timestamp.fromDate(dueAt), missedAt: FieldValue.serverTimestamp(),
+            reason: "Scheduler ran outside the 12-minute delivery window."
+          });
+        });
+        skipped++;
+        console.warn("Prayer alert skipped as too late:", day, prayer, "lateness minutes:", Math.round(latenessMs / 60000));
+        continue;
+      }
       const logId = [day, prayer, deviceDoc.id].join("_");
       const logRef = db.collection("prayerNotificationLog").doc(logId);
       const acquired = await db.runTransaction(async tx => {
