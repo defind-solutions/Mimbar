@@ -158,6 +158,30 @@
       "url": "https://www.instagram.com/hepunissa/",
       "status": "official-institutional-source-confirmed",
       "sourceEvidence": "UNISSA's official Student Affairs staff directory lists Instagram @hepunissa and Telegram @hepunissa with the official HEP contact email hep@unissa.edu.bn: https://unissa.edu.bn/offices/students-affairs/staff-directory/"
+    },
+    {
+      "id": "belia-daie-brunei-instagram",
+      "platform": "instagram",
+      "username": "beliadaie",
+      "url": "https://www.instagram.com/beliadaie/",
+      "status": "community-affiliated-candidate",
+      "sourceEvidence": "Belia Da'ie Brunei is identified in MORA's official Muslimin publication as a Brunei youth da'wah account and is linked to the Pusat Da'wah Islamiah youth programme. Public identity cross-reference: https://www.mora.gov.bn/MajalahMuslimin/5.MUSLIMIN%20MEI%202020.pdf#page=10 and https://linktr.ee/beliadaie. Individual posts and current activity remain unverified."
+    },
+    {
+      "id": "program-keugamaan-belia-instagram",
+      "platform": "instagram",
+      "username": "programkeugamaanbelia",
+      "url": "https://www.instagram.com/programkeugamaanbelia/",
+      "status": "community-affiliated-candidate",
+      "sourceEvidence": "Named alongside Belia Da'ie and As-Syahadah in a public INFO Majlis Ilmu Masjid Brunei announcement describing a programme jointly organised with Urus Setia Program Keugamaan Belia, Pusat Da'wah Islamiah, KHEU: https://telegram.me/s/InfoMajlisIlmuBrunei?q=%23beliadaiebrunei. This is a community-source lead, not independent proof of account ownership or current activity."
+    },
+    {
+      "id": "asy-syahadah-brunei-instagram",
+      "platform": "instagram",
+      "username": "as.syahadah",
+      "url": "https://www.instagram.com/as.syahadah/",
+      "status": "community-affiliated-candidate",
+      "sourceEvidence": "Named alongside Belia Da'ie and Program Keugamaan Belia in a public INFO Majlis Ilmu Masjid Brunei announcement describing a joint programme with Belia Muallaf Asy-Syahadah and Pusat Da'wah Islamiah: https://telegram.me/s/InfoMajlisIlmuBrunei?q=%23beliadaiebrunei. This is a community-source lead, not independent proof of account ownership or current activity."
     }
   ]
 }
