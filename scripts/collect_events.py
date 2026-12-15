@@ -185,12 +185,12 @@ SEED_EVENTS = [
         "id": "ubd-quranic-journey-20261218", "contentType": "event", "published": True,
         "title": "Quranic Journey",
         "eventDate": "2026-12-18", "endDate": "2026-12-18",
-        "time": "9:00 pagi – 11:00 pagi", "startTime": "09:00", "endTime": "11:00",
+        "time": "8:30 pagi – 11:00 pagi", "startTime": "08:30", "endTime": "11:00",
         "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
         "organiser": "Universiti Brunei Darussalam",
-        "sourceName": "Universiti Brunei Darussalam — Events Calendar",
-        "sourceUrl": "https://ubd.edu.bn/event/quranic-journey-34/2026-12-18/",
-        "description": "Quranic Journey; weekly event listed by UBD at Masjid Universiti.",
+        "sourceName": "Universiti Brunei Darussalam — event-specific announcement",
+        "sourceUrl": "https://ubd.edu.bn/em-events/quranic-journey-42/",
+        "description": "Quranic Journey; UBD's event-specific announcement lists 8:30 am–11:00 am. The recurring series calendar separately lists 9:00 am–11:00 am; this occurrence uses the event-specific detail page.",
         "sourceTier": "official-university-calendar", "verificationStatus": "official-calendar-listing"
     },
     {
