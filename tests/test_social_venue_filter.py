@@ -5,7 +5,7 @@ from pathlib import Path
 # Make the repository root importable when this file is executed directly by Actions.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.collect_public_social_events import (has_foreign_venue, extract_brunei_venue, has_only_past_explicit_gregorian_dates)
+from scripts.collect_public_social_events import (has_foreign_venue, extract_brunei_venue, has_only_past_explicit_gregorian_dates, extract_dates)
 
 
 class ForeignVenueFilterTests(unittest.TestCase):
@@ -62,6 +62,14 @@ class ForeignVenueFilterTests(unittest.TestCase):
             "bersamaan 16-17 Mac 2024 di Dewan Mahkota, Times Hotel."
         )
         self.assertTrue(has_only_past_explicit_gregorian_dates(post))
+
+    def test_telegram_malay_weekday_cue_recognises_explicit_event_date(self):
+        post = "Kuliah Maghrib Jumaat | 18 Disember 2026 | 5:00 Petang 📍 Masjid Omar Ali Saifuddien, Bandar Seri Begawan, Brunei"
+        self.assertEqual(extract_dates(post), [__import__("datetime").date(2026, 12, 18)])
+
+    def test_telegram_malay_time_of_day_cue_recognises_explicit_event_date(self):
+        post = "Ceramah | 20 Disember 2026 | 8:30 Malam 📍 Masjid, Brunei"
+        self.assertEqual(extract_dates(post), [__import__("datetime").date(2026, 12, 20)])
 
     def test_future_explicit_gregorian_date_is_not_blocked(self):
         post = "Ceramah pada 17 Disember 2026M di Masjid, Brunei."
