@@ -8020,33 +8020,43 @@ body.home-lock #home .home-nearest-launch-copy small {
    panel.querySelector("#mimbarFallbackEnable").addEventListener("click",async()=>{
     const status=panel.querySelector("#mimbarFallbackStatus"),button=panel.querySelector("#mimbarFallbackEnable");
     if(button.disabled)return;
-    button.disabled=true;button.textContent="Connecting…";status.textContent="Checking this device’s notification support…";
+    button.disabled=true;button.textContent="Getting started…";status.textContent="Checking that notifications are available on this phone…";
     try{
      const isAppleMobile=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
      const isStandalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-     if(isAppleMobile&&!isStandalone)throw new Error("On iPhone/iPad, open MIMBAR from its Home Screen icon. Web Push requires an installed Home Screen app on iOS/iPadOS 16.4 or later.");
-     if(!window.isSecureContext)throw new Error("Notifications require a secure HTTPS connection.");
-     if(!("Notification" in window))throw new Error("This browser does not provide the Notifications API.");
-     if(!("serviceWorker" in navigator)||!("PushManager" in window))throw new Error("This browser does not support background web push.");
-     if(!window.MIMBAR_REMOTE_PUSH)throw new Error("MIMBAR’s Firebase service is still loading. Close and reopen this panel in a moment.");
-     if(!window.MIMBAR_REMOTE_PUSH.configured)throw new Error(window.MIMBAR_REMOTE_PUSH.status||"Firebase Web Push is not configured on this device.");
-     // Keep the permission request as the first asynchronous operation so it remains
-     // directly tied to the user's tap on both iOS Home Screen apps and Android PWAs.
+     if(isAppleMobile&&!isStandalone)throw new Error("On iPhone or iPad, open MIMBAR from its Home Screen icon. Web notifications require iOS/iPadOS 16.4 or later.");
+     if(!window.isSecureContext)throw new Error("Notifications need a secure internet connection. Please reopen MIMBAR using its HTTPS address.");
+     if(!("Notification" in window))throw new Error("This browser does not support notifications.");
+     if(!("serviceWorker" in navigator)||!("PushManager" in window))throw new Error("This browser does not support background notifications. Please use the installed MIMBAR app in a supported browser.");
+     if(!window.MIMBAR_REMOTE_PUSH)throw new Error("MIMBAR is still starting up. Please close this panel and try again in a moment.");
+     if(!window.MIMBAR_REMOTE_PUSH.configured)throw new Error(window.MIMBAR_REMOTE_PUSH.status||"MIMBAR notifications are not ready on this phone yet.");
      let permission=Notification.permission;
-     if(permission==="default")permission=await Notification.requestPermission();
-     if(permission!=="granted")throw new Error(permission==="denied"?"Notifications are blocked for MIMBAR in this device’s settings. Enable them in system settings, then try again.":"Notification permission was not granted.");
+     if(permission==="default"){
+      status.textContent="Please choose Allow when your phone asks for notification permission.";
+      permission=await Notification.requestPermission();
+     }
+     if(permission!=="granted")throw new Error(permission==="denied"?"Notifications are turned off for MIMBAR in your phone settings. Turn them on there, then try again.":"Notification permission was not allowed.");
      const prefs=[...panel.querySelectorAll("[data-fallback-prayer]:checked")].map(x=>x.dataset.fallbackPrayer);
      localStorage.setItem("mimbarPrayerPreferences",JSON.stringify(prefs));
      const registered=localStorage.getItem("mimbarPrayerNotificationsEnabled")==="true"&&localStorage.getItem("mimbarRemotePushDeviceId");
-     if(!registered)await window.MIMBAR_REMOTE_PUSH.register();
+     if(!registered){
+      status.textContent="Permission granted. Registering this phone with MIMBAR…";
+      let timeoutId;
+      try{
+       await Promise.race([
+        window.MIMBAR_REMOTE_PUSH.register(),
+        new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error("This is taking longer than expected. Please try again. If you allowed notifications, your phone may already be registered.")),25000);})
+       ]);
+      }finally{if(timeoutId)clearTimeout(timeoutId);}
+     }
+     status.textContent="Saving your prayer choices…";
      await window.MIMBAR_REMOTE_PUSH.setPrayerPreferences(prefs);
      localStorage.setItem("mimbarPrayerNotificationsEnabled","true");
-     const platform=isAppleMobile?"iPhone/iPad":"Android or supported browser";
-     status.textContent="Notifications are enabled and this "+platform+" device is registered. Your prayer choices are saved.";
-     button.textContent="Save preferences";
+     status.textContent="All set! Prayer alerts are on for this phone. You can change these choices any time.";
+     button.textContent="Save my choices";
     }catch(e){
-     status.textContent=e.message||"Could not enable notifications on this device. Please try again.";
-     console.error("MIMBAR cross-platform notification setup failed:",e);
+     status.textContent=e.message||"We couldn’t turn on notifications. Please try again.";
+     console.error("MIMBAR notification setup:",e);
      button.textContent="Try again";
     }finally{button.disabled=false;}
    });
