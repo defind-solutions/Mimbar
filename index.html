@@ -8032,8 +8032,14 @@ body.home-lock #home .home-nearest-launch-copy small {
      if(!window.MIMBAR_REMOTE_PUSH.configured)throw new Error(window.MIMBAR_REMOTE_PUSH.status||"MIMBAR notifications are not ready on this phone yet.");
      let permission=Notification.permission;
      if(permission==="default"){
-      status.textContent="Please choose Allow when your phone asks for notification permission.";
-      permission=await Notification.requestPermission();
+      status.textContent="When your phone asks, tap Allow. If no prompt appears, we’ll show you how to enable it in Settings.";
+      let permissionTimer;
+      try{
+       permission=await Promise.race([
+        Notification.requestPermission(),
+        new Promise((_,reject)=>{permissionTimer=setTimeout(()=>reject(new Error("No permission choice was received. If Android did not show a prompt, open your phone Settings → Apps → MIMBAR (or Chrome) → Notifications and allow notifications, then return and try again.")),15000);})
+       ]);
+      }finally{if(permissionTimer)clearTimeout(permissionTimer);}
      }
      if(permission!=="granted")throw new Error(permission==="denied"?"Notifications are turned off for MIMBAR in your phone settings. Turn them on there, then try again.":"Notification permission was not allowed.");
      const prefs=[...panel.querySelectorAll("[data-fallback-prayer]:checked")].map(x=>x.dataset.fallbackPrayer);
