@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-16T13:39:43.328893+00:00",
+  "generatedAt": "2026-12-16T18:31:17.688263+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -384,11 +384,11 @@
     "rssSearches": 4,
     "searchErrors": 0,
     "profilesDiscovered": 46,
-    "profilesRead": 35,
+    "profilesRead": 19,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 7,
+    "blockedOrUnavailable": 23,
     "whatsappChannelsDiscovered": 1,
     "whatsappChannelProfilesRead": 1,
     "whatsappChannelPostsRead": 0,
