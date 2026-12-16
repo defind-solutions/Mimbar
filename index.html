@@ -8037,13 +8037,12 @@ body.home-lock #home .home-nearest-launch-copy small {
      let permission=Notification.permission;
      if(permission==="default"){
       status.textContent="MIMBAR is checking browser permission. If Android app notifications are already enabled but no prompt appears, check Chrome site permissions for this website.";
-      let permissionTimer;
-      try{
-       permission=await Promise.race([
-        Notification.requestPermission(),
-        new Promise((_,reject)=>{permissionTimer=setTimeout(()=>reject(new Error("Android app notifications are enabled, but MIMBAR has not confirmed browser permission yet. In Chrome, open Settings → Site settings → Notifications, find the MIMBAR website and set it to Allow. Also keep Android Settings → Apps → MIMBAR → Notifications enabled. On iPhone, use Settings → Notifications → MIMBAR. Then return and tap Try again.")),15000);})
-       ]);
-      }finally{if(permissionTimer)clearTimeout(permissionTimer);}
+      // Request permission directly from this trusted tap. Do not race it against
+      // a timer: installed Android PWAs require the browser permission prompt
+      // to remain attached to the original user gesture.
+      status.textContent="Please approve the notification request if your phone displays it.";
+      permission=await Notification.requestPermission();
+      status.textContent=permission==="granted"?"Permission approved. Preparing this phone…":permission==="denied"?"Notifications are blocked for this app. Check your phone settings.":"No permission was granted. Tap Try again and approve the phone prompt.";
      }
      if(permission!=="granted")throw new Error(permission==="denied"?"Notifications are turned off for MIMBAR in your phone settings. Turn them on there, then try again.":"Notification permission was not allowed.");
      const prefs=[...panel.querySelectorAll("[data-fallback-prayer]:checked")].map(x=>x.dataset.fallbackPrayer);
@@ -8085,10 +8084,10 @@ body.home-lock #home .home-nearest-launch-copy small {
   const permissionState=("Notification" in window)?Notification.permission:"unsupported";
   const standaloneState=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
   const diagnostic=panel.querySelector("#mimbarFallbackStatus");
-  if(diagnostic&&!active)diagnostic.textContent="Notification permission: "+permissionState+". App mode: "+(standaloneState?"installed":"browser")+". "+(permissionState==="granted"?"Browser permission is allowed; MIMBAR will now register this device.":permissionState==="default"?"Browser permission is still waiting for approval. Check the MIMBAR website in Chrome Site settings → Notifications.":"Browser permission is blocked. Review the website notification setting.");
+  if(diagnostic&&!active)diagnostic.textContent="Permission status: "+permissionState+". MIMBAR is "+(standaloneState?"installed on this phone.":"open in your browser.")+" "+(permissionState==="granted"?"Permission is allowed. You can now register this phone.":permissionState==="default"?"Permission has not been requested or approved yet. Tap Turn on notifications and approve the phone prompt.":"Permission is blocked. Check this app’s notification permission in phone settings.");
   panel.querySelector("#mimbarFallbackEnable").textContent=active?"Save preferences":"Turn on notifications";
   panel.querySelector("#mimbarFallbackDisable").hidden=!active;
-  panel.querySelector("#mimbarFallbackStatus").textContent=active?"Prayer reminders are active on this device.":"Select the prayers you want reminders for.";
+  if(active)panel.querySelector("#mimbarFallbackStatus").textContent="Prayer reminders are active on this device.";else if(permissionState==="granted")panel.querySelector("#mimbarFallbackStatus").textContent="Permission is allowed. Tap Turn on notifications to register this phone.";else panel.querySelector("#mimbarFallbackStatus").textContent="Permission status: "+permissionState+". Tap Turn on notifications to continue.";
   panel.classList.add("open");
  }
  window.mimbarNotificationFallbackOpen=openFallback;
