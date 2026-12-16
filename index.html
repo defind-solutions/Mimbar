@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#103d2d">
-<meta name="mimbar-build" content="v139-soft-art-edge-blend">
+<meta name="mimbar-build" content="v140-live-transcript-first">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -8639,4 +8639,73 @@ body.home-lock .topbar .topright #mimbarNotificationTest{
 #mimbarNotificationPanel .mimbar-notif-diagnostics #mimbarFallbackTest{display:block!important;width:100%!important;min-height:44px!important;border:1px solid #e4d8b7!important;border-radius:12px!important;background:#f6edcf!important;color:#365440!important;font-size:13px!important;font-weight:750!important}
 #mimbarNotificationPanel .mimbar-diagnostic-status{margin:9px 0 0!important;padding:9px 11px!important;font-size:11px!important}
 #mimbarNotificationPanel .mimbar-diagnostic-status:empty{display:none!important}
+</style>
+
+<style id="mimbar-v140-live-transcript-first">
+/* Make the live transcript the primary workspace; translation stays secondary. */
+#live>.live-reading-grid{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.45fr) minmax(260px,.8fr)!important;
+ align-items:stretch!important;
+ gap:16px!important;
+}
+#live #liveTranscriptPane{
+ min-height:480px!important;
+ padding:22px!important;
+ display:flex!important;
+ flex-direction:column!important;
+}
+#live #liveTranscriptPane #transcriptText{
+ flex:1 1 auto!important;
+ min-height:380px!important;
+ max-height:none!important;
+ overflow-wrap:anywhere!important;
+ white-space:pre-wrap!important;
+ font-size:16px!important;
+ line-height:1.9!important;
+}
+#live #liveTranscriptPane #interimText{
+ min-height:28px!important;
+ padding-top:8px!important;
+ font-size:13px!important;
+}
+#live #liveTranslationPane{
+ min-height:220px!important;
+ align-self:start!important;
+}
+#live #liveTranslationPane .live-translation-copy{
+ min-height:130px!important;
+ max-height:none!important;
+ font-size:14px!important;
+}
+@media(max-width:760px){
+ #live>.live-reading-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+ }
+ #live #liveTranscriptPane{
+  min-height:58vh!important;
+  padding:18px!important;
+  border-radius:20px!important;
+ }
+ #live #liveTranscriptPane #transcriptText{
+  min-height:48vh!important;
+  max-height:none!important;
+  font-size:16px!important;
+  line-height:1.9!important;
+ }
+ #live #liveTranslationPane{
+  min-height:0!important;
+  padding:15px!important;
+ }
+ #live #liveTranslationPane .live-translation-copy{
+  min-height:88px!important;
+  max-height:none!important;
+  margin-top:10px!important;
+ }
+}
+@media(max-width:380px){
+ #live #liveTranscriptPane{min-height:56vh!important}
+ #live #liveTranscriptPane #transcriptText{min-height:45vh!important}
+}
 </style>
