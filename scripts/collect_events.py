@@ -157,17 +157,17 @@ SEED_EVENTS = [
         "sourceTier": "official-government", "verificationStatus": "official"
     },
     {
-        "id": "mod-munajat-20261231", "contentType": "event", "published": True,
+        "id": "mod-munajat-20261224", "contentType": "event", "published": True,
         "title": "Majlis Munajat, Membaca Surah Yaa Siin dan Tahlil",
-        "eventDate": "2026-12-31", "time": "8:30 pagi – 10:00 pagi",
+        "eventDate": "2026-12-24", "time": "8:30 pagi – 10:00 pagi",
         "startTime": "08:30", "endTime": "10:00",
         "venue": "Surau Kementerian Pembangunan",
-        "organiser": "Kementerian Pembangunan",
-        "sourceName": "Kementerian Pembangunan — Events Calendar",
-        "sourceUrl": "https://www.mod.gov.bn/events/list/?tribe-bar-date=2026-11-01",
-        "description": "Majlis Munajat, Membaca Surah Yaa Siin dan Tahlil disenaraikan pada 31 Disember 2026, 8:30 pagi hingga 10:00 pagi.",
+        "organiser": "Jabatan Alam Sekitar, Taman dan Rekreasi; Jabatan Ukur",
+        "sourceName": "Kementerian Pembangunan — event-specific announcement",
+        "sourceUrl": "https://www.mod.gov.bn/event/majlis-munajat-membaca-surah-yaa-siin-dan-tahlil-9/",
+        "description": "Event-specific Ministry of Development page confirms 24 December 2026, 8:30 am–10:00 am, at Surau Kementerian Pembangunan.",
         "sourceTier": "official-government-calendar",
-        "verificationStatus": "official-calendar-listing"
+        "verificationStatus": "official-event-detail"
     },
     {
         "id": "mora-belia-masjid-prihatin-20261206", "contentType": "event", "published": True,
