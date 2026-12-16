@@ -8041,7 +8041,7 @@ body.home-lock #home .home-nearest-launch-copy small {
       try{
        permission=await Promise.race([
         Notification.requestPermission(),
-        new Promise((_,reject)=>{permissionTimer=setTimeout(()=>reject(new Error("No permission choice was received. If Android did not show a prompt, open your phone Settings → Apps → MIMBAR (or Chrome) → Notifications and allow notifications, then return and try again.")),15000);})
+        new Promise((_,reject)=>{permissionTimer=setTimeout(()=>reject(new Error("Your phone did not show a notification permission prompt. Check Settings → Notifications and make sure MIMBAR is allowed. On Android, check Settings → Apps → MIMBAR (or Chrome) → Notifications. On iPhone, check Settings → Notifications → MIMBAR. Then return here and try again.")),15000);})
        ]);
       }finally{if(permissionTimer)clearTimeout(permissionTimer);}
      }
@@ -8806,4 +8806,72 @@ body.home-lock .topbar .topright #mimbarNotificationTest{
 #mimbarNotificationPanel .mimbar-notif-status{font-size:13px!important;line-height:1.5!important}
 #mimbarNotificationPanel .mimbar-notif-note{font-size:12px!important;line-height:1.55!important}
 #mimbarNotificationPanel .mimbar-notif-diagnostics summary{font-size:13px!important}
+</style>
+
+<style id="mimbar-v189-feature-card-layout-hard-fix">
+/* Rebuild the feature tiles as a predictable two-row card layout.
+   This prevents the Coming Soon copy from inheriting the old arrow alignment rule. */
+#homeExploreModal .home-explore-list>button,
+#homeExploreModal .home-explore-list>button.coming-soon-feature{
+ position:relative!important;display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:auto 1fr!important;
+ align-content:start!important;justify-items:stretch!important;
+ align-items:start!important;gap:12px!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:190px!important;height:auto!important;
+ box-sizing:border-box!important;padding:15px!important;
+ overflow:hidden!important;text-align:left!important;
+}
+#homeExploreModal .home-explore-list>button>span.home-explore-item-icon{
+ position:static!important;inset:auto!important;transform:none!important;
+ display:grid!important;grid-column:1!important;grid-row:1!important;
+ justify-self:start!important;align-self:start!important;
+ width:48px!important;height:48px!important;min-width:48px!important;
+ margin:0!important;flex:none!important;
+}
+#homeExploreModal .home-explore-list>button>span:nth-child(2){
+ position:static!important;inset:auto!important;transform:none!important;
+ display:flex!important;flex-direction:column!important;
+ grid-column:1!important;grid-row:2!important;
+ justify-self:stretch!important;align-self:start!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;padding:0!important;gap:6px!important;
+ box-sizing:border-box!important;text-align:left!important;
+}
+#homeExploreModal .home-explore-list>button>span:nth-child(2) b,
+#homeExploreModal .home-explore-list>button>span:nth-child(2) small{
+ position:static!important;display:block!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;padding:0!important;transform:none!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+ text-align:left!important;box-sizing:border-box!important;
+}
+#homeExploreModal .home-explore-list>button>span:nth-child(2) .feature-status{
+ position:static!important;display:inline-flex!important;
+ align-self:flex-start!important;width:max-content!important;
+ max-width:100%!important;margin:5px 0 0!important;
+}
+#homeExploreModal .home-explore-list>button>span.feature-chevron{
+ position:absolute!important;right:14px!important;bottom:14px!important;
+ inset:auto 14px 14px auto!important;transform:none!important;
+ display:grid!important;place-items:center!important;
+ width:42px!important;height:42px!important;margin:0!important;
+}
+@media(max-width:700px){
+ #homeExploreModal .home-explore-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #homeExploreModal .home-explore-list>button,
+ #homeExploreModal .home-explore-list>button.coming-soon-feature{
+  min-height:188px!important;padding:14px!important;
+ }
+}
+@media(max-width:380px){
+ #homeExploreModal .home-explore-list{grid-template-columns:minmax(0,1fr)!important}
+ #homeExploreModal .home-explore-list>button,
+ #homeExploreModal .home-explore-list>button.coming-soon-feature{min-height:130px!important}
+}
+</style>
+<style id="mimbar-v189-notification-permission-guidance">
+#mimbarNotificationPanel .mimbar-notif-status{overflow-wrap:anywhere!important}
+#mimbarNotificationPanel .mimbar-notif-status a{color:#24553f!important;text-decoration:underline!important}
 </style>
