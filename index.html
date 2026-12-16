@@ -3612,7 +3612,7 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
     <button type="button" onclick="closeHomeExplore();go('saved')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z"/><path d="m9 9 2 2 4-4"/></svg></span><span><b>My Notes & Bookmarks</b><small>Your saved notes and references</small></span><span class="feature-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span></button>
     <button type="button" onclick="closeHomeExplore();go('help')"><span class="home-explore-item-icon"><svg class="mimbar-feature-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-1.1.9-1.6 1.2-1.6 2.8M12 17.2h.01"/></svg></span><span><b>Guidance & Help</b><small>App guidance and frequently asked questions</small></span><span class="feature-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span></button>
    </div>
-   <p class="home-image-credits">Mosque photograph: Jorge Láscar / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Qibla mat: Maqivi / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Images cropped/darkened for the interface.</p>
+   <p class="home-image-credits">Image credits: Mosque photograph by Jorge Láscar (CC BY 2.0); Qibla mat by Maqivi (CC BY-SA 3.0). Images are adapted for display in MIMBAR.</p>
   </div>
  </div>
 
@@ -7884,9 +7884,9 @@ body.home-lock #home .home-nearest-launch-copy small {
   const copy=ms?{
    title:"Notifikasi waktu solat",description:"Pilih waktu solat yang ingin anda terima peringatannya.",status:"Notifikasi dibenarkan pada peranti ini.",choose:"Pilih waktu solat",sound:"Peringatan menggunakan bunyi notifikasi telefon anda.",enable:"Hidupkan peringatan",disable:"Matikan semua peringatan",close:"Tutup"
   }:{
-   title:"Prayer notifications",description:"Choose which prayer times you would like to receive alerts for.",status:"Notifications are allowed on this device.",choose:"Prayer times",sound:"Alerts use your device’s notification sound.",enable:"Turn on notifications",disable:"Turn off all alerts",close:"Close"
+   title:"Prayer reminders",description:"Choose the prayers you’d like MIMBAR to remind you about.",status:"Notifications are available on this device.",choose:"Prayer reminders",sound:"Reminders use your phone’s notification sound and settings.",enable:"Turn on reminders",disable:"Turn off reminders",close:"Close"
   };
-  el.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarNotifTitle"><button type="button" class="mimbar-notif-close" aria-label="'+copy.close+'">×</button><h2 id="mimbarNotifTitle">'+copy.title+'</h2><p class="mimbar-notif-copy">'+copy.description+'</p><div class="mimbar-notif-status" id="mimbarNotifStatus" role="status" aria-live="polite">'+copy.status+'</div><div class="mimbar-notif-status" id="mimbarNotifRemoteStatus" role="status" aria-live="polite"></div><div class="mimbar-prayer-pref" id="mimbarPrayerPreferenceList"><div class="mimbar-prayer-pref-title">'+copy.choose+'</div><label><span>Subuh</span><input type="checkbox" data-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-prayer="Isyak" checked></label></div><p class="mimbar-notif-note">'+copy.sound+'</p><div class="mimbar-notif-actions"><button type="button" class="mimbar-notif-primary" id="mimbarNotifEnable">'+copy.enable+'</button><button type="button" class="mimbar-notif-text" id="mimbarNotifDisable" hidden>'+copy.disable+'</button></div><details class="mimbar-notif-diagnostics"><summary>Advanced diagnostics</summary><p>Use this only when checking remote push delivery to this device.</p><button type="button" class="mimbar-notif-secondary" id="mimbarNotifTest">Send test notification</button></details></section>';
+  el.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarNotifTitle"><button type="button" class="mimbar-notif-close" aria-label="'+copy.close+'">×</button><h2 id="mimbarNotifTitle">'+copy.title+'</h2><p class="mimbar-notif-copy">'+copy.description+'</p><div class="mimbar-notif-status" id="mimbarNotifStatus" role="status" aria-live="polite">'+copy.status+'</div><div class="mimbar-notif-status" id="mimbarNotifRemoteStatus" role="status" aria-live="polite"></div><div class="mimbar-prayer-pref" id="mimbarPrayerPreferenceList"><div class="mimbar-prayer-pref-title">'+copy.choose+'</div><label><span>Subuh</span><input type="checkbox" data-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-prayer="Isyak" checked></label></div><p class="mimbar-notif-note">'+copy.sound+'</p><div class="mimbar-notif-actions"><button type="button" class="mimbar-notif-primary" id="mimbarNotifEnable">'+copy.enable+'</button><button type="button" class="mimbar-notif-text" id="mimbarNotifDisable" hidden>'+copy.disable+'</button></div><details class="mimbar-notif-diagnostics"><summary>Notification troubleshooting</summary><p>Use this section to check whether notifications can reach this device.</p><button type="button" class="mimbar-notif-secondary" id="mimbarNotifTest">Send test notification</button></details></section>';
   document.body.appendChild(el);
   el.querySelector(".mimbar-notif-close").addEventListener("click",close);
   el.querySelector(".mimbar-notif-backdrop").addEventListener("click",close);
@@ -7912,9 +7912,9 @@ body.home-lock #home .home-nearest-launch-copy small {
   const remote=window.MIMBAR_REMOTE_PUSH;
   el.querySelector("#mimbarNotifRemoteStatus").textContent=remote?(remote.status||""):"";
   el.querySelector("#mimbarNotifEnable").disabled=p==="unsupported"||!!(remote&&remote.busy);
-  el.querySelector("#mimbarNotifEnable").textContent=enabled?(localStorage.getItem("mimbarLanguage")==="ms"?"Simpan pilihan":"Save preferences"):(localStorage.getItem("mimbarLanguage")==="ms"?"Hidupkan peringatan":"Turn on notifications");
+  el.querySelector("#mimbarNotifEnable").textContent=enabled?(localStorage.getItem("mimbarLanguage")==="ms"?"Simpan pilihan":"Save reminder settings"):(localStorage.getItem("mimbarLanguage")==="ms"?"Hidupkan peringatan":"Turn on notifications");
   el.querySelector("#mimbarNotifDisable").hidden=!enabled;
-  el.querySelector("#mimbarNotifDisable").textContent=localStorage.getItem("mimbarLanguage")==="ms"?"Matikan semua peringatan":"Turn off all alerts";
+  el.querySelector("#mimbarNotifDisable").textContent=localStorage.getItem("mimbarLanguage")==="ms"?"Matikan semua peringatan":"Turn off reminders";
   // Show the remote test action after successful device registration.
   // Delivery is processed by the free GitHub scheduler, independently of prayer times.
   const remoteTestButton=el.querySelector("#mimbarNotifTest");
@@ -8016,7 +8016,7 @@ body.home-lock #home .home-nearest-launch-copy small {
   let panel=document.getElementById("mimbarNotificationPanel");
   if(!panel){
    panel=document.createElement("div");panel.id="mimbarNotificationPanel";
-   panel.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarFallbackTitle"><div class="mimbar-notif-kicker">MIMBAR · PRAYER ALERTS</div><button type="button" class="mimbar-notif-close" aria-label="Close">×</button><h2 id="mimbarFallbackTitle">Prayer notifications</h2><p class="mimbar-notif-copy">Choose which prayer times you would like to receive alerts for.</p><div class="mimbar-notif-status" id="mimbarFallbackStatus" role="status" aria-live="polite">Checking notification settings…</div><div class="mimbar-prayer-pref" id="mimbarPrayerPreferenceList"><div class="mimbar-prayer-pref-title">PRAYER TIMES</div><label><span>Subuh</span><input type="checkbox" data-fallback-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-fallback-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-fallback-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-fallback-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-fallback-prayer="Isyak" checked></label></div><p class="mimbar-notif-note">Alerts use your device’s notification sound. Remote test requests are processed by the free scheduler, usually within five minutes.</p><div class="mimbar-notif-actions"><button type="button" id="mimbarFallbackEnable" class="mimbar-notif-primary">Save preferences</button><button type="button" id="mimbarFallbackDisable" class="mimbar-notif-text">Turn off all alerts</button></div><details class="mimbar-notif-diagnostics"><summary>Advanced diagnostics</summary><p>Optional remote delivery check for this device.</p><button type="button" id="mimbarFallbackTest" class="mimbar-notif-secondary">Send test notification</button><div class="mimbar-notif-status mimbar-diagnostic-status" id="mimbarFallbackTestStatus" role="status" aria-live="polite"></div></details></section>'
+   panel.innerHTML='<div class="mimbar-notif-backdrop" data-close="1"></div><section class="mimbar-notif-dialog" role="dialog" aria-modal="true" aria-labelledby="mimbarFallbackTitle"><div class="mimbar-notif-kicker">MIMBAR · PRAYER ALERTS</div><button type="button" class="mimbar-notif-close" aria-label="Close">×</button><h2 id="mimbarFallbackTitle">Prayer notifications</h2><p class="mimbar-notif-copy">Choose which prayer times you would like to receive alerts for.</p><div class="mimbar-notif-status" id="mimbarFallbackStatus" role="status" aria-live="polite">Checking notification settings…</div><div class="mimbar-prayer-pref" id="mimbarPrayerPreferenceList"><div class="mimbar-prayer-pref-title">PRAYER TIMES</div><label><span>Subuh</span><input type="checkbox" data-fallback-prayer="Subuh" checked></label><label><span>Zohor</span><input type="checkbox" data-fallback-prayer="Zohor" checked></label><label><span>Asar</span><input type="checkbox" data-fallback-prayer="Asar" checked></label><label><span>Maghrib</span><input type="checkbox" data-fallback-prayer="Maghrib" checked></label><label><span>Isyak</span><input type="checkbox" data-fallback-prayer="Isyak" checked></label></div><p class="mimbar-notif-note">Reminders use your phone’s notification settings. Test notifications may take up to five minutes to arrive.</p><div class="mimbar-notif-actions"><button type="button" id="mimbarFallbackEnable" class="mimbar-notif-primary">Save preferences</button><button type="button" id="mimbarFallbackDisable" class="mimbar-notif-text">Turn off all alerts</button></div><details class="mimbar-notif-diagnostics"><summary>Notification troubleshooting</summary><p>Use this section to check whether notifications can reach this device.</p><button type="button" id="mimbarFallbackTest" class="mimbar-notif-secondary">Send test notification</button><div class="mimbar-notif-status mimbar-diagnostic-status" id="mimbarFallbackTestStatus" role="status" aria-live="polite"></div></details></section>'
    document.body.appendChild(panel);
    const close=()=>panel.classList.remove("open");
    panel.querySelector(".mimbar-notif-close").addEventListener("click",close);
@@ -8084,7 +8084,7 @@ body.home-lock #home .home-nearest-launch-copy small {
   const active=localStorage.getItem("mimbarPrayerNotificationsEnabled")==="true";
   panel.querySelector("#mimbarFallbackEnable").textContent=active?"Save preferences":"Turn on notifications";
   panel.querySelector("#mimbarFallbackDisable").hidden=!active;
-  panel.querySelector("#mimbarFallbackStatus").textContent=active?"Prayer alerts are turned on. This phone is registered.":"Choose your prayer alerts below.";
+  panel.querySelector("#mimbarFallbackStatus").textContent=active?"Prayer reminders are active on this device.":"Select the prayers you want reminders for.";
   panel.classList.add("open");
  }
  window.mimbarNotificationFallbackOpen=openFallback;
@@ -8732,4 +8732,78 @@ body.home-lock .topbar .topright #mimbarNotificationTest{
 @media(max-width:760px){
  #live #liveTranscriptPane #transcriptText{min-height:48vh!important;max-height:58vh!important}
 }
+</style>
+
+<style id="mimbar-v187-home-explore-alignment-and-copy">
+/* Keep feature cards aligned within the explore sheet on narrow mobile screens. */
+#homeExploreModal .home-explore-dialog,
+.home-explore-modal .home-explore-dialog{
+ box-sizing:border-box!important;width:min(680px,calc(100vw - 24px))!important;
+ overflow-x:hidden!important;
+}
+#homeExploreModal .home-explore-list,
+.home-explore-modal .home-explore-list{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;gap:12px!important;width:100%!important;
+ min-width:0!important;box-sizing:border-box!important;
+}
+#homeExploreModal .home-explore-list>button,
+.home-explore-modal .home-explore-list>button{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ justify-content:flex-start!important;gap:10px!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:190px!important;height:auto!important;box-sizing:border-box!important;
+ padding:16px!important;overflow:hidden!important;text-align:left!important;
+ white-space:normal!important;
+}
+#homeExploreModal .home-explore-list>button>span:nth-child(2),
+.home-explore-modal .home-explore-list>button>span:nth-child(2){
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ margin:0!important;overflow-wrap:anywhere!important;
+}
+#homeExploreModal .home-explore-list>button b,
+.home-explore-modal .home-explore-list>button b,
+#homeExploreModal .home-explore-list>button small,
+.home-explore-modal .home-explore-list>button small{
+ display:block!important;width:100%!important;min-width:0!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;text-align:left!important;
+}
+#homeExploreModal .home-explore-list>button .feature-status,
+.home-explore-modal .home-explore-list>button .feature-status{
+ margin:4px 0 0!important;align-self:flex-start!important;
+}
+#homeExploreModal .home-explore-list>button .feature-chevron,
+.home-explore-modal .home-explore-list>button .feature-chevron{
+ align-self:flex-end!important;margin:0 0 0 auto!important;flex:0 0 auto!important;
+}
+#homeExploreModal .home-image-credits,
+.home-explore-modal .home-image-credits{
+ display:block!important;box-sizing:border-box!important;width:100%!important;
+ margin:16px 0 4px!important;padding:12px 14px!important;
+ border:1px solid #e1e9df!important;border-radius:13px!important;
+ background:#f5f7f2!important;color:#65746a!important;
+ font-size:10px!important;line-height:1.6!important;letter-spacing:0!important;
+ overflow-wrap:anywhere!important;text-align:left!important;
+}
+#homeExploreModal .home-image-credits a,
+.home-explore-modal .home-image-credits a{color:#315f49!important;font-weight:700!important}
+@media(max-width:700px){
+ #homeExploreModal .home-explore-list,
+ .home-explore-modal .home-explore-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #homeExploreModal .home-explore-list>button,
+ .home-explore-modal .home-explore-list>button{min-height:188px!important;padding:13px!important}
+}
+@media(max-width:380px){
+ #homeExploreModal .home-explore-list,
+ .home-explore-modal .home-explore-list{grid-template-columns:minmax(0,1fr)!important}
+ #homeExploreModal .home-explore-list>button,
+ .home-explore-modal .home-explore-list>button{min-height:120px!important}
+}
+</style>
+<style id="mimbar-v187-prayer-reminder-copy">
+#mimbarNotificationPanel .mimbar-notif-copy{font-size:14px!important;line-height:1.55!important}
+#mimbarNotificationPanel .mimbar-notif-status{font-size:13px!important;line-height:1.5!important}
+#mimbarNotificationPanel .mimbar-notif-note{font-size:12px!important;line-height:1.55!important}
+#mimbarNotificationPanel .mimbar-notif-diagnostics summary{font-size:13px!important}
 </style>
