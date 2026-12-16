@@ -360,7 +360,7 @@ def has_stale_or_malformed_adjacent_year(source, match_end):
     evidence too, not permission to infer a future date.
     """
     tail = (source or "")[match_end:match_end + 20]
-    marker = re.match(r"[\\s,./-]*(20\\d{2,})\\s*M?\\b", tail, re.I)
+    marker = re.match(r"[\s,./-]*(20\d{2,})\s*M?\b", tail, re.I)
     if not marker:
         return False
     year_token = marker.group(1)
