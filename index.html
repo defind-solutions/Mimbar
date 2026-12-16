@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#103d2d">
-<meta name="mimbar-build" content="v140-live-transcript-first">
+<meta name="mimbar-build" content="v141-jakim-live-checker-and-push-fix">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -4211,7 +4211,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=160',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=161',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
@@ -4308,34 +4308,52 @@ renderNotes();
  }
  // Live Hadith candidate lookup: query the public test index only on finalized speech,
  // debounce across short segments and de-duplicate references during one khutbah.
- const liveHadithState={lastQuery:0,seen:new Set(),pending:false,queue:[],timer:null};
+ const liveHadithState={seen:new Set(),queue:[],timer:null,requestId:0};
  function liveHadithNormalize(v){return String(v||'').toLocaleLowerCase().normalize('NFKC').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[^\\p{L}\\p{N}]+/gu,' ').replace(/\\s+/g,' ').trim();}
  function liveHadithTokens(v){const stop=new Set('yang dan atau dari dalam untuk dengan ialah adalah maka akan ini itu the and for with that this from have your you allah swt saw'.split(' '));return liveHadithNormalize(v).split(' ').filter(w=>w.length>3&&!stop.has(w));}
+ function jakimSearchUrl(query){return 'https://myhadith.islam.gov.my/search?search='+encodeURIComponent(query);}
+ function renderJakimFallback(panel,query,esc,message){
+  const article=document.createElement('article');article.className='panel';article.style.cssText='padding:12px;margin:8px 0;border-left:3px solid #b8a16b';
+  article.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>JAKIM myHadith lookup</b><span class="tag">OFFICIAL PORTAL</span></div><p style="font-size:12px;margin:7px 0">'+esc(query)+'</p><p class="muted" style="font-size:11px">'+esc(message)+'</p><a class="btn light" href="'+jakimSearchUrl(query)+'" target="_blank" rel="noopener" style="display:inline-flex;margin:4px 0;text-decoration:none">Open JAKIM myHadith search ↗</a><p class="muted" style="font-size:10px;margin:6px 0 0">Only a result displayed on the JAKIM portal can be treated as a portal match. No match is not proof that a narration is fabricated.</p>';
+  panel.prepend(article);while(panel.children.length>5)panel.lastElementChild.remove();
+ }
  async function searchLiveHadith(segment){
-   const words=liveHadithTokens(segment);
-   if(words.length<5)return;
-   const query=words.slice(-10).join(' ');
-   if(liveHadithState.seen.has('jakim:'+query))return;
-   liveHadithState.seen.add('jakim:'+query);
-   const panel=document.getElementById('liveHadithAlerts');
-   const status=document.getElementById('liveHadithStatus');
-   if(!panel||!status)return;
-   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-   const searchUrl='https://www.google.com/search?q='+encodeURIComponent('site:myhadith.islam.gov.my '+query);
-   status.textContent='JAKIM myHadith search lead prepared from the latest speech segment. Open and confirm the matching record.';
-   const article=document.createElement('article');
-   article.className='panel';article.style.cssText='padding:12px;margin:8px 0;border-left:3px solid #b8a16b';
-   article.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>Hadith reference search</b><span class="tag">JAKIM SEARCH</span></div><p style="font-size:12px;margin:7px 0">'+esc(query)+'</p><a class="btn light" href="'+searchUrl+'" target="_blank" rel="noopener" style="display:inline-flex;margin:4px 0;text-decoration:none">Search JAKIM myHadith ↗</a><p class="muted" style="font-size:11px;margin:6px 0 0">Opens a web search restricted to myhadith.islam.gov.my. Check the original JAKIM record, wording, collection and status. Search results are leads, not verified matches.</p>';
-   panel.prepend(article);
-   while(panel.children.length>5)panel.lastElementChild.remove();
+  const words=liveHadithTokens(segment);if(words.length<5)return;
+  const query=words.slice(-9).join(' ');if(!query)return;
+  const key='jakim:'+query;if(liveHadithState.seen.has(key))return;liveHadithState.seen.add(key);
+  const panel=document.getElementById('liveHadithAlerts'),status=document.getElementById('liveHadithStatus');if(!panel||!status)return;
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const requestId=++liveHadithState.requestId,url=jakimSearchUrl(query);
+  status.textContent='Checking the public JAKIM myHadith portal for this spoken phrase…';
+  try{
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);let response;
+   try{response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit',headers:{Accept:'text/html'},signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timeout);}
+   if(!response.ok)throw new Error('JAKIM portal returned HTTP '+response.status);
+   const html=await response.text(),doc=new DOMParser().parseFromString(html,'text/html');
+   const links=[...doc.querySelectorAll('a[href]')].filter(a=>/\\/hadith\\/\\d+/.test(a.getAttribute('href')||''));
+   const results=[],seen=new Set();
+   for(const link of links){
+    const href=new URL(link.getAttribute('href'),'https://myhadith.islam.gov.my').href;if(seen.has(href))continue;seen.add(href);
+    let node=link;for(let i=0;i<4&&node.parentElement;i++)node=node.parentElement;
+    const text=String(node.textContent||'').replace(/\\s+/g,' ').trim();if(!text)continue;
+    const grade=(text.match(/\\b(Sahih|Hasan|Daif|Dhaif|Mawdu[’']?)\\b/i)||[])[0]||'Status not displayed in result';
+    results.push({href,title:(link.textContent||'Hadith record').trim(),text:text.slice(0,620),grade});if(results.length>=4)break;
+   }
+   if(requestId!==liveHadithState.requestId)return;
+   if(!results.length){status.textContent='JAKIM portal responded, but no matching hadith record was returned for this phrase.';renderJakimFallback(panel,query,esc,'No result was extracted from the portal response. Open the official search page to inspect it directly.');return;}
+   status.textContent='JAKIM portal returned '+results.length+' possible record(s). Compare the full wording and reference before confirming.';
+   const article=document.createElement('article');article.className='panel';article.style.cssText='padding:12px;margin:8px 0;border-left:3px solid #7da58a';
+   article.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>JAKIM myHadith · live portal results</b><span class="tag">PORTAL RESPONSE</span></div>'+results.map(r=>'<div style="padding:9px 0;border-top:1px solid #e3e8df"><b>'+esc(r.title)+'</b><p style="font-size:11px;margin:5px 0">'+esc(r.text)+'</p><small class="muted">'+esc(r.grade)+'</small><br><a class="mt-link" target="_blank" rel="noopener" href="'+esc(r.href)+'">Open JAKIM record ↗</a></div>').join('')+'<p class="muted" style="font-size:10px;margin:7px 0 0">Possible matches only. Verify the exact matan, collection, hadith number and JAKIM status.</p>';
+   panel.prepend(article);while(panel.children.length>5)panel.lastElementChild.remove();
+  }catch(error){
+   if(requestId!==liveHadithState.requestId)return;
+   status.textContent='The browser could not read JAKIM results directly ('+(error.name==='AbortError'?'request timed out':'cross-origin access or network restriction')+'). Use the official portal link below to check the phrase.';
+   renderJakimFallback(panel,query,esc,'Direct portal reading is unavailable in this browser session. This is not a negative hadith result.');console.warn('MIMBAR JAKIM live lookup:',error);
+  }
  }
  function queueLiveHadithLookup(segment){
-   liveHadithState.queue.push(segment);
-   clearTimeout(liveHadithState.timer);
-   liveHadithState.timer=setTimeout(()=>{
-     const combined=liveHadithState.queue.splice(0).join(' ').slice(-700);
-     if(combined)searchLiveHadith(combined);
-   },1800);
+  liveHadithState.queue.push(segment);clearTimeout(liveHadithState.timer);
+  liveHadithState.timer=setTimeout(()=>{const combined=liveHadithState.queue.splice(0).join(' ').slice(-700);if(combined)searchLiveHadith(combined);},1800);
  }
  function appendFinalSpeech(text){
    const incoming=String(text||'').trim();
@@ -8009,7 +8027,7 @@ body.home-lock #home .home-nearest-launch-copy small {
 
 
 
-<script type="module" src="./push-client.js?v=12"></script>
+<script type="module" src="./push-client.js?v=13"></script>
 <script id="mimbar-notification-fallback-v177">
 (function(){
  function openFallback(){
