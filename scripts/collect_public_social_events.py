@@ -243,8 +243,14 @@ def page_text(raw):
     text=html.unescape(" ".join(p.meta+p.parts))
     return re.sub(r"\s+"," ",text).strip(),p.links
 
-MAX_TELEGRAM_OCR_IMAGES = 80
+MAX_TELEGRAM_OCR_IMAGES = 140
+MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL = 20
 MAX_TELEGRAM_IMAGE_BYTES = 5 * 1024 * 1024
+
+
+def telegram_ocr_batch_limit(global_remaining, channel_remaining, available):
+    """Bound each OCR batch by global and per-channel budgets for fair coverage."""
+    return max(0, min(3, int(global_remaining), int(channel_remaining), int(available)))
 
 def ocr_telegram_images(urls, stats):
     """OCR a bounded sample of public Telegram posters; text remains untrusted."""
@@ -768,6 +774,7 @@ def main():
                 if page_index==179:
                     stats["telegramPaginationStopPageCap"]+=1
                     print("Telegram pagination reached 180-page safety cap",channel,"oldest message ID",oldest)
+            channel_ocr_attempts = 0
             for message in channel_messages:
                 post_text=re.sub(r"\s+"," ",message.get("text","")).strip()
                 photo_urls=message.get("photo_urls", [])
@@ -776,8 +783,13 @@ def main():
                 # Poster-only announcements often have no useful caption. OCR
                 # a bounded newest-first sample; never infer locality from channel identity.
                 ocr_used = stats["telegramPosterOcrAttempts"]
-                if photo_urls and ocr_used < MAX_TELEGRAM_OCR_IMAGES:
-                    poster_text=ocr_telegram_images(photo_urls,stats)
+                channel_remaining = MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL - channel_ocr_attempts
+                global_remaining = MAX_TELEGRAM_OCR_IMAGES - ocr_used
+                batch_limit = telegram_ocr_batch_limit(global_remaining, channel_remaining, len(photo_urls))
+                if photo_urls and batch_limit > 0:
+                    attempts_before = stats["telegramPosterOcrAttempts"]
+                    poster_text=ocr_telegram_images(photo_urls[:batch_limit],stats)
+                    channel_ocr_attempts += stats["telegramPosterOcrAttempts"] - attempts_before
                     if poster_text:
                         post_text=(post_text+" "+poster_text).strip()
                 elif photo_urls:
