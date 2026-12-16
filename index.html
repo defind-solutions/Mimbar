@@ -8036,12 +8036,12 @@ body.home-lock #home .home-nearest-launch-copy small {
      if(!window.MIMBAR_REMOTE_PUSH.configured)throw new Error(window.MIMBAR_REMOTE_PUSH.status||"MIMBAR notifications are not ready on this phone yet.");
      let permission=Notification.permission;
      if(permission==="default"){
-      status.textContent="When your phone asks, tap Allow. If no prompt appears, we’ll show you how to enable it in Settings.";
+      status.textContent="MIMBAR is checking browser permission. If Android app notifications are already enabled but no prompt appears, check Chrome site permissions for this website.";
       let permissionTimer;
       try{
        permission=await Promise.race([
         Notification.requestPermission(),
-        new Promise((_,reject)=>{permissionTimer=setTimeout(()=>reject(new Error("Your phone did not show a notification permission prompt. Check Settings → Notifications and make sure MIMBAR is allowed. On Android, check Settings → Apps → MIMBAR (or Chrome) → Notifications. On iPhone, check Settings → Notifications → MIMBAR. Then return here and try again.")),15000);})
+        new Promise((_,reject)=>{permissionTimer=setTimeout(()=>reject(new Error("Android app notifications are enabled, but MIMBAR has not confirmed browser permission yet. In Chrome, open Settings → Site settings → Notifications, find the MIMBAR website and set it to Allow. Also keep Android Settings → Apps → MIMBAR → Notifications enabled. On iPhone, use Settings → Notifications → MIMBAR. Then return and tap Try again.")),15000);})
        ]);
       }finally{if(permissionTimer)clearTimeout(permissionTimer);}
      }
@@ -8082,6 +8082,10 @@ body.home-lock #home .home-nearest-launch-copy small {
   const saved=(()=>{try{return JSON.parse(localStorage.getItem("mimbarPrayerPreferences")||"null")}catch(_){return null}})();
   if(Array.isArray(saved))panel.querySelectorAll("[data-fallback-prayer]").forEach(input=>input.checked=saved.includes(input.dataset.fallbackPrayer));
   const active=localStorage.getItem("mimbarPrayerNotificationsEnabled")==="true";
+  const permissionState=("Notification" in window)?Notification.permission:"unsupported";
+  const standaloneState=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  const diagnostic=panel.querySelector("#mimbarFallbackStatus");
+  if(diagnostic&&!active)diagnostic.textContent="Notification permission: "+permissionState+". App mode: "+(standaloneState?"installed":"browser")+". "+(permissionState==="granted"?"Browser permission is allowed; MIMBAR will now register this device.":permissionState==="default"?"Browser permission is still waiting for approval. Check the MIMBAR website in Chrome Site settings → Notifications.":"Browser permission is blocked. Review the website notification setting.");
   panel.querySelector("#mimbarFallbackEnable").textContent=active?"Save preferences":"Turn on notifications";
   panel.querySelector("#mimbarFallbackDisable").hidden=!active;
   panel.querySelector("#mimbarFallbackStatus").textContent=active?"Prayer reminders are active on this device.":"Select the prayers you want reminders for.";
@@ -8874,4 +8878,9 @@ body.home-lock .topbar .topright #mimbarNotificationTest{
 <style id="mimbar-v189-notification-permission-guidance">
 #mimbarNotificationPanel .mimbar-notif-status{overflow-wrap:anywhere!important}
 #mimbarNotificationPanel .mimbar-notif-status a{color:#24553f!important;text-decoration:underline!important}
+</style>
+
+<style id="mimbar-v190-android-site-permission-guidance">
+#mimbarNotificationPanel #mimbarFallbackStatus{overflow-wrap:anywhere!important}
+#mimbarNotificationPanel #mimbarFallbackStatus{font-size:12px!important;line-height:1.55!important}
 </style>
