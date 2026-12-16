@@ -4345,20 +4345,24 @@ renderNotes();
      .replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim();
    const freshWords=incoming.split(/\s+/).filter(Boolean);
    const incomingNorm=normalize(incoming);
-   const recentNorm=normalize(liveFinalText.slice(0,5000));
+   const recentNorm=normalize(liveFinalText.slice(-5000));
    // Browser speech engines can resend the same finalized phrase after reconnecting.
    if(incomingNorm&&recentNorm.includes(incomingNorm))return;
    // Remove a repeated leading overlap against the newest text already shown.
-   const newestWords=String(liveFinalText||'').split(/\s+/).filter(Boolean).slice(0,80);
+   const newestWords=String(liveFinalText||'').split(/\s+/).filter(Boolean).slice(-80);
    let overlap=0;
    for(let n=Math.min(18,newestWords.length,freshWords.length);n>0;n--){
      if(normalize(freshWords.slice(0,n).join(' '))===normalize(newestWords.slice(0,n).join(' '))){overlap=n;break;}
    }
    const fresh=freshWords.slice(overlap).join(' ').trim();
    if(!fresh||normalize(fresh).length<2)return;
-   // Newest finalized speech is always placed first, with earlier notes below it.
-   liveFinalText=(liveFinalText?fresh+'\n'+liveFinalText:fresh);
-   if(transcript)transcript.textContent=liveFinalText;
+   // Keep the transcript in natural reading order: older words above, newest words below.
+   liveFinalText=(liveFinalText?liveFinalText+'\n'+fresh:fresh);
+   if(transcript){
+     transcript.textContent=liveFinalText;
+     // Keep the newest recognised words in view while the sermon is being captured.
+     requestAnimationFrame(()=>{transcript.scrollTop=transcript.scrollHeight;});
+   }
    if(interimEl)interimEl.textContent='';
    const tag=document.getElementById('transcriptModeTag');if(tag)tag.textContent='CAPTURED NOTES';
    renderLiveCandidates(liveFinalText);
@@ -8707,5 +8711,25 @@ body.home-lock .topbar .topright #mimbarNotificationTest{
 @media(max-width:380px){
  #live #liveTranscriptPane{min-height:56vh!important}
  #live #liveTranscriptPane #transcriptText{min-height:45vh!important}
+}
+</style>
+
+<style id="mimbar-v186-live-transcript-bottom-follow">
+/* Keep a roomy reading window and follow the newest recognised words at the bottom. */
+#live #liveTranscriptPane #transcriptText{
+ display:block!important;
+ min-height:48vh!important;
+ max-height:58vh!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain!important;
+ -webkit-overflow-scrolling:touch!important;
+ padding-right:7px!important;
+ scroll-behavior:auto!important;
+}
+@media(min-width:761px){
+ #live #liveTranscriptPane #transcriptText{min-height:360px!important;max-height:62vh!important}
+}
+@media(max-width:760px){
+ #live #liveTranscriptPane #transcriptText{min-height:48vh!important;max-height:58vh!important}
 }
 </style>
