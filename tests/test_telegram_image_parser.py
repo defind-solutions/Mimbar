@@ -48,6 +48,21 @@ class TelegramPosterParserTests(unittest.TestCase):
         self.assertEqual(parser.messages[0]["text"], "")
         self.assertEqual(len(parser.messages[0]["photo_urls"]), 1)
 
+    def test_does_not_roll_forward_year_after_poster_comma(self):
+        from collect_public_social_events import extract_dates
+        text = "Tarikh: 26hb.Mei,2019M. Kuliah Subuh di Masjid Universiti UBD."
+        self.assertEqual(extract_dates(text), [])
+
+    def test_does_not_roll_forward_malay_february_spelling(self):
+        from collect_public_social_events import extract_dates
+        text = "Tarikh: 23hb Februari 2024. Kuliah Maghrib di Masjid Jangsak."
+        self.assertEqual(extract_dates(text), [])
+
+    def test_rejects_malformed_long_year_instead_of_inference(self):
+        from collect_public_social_events import extract_dates
+        text = "Jadual Kuliah Selepas Maghrib 09hb March 20120M di Masjid Jangsak."
+        self.assertEqual(extract_dates(text), [])
+
 
 if __name__ == "__main__":
     unittest.main()
