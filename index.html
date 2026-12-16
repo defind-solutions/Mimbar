@@ -4309,7 +4309,7 @@ renderNotes();
  // Live Hadith candidate lookup: query the public test index only on finalized speech,
  // debounce across short segments and de-duplicate references during one khutbah.
  const liveHadithState={seen:new Set(),queue:[],timer:null,requestId:0};
- function liveHadithNormalize(v){return String(v||'').toLocaleLowerCase().normalize('NFKC').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[^\\p{L}\\p{N}]+/gu,' ').replace(/\\s+/g,' ').trim();}
+ function liveHadithNormalize(v){return String(v||'').toLocaleLowerCase().normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim();}
  function liveHadithTokens(v){const stop=new Set('yang dan atau dari dalam untuk dengan ialah adalah maka akan ini itu the and for with that this from have your you allah swt saw'.split(' '));return liveHadithNormalize(v).split(' ').filter(w=>w.length>3&&!stop.has(w));}
  function jakimSearchUrl(query){return 'https://myhadith.islam.gov.my/search?search='+encodeURIComponent(query);}
  function renderJakimFallback(panel,query,esc,message){
@@ -4330,13 +4330,13 @@ renderNotes();
    try{response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit',headers:{Accept:'text/html'},signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timeout);}
    if(!response.ok)throw new Error('JAKIM portal returned HTTP '+response.status);
    const html=await response.text(),doc=new DOMParser().parseFromString(html,'text/html');
-   const links=[...doc.querySelectorAll('a[href]')].filter(a=>/\\/hadith\\/\\d+/.test(a.getAttribute('href')||''));
+   const links=[...doc.querySelectorAll('a[href]')].filter(a=>/\/hadith\/\d+/.test(a.getAttribute('href')||''));
    const results=[],seen=new Set();
    for(const link of links){
     const href=new URL(link.getAttribute('href'),'https://myhadith.islam.gov.my').href;if(seen.has(href))continue;seen.add(href);
     let node=link;for(let i=0;i<4&&node.parentElement;i++)node=node.parentElement;
-    const text=String(node.textContent||'').replace(/\\s+/g,' ').trim();if(!text)continue;
-    const grade=(text.match(/\\b(Sahih|Hasan|Daif|Dhaif|Mawdu[’']?)\\b/i)||[])[0]||'Status not displayed in result';
+    const text=String(node.textContent||'').replace(/\s+/g,' ').trim();if(!text)continue;
+    const grade=(text.match(/\b(Sahih|Hasan|Daif|Dhaif|Mawdu[’']?)\b/i)||[])[0]||'Status not displayed in result';
     results.push({href,title:(link.textContent||'Hadith record').trim(),text:text.slice(0,620),grade});if(results.length>=4)break;
    }
    if(requestId!==liveHadithState.requestId)return;
