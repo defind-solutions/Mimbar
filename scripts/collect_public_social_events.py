@@ -11,6 +11,9 @@ import hashlib
 import html
 import json
 import re
+import shutil
+import subprocess
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -128,8 +131,9 @@ class TelegramParser(HTMLParser):
         if not self.current:
             return
         text_value=re.sub(r"\s+"," "," ".join(self.current["text_parts"])).strip()
-        if text_value:
+        if text_value or self.current.get("photo_urls"):
             self.current["text"]=html.unescape(text_value)
+            self.current["photo_urls"]=list(dict.fromkeys(self.current.get("photo_urls", [])))
             self.messages.append(self.current)
         self.current=None
         self.wrapper_depth=0
@@ -141,12 +145,22 @@ class TelegramParser(HTMLParser):
         if tag=="div" and "tgme_widget_message_wrap" in cls:
             if self.current:
                 self._finish_message()
-            self.current={"text_parts":[],"post_url":"","data_post":a.get("data-post","")}
+            self.current={"text_parts":[],"post_url":"","data_post":a.get("data-post",""),"photo_urls":[]}
             self.wrapper_depth=1
             self.text_depth=None
             return
         if self.current is None:
             return
+        # Public Telegram poster media appears as img src/data-src/srcset or a
+        # CSS background on the photo wrapper. Restrict extraction to Telegram CDNs.
+        media_values = [a.get("src",""), a.get("data-src",""), a.get("srcset",""), a.get("style","")]
+        for value in media_values:
+            for candidate in re.findall(r"https?://[^\s"'(),]+", value or ""):
+                candidate = candidate.rstrip(";")
+                host = (urllib.parse.urlparse(candidate).hostname or "").lower()
+                if re.fullmatch(r"cdn\d+\.telesco\.pe", host) or host.endswith(".telegram.org"):
+                    if candidate not in self.current["photo_urls"]:
+                        self.current["photo_urls"].append(candidate)
         if tag=="div":
             # Telegram puts data-post on the nested .tgme_widget_message div,
             # not consistently on the outer *_wrap container. Capture it here
@@ -228,6 +242,50 @@ def page_text(raw):
     except Exception:pass
     text=html.unescape(" ".join(p.meta+p.parts))
     return re.sub(r"\s+"," ",text).strip(),p.links
+
+MAX_TELEGRAM_OCR_IMAGES = 80
+MAX_TELEGRAM_IMAGE_BYTES = 5 * 1024 * 1024
+
+def ocr_telegram_images(urls, stats):
+    """OCR a bounded sample of public Telegram posters; text remains untrusted."""
+    if not urls or not shutil.which("tesseract"):
+        return ""
+    chunks = []
+    for url in urls[:3]:
+        host = (urllib.parse.urlparse(url).hostname or "").lower()
+        if not (re.fullmatch(r"cdn\d+\.telesco\.pe", host) or host.endswith(".telegram.org")):
+            continue
+        path = ""
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
+            with urllib.request.urlopen(request, timeout=10) as response:
+                content_type = (response.headers.get("Content-Type") or "").lower()
+                if not content_type.startswith("image/"):
+                    continue
+                data = response.read(MAX_TELEGRAM_IMAGE_BYTES + 1)
+            if not data or len(data) > MAX_TELEGRAM_IMAGE_BYTES:
+                continue
+            suffix = ".png" if "png" in content_type else ".jpg"
+            with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as image_file:
+                image_file.write(data)
+                path = image_file.name
+            result = subprocess.run(
+                ["tesseract", path, "stdout", "-l", "msa+eng", "--psm", "6"],
+                capture_output=True, text=True, timeout=15, check=False
+            )
+            if result.returncode == 0 and result.stdout.strip():
+                chunks.append(result.stdout.strip())
+                stats["telegramPosterOcrImagesRead"] += 1
+        except Exception as exc:
+            stats["telegramPosterOcrErrors"] += 1
+            if stats["telegramPosterOcrErrors"] <= 5:
+                print("Telegram poster OCR unavailable:", str(exc)[:140])
+        finally:
+            if path:
+                try: Path(path).unlink(missing_ok=True)
+                except Exception: pass
+    return re.sub(r"\s+", " ", " ".join(chunks)).strip()
+
 
 def date_value(raw):
     raw=(raw or "").strip()
@@ -377,7 +435,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in (social.get("sources",[])+individual_social.get("sources",[])) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramPostsRejectedForeignPlace":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramPostsRejectedForeignPlace":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"telegramPosterImagesDiscovered":0,"telegramPosterOcrImagesRead":0,"telegramPosterOcrErrors":0,"telegramPosterOcrBudgetExhausted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -693,8 +751,21 @@ def main():
                     print("Telegram pagination reached 180-page safety cap",channel,"oldest message ID",oldest)
             for message in channel_messages:
                 post_text=re.sub(r"\s+"," ",message.get("text","")).strip()
-                if not post_text:continue
+                photo_urls=message.get("photo_urls", [])
                 stats["telegramPostsRead"]+=1
+                stats["telegramPosterImagesDiscovered"] += len(photo_urls)
+                # Poster-only announcements often have no useful caption. OCR
+                # a bounded newest-first sample; never infer locality from channel identity.
+                ocr_used = stats["telegramPosterOcrImagesRead"] + stats["telegramPosterOcrErrors"]
+                if photo_urls and ocr_used < MAX_TELEGRAM_OCR_IMAGES:
+                    poster_text=ocr_telegram_images(photo_urls,stats)
+                    if poster_text:
+                        post_text=(post_text+" "+poster_text).strip()
+                elif photo_urls:
+                    stats["telegramPosterOcrBudgetExhausted"] += 1
+                if not post_text:
+                    stats["telegramPostsRejectedNoEventTerms"]+=1
+                    continue
                 if not TERMS.search(post_text):
                     stats["telegramPostsRejectedNoEventTerms"]+=1
                     continue
@@ -864,7 +935,7 @@ def main():
              "note":"Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("MIMBAR public social discovery:",json.dumps(stats))
-    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPagesRead","telegramPageMessageIdCount","telegramPaginationStopEmptyPage","telegramPaginationStopMissingIds","telegramPaginationStopDuplicatePage","telegramPaginationStopPageCap","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedForeignPlace","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsRejectedForeignVenue","telegramPostsRejectedMissingPermalink","telegramPostsAccepted","telegramEventsFound")}))
+    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPagesRead","telegramPageMessageIdCount","telegramPaginationStopEmptyPage","telegramPaginationStopMissingIds","telegramPaginationStopDuplicatePage","telegramPaginationStopPageCap","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedForeignPlace","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsRejectedForeignVenue","telegramPostsRejectedMissingPermalink","telegramPostsAccepted","telegramEventsFound","telegramPosterImagesDiscovered","telegramPosterOcrImagesRead","telegramPosterOcrErrors","telegramPosterOcrBudgetExhausted")}))
     print("Wrote",len(events),"dated public social event candidate(s).")
 
 if __name__=="__main__":main()
