@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-15T21:41:39.518035+00:00",
+  "generatedAt": "2026-12-16T01:41:11.446537+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -395,8 +395,8 @@
     "telegramChannelsDiscovered": 7,
     "telegramChannelsRead": 6,
     "telegramPagesRead": 529,
-    "telegramPostsRead": 6820,
-    "telegramPageMessageIdCount": 6820,
+    "telegramPostsRead": 6821,
+    "telegramPageMessageIdCount": 6821,
     "telegramPaginationStopEmptyPage": 4,
     "telegramPaginationStopMissingIds": 0,
     "telegramPaginationStopDuplicatePage": 0,
@@ -407,7 +407,7 @@
     "telegramTrustedChannelPosts": 0,
     "telegramPostsWithEventTerms": 1697,
     "telegramPostsWithDates": 2,
-    "telegramPostsRejectedNoEventTerms": 5123,
+    "telegramPostsRejectedNoEventTerms": 5124,
     "telegramPostsRejectedNoDate": 30,
     "telegramPostsRejectedPastOrOutsideWindow": 151,
     "telegramPostsRejectedForeignVenue": 891,
