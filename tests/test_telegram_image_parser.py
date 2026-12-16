@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from collect_public_social_events import TelegramParser
+from collect_public_social_events import TelegramParser, telegram_ocr_batch_limit
 
 
 class TelegramPosterParserTests(unittest.TestCase):
@@ -63,6 +63,11 @@ class TelegramPosterParserTests(unittest.TestCase):
         text = "Jadual Kuliah Selepas Maghrib 09hb March 20120M di Masjid Jangsak."
         self.assertEqual(extract_dates(text), [])
 
+    def test_ocr_batch_respects_global_and_per_channel_budgets(self):
+        self.assertEqual(telegram_ocr_batch_limit(100, 20, 3), 3)
+        self.assertEqual(telegram_ocr_batch_limit(2, 20, 3), 2)
+        self.assertEqual(telegram_ocr_batch_limit(100, 1, 3), 1)
+        self.assertEqual(telegram_ocr_batch_limit(0, 20, 3), 0)
 
 if __name__ == "__main__":
     unittest.main()
