@@ -31,8 +31,8 @@ MAX_PAGES = 180
 MAX_PROFILE_PAGES = 80
 TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat|forum perdana|pengajian|daurah|kuliah maghrib|kuliah subuh|program belia|belia masjid|kuliah dhuha|kuliah zohor", re.I)
 EVENT_CUE = re.compile(r"📅|📆|🗓️|akan\s+(?:diadakan|berlangsung|dijalankan)|tarikh|masa|tempat|bermula|berlangsung|hingga|sehingga|sampai|pukul|jam|\bpada\b|\b(?:isnin|selasa|rabu|khamis|jumaat|sabtu|ahad)\b|\b(?:pagi|petang|malam|tengah\s+hari|subuh|zohor|asar|maghrib|isyak|am|pm)\b|from|until|between|held|date|time", re.I)
-MONTHS = {"jan":1,"januari":1,"january":1,"feb":2,"februari":2,"february":2,"mac":3,"mar":3,"march":3,"apr":4,"april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,"ogos":8,"aug":8,"august":8,"sep":9,"september":9,"okt":10,"oktober":10,"oct":10,"october":10,"nov":11,"november":11,"disember":12,"dec":12,"dis":12,"december":12}
-DATE_RE = re.compile(r"\b(?:((?:20\d{2})[-/](?:\d{1,2})[-/](?:\d{1,2}))|(\d{1,2}[./-]\d{1,2}[./-]20\d{2})|((?:\d{1,2})\s*(?:(?:st|nd|rd|th|hb\.?)\s*)?(?:Jan|Januari|January|Feb|Februari|February|Mac|Mar|March|Apr|April|Mei|May|Jun|June|Julai|July|Ogos|Aug|August|Sep|September|Okt|Oktober|Oct|October|Nov|November|Dis|Disember|Dec|December)(?:\s+(20\d{2})M?)?)|(\d{1,2}[./-]\d{1,2}(?![./-]\d{2,4})))\b", re.I)
+MONTHS = {"jan":1,"januari":1,"january":1,"feb":2,"februari":2,"febuari":2,"february":2,"mac":3,"mar":3,"march":3,"apr":4,"april":4,"mei":5,"may":5,"jun":6,"june":6,"julai":7,"july":7,"ogos":8,"aug":8,"august":8,"sep":9,"september":9,"okt":10,"oktober":10,"oct":10,"october":10,"nov":11,"november":11,"disember":12,"dec":12,"dis":12,"december":12}
+DATE_RE = re.compile(r"\b(?:((?:20\d{2})[-/](?:\d{1,2})[-/](?:\d{1,2}))|(\d{1,2}[./-]\d{1,2}[./-]20\d{2})|((?:\d{1,2})\s*(?:(?:st|nd|rd|th|hb\.?)\s*)?(?:Jan|Januari|January|Feb|Februari|Febuari|February|Mac|Mar|March|Apr|April|Mei|May|Jun|June|Julai|July|Ogos|Aug|August|Sep|September|Okt|Oktober|Oct|October|Nov|November|Dis|Disember|Dec|December)(?:\s+(20\d{2})M?)?)|(\d{1,2}[./-]\d{1,2}(?![./-]\d{2,4})))\b", re.I)
 ALLOWED = ("instagram.com","facebook.com","t.me","telegram.me","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","whatsapp.com","linktr.ee","mora.gov.bn","kheu.gov.bn")
 # Explicit foreign geography overrides a trusted channel's Brunei provenance.
 # Brunei channels can repost Malaysian/Singaporean announcements; channel identity
@@ -351,12 +351,30 @@ def has_only_past_explicit_gregorian_dates(text):
             continue
     return bool(explicit) and not any(day >= TODAY for day in explicit)
 
+def has_stale_or_malformed_adjacent_year(source, match_end):
+    """Do not infer a future year when an explicit year follows after poster punctuation.
+
+    Telegram captions/posters often write dates as '26hb.Mei,2019M'. The
+    date regex can otherwise match only '26hb.Mei' and incorrectly roll it
+    forward to the next year. Malformed long years such as 20120M are stale
+    evidence too, not permission to infer a future date.
+    """
+    tail = (source or "")[match_end:match_end + 20]
+    marker = re.match(r"[\\s,./-]*(20\\d{2,})\\s*M?\\b", tail, re.I)
+    if not marker:
+        return False
+    year_token = marker.group(1)
+    return len(year_token) != 4 or int(year_token) < TODAY.year
+
+
 def extract_dates(text,title="",include_out_of_window=False):
     """Return cue-qualified dates; callers may inspect historical dates for diagnostics."""
     text=html.unescape(re.sub(r"<[^>]+>"," ",text or ""))
     out=[]
     for source,title_only in ((text,False),(title,True)):
         for m in DATE_RE.finditer(source):
+            if has_stale_or_malformed_adjacent_year(source, m.end()):
+                continue
             raw=next((x for x in m.groups() if x),"")
             d=date_value(raw)
             if not d:continue
