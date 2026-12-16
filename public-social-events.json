@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-16T20:18:46.466417+00:00",
+  "generatedAt": "2026-12-16T20:29:41.097409+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [
     {
@@ -17,7 +17,7 @@
       "description": "Sama-sama kitane jadi kan ya satu kenangan dan melakar sejarah 🇧🇳 takbir allahuakbar! * #GengSubuhMacamJumaat @ Masjid Omar Ali Saifuddien* بسم الله الرحمن الرحيم السلام عليكم ورحمة الله وبركاته Sukacita ingin memaklumkan bahawa #GengSubuhMacamJumaatBrunei akan meramaikan solat Subuh berjemaah di: 🕌 *MASJID OMAR ALI SAIFUDDIEN, BSB* 📆 _Juma'at, 23hb Februari 2024_ 🕌 Masjid Mohammad Jamalul Alam kuala belait 📆 Ahad 25hb Febuari 2024 Semua rakyat dan penduduk Brunei Darussalam dijemput hadir untuk",
       "sourceTier": "public-telegram-channel",
       "verificationStatus": "unverified-missing-brunei-venue",
-      "collectedAt": "2026-12-16T20:12:53.284689+00:00"
+      "collectedAt": "2026-12-16T20:25:03.618530+00:00"
     },
     {
       "id": "telegram-135d2c1e89674865",
@@ -33,7 +33,7 @@
       "description": "ISNIN ‎بسم الله الرحمن الرحيم ‎السلام عليكم ورحمة الله وبركاته Jadual Kuliah Selepas Maghrib Isnin 09hb March 20120M / 14hb Rejab 1441H. 1.Ustaz Hj Fansuri Sharimi @ Mansur bin Mohd Ali. Pegawai Perkembangan Ugama, Pusat Da’wah Islamiah, Kheu. *Kitab Bimbingan Mu’min* .Masjid Jangsak. 2.Ustaz Dr. Haji Adanan bin Haji Besar. (Ra'es KUPU SB). Kuliah Maghrib *Sirah Rasulullah S.A.W. *. Di Masjid Sultan Sharif Ali, Kg Sengkurong. 4.Ustaz Dr Hj Sohibuddin bin Hj Laming.Kuliah *Tafsir Al Quran Surah A",
       "sourceTier": "public-telegram-channel",
       "verificationStatus": "unverified-missing-brunei-venue",
-      "collectedAt": "2026-12-16T20:12:53.474876+00:00"
+      "collectedAt": "2026-12-16T20:25:03.687680+00:00"
     },
     {
       "id": "telegram-47d2093b8572dd72",
@@ -49,7 +49,7 @@
       "description": "Assalamualaikum.... Dimaklumkan semua jamaah *Masjid Univesiti ,Universiti Brunei Darussalam* akan mengadakan *”MENITI & MERAIH MLM2 LAILATUL QADAR ( QIAMULLAIL ) & KULIAH SUBUH * pada tarikh-tarikh seperti berikut:- *1.Hari Ahad ,26hb.Mei,2019M bersamaan 20 Ramadhan 1440H Jam Selepas Solat Subuh Berjema’ah* *KULIAH SUBUH akan disampaikan oleh:- Yang Mulia Cikgu Haji Ali Yusri Bin Haji Ghafar , Ketua Unit Pendidikan Khas, Kementerian Pendidikan.* *2.Hari Isnin ,27hb.Mei,2019M bersamaan 21 Ramadh",
       "sourceTier": "public-telegram-channel",
       "verificationStatus": "unverified-missing-brunei-venue",
-      "collectedAt": "2026-12-16T20:12:53.578782+00:00"
+      "collectedAt": "2026-12-16T20:25:03.735599+00:00"
     }
   ],
   "sources": [
@@ -541,10 +541,10 @@
     "telegramPostsRejectedMissingPermalink": 0,
     "telegramPostsAccepted": 3,
     "telegramPosterImagesDiscovered": 23738,
-    "telegramPosterOcrAttempts": 0,
-    "telegramPosterOcrImagesRead": 0,
+    "telegramPosterOcrAttempts": 80,
+    "telegramPosterOcrImagesRead": 79,
     "telegramPosterOcrErrors": 0,
-    "telegramPosterOcrBudgetExhausted": 0,
+    "telegramPosterOcrBudgetExhausted": 11990,
     "mosqueNameSearchQueries": 17,
     "officialPagesRead": 12,
     "officialEventsFound": 0,
