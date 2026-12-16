@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-16T20:29:41.097409+00:00",
+  "generatedAt": "2026-12-16T21:14:21.852464+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [
     {
@@ -17,7 +17,7 @@
       "description": "Sama-sama kitane jadi kan ya satu kenangan dan melakar sejarah 🇧🇳 takbir allahuakbar! * #GengSubuhMacamJumaat @ Masjid Omar Ali Saifuddien* بسم الله الرحمن الرحيم السلام عليكم ورحمة الله وبركاته Sukacita ingin memaklumkan bahawa #GengSubuhMacamJumaatBrunei akan meramaikan solat Subuh berjemaah di: 🕌 *MASJID OMAR ALI SAIFUDDIEN, BSB* 📆 _Juma'at, 23hb Februari 2024_ 🕌 Masjid Mohammad Jamalul Alam kuala belait 📆 Ahad 25hb Febuari 2024 Semua rakyat dan penduduk Brunei Darussalam dijemput hadir untuk",
       "sourceTier": "public-telegram-channel",
       "verificationStatus": "unverified-missing-brunei-venue",
-      "collectedAt": "2026-12-16T20:25:03.618530+00:00"
+      "collectedAt": "2026-12-16T21:07:16.538730+00:00"
     },
     {
       "id": "telegram-135d2c1e89674865",
@@ -33,7 +33,7 @@
       "description": "ISNIN ‎بسم الله الرحمن الرحيم ‎السلام عليكم ورحمة الله وبركاته Jadual Kuliah Selepas Maghrib Isnin 09hb March 20120M / 14hb Rejab 1441H. 1.Ustaz Hj Fansuri Sharimi @ Mansur bin Mohd Ali. Pegawai Perkembangan Ugama, Pusat Da’wah Islamiah, Kheu. *Kitab Bimbingan Mu’min* .Masjid Jangsak. 2.Ustaz Dr. Haji Adanan bin Haji Besar. (Ra'es KUPU SB). Kuliah Maghrib *Sirah Rasulullah S.A.W. *. Di Masjid Sultan Sharif Ali, Kg Sengkurong. 4.Ustaz Dr Hj Sohibuddin bin Hj Laming.Kuliah *Tafsir Al Quran Surah A",
       "sourceTier": "public-telegram-channel",
       "verificationStatus": "unverified-missing-brunei-venue",
-      "collectedAt": "2026-12-16T20:25:03.687680+00:00"
+      "collectedAt": "2026-12-16T21:07:16.648392+00:00"
     },
     {
       "id": "telegram-47d2093b8572dd72",
@@ -49,46 +49,10 @@
       "description": "Assalamualaikum.... Dimaklumkan semua jamaah *Masjid Univesiti ,Universiti Brunei Darussalam* akan mengadakan *”MENITI & MERAIH MLM2 LAILATUL QADAR ( QIAMULLAIL ) & KULIAH SUBUH * pada tarikh-tarikh seperti berikut:- *1.Hari Ahad ,26hb.Mei,2019M bersamaan 20 Ramadhan 1440H Jam Selepas Solat Subuh Berjema’ah* *KULIAH SUBUH akan disampaikan oleh:- Yang Mulia Cikgu Haji Ali Yusri Bin Haji Ghafar , Ketua Unit Pendidikan Khas, Kementerian Pendidikan.* *2.Hari Isnin ,27hb.Mei,2019M bersamaan 21 Ramadh",
       "sourceTier": "public-telegram-channel",
       "verificationStatus": "unverified-missing-brunei-venue",
-      "collectedAt": "2026-12-16T20:25:03.735599+00:00"
+      "collectedAt": "2026-12-16T21:07:16.719900+00:00"
     }
   ],
   "sources": [
-    {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/profile.php?id=100064661200586",
-      "discoveredFrom": "https://linktr.ee/pdi_kheu",
-      "status": "public-link-discovered"
-    },
-    {
-      "platform": "Instagram",
-      "url": "https://instagram.com/pdi_kheu",
-      "discoveredFrom": "https://linktr.ee/pdi_kheu",
-      "status": "public-link-discovered"
-    },
-    {
-      "platform": "YouTube",
-      "url": "https://www.youtube.com/@pdikheu6477",
-      "discoveredFrom": "https://linktr.ee/pdi_kheu",
-      "status": "public-link-discovered"
-    },
-    {
-      "platform": "X",
-      "url": "https://x.com/pdibrunei",
-      "discoveredFrom": "https://linktr.ee/pdi_kheu",
-      "status": "public-link-discovered"
-    },
-    {
-      "platform": "TikTok",
-      "url": "https://tiktok.com/@odi_kheu",
-      "discoveredFrom": "https://linktr.ee/pdi_kheu",
-      "status": "public-link-discovered"
-    },
-    {
-      "platform": "WhatsApp",
-      "url": "https://www.whatsapp.com/channel/0029VbAW8DxGzzKKDzszhX0m",
-      "discoveredFrom": "https://linktr.ee/pdi_kheu",
-      "status": "public-link-discovered"
-    },
     {
       "platform": "Public web",
       "url": "https://www.mora.gov.bn/Muat%20Turun%20Library/PDI/TAQWIM%202026%20%C2%A9PDI2025.pdf",
@@ -300,48 +264,6 @@
       "title": "Official Pusat Da'wah Islamiah social hub"
     },
     {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/profile.php",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
-    },
-    {
-      "platform": "Instagram",
-      "url": "https://instagram.com/pdi_kheu",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
-    },
-    {
-      "platform": "YouTube",
-      "url": "https://www.youtube.com/@pdikheu6477",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
-    },
-    {
-      "platform": "X",
-      "url": "https://x.com/pdibrunei",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
-    },
-    {
-      "platform": "TikTok",
-      "url": "https://tiktok.com/@odi_kheu",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
-    },
-    {
-      "platform": "WhatsApp",
-      "url": "https://www.whatsapp.com/channel/0029VbAW8DxGzzKKDzszhX0m",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
-    },
-    {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/Muat%20Turun%20Library/PDI/TAQWIM%202026%20%C2%A9PDI2025.pdf",
       "discoveredFrom": "Official-domain announcement search",
@@ -510,14 +432,14 @@
     "searchPagesRead": 29,
     "rssSearches": 4,
     "searchErrors": 0,
-    "profilesDiscovered": 52,
-    "profilesRead": 38,
+    "profilesDiscovered": 46,
+    "profilesRead": 35,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 3,
-    "blockedOrUnavailable": 10,
-    "whatsappChannelsDiscovered": 2,
-    "whatsappChannelProfilesRead": 2,
+    "blockedOrUnavailable": 7,
+    "whatsappChannelsDiscovered": 1,
+    "whatsappChannelProfilesRead": 1,
     "whatsappChannelPostsRead": 0,
     "telegramChannelsDiscovered": 7,
     "telegramChannelsRead": 6,
