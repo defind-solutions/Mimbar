@@ -25,8 +25,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install Telegram poster OCR
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-msa
       - name: Test social event venue filtering
         run: python tests/test_social_venue_filter.py -v
+      - name: Test Telegram poster parsing
+        run: python tests/test_telegram_image_parser.py -v
       - name: Discover explicitly dated public social posts
         run: python scripts/collect_public_social_events.py
       - name: Publish public social feed
