@@ -465,6 +465,22 @@ def rss_search(query,template,stats):
     except Exception as exc:
         stats["searchErrors"]+=1; print("RSS search unavailable:",str(exc)[:160]); return []
 
+
+def is_readable_event_title(value):
+    """Reject OCR noise as an event title while allowing ordinary Malay/English titles."""
+    text = re.sub(r"[^\w\s]", " ", html.unescape(value or ""), flags=re.UNICODE)
+    words = [w for w in text.split() if len(w) >= 2]
+    letters = sum(ch.isalpha() for ch in text)
+    alnum = sum(ch.isalnum() for ch in text)
+    if len(words) < 2 or letters < 12 or alnum == 0:
+        return False
+    if letters / alnum < 0.72:
+        return False
+    if sum(1 for w in words if len(w) >= 3) < 2:
+        return False
+    return True
+
+
 def main():
     registry=json.loads(REGISTRY.read_text(encoding="utf-8"))
     entries=registry.get("entries",[])
@@ -482,7 +498,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in (social.get("sources",[])+individual_social.get("sources",[])) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramPostsRejectedForeignPlace":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"telegramPosterImagesDiscovered":0,"telegramPosterOcrAttempts":0,"telegramPosterOcrImagesRead":0,"telegramPosterOcrErrors":0,"telegramPosterOcrBudgetExhausted":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramPostsRejectedForeignPlace":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"telegramPosterImagesDiscovered":0,"telegramPosterOcrAttempts":0,"telegramPosterOcrImagesRead":0,"telegramPosterOcrErrors":0,"telegramPosterOcrBudgetExhausted":0,"telegramPostsRejectedUnreadableTitle":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -882,6 +898,11 @@ def main():
                 clean_post=re.split(r"Link Channel|Link Saluran|────────────────",post_text,1,flags=re.I)[0]
                 clean_post=re.sub(r"^\s*(?:Info Maulid|INFO Majlis Ilmu Masjid Brunei|Brunei Negara Zikir|GOV\.BN Official)\s*","",clean_post,flags=re.I).strip()
                 title=re.sub(r"\s+"," ",clean_post).strip(" |•-")[:180]
+                if not is_readable_event_title(title):
+                    stats["telegramPostsRejectedUnreadableTitle"] += 1
+                    if stats["telegramPostsRejectedUnreadableTitle"] <= 12:
+                        print("Telegram announcement rejected: OCR/caption title is not sufficiently readable", channel, repr(title[:180]))
+                    continue
                 venue=extract_brunei_venue(post_text,brunei_places,brunei_mosque_names)
                 verified_venue=bool(venue) and not has_foreign_venue(post_text)
                 identity=hashlib.sha256((title.lower()+"|"+start.isoformat()+"|"+post_url).encode()).hexdigest()[:16]
