@@ -4381,9 +4381,15 @@ renderNotes();
    .replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,'')
    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
    .replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim();
-  const stop=new Set('the and are was were for with that this then whoever his her him them from into will what which allah messenger sake to a an in on by as is it'.split(' '));
+  const stop=new Set(('the and are was were for with that this then whoever his her him them from into will what which allah messenger sake to a an in on by as is it '+
+   'حدثنا حدثني حدثتني حدثني اخبرنا اخبرني اخبره اخبرهم سمعت سمعنا عن من في على الى الي قال قالت قالوا يقول يقولون رواه حدث به بهذا بهذا الحديث رسول الله صلى صلي عليه وسلم رضي رضى عنه عنها ان انا هو هي هم هذا هذه ذلك تلك كان كانت يكون تكون ابو بن ابن بنت ام '+
+   'و وبه ثم اما اما بعد').split(/\\s+/));
   const words=v=>normText(v).split(' ').filter(w=>w.length>2&&!stop.has(w));
-  const queryWords=[...new Set(words(raw))].slice(0,18);
+  const allWords=[...new Set(words(raw))];
+  // Long Arabic quotations often begin with an isnad (chain of narrators).
+  // Prefer distinctive words near the end, where the actual matn commonly appears.
+  const isArabic=/[\\u0600-\\u06FF]/.test(raw);
+  const queryWords=(isArabic?allWords.slice(-14):allWords).slice(0,18);
   const query=queryWords.slice(0,10).join(' ');
   if(query.length<3)return;
   const key='mimbar-hadithshare:'+targetPanelId+':'+normText(raw).slice(0,160);
@@ -4401,7 +4407,7 @@ renderNotes();
   }else if(status)status.textContent='Searching the external HadeethEnc catalogue via HadithShare…';
   const report=message=>{if(diagnostic)diagnostic.textContent=message;if(status)status.textContent=message;};
   try{
-   const url='https://hadithshare.com/api/v1/search?q='+encodeURIComponent(query)+'&per_page=8';
+   const url='https://hadithshare.com/api/v1/search?q='+encodeURIComponent(query)+'&lang=en&per_page=8';
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
    let response;try{response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit',headers:{Accept:'application/json'},signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timer);}
    if(!response.ok)throw new Error('Hadith catalogue returned HTTP '+response.status);
