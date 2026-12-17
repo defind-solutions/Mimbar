@@ -263,7 +263,7 @@ SEED_EVENTS = [
                 if day <= "2027-05-28" else
                 "https://ubd.edu.bn/tribe-events/list/?tribe-bar-date=2027-06-01"
                 if day <= "2027-08-13" else
-                "https://ubd.edu.bn/tribe-events/category/special-event/list/?eventDisplay=past&tribe-bar-date=2027-03-29"
+                "https://ubd.edu.bn/tribe-events/category/special-event/list/?tribe-bar-date=2027-06-09"
             ),
             "description": f"Quranic Journey; {day} occurrence explicitly displayed on UBD's official events calendar.",
             "sourceTier": "official-university-calendar",
