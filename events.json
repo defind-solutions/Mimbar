@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T21:10:09.259378+00:00",
+  "generatedAt": "2026-12-17T22:08:49.449894+00:00",
   "collector": "MIMBAR official-source event collector",
   "events": [
     {
@@ -17,7 +17,7 @@
       "description": "Dated Halaqah Jumaat listing on the official JAMA'AT RBAF calendar. Venue and speaker are not specified on the event detail page.",
       "sourceTier": "official-government-calendar",
       "verificationStatus": "unverified-missing-venue",
-      "collectedAt": "2026-12-17T21:08:00.482044+00:00"
+      "collectedAt": "2026-12-17T22:07:16.697372+00:00"
     },
     {
       "id": "ubd-quranic-journey-20261218",
@@ -36,7 +36,7 @@
       "description": "Quranic Journey; UBD's event-specific announcement lists 8:30 am–11:00 am. The recurring series calendar separately lists 9:00 am–11:00 am; this occurrence uses the event-specific detail page.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034870+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391179+00:00"
     },
     {
       "id": "mod-munajat-20261224",
@@ -54,7 +54,7 @@
       "description": "Event-specific Ministry of Development page confirms 24 December 2026, 8:30 am–10:00 am, at Surau Kementerian Pembangunan.",
       "sourceTier": "official-government-calendar",
       "verificationStatus": "official-event-detail",
-      "collectedAt": "2026-12-17T21:08:09.034864+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391166+00:00"
     },
     {
       "id": "jamaat-halaqah-jumaat-20261225",
@@ -70,7 +70,7 @@
       "description": "Dated Halaqah Jumaat listing on the official JAMA'AT RBAF calendar. Venue and speaker are not specified on the event detail page.",
       "sourceTier": "official-government-calendar",
       "verificationStatus": "unverified-missing-venue",
-      "collectedAt": "2026-12-17T21:08:06.405568+00:00"
+      "collectedAt": "2026-12-17T22:07:18.585621+00:00"
     },
     {
       "id": "ubd-quranic-journey-20261225",
@@ -89,7 +89,7 @@
       "description": "Quranic Journey; weekly event listed by UBD at Masjid Universiti.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034871+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391182+00:00"
     },
     {
       "id": "mod-munajat-20261231",
@@ -108,7 +108,7 @@
       "description": "Official Ministry of Development calendar explicitly lists Majlis Munajat on 31 December 2026, 8:30 am–10:00 am at Surau Kementerian Pembangunan.",
       "sourceTier": "official-government-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034866+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391172+00:00"
     },
     {
       "id": "jamaat-halaqah-jumaat-20270101",
@@ -124,7 +124,7 @@
       "description": "Dated Halaqah Jumaat listing on the official JAMA'AT RBAF calendar. Venue and speaker are not specified on the event detail page.",
       "sourceTier": "official-government-calendar",
       "verificationStatus": "unverified-missing-venue",
-      "collectedAt": "2026-12-17T21:08:09.034810+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391106+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270101",
@@ -143,7 +143,7 @@
       "description": "Quranic Journey; 1 January 2027 occurrence explicitly listed on UBD's official series calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-series-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034873+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391186+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270108",
@@ -162,7 +162,7 @@
       "description": "Quranic Journey; 8 January 2027 occurrence explicitly listed on UBD's official series calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-series-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034875+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391190+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270115",
@@ -181,7 +181,7 @@
       "description": "Quranic Journey; 2027-01-15 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034877+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391193+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270122",
@@ -200,7 +200,7 @@
       "description": "Quranic Journey; 2027-01-22 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034878+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391196+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270129",
@@ -219,7 +219,7 @@
       "description": "Quranic Journey; 2027-01-29 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034880+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391199+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270205",
@@ -238,7 +238,7 @@
       "description": "Quranic Journey; 2027-02-05 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034882+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391201+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270212",
@@ -257,7 +257,7 @@
       "description": "Quranic Journey; 2027-02-12 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034883+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391203+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270219",
@@ -276,7 +276,7 @@
       "description": "Quranic Journey; 2027-02-19 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034884+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391205+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270226",
@@ -295,7 +295,7 @@
       "description": "Quranic Journey; 2027-02-26 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034886+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391206+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270305",
@@ -314,7 +314,7 @@
       "description": "Quranic Journey; 2027-03-05 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034887+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391208+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270312",
@@ -333,7 +333,216 @@
       "description": "Quranic Journey; 2027-03-12 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-17T21:08:09.034888+00:00"
+      "collectedAt": "2026-12-17T22:07:20.391210+00:00"
+    },
+    {
+      "id": "ubd-quranic-journey-20270319",
+      "contentType": "event",
+      "published": true,
+      "title": "Quranic Journey",
+      "eventDate": "2027-03-19",
+      "endDate": "2027-03-19",
+      "time": "9:00 am – 11:00 am",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+      "organiser": "Universiti Brunei Darussalam",
+      "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+      "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29",
+      "description": "Quranic Journey; 2027-03-19 occurrence explicitly displayed on UBD's official events calendar.",
+      "sourceTier": "official-university-calendar",
+      "verificationStatus": "official-calendar-listing",
+      "collectedAt": "2026-12-17T22:07:20.391212+00:00"
+    },
+    {
+      "id": "ubd-quranic-journey-20270326",
+      "contentType": "event",
+      "published": true,
+      "title": "Quranic Journey",
+      "eventDate": "2027-03-26",
+      "endDate": "2027-03-26",
+      "time": "9:00 am – 11:00 am",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+      "organiser": "Universiti Brunei Darussalam",
+      "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+      "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29",
+      "description": "Quranic Journey; 2027-03-26 occurrence explicitly displayed on UBD's official events calendar.",
+      "sourceTier": "official-university-calendar",
+      "verificationStatus": "official-calendar-listing",
+      "collectedAt": "2026-12-17T22:07:20.391214+00:00"
+    },
+    {
+      "id": "ubd-quranic-journey-20270402",
+      "contentType": "event",
+      "published": true,
+      "title": "Quranic Journey",
+      "eventDate": "2027-04-02",
+      "endDate": "2027-04-02",
+      "time": "9:00 am – 11:00 am",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+      "organiser": "Universiti Brunei Darussalam",
+      "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+      "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29",
+      "description": "Quranic Journey; 2027-04-02 occurrence explicitly displayed on UBD's official events calendar.",
+      "sourceTier": "official-university-calendar",
+      "verificationStatus": "official-calendar-listing",
+      "collectedAt": "2026-12-17T22:07:20.391216+00:00"
+    },
+    {
+      "id": "ubd-quranic-journey-20270409",
+      "contentType": "event",
+      "published": true,
+      "title": "Quranic Journey",
+      "eventDate": "2027-04-09",
+      "endDate": "2027-04-09",
+      "time": "9:00 am – 11:00 am",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+      "organiser": "Universiti Brunei Darussalam",
+      "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+      "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29",
+      "description": "Quranic Journey; 2027-04-09 occurrence explicitly displayed on UBD's official events calendar.",
+      "sourceTier": "official-university-calendar",
+      "verificationStatus": "official-calendar-listing",
+      "collectedAt": "2026-12-17T22:07:20.391218+00:00"
+    },
+    {
+      "id": "ubd-quranic-journey-20270416",
+      "contentType": "event",
+      "published": true,
+      "title": "Quranic Journey",
+      "eventDate": "2027-04-16",
+      "endDate": "2027-04-16",
+      "time": "9:00 am – 11:00 am",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+      "organiser": "Universiti Brunei Darussalam",
+      "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+      "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29",
+      "description": "Quranic Journey; 2027-04-16 occurrence explicitly displayed on UBD's official events calendar.",
+      "sourceTier": "official-university-calendar",
+      "verificationStatus": "official-calendar-listing",
+      "collectedAt": "2026-12-17T22:07:20.391220+00:00"
+    },
+    {
+      "id": "ubd-quranic-journey-20270423",
+      "contentType": "event",
+      "published": true,
+      "title": "Quranic Journey",
+      "eventDate": "2027-04-23",
+      "endDate": "2027-04-23",
+      "time": "9:00 am – 11:00 am",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+      "organiser": "Universiti Brunei Darussalam",
+      "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+      "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29",
+      "description": "Quranic Journey; 2027-04-23 occurrence explicitly displayed on UBD's official events calendar.",
+      "sourceTier": "official-university-calendar",
+      "verificationStatus": "official-calendar-listing",
+      "collectedAt": "2026-12-17T22:07:20.391222+00:00"
+    },
+    {
+      "id": "ubd-quranic-journey-20270430",
+      "contentType": "event",
+      "published": true,
+      "title": "Quranic Journey",
+      "eventDate": "2027-04-30",
+      "endDate": "2027-04-30",
+      "time": "9:00 am – 11:00 am",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+      "organiser": "Universiti Brunei Darussalam",
+      "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+      "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29",
+      "description": "Quranic Journey; 2027-04-30 occurrence explicitly displayed on UBD's official events calendar.",
+      "sourceTier": "official-university-calendar",
+      "verificationStatus": "official-calendar-listing",
+      "collectedAt": "2026-12-17T22:07:20.391224+00:00"
+    },
+    {
+      "id": "ubd-quranic-journey-20270507",
+      "contentType": "event",
+      "published": true,
+      "title": "Quranic Journey",
+      "eventDate": "2027-05-07",
+      "endDate": "2027-05-07",
+      "time": "9:00 am – 11:00 am",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+      "organiser": "Universiti Brunei Darussalam",
+      "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+      "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29",
+      "description": "Quranic Journey; 2027-05-07 occurrence explicitly displayed on UBD's official events calendar.",
+      "sourceTier": "official-university-calendar",
+      "verificationStatus": "official-calendar-listing",
+      "collectedAt": "2026-12-17T22:07:20.391225+00:00"
+    },
+    {
+      "id": "ubd-quranic-journey-20270514",
+      "contentType": "event",
+      "published": true,
+      "title": "Quranic Journey",
+      "eventDate": "2027-05-14",
+      "endDate": "2027-05-14",
+      "time": "9:00 am – 11:00 am",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+      "organiser": "Universiti Brunei Darussalam",
+      "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+      "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29",
+      "description": "Quranic Journey; 2027-05-14 occurrence explicitly displayed on UBD's official events calendar.",
+      "sourceTier": "official-university-calendar",
+      "verificationStatus": "official-calendar-listing",
+      "collectedAt": "2026-12-17T22:07:20.391227+00:00"
+    },
+    {
+      "id": "ubd-quranic-journey-20270521",
+      "contentType": "event",
+      "published": true,
+      "title": "Quranic Journey",
+      "eventDate": "2027-05-21",
+      "endDate": "2027-05-21",
+      "time": "9:00 am – 11:00 am",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+      "organiser": "Universiti Brunei Darussalam",
+      "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+      "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29",
+      "description": "Quranic Journey; 2027-05-21 occurrence explicitly displayed on UBD's official events calendar.",
+      "sourceTier": "official-university-calendar",
+      "verificationStatus": "official-calendar-listing",
+      "collectedAt": "2026-12-17T22:07:20.391229+00:00"
+    },
+    {
+      "id": "ubd-quranic-journey-20270528",
+      "contentType": "event",
+      "published": true,
+      "title": "Quranic Journey",
+      "eventDate": "2027-05-28",
+      "endDate": "2027-05-28",
+      "time": "9:00 am – 11:00 am",
+      "startTime": "09:00",
+      "endTime": "11:00",
+      "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
+      "organiser": "Universiti Brunei Darussalam",
+      "sourceName": "Universiti Brunei Darussalam — Events Calendar",
+      "sourceUrl": "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29",
+      "description": "Quranic Journey; 2027-05-28 occurrence explicitly displayed on UBD's official events calendar.",
+      "sourceTier": "official-university-calendar",
+      "verificationStatus": "official-calendar-listing",
+      "collectedAt": "2026-12-17T22:07:20.391231+00:00"
     }
   ],
   "note": "Only announcements with an explicit event date from a Brunei government domain are included. Social channels are checked separately; anonymous access varies by platform."
