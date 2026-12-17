@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "events.json"
 QUERIES = [
     'site:mora.gov.bn (ceramah OR tazkirah OR kuliah OR "Malam Munajat" OR masjid OR surau)',
+    'site:kheu.gov.bn (ceramah OR tazkirah OR kuliah OR masjid OR surau OR musabaqah OR munajat)',
     'site:gov.bn Brunei masjid (ceramah OR tazkirah OR kuliah OR munajat)',
     'site:survey.gov.bn (munajat OR tahlil OR surau OR ceramah OR tazkirah) Brunei',
     'site:unissa.edu.bn (ceramah OR tazkirah OR kuliah OR masjid OR "majlis ilmu")',
