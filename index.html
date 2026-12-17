@@ -6055,10 +6055,10 @@ console.info("MIMBAR Firebase connected", {
   selectedFile=f;
   if(mediaUrl)URL.revokeObjectURL(mediaUrl); mediaUrl=URL.createObjectURL(f);
   const video=$('sermonVideoPreview'),audio=$('sermonAudioPreview');
-  video.pause();audio.pause();video.removeAttribute('src');audio.removeAttribute('src');video.style.display='none';audio.style.display='none';
+  video.pause();audio.pause();video.removeAttribute('src');audio.removeAttribute('src');video.style.display='block';audio.style.display='block';
   if(supportedVideo(f)){video.src=mediaUrl;video.style.display='block';}
   else {audio.src=mediaUrl;audio.style.display='block';}
-  $('sermonFileMeta').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB · '+(f.type||'file type not identified');
+  $('sermonFileMeta').textContent='Recording selected · '+(f.size/1024/1024).toFixed(1)+' MB · '+(f.type||'media file')+' · hidden background processing';
   $('transcribeFileBtn').disabled=false;progress(0);status('File ready. Tap “Transcribe selected file”. The first run needs to download the speech model.');
  };
  window.mimbarClearMediaFile=function(){
@@ -6230,7 +6230,7 @@ console.info("MIMBAR Firebase connected", {
  window.mimbarTranscribeBlob=async function(file){
    if(!(file instanceof Blob))throw new Error('No recorded audio file was provided.');
    selectedFile=file;
-   const meta=$('sermonFileMeta');if(meta)meta.textContent=(file.name||'Live microphone recording')+' · '+(file.size/1024/1024).toFixed(1)+' MB · recorded audio';
+   const meta=$('sermonFileMeta');if(meta)meta.textContent='Recording ready · '+(file.size/1024/1024).toFixed(1)+' MB · background transcription';
    const audio=$('sermonAudioPreview'),video=$('sermonVideoPreview');
    if(mediaUrl)URL.revokeObjectURL(mediaUrl);
    mediaUrl=URL.createObjectURL(file);
