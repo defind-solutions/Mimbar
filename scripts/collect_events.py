@@ -476,7 +476,7 @@ def event_is_expired(event, now=None):
             return None
         hour, minute = int(m.group(1)), int(m.group(2))
         meridiem = m.group(3)
-        if minute > 59 or hour > 12 or hour < 1:
+        if minute > 59 or hour > (12 if meridiem else 23) or hour < (1 if meridiem else 0):
             return None
         if meridiem in ("petang", "malam", "pm") and hour < 12:
             hour += 12
