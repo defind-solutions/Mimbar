@@ -4377,9 +4377,9 @@ renderNotes();
   if(raw.length<3)return;
   const panel=document.getElementById(targetPanelId);if(!panel)return;
   const normText=v=>String(v||'').toLocaleLowerCase().normalize('NFKC')
-   .replace(/[\\u064B-\\u065F\\u0670\\u0640\\u06D6-\\u06ED]/g,'')
+   .replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,'')
    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
-   .replace(/[^\\p{L}\\p{N}]+/gu,' ').replace(/\\s+/g,' ').trim();
+   .replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim();
   const stop=new Set('the and are was were for with that this then whoever his her him them from into will what which allah messenger sake to a an in on by as is it'.split(' '));
   const words=v=>normText(v).split(' ').filter(w=>w.length>2&&!stop.has(w));
   const queryWords=[...new Set(words(raw))].slice(0,18);
