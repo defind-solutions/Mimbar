@@ -252,6 +252,30 @@ def telegram_ocr_batch_limit(global_remaining, channel_remaining, available):
     """Bound each OCR batch by global and per-channel budgets for fair coverage."""
     return max(0, min(3, int(global_remaining), int(channel_remaining), int(available)))
 
+def telegram_message_priority(message):
+    """Prioritise likely event announcements before unrelated poster images.
+
+    Telegram channels contain many photos unrelated to programmes. Sorting each
+    channel's already-newest-first messages by caption evidence preserves recency
+    within each class while reserving the bounded OCR budget for likely events
+    and poster-only messages before unrelated image traffic.
+    """
+    text = re.sub(r"\\s+", " ", message.get("text", "")).strip()
+    has_terms = bool(TERMS.search(text))
+    has_cue = bool(EVENT_CUE.search(text))
+    has_photo = bool(message.get("photo_urls"))
+    if has_terms and has_cue:
+        return 0
+    if has_terms:
+        return 1
+    if has_cue and has_photo:
+        return 2
+    if has_photo and not text:
+        return 3
+    if has_photo:
+        return 4
+    return 5
+
 def ocr_telegram_images(urls, stats):
     """OCR a bounded sample of public Telegram posters; text remains untrusted."""
     if not urls or not shutil.which("tesseract"):
@@ -829,6 +853,10 @@ def main():
                 if page_index==179:
                     stats["telegramPaginationStopPageCap"]+=1
                     print("Telegram pagination reached 180-page safety cap",channel,"oldest message ID",oldest)
+            # The OCR budget is small relative to channel history. Spend it on
+            # event-like captions and poster-only messages first, not arbitrary
+            # unrelated photos encountered earlier in the newest-first scan.
+            channel_messages.sort(key=telegram_message_priority)
             channel_ocr_attempts = 0
             for message in channel_messages:
                 post_text=re.sub(r"\s+"," ",message.get("text","")).strip()
