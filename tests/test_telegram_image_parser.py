@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from collect_public_social_events import TelegramParser, telegram_ocr_batch_limit
+from collect_public_social_events import TelegramParser, telegram_ocr_batch_limit, telegram_message_priority
 
 
 class TelegramPosterParserTests(unittest.TestCase):
@@ -103,6 +103,19 @@ class TelegramPosterParserTests(unittest.TestCase):
         self.assertFalse(is_readable_event_title("Info Mj jk as a Hem k ait PNS Yt Ta Re ial"))
         self.assertFalse(is_readable_event_title("D) IA YL fh dy ita a2 Jumaat Gr Se Neen SS"))
         self.assertTrue(is_readable_event_title("Kuliah Maghrib Perdana Asas Fardhu Ain"))
+
+    def test_event_like_messages_are_prioritised_for_ocr(self):
+        messages = [
+            {"text": "Photo of a meeting", "photo_urls": ["poster-a"]},
+            {"text": "", "photo_urls": ["poster-b"]},
+            {"text": "Kuliah Maghrib akan berlangsung pada 20 Disember", "photo_urls": ["poster-c"]},
+            {"text": "Kuliah Maghrib", "photo_urls": ["poster-d"]},
+            {"text": "Unrelated photo", "photo_urls": []},
+        ]
+        ordered = sorted(messages, key=telegram_message_priority)
+        self.assertEqual(ordered[0]["text"], "Kuliah Maghrib akan berlangsung pada 20 Disember")
+        self.assertEqual(ordered[1]["text"], "Kuliah Maghrib")
+        self.assertEqual(ordered[2]["text"], "")
 
     def test_ocr_batch_respects_global_and_per_channel_budgets(self):
         self.assertEqual(telegram_ocr_batch_limit(100, 20, 3), 3)
