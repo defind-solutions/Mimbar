@@ -4325,38 +4325,48 @@ renderNotes();
   panel.prepend(article);while(panel.children.length>5)panel.lastElementChild.remove();
  }
  async function searchLiveHadith(segment,targetPanelId='liveHadithAlerts',targetStatusId='liveHadithStatus'){
-  const words=liveHadithTokens(segment);
-  const query=words.slice(0,7).join(' ');
-  if(words.length<(targetPanelId==='liveHadithAlerts'?5:1)||query.length<3)return;
-  const key='jakim:'+targetPanelId+':'+query;if(liveHadithState.seen.has(key))return;liveHadithState.seen.add(key);
-  const panel=document.getElementById(targetPanelId),status=targetStatusId?document.getElementById(targetStatusId):null;if(!panel)return;
+  const raw=String(segment||'').trim();
+  if(raw.length<3)return;
+  const panel=document.getElementById(targetPanelId),status=targetStatusId?document.getElementById(targetStatusId):null;
+  if(!panel)return;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const requestId=++liveHadithState.requestId,url=jakimSearchUrl(query);
-  if(status)status.textContent='Checking the public JAKIM myHadith portal for this phrase…';
+  const normalize=v=>String(v||'').toLocaleLowerCase().normalize('NFKC')
+   .replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+  const stop=new Set('the and are was were for with that this then whoever his her him them from into will what which Allah messenger sake of to a an in on by as is it'.toLowerCase().split(' '));
+  const words=v=>[...new Set(normalize(v).split(' ').filter(w=>w.length>2&&!stop.has(w)))];
+  const queryWords=words(raw);
+  const searchKey='jakim-seed:'+targetPanelId+':'+normalize(raw).slice(0,180);
+  if(liveHadithState.seen.has(searchKey))return;
+  liveHadithState.seen.add(searchKey);
+  if(status)status.textContent='Checking MIMBAR’s locally cached JAKIM references…';
   try{
-   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);let response;
-   try{response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit',headers:{Accept:'text/html'},signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timeout);}
-   if(!response.ok)throw new Error('JAKIM portal returned HTTP '+response.status);
-   const html=await response.text(),doc=new DOMParser().parseFromString(html,'text/html');
-   const links=[...doc.querySelectorAll('a[href]')].filter(a=>/\/hadith\/\d+/.test(a.getAttribute('href')||''));
-   const results=[],seen=new Set();
-   for(const link of links){
-    const href=new URL(link.getAttribute('href'),'https://myhadith.islam.gov.my').href;if(seen.has(href))continue;seen.add(href);
-    let node=link;for(let i=0;i<4&&node.parentElement;i++)node=node.parentElement;
-    const text=String(node.textContent||'').replace(/\s+/g,' ').trim();if(!text)continue;
-    const grade=(text.match(/\b(Sahih|Hasan|Daif|Dhaif|Mawdu[’']?)\b/i)||[])[0]||'Status not displayed in result';
-    results.push({href,title:(link.textContent||'Hadith record').trim(),text:text.slice(0,620),grade});if(results.length>=4)break;
+   const response=await fetch('./data/jakim-reference-index.json?v=1',{cache:'no-store',headers:{Accept:'application/json'}});
+   if(!response.ok)throw new Error('JAKIM reference index unavailable ('+response.status+')');
+   const index=await response.json();
+   const matches=(index.records||[]).map(record=>{
+    const aliases=[record.title,record.arabic,record.malay,record.takhrij,...(record.aliases||[])].filter(Boolean);
+    const scored=aliases.map(alias=>{
+     const candidate=words(alias),set=new Set(candidate),hits=queryWords.filter(w=>set.has(w)).length;
+     const score=queryWords.length?hits/queryWords.length:0;
+     const exact=normalize(alias).includes(normalize(raw))||normalize(raw).includes(normalize(alias));
+     return {score,hits,total:queryWords.length,exact,alias};
+    }).sort((a,b)=>Number(b.exact)-Number(a.exact)||b.score-a.score);
+    return {...record,_match:scored[0]||{score:0,hits:0,total:queryWords.length,exact:false}};
+   }).filter(r=>r._match.exact||(r._match.hits>=Math.min(4,Math.max(3,queryWords.length))&&r._match.score>=0.45))
+    .sort((a,b)=>Number(b._match.exact)-Number(a._match.exact)||b._match.score-a._match.score).slice(0,4);
+   if(matches.length){
+    if(status)status.textContent='Found '+matches.length+' possible record(s) in the locally cached JAKIM index. The index is not the complete portal collection.';
+    const article=document.createElement('article');article.className='panel';article.style.cssText='padding:12px;margin:8px 0;border-left:3px solid #7da58a';
+    article.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>JAKIM myHadith · indexed source match</b><span class="tag">OFFICIAL SOURCE</span></div>'+matches.map(r=>'<div style="padding:9px 0;border-top:1px solid #e3e8df"><b>'+esc(r.title)+'</b><p style="font-size:12px;margin:6px 0">'+esc(r.malay||'Malay text not supplied')+'</p><details><summary>Show original Arabic matan</summary><div class="arabic" style="margin:8px 0">'+esc(r.arabic||'')+'</div></details><p style="font-size:12px;margin:7px 0"><b>'+esc(r.collection||'Collection not specified')+' · Hadith '+esc(r.hadithNumber||'Not supplied')+'</b></p><small class="muted">JAKIM displayed status: '+esc(r.status||'Not supplied')+' · '+esc(r.statusSource||'')+'</small><p style="font-size:11px;margin:6px 0">Takhrij: '+esc(r.takhrij||'Not supplied')+'</p><a class="mt-link" target="_blank" rel="noopener" href="'+esc(r.url)+'">Open original JAKIM record ↗</a><p class="muted" style="font-size:10px;margin:6px 0">Text similarity: '+Math.round(r._match.score*100)+'%. English aliases are search aids, not JAKIM translations. Confirm the complete source before relying on it.</p></div>').join('');
+    panel.prepend(article);while(panel.children.length>5)panel.lastElementChild.remove();
+    return;
    }
-   if(requestId!==liveHadithState.requestId)return;
-   if(!results.length){if(status)status.textContent='JAKIM portal responded, but no matching hadith record was returned for this phrase.';renderJakimFallback(panel,query,esc,'No result was extracted from the portal response. Open the official search page to inspect it directly.');return;}
-   if(status)status.textContent='JAKIM portal returned '+results.length+' possible record(s). Compare the full wording and reference before confirming.';
-   const article=document.createElement('article');article.className='panel';article.style.cssText='padding:12px;margin:8px 0;border-left:3px solid #7da58a';
-   article.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>JAKIM myHadith · live portal results</b><span class="tag">PORTAL RESPONSE</span></div>'+results.map(r=>'<div style="padding:9px 0;border-top:1px solid #e3e8df"><b>'+esc(r.title)+'</b><p style="font-size:11px;margin:5px 0">'+esc(r.text)+'</p><small class="muted">'+esc(r.grade)+'</small><br><a class="mt-link" target="_blank" rel="noopener" href="'+esc(r.href)+'">Open JAKIM record ↗</a></div>').join('')+'<p class="muted" style="font-size:10px;margin:7px 0 0">Possible matches only. Verify the exact matan, collection, hadith number and JAKIM status.</p>';
-   panel.prepend(article);while(panel.children.length>5)panel.lastElementChild.remove();
+   if(status)status.textContent='No match in the current cached JAKIM seed index. This is not a negative Hadith result; the index is not comprehensive.';
+   renderJakimFallback(panel,raw.slice(0,180),esc,'No match in the limited cached JAKIM index. Search the complete official portal directly.');
   }catch(error){
-   if(requestId!==liveHadithState.requestId)return;
-   if(status)status.textContent='The browser could not read JAKIM results directly ('+(error.name==='AbortError'?'request timed out':'cross-origin access or network restriction')+'). Use the official portal link below to check the phrase.';
-   renderJakimFallback(panel,query,esc,'Direct portal reading is unavailable in this browser session. This is not a negative hadith result.');console.warn('MIMBAR JAKIM portal lookup:',error);
+   if(status)status.textContent='The cached JAKIM index could not be loaded. No verification result has been produced.';
+   renderJakimFallback(panel,raw.slice(0,180),esc,'The local source index is unavailable. Open the official portal to check this phrase.');
+   console.warn('MIMBAR JAKIM indexed lookup:',error);
   }
  }
  window.MIMBAR_JAKIM_SEARCH=searchLiveHadith;
