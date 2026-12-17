@@ -467,7 +467,7 @@ def rss_search(query,template,stats):
 
 
 def is_readable_event_title(value):
-    """Reject OCR noise as an event title while allowing ordinary Malay/English titles."""
+    """Reject OCR noise as an event title while allowing concise Malay/English titles."""
     text = re.sub(r"[^\w\s]", " ", html.unescape(value or ""), flags=re.UNICODE)
     words = [w for w in text.split() if len(w) >= 2]
     letters = sum(ch.isalpha() for ch in text)
@@ -476,7 +476,11 @@ def is_readable_event_title(value):
         return False
     if letters / alnum < 0.72:
         return False
-    if sum(1 for w in words if len(w) >= 3) < 2:
+    # OCR-corrupted posters often become a long sequence of two-letter fragments.
+    # Require at least two substantive words and limit short-token noise.
+    substantive = [w for w in words if len(w) >= 4]
+    short_ratio = sum(1 for w in words if len(w) <= 2) / len(words)
+    if len(substantive) < 2 or short_ratio > 0.40:
         return False
     return True
 
