@@ -256,7 +256,15 @@ SEED_EVENTS = [
             "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
             "organiser": "Universiti Brunei Darussalam",
             "sourceName": "Universiti Brunei Darussalam — Events Calendar",
-            "sourceUrl": (("https://ubd.edu.bn/tribe-events/list/?tribe-bar-date=2027-03-11" if day == "2027-03-12" else ("https://ubd.edu.bn/tribe-events/list/?tribe-bar-date=2027-03-26" if day <= "2027-06-04" else "https://ubd.edu.bn/tribe-events/list/?tribe-bar-date=2027-05-11"))),
+            "sourceUrl": (
+                "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-03-07"
+                if day <= "2027-03-05" else
+                "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29"
+                if day <= "2027-05-28" else
+                "https://ubd.edu.bn/tribe-events/list/?tribe-bar-date=2027-06-01"
+                if day <= "2027-08-13" else
+                "https://ubd.edu.bn/tribe-events/category/special-event/list/?eventDisplay=past&tribe-bar-date=2027-03-29"
+            ),
             "description": f"Quranic Journey; {day} occurrence explicitly displayed on UBD's official events calendar.",
             "sourceTier": "official-university-calendar",
             "verificationStatus": "official-calendar-listing"
@@ -264,12 +272,13 @@ SEED_EVENTS = [
         for day in (
             "2027-01-15", "2027-01-22", "2027-01-29",
             "2027-02-05", "2027-02-12", "2027-02-19", "2027-02-26",
-            "2027-03-05", "2027-03-12",
+            "2027-03-05", "2027-03-12", "2027-03-19",
             "2027-03-26", "2027-04-02", "2027-04-09", "2027-04-16",
             "2027-04-23", "2027-04-30", "2027-05-07", "2027-05-14",
             "2027-05-21", "2027-05-28", "2027-06-04", "2027-06-11",
             "2027-06-18", "2027-06-25", "2027-07-02", "2027-07-09",
-            "2027-07-16", "2027-07-23",
+            "2027-07-16", "2027-07-23", "2027-07-30", "2027-08-06",
+            "2027-08-13", "2027-08-20",
         )
     ],
 
