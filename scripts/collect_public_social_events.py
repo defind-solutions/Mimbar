@@ -260,7 +260,7 @@ def telegram_message_priority(message):
     within each class while reserving the bounded OCR budget for likely events
     and poster-only messages before unrelated image traffic.
     """
-    text = re.sub(r"\\s+", " ", message.get("text", "")).strip()
+    text = re.sub(r"\s+", " ", message.get("text", "")).strip()
     has_terms = bool(TERMS.search(text))
     has_cue = bool(EVENT_CUE.search(text))
     has_photo = bool(message.get("photo_urls"))
