@@ -256,7 +256,7 @@ SEED_EVENTS = [
             "venue": "Masjid Universiti, Universiti Brunei Darussalam, Jalan Tungku Link, Gadong, Brunei-Muara",
             "organiser": "Universiti Brunei Darussalam",
             "sourceName": "Universiti Brunei Darussalam — Events Calendar",
-            "sourceUrl": "https://ubd.edu.bn/event/quranic-journey-34/" + day + "/",
+            "sourceUrl": ("https://ubd.edu.bn/tribe-events/list/?tribe-bar-date=2027-03-11" if day == "2027-03-12" else "https://ubd.edu.bn/event/quranic-journey-34/" + day + "/"),
             "description": f"Quranic Journey; {day} occurrence explicitly displayed on UBD's official events calendar.",
             "sourceTier": "official-university-calendar",
             "verificationStatus": "official-calendar-listing"
@@ -264,7 +264,7 @@ SEED_EVENTS = [
         for day in (
             "2027-01-15", "2027-01-22", "2027-01-29",
             "2027-02-05", "2027-02-12", "2027-02-19", "2027-02-26",
-            "2027-03-05",
+            "2027-03-05", "2027-03-12",
         )
     ],
 
