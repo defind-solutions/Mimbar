@@ -63,6 +63,16 @@ class TelegramPosterParserTests(unittest.TestCase):
         text = "Jadual Kuliah Selepas Maghrib 09hb March 20120M di Masjid Jangsak."
         self.assertEqual(extract_dates(text), [])
 
+    def test_suppresses_unqualified_ocr_date_when_only_historical_year_is_present(self):
+        from collect_public_social_events import has_stale_year_without_explicit_future_event_date
+        poster = "Jadual kuliah 7 Mac 2025 Masjid Kampong Tanah Jambu. Siri seterusnya 9 Mac."
+        self.assertTrue(has_stale_year_without_explicit_future_event_date(poster))
+
+    def test_allows_explicit_future_event_date_despite_historical_reference(self):
+        from collect_public_social_events import has_stale_year_without_explicit_future_event_date
+        poster = "Poster lama 7 Mac 2025. Program baharu akan berlangsung 9 Mac 2027 di Masjid Jangsak."
+        self.assertFalse(has_stale_year_without_explicit_future_event_date(poster))
+
     def test_ocr_batch_respects_global_and_per_channel_budgets(self):
         self.assertEqual(telegram_ocr_batch_limit(100, 20, 3), 3)
         self.assertEqual(telegram_ocr_batch_limit(2, 20, 3), 2)
