@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-17T04:24:12.970692+00:00",
+  "generatedAt": "2026-12-17T05:21:23.515688+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [
     {
@@ -17,7 +17,7 @@
       "description": "Info Mj jk as a Hem, k ait PNS Yt , “a . 54 - BAGI TAHUN 1446H/2025M ' y) SELEPAS SOLAT FARDHU JUMAAT S MASJID KAMPONG TANAH JAMBU ‘ YANG MULIA USTAZ ABDUL RAHMAN BIN AJAK PENOLONG PENSYARAH KOLEJ UNIVERSITI PERGURUAN UGAMA SERI BEGAWAN (KUPU SB) JUMAAT, 7 HAC 2025H/I446H LIVE 16: masjidagtanenjambu.bn YANG MULIA USTAZ DR KAMARU SALAM BIN YUSOF PENOLONG PROF UNIVERSITI ISLAM SULTAN SHARIF ALI (UNISSA) JUMAAT. 14 WAC 2025H/14468 LIVE 16: masjidkgtonejambu.bn YANG MULIA USTAZ DR MUHAMMAD YADIY BIN",
       "sourceTier": "public-telegram-channel",
       "verificationStatus": "unverified-missing-brunei-venue",
-      "collectedAt": "2026-12-17T04:15:29.124131+00:00"
+      "collectedAt": "2026-12-17T05:12:51.178980+00:00"
     }
   ],
   "sources": [
@@ -479,11 +479,11 @@
     "rssSearches": 4,
     "searchErrors": 0,
     "profilesDiscovered": 52,
-    "profilesRead": 38,
+    "profilesRead": 22,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 1,
-    "blockedOrUnavailable": 10,
+    "blockedOrUnavailable": 26,
     "whatsappChannelsDiscovered": 2,
     "whatsappChannelProfilesRead": 2,
     "whatsappChannelPostsRead": 0,
