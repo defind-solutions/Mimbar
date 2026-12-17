@@ -3691,7 +3691,9 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
   <div class="live-organizer-content"> <section class="transcript live-reference-pane" id="liveReferencePane" style="margin-top:14px" aria-labelledby="liveReferenceHeading">
   <b id="liveReferenceHeading">Quran & Hadith Recognition</b>
   <p id="liveReferenceStatus" class="muted" style="font-size:12px;margin:7px 0 0">Possible references will be searched against the Quran and Hadith records currently loaded from your Firestore database. Candidate matches require manual confirmation.</p>
-  <div id="liveReferenceMatches" style="margin-top:10px"></div><section class="panel" id="liveHadithPanel" style="margin-top:10px"><b>Possible Hadith matches</b><p id="liveHadithStatus" class="muted" style="font-size:11px;margin:6px 0">Checks captured speech for possible matches. Confirm each candidate against JAKIM myHadith before relying on it.</p><a class="btn light" href="https://myhadith.islam.gov.my/search" target="_blank" rel="noopener" style="display:inline-flex;margin:5px 5px 9px 0;text-decoration:none">Verify with JAKIM myHadith ↗</a><a class="btn light" href="https://hadis.my/" target="_blank" rel="noopener" style="display:inline-flex;margin:5px 0 9px;text-decoration:none">Alternative: Hadis.my ↗</a><div id="liveHadithAlerts"></div></section>
+  <div id="liveReferenceMatches" style="margin-top:10px"></div><section class="panel" id="liveHadithPanel" style="margin-top:10px"><b>Possible Hadith matches</b><p id="liveHadithStatus" class="muted" style="font-size:11px;margin:6px 0">Checks captured speech for possible matches. Confirm each candidate against JAKIM myHadith before relying on it.</p><a class="btn light" href="https://myhadith.islam.gov.my/search" target="_blank" rel="noopener" style="display:inline-flex;margin:5px 5px 9px 0;text-decoration:none">Verify with JAKIM myHadith ↗</a><a class="btn light" href="https://hadis.my/" target="_blank" rel="noopener" style="display:inline-flex;margin:5px 0 9px;text-decoration:none">Alternative: Hadis.my ↗</a>
+  <div class="panel" style="padding:10px;margin:6px 0 10px"><b style="font-size:12px">Connect Hadis.my API (optional)</b><p class="muted" style="font-size:10px;margin:4px 0">Paste your private API key. It is saved only in this browser and never committed to the public repository.</p><div style="display:flex;gap:7px;flex-wrap:wrap"><input id="hadisMyApiKey" type="password" autocomplete="off" placeholder="HADIS_… API key" style="flex:1;min-width:180px;padding:9px;border:1px solid var(--line);border-radius:9px"><button class="btn light" type="button" onclick="saveHadisMyKey()">Save key</button><button class="btn ghost" type="button" onclick="clearHadisMyKey()">Remove</button></div><small id="hadisMyKeyStatus" class="muted">Not connected. HadeethEnc search remains available.</small></div>
+  <div id="liveHadithAlerts"></div></section>
   <!-- External source-search shortcut removed: it did not provide a reliable in-app result. -->
 
  </section>
@@ -4097,7 +4099,7 @@ async function checkQuote(){
   // If browser CORS policy blocks portal reading, the in-app result still offers
   // the exact JAKIM search URL rather than reporting a false negative.
   if(window.MIMBAR_JAKIM_SEARCH)window.MIMBAR_JAKIM_SEARCH(q,'checkResult',null);
-  if(window.MIMBAR_HADITH_SHARE_SEARCH)window.MIMBAR_HADITH_SHARE_SEARCH(q,'checkResult');
+  if(window.MIMBAR_HADITH_SHARE_SEARCH)window.MIMBAR_HADITH_SHARE_SEARCH(q,'checkResult');if(window.MIMBAR_HADIS_MY_SEARCH)window.MIMBAR_HADIS_MY_SEARCH(q,'checkResult');
  }catch(e){out.innerHTML='<div class="panel"><b>Search could not be completed</b><p class="muted" style="font-size:12px">'+esc(e.name==='AbortError'?'A source search timed out. Please try a shorter phrase.':e.message)+' No verification result has been produced.</p></div>';}
  finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.originalText||'Identify Source';}}
 }
@@ -4459,7 +4461,7 @@ renderNotes();
  window.MIMBAR_JAKIM_SEARCH=searchLiveHadith;
  function queueLiveHadithLookup(segment){
   liveHadithState.queue.push(segment);clearTimeout(liveHadithState.timer);
-  liveHadithState.timer=setTimeout(()=>{const combined=liveHadithState.queue.splice(0).join(' ').slice(-700);if(combined){searchLiveHadith(combined);if(window.MIMBAR_HADITH_SHARE_SEARCH)window.MIMBAR_HADITH_SHARE_SEARCH(combined,'liveHadithAlerts');}},1800);
+  liveHadithState.timer=setTimeout(()=>{const combined=liveHadithState.queue.splice(0).join(' ').slice(-700);if(combined){searchLiveHadith(combined);if(window.MIMBAR_HADITH_SHARE_SEARCH)window.MIMBAR_HADITH_SHARE_SEARCH(combined,'liveHadithAlerts');if(window.MIMBAR_HADIS_MY_SEARCH)window.MIMBAR_HADIS_MY_SEARCH(combined,'liveHadithAlerts');}},1800);
  }
  function appendFinalSpeech(text){
    const incoming=String(text||'').trim();
@@ -4492,6 +4494,37 @@ renderNotes();
    renderLiveCandidates(liveFinalText);
    queueLiveHadithLookup(fresh);
  }
+
+ window.saveHadisMyKey=function(){
+  const value=String(document.getElementById('hadisMyApiKey')?.value||'').trim();
+  if(!/^HADIS_[A-Za-z0-9-]{20,}$/.test(value)){const st=document.getElementById('hadisMyKeyStatus');if(st)st.textContent='Invalid key format. Check your Hadis.my dashboard.';return;}
+  try{localStorage.setItem('mimbarHadisMyApiKey',value);const st=document.getElementById('hadisMyKeyStatus');if(st)st.textContent='API key saved in this browser. Automatic search is enabled.';const input=document.getElementById('hadisMyApiKey');if(input)input.value='';}catch(e){}
+ };
+ window.clearHadisMyKey=function(){try{localStorage.removeItem('mimbarHadisMyApiKey');}catch(e){}const st=document.getElementById('hadisMyKeyStatus');if(st)st.textContent='API key removed. Hadis.my automatic search is disabled.';};
+ window.MIMBAR_HADIS_MY_SEARCH=async function(raw,targetId='liveHadithAlerts'){
+  let key='';try{key=localStorage.getItem('mimbarHadisMyApiKey')||'';}catch(e){}
+  if(!key)return;const panel=document.getElementById(targetId);if(!panel)return;
+  const text=String(raw||'').trim();if(text.length<3)return;
+  const arabic=/[\u0600-\u06FF]/.test(text);
+  const q=text.replace(/\s+/g,' ').slice(0,100);
+  const url='https://service.hadis.my/api/v1/hadis/search?q='+encodeURIComponent(q)+'&lang='+(arabic?'arab':'all')+'&limit=8';
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  try{
+   const response=await fetch(url,{headers:{'X-API-Key':key,Accept:'application/json'},cache:'no-store'});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const payload=await response.json(),root=payload.data||payload;
+   const rows=Array.isArray(root.hadis)?root.hadis:Array.isArray(root.results)?root.results:Array.isArray(root.data)?root.data:[];
+   if(!rows.length)return;
+   const card=document.createElement('section');card.className='panel';card.style.cssText='margin:10px 0;padding:12px;border-left:3px solid #557c61';
+   card.innerHTML='<b>Hadis.my · API search</b><span class="tag" style="margin-left:8px">EXTERNAL CATALOGUE</span><p class="muted" style="font-size:10px">Candidates from Hadis.my. Confirm the full text, collection and grading in the original record.</p>'+rows.slice(0,5).map(r=>{
+    const collection=String(r.collection||r.kitab||'Hadith collection'),id=String(r.id||r.hadis_id||'');
+    const arab=String(r.arab||r.arabic||''),translation=String(r.melayu||r.terjemah||r.indonesia||r.translation||'');
+    const grade=String(r.grade||r.status||r.darjat||'Not supplied');
+    return '<article style="border-top:1px solid var(--line);padding:8px 0"><b>'+esc(collection)+'</b><p class="muted" style="font-size:11px">Reference ID: '+esc(id)+'</p>'+(arab?'<p dir="rtl" style="font-size:17px;line-height:1.9">'+esc(arab)+'</p>':'')+(translation?'<p style="font-size:12px">'+esc(translation)+'</p>':'')+'<small class="muted">Reported grade: '+esc(grade)+'</small><p><a target="_blank" rel="noopener" href="https://hadis.my/">Open Hadis.my to verify ↗</a></p></article>';
+   }).join('');
+   panel.prepend(card);while(panel.children.length>8)panel.lastElementChild.remove();
+  }catch(e){const st=document.getElementById('hadisMyKeyStatus');if(st)st.textContent='Hadis.my API request failed ('+e.message+'). Check key, quota or network policy.';console.warn('MIMBAR Hadis.my API:',e);}
+ };
  window.MIMBAR_REFRESH_LIVE_REFERENCES=()=>renderLiveCandidates(liveFinalText);
  // Shared entry point: microphone and uploaded-file transcripts use the same notes and reference workflow.
  window.appendFinalSpeech=appendFinalSpeech;
