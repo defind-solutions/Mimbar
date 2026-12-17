@@ -3648,6 +3648,10 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
   <button class="live-capture-primary" id="micBtn" onclick="toggleMic()"><span class="live-capture-icon">◉</span><span class="live-capture-button-copy"><strong>Begin Khutbah Capture</strong><small>Tap once to start live listening</small></span><span class="live-capture-arrow">→</span></button>
   <span class="live-capture-status" id="liveCaptureQuickStatus">Ready when you are</span>
  </div>
+ <div class="controlrow" style="margin-top:9px;display:flex;gap:8px;flex-wrap:wrap">
+  <button class="btn light" id="systemAudioBtn" type="button" onclick="toggleSystemAudioCapture()">▣ Capture device / tab audio</button>
+  <small class="muted" style="align-self:center">Where supported, choose a browser tab or screen and enable “Share audio”. Some mobile browsers only support microphone capture.</small>
+ </div>
  <div class="live-reading-grid" style="margin-top:14px">
   <section class="transcript live-reading-pane" id="liveTranscriptPane" aria-labelledby="liveTranscriptHeading">
    <div class="live-reading-heading"><b id="liveTranscriptHeading">Live Khutbah Notes · Bahasa Melayu</b><span class="tag" id="transcriptModeTag">READY</span></div>
@@ -3703,8 +3707,8 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
   <label for="sermonFileInput" class="btn light" style="display:inline-flex;align-items:center;cursor:pointer">＋ Choose audio or video file</label>
   <input id="sermonFileInput" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,video/x-m4v" style="display:none" onchange="mimbarSelectMediaFile(event)">
   <div id="sermonFileMeta" class="muted" style="font-size:11px;margin:10px 0">No file selected. Supported formats depend on your browser; MP3, WAV, M4A, MP4 and WebM are recommended.</div>
-  <video id="sermonVideoPreview" controls playsinline style="display:none;width:100%;max-height:240px;border-radius:14px;background:#18231d;margin:10px 0"></video>
-  <audio id="sermonAudioPreview" controls style="display:none;width:100%;margin:10px 0"></audio>
+  <video id="sermonVideoPreview" playsinline muted aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-10000px;top:-10000px"></video>
+  <audio id="sermonAudioPreview" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-10000px;top:-10000px"></audio>
   <div class="controlrow" style="margin-top:10px"><button class="btn" id="transcribeFileBtn" onclick="mimbarTranscribeFile()" disabled>Transcribe selected file</button><button class="btn ghost" onclick="mimbarClearMediaFile()">Clear file</button></div>
   <div style="height:8px;background:#e9eee8;border-radius:20px;overflow:hidden;margin-top:14px"><div id="fileTranscribeProgress" style="height:100%;width:0;background:#5d8a6b;transition:width .25s"></div></div>
   <p id="fileTranscribeStatus" role="status" class="muted" style="font-size:11px;margin:8px 0 0">Choose a file to begin. The first transcription downloads a multilingual Whisper Tiny model (approximately 75–150 MB, depending on browser/model files).</p>
@@ -4605,24 +4609,16 @@ renderNotes();
    catch(e){mimbarRecognition=null;mimbarSpeechStatus('Could not start browser live captions: '+(e.message||e),'Error');return false;}
  }
  window.toggleMic=async function(){
-   // A second tap must stop the MediaRecorder fallback as well as browser speech recognition.
-   if(fallbackRecording){
-     try{fallbackRecorder?.stop();}catch(e){
-       mimbarSpeechStatus('Could not stop the audio recording: '+(e.message||e),'Error');
-     }
-     return;
-   }
-   if(mimbarSpeechActive){mimbarStopSpeech();return;}
-   mimbarSpeechStatus('Starting microphone…','Starting');
-   // iOS Safari's SpeechRecognition implementation is unreliable for continuous capture.
-   // Prefer MediaRecorder on iPhone/iPad, then transcribe the saved recording locally with Whisper.
-   const isIOS=/iphone|ipad|ipod/i.test((navigator.userAgent||'')+' '+(navigator.platform||''));
-   if(!isIOS&&mimbarStartSpeech())return;
-   if(typeof startFallbackRecording==='function'){
-     await startFallbackRecording();
-     return;
-   }
-   mimbarSpeechStatus('This browser cannot start microphone recording. Check microphone permission or upload an audio file instead.','Error');
+   const engine=window.MIMBAR_LIVE_LOCAL;
+   if(!engine){mimbarSpeechStatus('Local live transcription engine is still loading. Please retry.','Error');return;}
+   if(engine.active){await engine.stop();return;}
+   await engine.start('microphone');
+ };
+ window.toggleSystemAudioCapture=async function(){
+   const engine=window.MIMBAR_LIVE_LOCAL;
+   if(!engine){mimbarSpeechStatus('Local live transcription engine is still loading. Please retry.','Error');return;}
+   if(engine.active){await engine.stop();return;}
+   await engine.start('system');
  };
  window.saveLiveSession=async function(){
    const cloud=document.getElementById('cloudSaveState');
@@ -6077,7 +6073,7 @@ console.info("MIMBAR Firebase connected", {
  
  // Local streaming microphone transcription. Audio is processed in short overlapping
  // windows on-device; no browser SpeechRecognition or paid speech API is used.
- const liveLocal={active:false,stream:null,ctx:null,source:null,processor:null,silent:null,
+ const liveLocal={active:false,mode:'microphone',stream:null,ctx:null,source:null,processor:null,silent:null,
    samples:[],sampleCount:0,processing:false,stopRequested:false,lastWords:[]};
  function liveStatus(message,state){
    const el=$('micStatus');if(el)el.textContent=message;
@@ -6142,20 +6138,30 @@ console.info("MIMBAR Firebase connected", {
    try{if(liveLocal.ctx)await liveLocal.ctx.close();}catch(e){}
    liveLocal.stream=null;liveLocal.ctx=null;liveLocal.source=null;liveLocal.processor=null;liveLocal.silent=null;
    liveLocal.samples=[];liveLocal.sampleCount=0;liveStatus('Live capture stopped. Your transcript remains on this page.','Ready');
+   const systemBtn=$('systemAudioBtn');if(systemBtn)systemBtn.textContent='▣ Capture device / tab audio';
    const btn=$('micBtn');if(btn){const copy=btn.querySelector('.live-capture-button-copy strong');if(copy)copy.textContent='Begin Live Capture';}
  }
- liveLocal.start=async function(){
+ liveLocal.start=async function(mode='microphone'){
    if(liveLocal.active)return;
-   if(!navigator.mediaDevices?.getUserMedia){liveStatus('Microphone access requires HTTPS and a supported browser.','Error');return;}
+   if(!navigator.mediaDevices){liveStatus('Media capture requires HTTPS and a supported browser.','Error');return;}
    try{
-     liveStatus('Requesting microphone permission…','Starting');
-     liveLocal.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+     liveLocal.mode=mode;
+     if(mode==='system'){
+       if(!navigator.mediaDevices.getDisplayMedia)throw new Error('This browser does not support tab/device audio capture. Use a supported desktop browser, or use microphone capture.');
+       liveStatus('Choose the tab or screen playing the khutbah, then enable Share audio in the browser dialog…','Starting');
+       liveLocal.stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+       if(!liveLocal.stream.getAudioTracks().length)throw new Error('No shared audio track was provided. Select a browser tab and enable Share audio. Some mobile browsers do not offer system audio.');
+     }else{
+       if(!navigator.mediaDevices.getUserMedia)throw new Error('Microphone access is unavailable in this browser.');
+       liveStatus('Requesting microphone permission…','Starting');
+       liveLocal.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+     }
      liveStatus('Loading local Whisper model. First use downloads approximately 75–150 MB…','Loading model');
      await loadWhisper();
      const Ctx=window.AudioContext||window.webkitAudioContext;
      if(!Ctx)throw new Error('Web Audio is not supported by this browser.');
      liveLocal.ctx=new Ctx();await liveLocal.ctx.resume();
-     liveLocal.source=liveLocal.ctx.createMediaStreamSource(liveLocal.stream);
+     liveLocal.source=liveLocal.ctx.createMediaStreamSource(new MediaStream(liveLocal.stream.getAudioTracks()));
      liveLocal.processor=liveLocal.ctx.createScriptProcessor(4096,1,1);
      liveLocal.silent=liveLocal.ctx.createGain();liveLocal.silent.gain.value=0;
      liveLocal.processor.onaudioprocess=e=>{
@@ -6169,7 +6175,8 @@ console.info("MIMBAR Firebase connected", {
      };
      liveLocal.source.connect(liveLocal.processor);liveLocal.processor.connect(liveLocal.silent);liveLocal.silent.connect(liveLocal.ctx.destination);
      liveLocal.active=true;liveLocal.stopRequested=false;liveLocal.lastWords=[];
-     liveStatus('Listening. Captions will appear as each short audio segment is processed on this device.','Listening');
+     liveStatus((mode==='system'?'Capturing shared tab/device audio.':'Listening to microphone.')+' Captions are transcribed locally in short segments on this device.','Listening');
+     const systemBtn=$('systemAudioBtn');if(systemBtn)systemBtn.textContent=mode==='system'?'■ Stop device audio capture':'▣ Capture device / tab audio';
    }catch(e){
      console.error('MIMBAR live capture start:',e);
      liveStatus('Could not start live capture: '+(e.message||e)+'. Check site microphone permission and use HTTPS.','Error');
