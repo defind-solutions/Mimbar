@@ -172,6 +172,19 @@ SEED_EVENTS = [
         "verificationStatus": "official-event-detail"
     },
     {
+        "id": "mod-munajat-20261231", "contentType": "event", "published": True,
+        "title": "Majlis Munajat, Membaca Surah Yaa Siin dan Tahlil",
+        "eventDate": "2026-12-31", "endDate": "2026-12-31",
+        "time": "8:30 am – 10:00 am", "startTime": "08:30", "endTime": "10:00",
+        "venue": "Surau Kementerian Pembangunan",
+        "organiser": "Kementerian Pembangunan Negara Brunei Darussalam",
+        "sourceName": "Kementerian Pembangunan — official event calendar",
+        "sourceUrl": "https://www.mod.gov.bn/events/2026-12-31/",
+        "description": "Official Ministry of Development calendar explicitly lists Majlis Munajat on 31 December 2026, 8:30 am–10:00 am at Surau Kementerian Pembangunan.",
+        "sourceTier": "official-government-calendar",
+        "verificationStatus": "official-calendar-listing"
+    },
+    {
         "id": "mora-belia-masjid-prihatin-20261206", "contentType": "event", "published": True,
         "title": "Majlis Perasmian Program Belia Masjid Prihatin 4.0: Tahaddu Tahabbu Edisi Khas 2026",
         "eventDate": "2026-12-06",
