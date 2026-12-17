@@ -357,6 +357,28 @@ def has_only_past_explicit_gregorian_dates(text):
             continue
     return bool(explicit) and not any(day >= TODAY for day in explicit)
 
+def has_stale_year_without_explicit_future_event_date(text):
+    """Suppress inferred future years when OCR also exposes only historical Gregorian years.
+
+    OCR often flattens a poster containing an old multi-week schedule. A nearby
+    day/month fragment can otherwise be rolled into the next year even though the
+    poster's explicit year proves the programme is historical. An explicit future
+    Gregorian event date remains eligible.
+    """
+    value = text or ""
+    years = [int(y) for y in re.findall(r"\\b(20\\d{2})\\b", value)]
+    if not any(year < TODAY.year for year in years):
+        return False
+    for match in DATE_RE.finditer(value):
+        raw = next((part for part in match.groups() if part), "")
+        if not re.search(r"20\\d{2}", raw):
+            continue
+        parsed = date_value(raw)
+        if parsed and parsed >= TODAY:
+            return False
+    return True
+
+
 def has_stale_or_malformed_adjacent_year(source, match_end):
     """Do not infer a future year when an explicit year follows after poster punctuation.
 
@@ -818,6 +840,11 @@ def main():
                 # Inspect cue-qualified historical dates too, so old announcements
                 # are not misleadingly counted as messages with no date at all.
                 detected_dates=extract_dates(post_text,include_out_of_window=True)
+                if has_stale_year_without_explicit_future_event_date(post_text):
+                    stats["telegramPostsRejectedPastOrOutsideWindow"]+=1
+                    if stats["telegramPostsRejectedPastOrOutsideWindow"] <= 20:
+                        print("Telegram OCR contains stale Gregorian year(s) without an explicit future event date; inferred dates suppressed:",channel)
+                    continue
                 if has_only_past_explicit_gregorian_dates(post_text):
                     stats["telegramPostsRejectedPastOrOutsideWindow"]+=1
                     if stats["telegramPostsRejectedPastOrOutsideWindow"] <= 12:
