@@ -73,6 +73,16 @@ class TelegramPosterParserTests(unittest.TestCase):
         poster = "Poster lama 7 Mac 2025. Program baharu akan berlangsung 9 Mac 2027 di Masjid Jangsak."
         self.assertFalse(has_stale_year_without_explicit_future_event_date(poster))
 
+    def test_suppresses_malay_m_suffix_historical_year(self):
+        from collect_public_social_events import has_stale_year_without_explicit_future_event_date
+        poster = "Jadual kuliah 7 Mac 2025M Masjid Kampong Tanah Jambu. Siri seterusnya 9 Mac."
+        self.assertTrue(has_stale_year_without_explicit_future_event_date(poster))
+
+    def test_allows_explicit_future_m_suffix_year_with_historical_reference(self):
+        from collect_public_social_events import has_stale_year_without_explicit_future_event_date
+        poster = "Poster lama 7 Mac 2025M. Program baharu 9 Mac 2027M di Masjid Jangsak."
+        self.assertFalse(has_stale_year_without_explicit_future_event_date(poster))
+
     def test_rejects_unreadable_ocr_title(self):
         from collect_public_social_events import is_readable_event_title
         self.assertFalse(is_readable_event_title("Info Mj jk as a Hem k ait PNS Yt Ta Re ial"))
