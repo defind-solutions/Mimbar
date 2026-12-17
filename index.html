@@ -4383,12 +4383,12 @@ renderNotes();
    .replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim();
   const stop=new Set(('the and are was were for with that this then whoever his her him them from into will what which allah messenger sake to a an in on by as is it '+
    'حدثنا حدثني حدثتني حدثني اخبرنا اخبرني اخبره اخبرهم سمعت سمعنا عن من في على الى الي قال قالت قالوا يقول يقولون رواه حدث به بهذا بهذا الحديث رسول الله صلى صلي عليه وسلم رضي رضى عنه عنها ان انا هو هي هم هذا هذه ذلك تلك كان كانت يكون تكون ابو بن ابن بنت ام '+
-   'و وبه ثم اما اما بعد').split(/\\s+/));
+   'و وبه ثم اما اما بعد').split(/\s+/));
   const words=v=>normText(v).split(' ').filter(w=>w.length>2&&!stop.has(w));
   const allWords=[...new Set(words(raw))];
   // Long Arabic quotations often begin with an isnad (chain of narrators).
   // Prefer distinctive words near the end, where the actual matn commonly appears.
-  const isArabic=/[\\u0600-\\u06FF]/.test(raw);
+  const isArabic=/[\u0600-\u06FF]/.test(raw);
   const queryWords=(isArabic?allWords.slice(-14):allWords).slice(0,18);
   const query=queryWords.slice(0,10).join(' ');
   if(query.length<3)return;
