@@ -4092,6 +4092,7 @@ async function checkQuote(){
   // If browser CORS policy blocks portal reading, the in-app result still offers
   // the exact JAKIM search URL rather than reporting a false negative.
   if(window.MIMBAR_JAKIM_SEARCH)window.MIMBAR_JAKIM_SEARCH(q,'checkResult',null);
+  if(window.MIMBAR_HADITH_SHARE_SEARCH)window.MIMBAR_HADITH_SHARE_SEARCH(q,'checkResult');
  }catch(e){out.innerHTML='<div class="panel"><b>Search could not be completed</b><p class="muted" style="font-size:12px">'+esc(e.name==='AbortError'?'A source search timed out. Please try a shorter phrase.':e.message)+' No verification result has been produced.</p></div>';}
  finally{if(btn){btn.disabled=false;btn.textContent=btn.dataset.originalText||'Identify Source';}}
 }
@@ -4369,10 +4370,71 @@ renderNotes();
    console.warn('MIMBAR JAKIM indexed lookup:',error);
   }
  }
+ // Additional broad Hadith discovery source: HadithShare API, which attributes its records to HadeethEnc.
+ // This is a candidate index, not JAKIM and not a substitute for checking the original record.
+ window.MIMBAR_HADITH_SHARE_SEARCH=async function(segment,targetPanelId='checkResult'){
+  const raw=String(segment||'').trim();
+  if(raw.length<3)return;
+  const panel=document.getElementById(targetPanelId);if(!panel)return;
+  const normText=v=>String(v||'').toLocaleLowerCase().normalize('NFKC')
+   .replace(/[\\u064B-\\u065F\\u0670\\u0640\\u06D6-\\u06ED]/g,'')
+   .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+   .replace(/[^\\p{L}\\p{N}]+/gu,' ').replace(/\\s+/g,' ').trim();
+  const stop=new Set('the and are was were for with that this then whoever his her him them from into will what which allah messenger sake to a an in on by as is it'.split(' '));
+  const words=v=>normText(v).split(' ').filter(w=>w.length>2&&!stop.has(w));
+  const queryWords=[...new Set(words(raw))].slice(0,18);
+  const query=queryWords.slice(0,10).join(' ');
+  if(query.length<3)return;
+  const key='mimbar-hadithshare:'+targetPanelId+':'+normText(raw).slice(0,160);
+  window.__mimbarHadithShareSeen=window.__mimbarHadithShareSeen||new Set();
+  if(window.__mimbarHadithShareSeen.has(key))return;
+  window.__mimbarHadithShareSeen.add(key);
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const status=targetPanelId==='checkResult'?null:document.getElementById('liveHadithStatus');
+  if(status)status.textContent='Searching the HadeethEnc translated-Hadith catalogue…';
+  try{
+   const url='https://hadithshare.com/api/v1/search?q='+encodeURIComponent(query)+'&per_page=8';
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+   let response;try{response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit',headers:{Accept:'application/json'},signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timer);}
+   if(!response.ok)throw new Error('Hadith catalogue returned HTTP '+response.status);
+   const payload=await response.json();
+   let rows=Array.isArray(payload.data)?payload.data:Array.isArray(payload.data?.data)?payload.data.data:Array.isArray(payload.results)?payload.results:[];
+   const scoreText=text=>{
+    const set=new Set(words(text));const hits=queryWords.filter(w=>set.has(w)).length;
+    return {hits,score:queryWords.length?hits/queryWords.length:0};
+   };
+   rows=rows.map(r=>{
+    const en=r.translations?.en||{},id=r.translations?.id||{},ar=r.arabic||{};
+    const candidates=[ar.full,ar.text,en.full,en.text,id.full,id.text].filter(Boolean).map(t=>({text:t,...scoreText(t)})).sort((a,b)=>b.score-a.score);
+    return {...r,_best:candidates[0]||{score:0,hits:0},_en:en,_id:id,_ar:ar};
+   }).filter(r=>r._best.hits>=3&&r._best.score>=0.38)
+    .sort((a,b)=>b._best.score-a._best.score).slice(0,5);
+   if(!rows.length){
+    if(status)status.textContent='No close candidate was returned by the HadeethEnc catalogue. This does not prove a narration is fabricated.';
+    return;
+   }
+   if(status)status.textContent='HadeethEnc catalogue returned '+rows.length+' possible match(es). Check the full source and wording.';
+   const article=document.createElement('section');article.className='panel';article.style.cssText='margin:12px 0;border-left:3px solid #829d87;padding:12px';
+   article.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b>HadeethEnc · expanded Hadith search</b><span class="tag">EXTERNAL CATALOGUE</span></div><p class="muted" style="font-size:11px;margin:5px 0">Discovery via HadithShare’s free public API. This is not a JAKIM portal result; candidates require source verification.</p>'+rows.map(r=>{
+    const title=r._en.title||r._id.title||r._ar.title||'Hadith candidate';
+    const text=r._en.full||r._en.text||r._id.full||r._id.text||'';
+    const arabic=r._ar.full||r._ar.text||'';
+    const grade=r._en.grade||r.source?.grade||r.grade||'Grade not supplied';
+    const gradeSource=r.source?.name||'Source not identified';
+    const sourceUrl=r.source?.hadeethenc_url||r.source?.url||r.url||'';
+    const cardUrl=r.url||'';
+    return '<div style="border-top:1px solid #e4e9e3;padding:9px 0"><b>'+esc(title)+'</b>'+(text?'<p style="font-size:12px;margin:6px 0">'+esc(text.slice(0,520))+'</p>':'')+(arabic?'<details><summary>Original Arabic</summary><div class="arabic" style="margin:8px 0">'+esc(arabic)+'</div></details>':'')+'<small class="muted">Reported grade: '+esc(grade)+' · Source: '+esc(gradeSource)+'</small><p class="muted" style="font-size:10px;margin:5px 0">Text similarity: '+Math.round(r._best.score*100)+'%</p>'+(sourceUrl?'<a class="mt-link" target="_blank" rel="noopener" href="'+esc(sourceUrl)+'">Open HadeethEnc source ↗</a>':'')+(cardUrl?'<span> · </span><a class="mt-link" target="_blank" rel="noopener" href="'+esc(cardUrl)+'">HadithShare record ↗</a>':'')+'</div>';
+   }).join('');
+   panel.appendChild(article);
+  }catch(error){
+   if(status)status.textContent='Expanded Hadith catalogue unavailable right now. The local reference result remains separate.';
+   console.warn('MIMBAR HadeethEnc catalogue lookup:',error);
+  }
+ };
  window.MIMBAR_JAKIM_SEARCH=searchLiveHadith;
  function queueLiveHadithLookup(segment){
   liveHadithState.queue.push(segment);clearTimeout(liveHadithState.timer);
-  liveHadithState.timer=setTimeout(()=>{const combined=liveHadithState.queue.splice(0).join(' ').slice(-700);if(combined)searchLiveHadith(combined);},1800);
+  liveHadithState.timer=setTimeout(()=>{const combined=liveHadithState.queue.splice(0).join(' ').slice(-700);if(combined){searchLiveHadith(combined);if(window.MIMBAR_HADITH_SHARE_SEARCH)window.MIMBAR_HADITH_SHARE_SEARCH(combined,'liveHadithAlerts');}},1800);
  }
  function appendFinalSpeech(text){
    const incoming=String(text||'').trim();
