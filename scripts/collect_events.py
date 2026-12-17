@@ -471,7 +471,7 @@ def event_is_expired(event, now=None):
         if not value:
             return None
         raw = str(value).strip().lower()
-        m = re.search(r"(?<!\\d)(\\d{1,2})[:.](\\d{2})\\s*(pagi|petang|malam|am|pm)?", raw)
+        m = re.search(r"(?<!\d)(\d{1,2})[:.](\d{2})\s*(pagi|petang|malam|am|pm)?", raw)
         if not m:
             return None
         hour, minute = int(m.group(1)), int(m.group(2))
@@ -482,8 +482,6 @@ def event_is_expired(event, now=None):
             hour += 12
         elif meridiem in ("pagi", "am") and hour == 12:
             hour = 0
-        elif meridiem is None and hour > 12:
-            return None
         return dt.time(hour, minute)
 
     start = parse_clock(event.get("startTime")) or parse_clock(event.get("time"))
