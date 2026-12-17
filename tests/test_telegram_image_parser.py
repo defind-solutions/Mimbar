@@ -73,6 +73,12 @@ class TelegramPosterParserTests(unittest.TestCase):
         poster = "Poster lama 7 Mac 2025. Program baharu akan berlangsung 9 Mac 2027 di Masjid Jangsak."
         self.assertFalse(has_stale_year_without_explicit_future_event_date(poster))
 
+    def test_rejects_unreadable_ocr_title(self):
+        from collect_public_social_events import is_readable_event_title
+        self.assertFalse(is_readable_event_title("Info Mj jk as a Hem k ait PNS Yt Ta Re ial"))
+        self.assertFalse(is_readable_event_title("D) IA YL fh dy ita a2 Jumaat Gr Se Neen SS"))
+        self.assertTrue(is_readable_event_title("Kuliah Maghrib Perdana Asas Fardhu Ain"))
+
     def test_ocr_batch_respects_global_and_per_channel_budgets(self):
         self.assertEqual(telegram_ocr_batch_limit(100, 20, 3), 3)
         self.assertEqual(telegram_ocr_batch_limit(2, 20, 3), 2)
