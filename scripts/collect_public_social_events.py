@@ -366,7 +366,7 @@ def has_stale_year_without_explicit_future_event_date(text):
     Gregorian event date remains eligible.
     """
     value = text or ""
-    years = [int(y) for y in re.findall(r"\b(20\d{2})(?=M?\b)", value, re.I)]
+    years = [int(y) for y in re.findall(r"\b(1[0-9]{3}|20\d{2})(?=M?\b)", value, re.I)]
     if not any(year < TODAY.year for year in years):
         return False
     for match in DATE_RE.finditer(value):
@@ -377,6 +377,19 @@ def has_stale_year_without_explicit_future_event_date(text):
         if parsed and parsed >= TODAY:
             return False
     return True
+
+
+def has_hijri_month_without_explicit_gregorian_year(text):
+    """Do not infer a Gregorian year from a yearless date paired with Hijri month context."""
+    value = text or ""
+    hijri_month = re.search(
+        r"\b(?:muharram|safar|rabi(?:ul|‘ul|')?(?:awal|akhir)|"
+        r"jamadil(?:awal|akhir)|rejab|syaaban|shaaban|ramadhan|ramadan|"
+        r"syawal|zulkaedah|zulhijjah)\b", value, re.I
+    )
+    if not hijri_month:
+        return False
+    return not re.search(r"\b20\d{2}M?\b", value, re.I)
 
 
 def has_stale_or_malformed_adjacent_year(source, match_end):
@@ -502,7 +515,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in (social.get("sources",[])+individual_social.get("sources",[])) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramPostsRejectedForeignPlace":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"telegramPosterImagesDiscovered":0,"telegramPosterOcrAttempts":0,"telegramPosterOcrImagesRead":0,"telegramPosterOcrErrors":0,"telegramPosterOcrBudgetExhausted":0,"telegramPostsRejectedUnreadableTitle":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramPostsRejectedForeignPlace":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"telegramPosterImagesDiscovered":0,"telegramPosterOcrAttempts":0,"telegramPosterOcrImagesRead":0,"telegramPosterOcrErrors":0,"telegramPosterOcrBudgetExhausted":0,"telegramPostsRejectedUnreadableTitle":0,"telegramPostsRejectedAmbiguousHijriDate":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -857,6 +870,13 @@ def main():
                 if not brunei_places.search(post_text) and not any(rx.search(post_text) for rx in brunei_mosque_names):
                     stats["telegramPostsRejectedNonBrunei"]+=1
                     continue
+                # A yearless Gregorian date paired with a Hijri month is ambiguous:
+                # do not roll it into the next Gregorian year (e.g. "1 Jun / 6 Ramadhan").
+                if has_hijri_month_without_explicit_gregorian_year(post_text):
+                    stats["telegramPostsRejectedAmbiguousHijriDate"] += 1
+                    if stats["telegramPostsRejectedAmbiguousHijriDate"] <= 12:
+                        print("Telegram date suppressed: Hijri month present without an explicit Gregorian year:", channel)
+                    continue
                 # Inspect cue-qualified historical dates too, so old announcements
                 # are not misleadingly counted as messages with no date at all.
                 detected_dates=extract_dates(post_text,include_out_of_window=True)
@@ -1018,7 +1038,7 @@ def main():
              "note":"Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."}
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("MIMBAR public social discovery:",json.dumps(stats))
-    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPagesRead","telegramPageMessageIdCount","telegramPaginationStopEmptyPage","telegramPaginationStopMissingIds","telegramPaginationStopDuplicatePage","telegramPaginationStopPageCap","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedForeignPlace","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsRejectedForeignVenue","telegramPostsRejectedMissingPermalink","telegramPostsAccepted","telegramEventsFound","telegramPosterImagesDiscovered","telegramPosterOcrAttempts","telegramPosterOcrImagesRead","telegramPosterOcrErrors","telegramPosterOcrBudgetExhausted")}))
+    print("Telegram extraction funnel:",json.dumps({k:stats[k] for k in ("telegramChannelsRead","telegramPagesRead","telegramPageMessageIdCount","telegramPaginationStopEmptyPage","telegramPaginationStopMissingIds","telegramPaginationStopDuplicatePage","telegramPaginationStopPageCap","telegramPostsRead","telegramPostsRejectedNoEventTerms","telegramPostsWithEventTerms","telegramPostsRejectedNonBrunei","telegramPostsRejectedForeignPlace","telegramPostsRejectedNoDate","telegramPostsWithDates","telegramPostsRejectedPastOrOutsideWindow","telegramPostsRejectedForeignVenue","telegramPostsRejectedMissingPermalink","telegramPostsAccepted","telegramEventsFound","telegramPostsRejectedAmbiguousHijriDate","telegramPosterImagesDiscovered","telegramPosterOcrAttempts","telegramPosterOcrImagesRead","telegramPosterOcrErrors","telegramPosterOcrBudgetExhausted")}))
     print("Wrote",len(events),"dated public social event candidate(s).")
 
 if __name__=="__main__":main()
