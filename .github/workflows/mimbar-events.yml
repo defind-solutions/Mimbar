@@ -27,6 +27,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test official event expiry
+        run: python tests/test_official_event_expiry.py -v
       - name: Collect dated official Brunei event announcements
         run: python scripts/collect_events.py
       - name: Publish event feed
