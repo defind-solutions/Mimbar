@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "scripts/collect_events.py"
+      - "scripts/event_status.py"
+      - "tests/test_official_event_expiry.py"
       - ".github/workflows/mimbar-events.yml"
   schedule:
     - cron: "17 * * * *"
