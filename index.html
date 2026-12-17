@@ -4390,15 +4390,26 @@ renderNotes();
   if(window.__mimbarHadithShareSeen.has(key))return;
   window.__mimbarHadithShareSeen.add(key);
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const status=targetPanelId==='checkResult'?null:document.getElementById('liveHadithStatus');
-  if(status)status.textContent='Searching the HadeethEnc translated-Hadith catalogue…';
+  let status=targetPanelId==='checkResult'?null:document.getElementById('liveHadithStatus');
+  let diagnostic=document.getElementById('hadithShareSearchStatus');
+  if(targetPanelId==='checkResult'){
+   diagnostic=document.createElement('div');diagnostic.id='hadithShareSearchStatus';diagnostic.className='panel';
+   diagnostic.style.cssText='margin:10px 0;padding:12px;font-size:12px;border-left:3px solid #829d87';
+   diagnostic.textContent='Searching the external HadeethEnc catalogue via HadithShare…';
+   panel.appendChild(diagnostic);
+  }else if(status)status.textContent='Searching the external HadeethEnc catalogue via HadithShare…';
+  const report=message=>{if(diagnostic)diagnostic.textContent=message;if(status)status.textContent=message;};
   try{
    const url='https://hadithshare.com/api/v1/search?q='+encodeURIComponent(query)+'&per_page=8';
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
    let response;try{response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit',headers:{Accept:'application/json'},signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timer);}
    if(!response.ok)throw new Error('Hadith catalogue returned HTTP '+response.status);
    const payload=await response.json();
-   let rows=Array.isArray(payload.data)?payload.data:Array.isArray(payload.data?.data)?payload.data.data:Array.isArray(payload.results)?payload.results:[];
+   let rows=Array.isArray(payload.data)?payload.data:
+    Array.isArray(payload.data?.data)?payload.data.data:
+    Array.isArray(payload.data?.items)?payload.data.items:
+    Array.isArray(payload.results)?payload.results:
+    Array.isArray(payload.items)?payload.items:[];
    const scoreText=text=>{
     const set=new Set(words(text));const hits=queryWords.filter(w=>set.has(w)).length;
     return {hits,score:queryWords.length?hits/queryWords.length:0};
@@ -4410,10 +4421,10 @@ renderNotes();
    }).filter(r=>r._best.hits>=3&&r._best.score>=0.38)
     .sort((a,b)=>b._best.score-a._best.score).slice(0,5);
    if(!rows.length){
-    if(status)status.textContent='No close candidate was returned by the HadeethEnc catalogue. This does not prove a narration is fabricated.';
+    report('External catalogue responded, but no close candidate was found for this wording. This does not prove the narration is fabricated. Try a shorter phrase or the Arabic wording.');
     return;
    }
-   if(status)status.textContent='HadeethEnc catalogue returned '+rows.length+' possible match(es). Check the full source and wording.';
+   report('HadeethEnc catalogue returned '+rows.length+' possible match(es). Check the full source and wording.');
    const article=document.createElement('section');article.className='panel';article.style.cssText='margin:12px 0;border-left:3px solid #829d87;padding:12px';
    article.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b>HadeethEnc · expanded Hadith search</b><span class="tag">EXTERNAL CATALOGUE</span></div><p class="muted" style="font-size:11px;margin:5px 0">Discovery via HadithShare’s free public API. This is not a JAKIM portal result; candidates require source verification.</p>'+rows.map(r=>{
     const title=r._en.title||r._id.title||r._ar.title||'Hadith candidate';
@@ -4427,7 +4438,10 @@ renderNotes();
    }).join('');
    panel.appendChild(article);
   }catch(error){
-   if(status)status.textContent='Expanded Hadith catalogue unavailable right now. The local reference result remains separate.';
+   const reason=error?.name==='AbortError'?'The request timed out.':
+    (error instanceof TypeError?'The browser could not reach the API (possibly a network or CORS restriction).':
+     (error?.message||'Unknown request error.'));
+   report('External HadeethEnc search failed: '+reason+' Local-index results are separate; this is not a Hadith authenticity verdict.');
    console.warn('MIMBAR HadeethEnc catalogue lookup:',error);
   }
  };
