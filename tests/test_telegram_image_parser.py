@@ -83,6 +83,21 @@ class TelegramPosterParserTests(unittest.TestCase):
         poster = "Poster lama 7 Mac 2025M. Program baharu 9 Mac 2027M di Masjid Jangsak."
         self.assertFalse(has_stale_year_without_explicit_future_event_date(poster))
 
+    def test_rejects_yearless_gregorian_date_paired_with_hijri_month(self):
+        from collect_public_social_events import has_hijri_month_without_explicit_gregorian_year
+        text = "Program sepanjang Ramadhan: 1hb Jun / 6 Ramadhan. Kuliah Ramadhan di Masjid Hassanal Bolkiah Pekan Tutong."
+        self.assertTrue(has_hijri_month_without_explicit_gregorian_year(text))
+
+    def test_allows_hijri_month_when_gregorian_year_is_explicit(self):
+        from collect_public_social_events import has_hijri_month_without_explicit_gregorian_year
+        text = "Program 1 Mac 2027 / 6 Ramadhan 1448H di Masjid Universiti."
+        self.assertFalse(has_hijri_month_without_explicit_gregorian_year(text))
+
+    def test_rejects_historical_gregorian_year_outside_2000s(self):
+        from collect_public_social_events import has_stale_year_without_explicit_future_event_date
+        text = "Pada 29 Mei 1453, Konstantinopel ditawan. Kuliah Masjid berlangsung 29 Mei."
+        self.assertTrue(has_stale_year_without_explicit_future_event_date(text))
+
     def test_rejects_unreadable_ocr_title(self):
         from collect_public_social_events import is_readable_event_title
         self.assertFalse(is_readable_event_title("Info Mj jk as a Hem k ait PNS Yt Ta Re ial"))
