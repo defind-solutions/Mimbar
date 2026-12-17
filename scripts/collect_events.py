@@ -264,6 +264,8 @@ SEED_EVENTS = [
                 "https://ubd.edu.bn/tribe-events/list/?tribe-bar-date=2027-06-01"
                 if day <= "2027-08-13" else
                 "https://ubd.edu.bn/tribe-events/category/special-event/list/?tribe-bar-date=2027-06-09"
+                if day <= "2027-10-29" else
+                "https://ubd.edu.bn/tribe-events/category/special-event/list/?tribe-bar-date=2027-10-17"
             ),
             "description": f"Quranic Journey; {day} occurrence explicitly displayed on UBD's official events calendar.",
             "sourceTier": "official-university-calendar",
@@ -281,6 +283,9 @@ SEED_EVENTS = [
             "2027-08-13", "2027-08-20",
             "2027-09-03", "2027-09-10", "2027-09-17", "2027-09-24",
             "2027-10-01", "2027-10-08", "2027-10-15", "2027-10-22", "2027-10-29",
+            "2027-11-05", "2027-11-12", "2027-11-19", "2027-11-26",
+            "2027-12-03", "2027-12-10", "2027-12-17", "2027-12-24", "2027-12-31",
+            "2028-01-07",
         )
     ],
 
