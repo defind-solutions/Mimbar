@@ -366,7 +366,7 @@ def has_stale_year_without_explicit_future_event_date(text):
     Gregorian event date remains eligible.
     """
     value = text or ""
-    years = [int(y) for y in re.findall(r"\b(20\d{2})\b", value)]
+    years = [int(y) for y in re.findall(r"\b(20\d{2})(?=M?\b)", value, re.I)]
     if not any(year < TODAY.year for year in years):
         return False
     for match in DATE_RE.finditer(value):
