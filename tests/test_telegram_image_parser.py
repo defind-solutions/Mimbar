@@ -117,6 +117,11 @@ class TelegramPosterParserTests(unittest.TestCase):
         self.assertEqual(ordered[1]["text"], "Kuliah Maghrib")
         self.assertEqual(ordered[2]["text"], "")
 
+    def test_message_priority_normalizes_repeated_whitespace(self):
+        normal = {"text": "Majlis ilmu akan berlangsung pada 20 Disember", "photo_urls": ["a"]}
+        spaced = {"text": "Majlis   ilmu akan berlangsung pada 20 Disember", "photo_urls": ["b"]}
+        self.assertEqual(telegram_message_priority(spaced), telegram_message_priority(normal))
+
     def test_ocr_batch_respects_global_and_per_channel_budgets(self):
         self.assertEqual(telegram_ocr_batch_limit(100, 20, 3), 3)
         self.assertEqual(telegram_ocr_batch_limit(2, 20, 3), 2)
