@@ -36,6 +36,16 @@ class OfficialEventExpiryTests(unittest.TestCase):
         event = {"eventDate": "2026-12-17", "allDay": True}
         self.assertFalse(event_is_expired(event, self.at(23, 59)))
 
+    def test_24_hour_clock_start_time_is_parsed(self):
+        event = {"eventDate": "2026-12-17", "startTime": "13:30"}
+        self.assertFalse(event_is_expired(event, self.at(13, 29)))
+        self.assertTrue(event_is_expired(event, self.at(13, 30)))
+
+    def test_24_hour_clock_end_time_is_parsed(self):
+        event = {"eventDate": "2026-12-17", "startTime": "13:00", "endTime": "15:30"}
+        self.assertFalse(event_is_expired(event, self.at(15, 29)))
+        self.assertTrue(event_is_expired(event, self.at(15, 30)))
+
     def test_previous_day_event_is_expired(self):
         event = {"eventDate": "2026-12-16", "startTime": "08:30"}
         self.assertTrue(event_is_expired(event, self.at(9)))
