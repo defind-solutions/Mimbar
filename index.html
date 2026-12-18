@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ms">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#103d2d">
-<meta name="mimbar-build" content="v142-jakim-manual-crosscheck-and-mobile-click-fix">
+<meta name="mimbar-build" content="v143-malay-primary-language">
 <meta name="description" content="MIMBAR — an independent Islamic knowledge companion to listen, learn and explore with traceable references.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3495,7 +3495,7 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
  </nav><div class="sidefoot"><div class="independent"><b>Independent platform</b>Official information sources. Better user experience. MIMBAR is not affiliated with or endorsed by any institution.</div></div>
 </aside>
 <main>
- <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt active" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt" id="langMS" onclick="setLanguage('ms')">BM</button></div><button type="button" class="notification-button" id="mimbarNotificationTest" onclick="window.mimbarOpenNotificationSettings && window.mimbarOpenNotificationSettings()" aria-label="Notification settings" title="Notification settings"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button><button class="avatar" onclick="go('saved')">M</button></div></header>
+ <header class="topbar"><div class="crumb" id="crumb">Your Islamic knowledge companion</div><div class="topright"><button class="chip help-trigger" onclick="openHelpModal()" aria-label="Open Help and Information">Help & Info</button><button class="install-btn" id="installBtn" hidden>＋ Install</button><div class="langswitch" role="group" aria-label="App language"><button class="langopt" id="langEN" onclick="setLanguage('en')">EN</button><button class="langopt active" id="langMS" onclick="setLanguage('ms')">BM</button></div><button type="button" class="notification-button" id="mimbarNotificationTest" onclick="window.mimbarOpenNotificationSettings && window.mimbarOpenNotificationSettings()" aria-label="Notification settings" title="Notification settings"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button><button class="avatar" onclick="go('saved')">M</button></div></header>
 
 <section class="page active" id="home">
  <section class="home-compact-hero">
@@ -4202,7 +4202,7 @@ const translations = {
 "Write a reflection or learning note…":"Tulis renungan atau nota pembelajaran…","＋ Save note":"＋ Simpan nota",
 "Bookmarked References":"Rujukan tersimpan"
 };
-let currentLanguage=localStorage.getItem('mimbarLanguage')||'en';
+let currentLanguage=localStorage.getItem('mimbarLanguage')||'ms';
 function setLanguage(lang){
  currentLanguage=lang;localStorage.setItem('mimbarLanguage',lang);document.documentElement.lang=lang;
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
@@ -5249,7 +5249,7 @@ console.info("MIMBAR Firebase connected", {
    <section class="mt-card">
     <span class="mt-status">MICROPHONE TEST</span><h3>MIMBAR Live · Khutbah Capture</h3>
     <p>Tests browser speech recognition. Select the spoken language. This captures speech; it does not translate automatically.</p>
-    <select id="mtSpeechLang"><option value="ms-MY">Bahasa Melayu</option><option value="en-US">English</option><option value="ar-SA">Arabic</option><option value="id-ID">Bahasa Indonesia</option><option value="ur-PK">Urdu</option></select>
+    <select id="mtSpeechLang"><option value="ms-MY" selected>Bahasa Melayu</option><option value="en-US">English</option><option value="ar-SA">Arabic</option><option value="id-ID">Bahasa Indonesia</option><option value="ur-PK">Urdu</option></select>
     <div class="mt-row"><button class="mt-btn" onclick="MIMBAR_TEST.startSpeech()">Start microphone</button><button class="mt-btn mt-light" onclick="MIMBAR_TEST.stopSpeech()">Stop</button></div>
     <div id="mtSpeechResult" class="mt-result">Microphone has not started.</div>
     <p class="mt-small">Browser/device support varies. Speech recognition may use the browser provider's online service.</p>
