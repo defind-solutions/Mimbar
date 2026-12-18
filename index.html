@@ -4027,24 +4027,44 @@ async function checkQuote(){
    .sort((a,b)=>(Number(b._exactPhrase)-Number(a._exactPhrase))||b._match.score-a._match.score).slice(0,5);
  };
  const searchHadith=async()=>{
-  const english=isArabic||isEnglish?q:await translate(q,isIndonesian?'id':'ms');
-  const querySet=[q];if(english&&norm(english)!==norm(q))querySet.push(english);
-  const terms=querySet.flatMap(x=>[x,...phraseWindows(tokens(x)).slice(0,3)]).filter(Boolean);
-  const unique=[...new Set(terms)].slice(0,8);
-  const results=await Promise.all(unique.map(term=>get('https://ummahapi.com/api/hadith/search?q='+encodeURIComponent(term),11000).then(j=>{
-   let d=j?.data??j?.results??j?.hadiths??[];if(!Array.isArray(d))d=Array.isArray(d.hadiths)?d.hadiths:Array.isArray(d.results)?d.results:d&&typeof d==='object'?[d]:[];
-   return d.map(r=>({...r,_provider:'UmmahAPI'}));
-  }).catch(()=>[])));
-  const map=new Map();
-  for(const r of results.flat()){
-   const ar=r.arabic||r.text_ar||r.arabic_text||'',en=r.hadith_english||r.english||r.translation||r.text||r.text_en||'',ms=r.hadith_malay||r.malay||r.melayu||'',id=r.indonesia||r.hadith_indonesian||'';
-   const scores=[similarity(q,ar),similarity(q,en),similarity(q,ms),similarity(q,id)];
-   if(english)scores.push(similarity(english,en));
-   const best=scores.sort((a,b)=>b.score-a.score)[0]||{score:0,hits:0,total:0};
-   const key=(r.collection?.name||r.collection||r.book?.name||r.book||'')+'|'+(r.hadith_number||r.number||r.reference||'');
-   if(!map.has(key)||map.get(key)._match.score<best.score)map.set(key,{...r,_arab:ar,_eng:en,_match:best});
+  // HadeethEnc is the primary Hadith catalogue: it returns searchable records
+  // and an Arabic source record containing attribution, grade and references.
+  const language=isArabic?'ar':isIndonesian?'id':isUrdu?'ur':'en';
+  const searchTerms=[q,...phraseWindows(tokens(q)).slice(0,5)];
+  const unique=[...new Set(searchTerms.filter(Boolean))].slice(0,6);
+  const searches=await Promise.all(unique.map(phrase=>
+    get('https://hadeethenc.com/api/v1/hadeeths/search/?phrase='+encodeURIComponent(phrase)+'&language='+language,12000)
+      .then(payload=>Array.isArray(payload)?payload:Array.isArray(payload?.data)?payload.data:Array.isArray(payload?.data?.data)?payload.data.data:[])
+      .catch(()=>[])
+  ));
+  const cards=new Map();
+  for(const row of searches.flat()){
+    const id=String(row.id||row.hadeeth_id||'').trim();
+    if(id&&!cards.has(id))cards.set(id,row);
   }
-  return [...map.values()].filter(r=>r._match.hits>=3&&r._match.total>=3&&r._match.score>=0.82).sort((a,b)=>b._match.score-a._match.score).slice(0,8);
+  // Fetch source Arabic metadata and a user-readable translation for each candidate.
+  const candidates=await Promise.all([...cards.values()].slice(0,8).map(async row=>{
+    const id=String(row.id||row.hadeeth_id||'');
+    const [ar,translated]=await Promise.all([
+      get('https://hadeethenc.com/api/v1/hadeeths/one/?language=ar&id='+encodeURIComponent(id),12000).catch(()=>null),
+      get('https://hadeethenc.com/api/v1/hadeeths/one/?language='+language+'&id='+encodeURIComponent(id),12000).catch(()=>null)
+    ]);
+    const arabic=String(ar?.hadeeth||ar?.matn||row.hadith_text||'');
+    const readable=String(translated?.hadeeth||translated?.matn||row.hadith_text||row.title||'');
+    const scores=[similarity(q,arabic),similarity(q,readable),similarity(q,row.title||'')];
+    const best=scores.sort((a,b)=>b.score-a.score)[0]||{score:0,hits:0,total:0};
+    const grade=String(ar?.grade||'').trim();
+    const attribution=String(ar?.attribution||'').trim();
+    const reference=String(ar?.reference||'').trim();
+    return {...row,...ar,_provider:'HadeethEnc',_arab:arabic,_eng:readable,
+      _match:best,grade:grade||'Not supplied',
+      grading_source:grade?'HadeethEnc source record':'',
+      collection:attribution||'HadeethEnc record',
+      source_url:'https://hadeethenc.com/api/v1/hadeeths/one/?language=ar&id='+encodeURIComponent(id),
+      _reference:reference,_hadeethId:id};
+  }));
+  return candidates.filter(r=>r._match.hits>=3&&r._match.total>=3&&r._match.score>=0.62)
+    .sort((a,b)=>b._match.score-a._match.score).slice(0,8);
  };
  const gradeBadge=(raw,source)=>{
   const label=String(raw||'').trim(),n=label.toLowerCase();
