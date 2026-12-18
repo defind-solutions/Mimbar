@@ -4479,9 +4479,40 @@ renderNotes();
   }
  };
  window.MIMBAR_JAKIM_SEARCH=searchLiveHadith;
+ async function searchHadeethEncLive(raw){
+  const text=String(raw||'').trim();
+  if(text.length<12)return;
+  const isAr=/[\\u0600-\\u06FF]/.test(text),isId=/\\b(aku|kamu|karena|yang|tidak|dengan)\\b/i.test(text);
+  const language=isAr?'ar':isId?'id':'en';
+  const phrase=text.split(/\\s+/).slice(-28).join(' ');
+  const panel=document.getElementById('liveHadithAlerts');
+  if(!panel)return;
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  try{
+   const response=await fetch('https://hadeethenc.com/api/v1/hadeeths/search/?phrase='+encodeURIComponent(phrase)+'&language='+language,{cache:'no-store',headers:{Accept:'application/json'}});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const payload=await response.json(),rows=Array.isArray(payload)?payload:Array.isArray(payload.data)?payload.data:[];
+   if(!rows.length)return;
+   const matches=await Promise.all(rows.slice(0,3).map(async row=>{
+    const id=String(row.id||'');if(!id)return null;
+    const source=await fetch('https://hadeethenc.com/api/v1/hadeeths/one/?language=ar&id='+encodeURIComponent(id),{cache:'no-store',headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():null).catch(()=>null);
+    const translated=language==='ar'?source:await fetch('https://hadeethenc.com/api/v1/hadeeths/one/?language='+language+'&id='+encodeURIComponent(id),{cache:'no-store',headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():null).catch(()=>null);
+    return {row,source,translated,id};
+   }));
+   const valid=matches.filter(Boolean);if(!valid.length)return;
+   const article=document.createElement('article');article.className='panel';article.style.cssText='padding:12px;margin:8px 0;border-left:3px solid #73977b';
+   article.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>HadeethEnc · live source candidates</b><span class="tag">EXTERNAL CATALOGUE</span></div><p class="muted" style="font-size:10px;margin:5px 0">Text-search candidates only. Check the complete Arabic matan, attribution, grade and references before relying on a match.</p>'+valid.map(({row,source,translated,id})=>{
+    const grade=source?.grade||'Not supplied',attribution=source?.attribution||'Attribution not supplied',matn=source?.hadeeth||row.hadith_text||'',translation=translated?.hadeeth||row.hadith_text||'';
+    const link='https://hadeethenc.com/api/v1/hadeeths/one/?language=ar&id='+encodeURIComponent(id);
+    return '<div style="border-top:1px solid var(--line);padding:8px 0"><b>'+esc(row.title||'Hadith candidate')+'</b><p style="font-size:12px;margin:6px 0">'+esc(translation.slice(0,420))+'</p><details><summary>Show Arabic source text</summary><div class="arabic" style="margin:8px 0">'+esc(matn)+'</div></details><p class="muted" style="font-size:11px;margin:6px 0">Attribution: '+esc(attribution)+' · Reported grade: '+esc(grade)+' · HadeethEnc ID: '+esc(id)+'</p><a class="mt-link" target="_blank" rel="noopener" href="'+esc(link)+'">Open source record ↗</a></div>';
+   }).join('');
+   panel.prepend(article);while(panel.children.length>8)panel.lastElementChild.remove();
+  }catch(error){console.warn('MIMBAR HadeethEnc live search:',error);const status=document.getElementById('liveHadithStatus');if(status)status.textContent='HadeethEnc live search could not connect ('+(error.message||'network error')+'). Other source checks remain separate; no authenticity verdict was produced.';}
+ }
+ window.MIMBAR_HADEETHENC_LIVE_SEARCH=searchHadeethEncLive;
  function queueLiveHadithLookup(segment){
   liveHadithState.queue.push(segment);clearTimeout(liveHadithState.timer);
-  liveHadithState.timer=setTimeout(()=>{const combined=liveHadithState.queue.splice(0).join(' ').slice(-700);if(combined){searchLiveHadith(combined);if(window.MIMBAR_HADITH_SHARE_SEARCH)window.MIMBAR_HADITH_SHARE_SEARCH(combined,'liveHadithAlerts');if(window.MIMBAR_HADIS_MY_SEARCH)window.MIMBAR_HADIS_MY_SEARCH(combined,'liveHadithAlerts');}},1800);
+  liveHadithState.timer=setTimeout(()=>{const combined=liveHadithState.queue.splice(0).join(' ').slice(-700);if(combined){searchLiveHadith(combined);searchHadeethEncLive(combined);if(window.MIMBAR_HADITH_SHARE_SEARCH)window.MIMBAR_HADITH_SHARE_SEARCH(combined,'liveHadithAlerts');if(window.MIMBAR_HADIS_MY_SEARCH)window.MIMBAR_HADIS_MY_SEARCH(combined,'liveHadithAlerts');}},1800);
  }
  function appendFinalSpeech(text){
    const incoming=String(text||'').trim();
