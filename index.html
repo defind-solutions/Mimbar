@@ -4482,9 +4482,9 @@ renderNotes();
  async function searchHadeethEncLive(raw){
   const text=String(raw||'').trim();
   if(text.length<12)return;
-  const isAr=/[\\u0600-\\u06FF]/.test(text),isId=/\\b(aku|kamu|karena|yang|tidak|dengan)\\b/i.test(text);
+  const isAr=/[\u0600-\u06FF]/.test(text),isId=/\b(aku|kamu|karena|yang|tidak|dengan)\b/i.test(text);
   const language=isAr?'ar':isId?'id':'en';
-  const phrase=text.split(/\\s+/).slice(-28).join(' ');
+  const phrase=text.split(/\s+/).slice(-28).join(' ');
   const panel=document.getElementById('liveHadithAlerts');
   if(!panel)return;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
