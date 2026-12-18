@@ -1,0 +1,60 @@
+name: Validate MIMBAR web app
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/validate-mimbar-web.yml"
+  workflow_dispatch:
+jobs:
+  validate-inline-javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Syntax-check every inline JavaScript block
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess, sys, tempfile
+
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.active = False
+                  self.kind = ""
+                  self.parts = []
+                  self.blocks = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      attrs = dict(attrs)
+                      self.kind = attrs.get("type", "text/javascript").lower()
+                      self.active = "src" not in attrs and self.kind in ("text/javascript", "application/javascript", "module")
+                      self.parts = []
+              def handle_data(self, data):
+                  if self.active:
+                      self.parts.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script":
+                      if self.active:
+                          self.blocks.append((self.kind, "".join(self.parts)))
+                      self.active = False
+
+          parser = Scripts()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          if not parser.blocks:
+              raise SystemExit("No inline JavaScript blocks found")
+          for number, (_, source) in enumerate(parser.blocks, 1):
+              result = subprocess.run(
+                  ["node", "--check", "--input-type=module"],
+                  input=source, text=True, capture_output=True
+              )
+              if result.returncode:
+                  print(f"Inline script {number} failed syntax check:")
+                  print(result.stderr)
+                  sys.exit(result.returncode)
+          print(f"Syntax OK: {len(parser.blocks)} inline JavaScript blocks")
+          PY
