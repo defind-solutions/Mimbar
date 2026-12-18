@@ -4029,8 +4029,9 @@ async function checkQuote(){
  const searchHadith=async()=>{
   // HadeethEnc is the primary Hadith catalogue: it returns searchable records
   // and an Arabic source record containing attribution, grade and references.
-  const language=isArabic?'ar':isIndonesian?'id':isUrdu?'ur':'en';
-  const searchTerms=[q,...phraseWindows(tokens(q)).slice(0,5)];
+  const language=isArabic?'ar':(isIndonesian||isMalay)?'id':isUrdu?'ur':'en';
+  const searchQuery=isMalay&&!isIndonesian?await translate(q,'id'):q;
+  const searchTerms=[searchQuery,q,...phraseWindows(tokens(searchQuery)).slice(0,5)];
   const unique=[...new Set(searchTerms.filter(Boolean))].slice(0,6);
   const searches=await Promise.all(unique.map(phrase=>
     get('https://hadeethenc.com/api/v1/hadeeths/search/?phrase='+encodeURIComponent(phrase)+'&language='+language,12000)
@@ -4051,7 +4052,7 @@ async function checkQuote(){
     ]);
     const arabic=String(ar?.hadeeth||ar?.matn||row.hadith_text||'');
     const readable=String(translated?.hadeeth||translated?.matn||row.hadith_text||row.title||'');
-    const scores=[similarity(q,arabic),similarity(q,readable),similarity(q,row.title||'')];
+    const scores=[similarity(q,arabic),similarity(q,readable),similarity(searchQuery,readable),similarity(q,row.title||'')];
     const best=scores.sort((a,b)=>b.score-a.score)[0]||{score:0,hits:0,total:0};
     const grade=String(ar?.grade||'').trim();
     const attribution=String(ar?.attribution||'').trim();
@@ -4091,8 +4092,8 @@ async function checkQuote(){
   else if(bestQ||bestH){type='ambiguous'}
   let html='<div class="muted" style="font-size:12px;margin-bottom:8px">Detected language: <b>'+esc(detected.label)+'</b></div>';
   if(type==='hadith'){
-   const r=winner,g=r.grade&&typeof r.grade==='object'?(r.grade.label||r.grade.grade||r.grade.name||''):r.grade||r.hadith_grade||'',gradeSource=(r.grade&&typeof r.grade==='object'?(r.grade.grader||r.grade.source||''):'')||r.grader||r.grading_source||'',coll=(r.collection&&typeof r.collection==='object'?(r.collection.name||r.collection.title):r.collection)||(r.book&&typeof r.book==='object'?(r.book.name||r.book.title):r.book)||'Hadith collection',num=r.hadith_number||r.number||r.reference_number||r.reference||'',link=r.canonical||r.url||r.source_url||'';
-   html+='<div class="panel" style="margin:10px 0"><div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.05em">SOURCE IDENTIFICATION</div><div style="font-size:22px;font-weight:800;margin:4px 0">Likely Hadith</div><p class="muted" style="font-size:12px">A close wording match was found in a Hadith index. This is a source candidate, not a ruling on authenticity.</p><b>'+esc(coll)+(num?' · '+esc(num):'')+'</b>'+(r._arab?'<details style="margin-top:8px"><summary>Show original Arabic</summary><div class="arabic" style="margin:8px 0">'+esc(r._arab)+'</div></details>':'')+(r._eng?'<p style="font-size:13px;margin:8px 0">'+esc(r._eng.length>360?r._eng.slice(0,360)+'…':r._eng)+'</p>':'')+'<div style="display:flex;align-items:center;gap:8px;margin-top:9px">Hadith grade: '+gradeBadge(g,gradeSource)+'</div><small class="muted" style="display:block;margin-top:5px">'+(gradeSource?'Grading source: '+esc(gradeSource):'Grading authority not identified; grade not independently verified.')+'</small>'+(link?'<p><a href="'+esc(link)+'" target="_blank" rel="noopener">Open original record ↗</a></p>':'')+'<small class="muted">Text match: '+Math.round(hScore*100)+'% of meaningful words</small></div>';
+   const r=winner,g=r.grade&&typeof r.grade==='object'?(r.grade.label||r.grade.grade||r.grade.name||''):r.grade||r.hadith_grade||'',gradeSource=(r.grade&&typeof r.grade==='object'?(r.grade.grader||r.grade.source||''):'')||r.grader||r.grading_source||'',coll=(r.collection&&typeof r.collection==='object'?(r.collection.name||r.collection.title):r.collection)||(r.book&&typeof r.book==='object'?(r.book.name||r.book.title):r.book)||'Hadith collection',num=r.hadith_number||r.number||r.reference_number||r.reference||r._hadeethId||'',link=r.canonical||r.url||r.source_url||'';
+   html+='<div class="panel" style="margin:10px 0"><div class="muted" style="font-size:11px;font-weight:800;letter-spacing:.05em">SOURCE IDENTIFICATION</div><div style="font-size:22px;font-weight:800;margin:4px 0">Likely Hadith</div><p class="muted" style="font-size:12px">A close wording match was found in a Hadith index. This is a source candidate, not a ruling on authenticity.</p><b>'+esc(coll)+(num?' · '+esc(num):'')+'</b>'+(r._arab?'<details style="margin-top:8px"><summary>Show original Arabic</summary><div class="arabic" style="margin:8px 0">'+esc(r._arab)+'</div></details>':'')+(r._eng?'<p style="font-size:13px;margin:8px 0">'+esc(r._eng.length>360?r._eng.slice(0,360)+'…':r._eng)+'</p>':'')+'<div style="display:flex;align-items:center;gap:8px;margin-top:9px">Hadith grade: '+gradeBadge(g,gradeSource)+'</div><small class="muted" style="display:block;margin-top:5px">'+(gradeSource?'Grading source: '+esc(gradeSource):'Grading authority not identified; grade not independently verified.')+'</small>'+(r._reference?'<details style="margin-top:8px"><summary>Bibliographic references</summary><p class="muted" style="font-size:11px;white-space:pre-wrap">'+esc(r._reference)+'</p></details>':'')+(link?'<p><a href="'+esc(link)+'" target="_blank" rel="noopener">Open original record ↗</a></p>':'')+'<small class="muted">Text match: '+Math.round(hScore*100)+'% of meaningful words · Source: '+esc(r._provider||'Indexed record')+'</small></div>';
    if(hRows.length>1)html+='<details class="panel"><summary>Other possible Hadith references ('+(hRows.length-1)+')</summary>'+hRows.slice(1,5).map(x=>'<p>'+esc(x.collection?.name||x.collection||x.book?.name||x.book||'Hadith')+' · '+esc(x.hadith_number||x.number||x.reference||'Reference not supplied')+'</p>').join('')+'</details>';
   }else if(type==='quran'){
    const r=winner,surahNo=r.surah?.number||r.surah_number||r.surahNumber||'',surah=r.surah?.englishName||r.surah_name||r.surahName||r.surah?.name||'Surah reference',num=r.numberInSurah||r.ayahNumber||r.ayah||r.verse_number||'',trans=r.text||r.translation||r.englishTranslation||r.malayTranslation||'';
