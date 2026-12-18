@@ -264,6 +264,8 @@ SEED_EVENTS = [
                 if day <= "2027-03-12" else
                 "https://ubd.edu.bn/tribe-events/list/?eventDisplay=past&tribe-bar-date=2027-05-29"
                 if day <= "2027-05-28" else
+                "https://ubd.edu.bn/tribe-events/list/?tribe-bar-date=2027-04-01"
+                if day <= "2027-06-11" else
                 "https://ubd.edu.bn/tribe-events/list/?tribe-bar-date=2027-06-01"
                 if day <= "2027-08-13" else
                 "https://ubd.edu.bn/tribe-events/category/special-event/list/?tribe-bar-date=2027-06-09"
@@ -283,6 +285,8 @@ SEED_EVENTS = [
             "2027-03-19", "2027-03-26",
             "2027-04-02", "2027-04-09", "2027-04-16", "2027-04-23", "2027-04-30",
             "2027-05-07", "2027-05-14", "2027-05-21", "2027-05-28",
+            # UBD's official April–June calendar result explicitly lists both June dates.
+            "2027-06-04", "2027-06-11",
         )
     ],
 
