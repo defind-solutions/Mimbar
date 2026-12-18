@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from collect_public_social_events import TelegramParser, telegram_ocr_batch_limit, telegram_message_priority
+from collect_public_social_events import (TelegramParser, telegram_ocr_batch_limit, telegram_message_priority, MAX_TELEGRAM_OCR_IMAGES, MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL)
 
 
 class TelegramPosterParserTests(unittest.TestCase):
@@ -121,6 +121,10 @@ class TelegramPosterParserTests(unittest.TestCase):
         normal = {"text": "Majlis ilmu akan berlangsung pada 20 Disember", "photo_urls": ["a"]}
         spaced = {"text": "Majlis   ilmu akan berlangsung pada 20 Disember", "photo_urls": ["b"]}
         self.assertEqual(telegram_message_priority(spaced), telegram_message_priority(normal))
+
+    def test_ocr_budget_expanded_for_poster_only_announcements(self):
+        self.assertEqual(MAX_TELEGRAM_OCR_IMAGES, 420)
+        self.assertEqual(MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL, 60)
 
     def test_ocr_batch_respects_global_and_per_channel_budgets(self):
         self.assertEqual(telegram_ocr_batch_limit(100, 20, 3), 3)
