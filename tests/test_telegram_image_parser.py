@@ -123,8 +123,8 @@ class TelegramPosterParserTests(unittest.TestCase):
         self.assertEqual(telegram_message_priority(spaced), telegram_message_priority(normal))
 
     def test_ocr_budget_expanded_for_poster_only_announcements(self):
-        self.assertEqual(MAX_TELEGRAM_OCR_IMAGES, 420)
-        self.assertEqual(MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL, 60)
+        self.assertEqual(MAX_TELEGRAM_OCR_IMAGES, 840)
+        self.assertEqual(MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL, 120)
 
     def test_ocr_batch_respects_global_and_per_channel_budgets(self):
         self.assertEqual(telegram_ocr_batch_limit(100, 20, 3), 3)

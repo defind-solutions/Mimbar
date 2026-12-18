@@ -243,8 +243,8 @@ def page_text(raw):
     text=html.unescape(" ".join(p.meta+p.parts))
     return re.sub(r"\s+"," ",text).strip(),p.links
 
-MAX_TELEGRAM_OCR_IMAGES = 420
-MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL = 60
+MAX_TELEGRAM_OCR_IMAGES = 840
+MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL = 120
 MAX_TELEGRAM_IMAGE_BYTES = 5 * 1024 * 1024
 
 
