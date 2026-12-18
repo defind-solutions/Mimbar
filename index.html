@@ -4226,7 +4226,7 @@ renderNotes();
  window.addEventListener('appinstalled',()=>toast('MIMBAR installed successfully.'));
  // Register the versioned MIMBAR PWA service worker.
  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=161',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=162',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
  }
  // Live speech recognition: actual browser speech-to-text where supported.
  let recognition=null, listening=false, captureRequested=false, restartingRecognition=false, recognitionRestartTimer=null, recognitionRestartAttempts=0;
@@ -8169,7 +8169,7 @@ body.home-lock #home .home-nearest-launch-copy small {
 
 
 
-<script type="module" src="./push-client.js?v=13"></script>
+<script type="module" src="./push-client.js?v=14"></script>
 <script id="mimbar-notification-fallback-v177">
 (function(){
  function openFallback(){
@@ -8201,10 +8201,10 @@ body.home-lock #home .home-nearest-launch-copy small {
       // a timer: installed Android PWAs require the browser permission prompt
       // to remain attached to the original user gesture.
       status.textContent="Please approve the notification request if your phone displays it.";
-      permission=await Promise.race([
-       Notification.requestPermission(),
-       new Promise((_,reject)=>setTimeout(()=>reject(new Error("Android did not return a notification-permission response. Close this dialog, check Chrome and Android notification permissions for MIMBAR, then reopen it and try again.")),12000))
-      ]);
+      // Keep the permission request attached to this trusted tap. Do not race it
+      // against a timer: Android may leave the system prompt open while the user
+      // switches to the permission sheet, and a timeout would abort registration.
+      permission=await Notification.requestPermission();
       status.textContent=permission==="granted"?"Permission approved. Preparing this phone…":permission==="denied"?"Notifications are blocked for this app. Check Android Settings → Apps → MIMBAR/Chrome → Notifications.":"No permission was granted. Tap Try again and approve the phone prompt.";
      }
      if(permission!=="granted")throw new Error(permission==="denied"?"Notifications are turned off for MIMBAR in your phone settings. Turn them on there, then try again.":"Notification permission was not allowed.");
@@ -8213,13 +8213,10 @@ body.home-lock #home .home-nearest-launch-copy small {
      const registered=localStorage.getItem("mimbarPrayerNotificationsEnabled")==="true"&&localStorage.getItem("mimbarRemotePushDeviceId");
      if(!registered){
       status.textContent="Permission granted. Registering this phone with MIMBAR…";
-      let timeoutId;
-      try{
-       await Promise.race([
-        window.MIMBAR_REMOTE_PUSH.register(),
-        new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error("Firebase registration timed out. Permission may be allowed, but MIMBAR did not finish registering this phone. Check your connection and try again.")),20000);})
-       ]);
-      }finally{if(timeoutId)clearTimeout(timeoutId);}
+      // Let the push client manage its own stage-specific timeouts. An outer
+      // Promise.race can abandon a valid Android FCM registration while Firebase
+      // is still completing the token request or Firestore write.
+      await window.MIMBAR_REMOTE_PUSH.register();
      }
      status.textContent="Saving your prayer choices…";
      await window.MIMBAR_REMOTE_PUSH.setPrayerPreferences(prefs);
