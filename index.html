@@ -8201,8 +8201,11 @@ body.home-lock #home .home-nearest-launch-copy small {
       // a timer: installed Android PWAs require the browser permission prompt
       // to remain attached to the original user gesture.
       status.textContent="Please approve the notification request if your phone displays it.";
-      permission=await Notification.requestPermission();
-      status.textContent=permission==="granted"?"Permission approved. Preparing this phone…":permission==="denied"?"Notifications are blocked for this app. Check your phone settings.":"No permission was granted. Tap Try again and approve the phone prompt.";
+      permission=await Promise.race([
+       Notification.requestPermission(),
+       new Promise((_,reject)=>setTimeout(()=>reject(new Error("Android did not return a notification-permission response. Close this dialog, check Chrome and Android notification permissions for MIMBAR, then reopen it and try again.")),12000))
+      ]);
+      status.textContent=permission==="granted"?"Permission approved. Preparing this phone…":permission==="denied"?"Notifications are blocked for this app. Check Android Settings → Apps → MIMBAR/Chrome → Notifications.":"No permission was granted. Tap Try again and approve the phone prompt.";
      }
      if(permission!=="granted")throw new Error(permission==="denied"?"Notifications are turned off for MIMBAR in your phone settings. Turn them on there, then try again.":"Notification permission was not allowed.");
      const prefs=[...panel.querySelectorAll("[data-fallback-prayer]:checked")].map(x=>x.dataset.fallbackPrayer);
@@ -8214,7 +8217,7 @@ body.home-lock #home .home-nearest-launch-copy small {
       try{
        await Promise.race([
         window.MIMBAR_REMOTE_PUSH.register(),
-        new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error("This is taking longer than expected. Please try again. If you allowed notifications, your phone may already be registered.")),25000);})
+        new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error("Firebase registration timed out. Permission may be allowed, but MIMBAR did not finish registering this phone. Check your connection and try again.")),20000);})
        ]);
       }finally{if(timeoutId)clearTimeout(timeoutId);}
      }
