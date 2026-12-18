@@ -72,7 +72,7 @@ class ForeignVenueFilterTests(unittest.TestCase):
         self.assertEqual(extract_dates(post), [__import__("datetime").date(2026, 12, 20)])
 
     def test_future_explicit_gregorian_date_is_not_blocked(self):
-        post = "Ceramah pada 17 Disember 2026M di Masjid, Brunei."
+        post = "Ceramah pada 19 Disember 2026M di Masjid, Brunei."
         self.assertFalse(has_only_past_explicit_gregorian_dates(post))
 
     def test_foreign_venue_is_not_extracted_as_brunei(self):
