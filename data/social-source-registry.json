@@ -190,6 +190,14 @@
       "url": "https://t.me/s/TamanMiniReminders",
       "status": "community-candidate",
       "sourceEvidence": "Public preview contains a Brunei mosque announcement for Ceramah Perdana sempena Jubli Intan 60 Tahun Masjid Hassanal Bolkiah Pekan Tutong on 28–29 August 2026, with the venue explicitly identified as Ruang Solat Utama, Masjid Hassanal Bolkiah Pekan Tutong and the notice stating it was with MUIB permission. The dates are historical; this channel is a community candidate, not an official mosque account. Verify future individual posts before publication."
+    },
+    {
+      "id": "bksi-kheu-instagram",
+      "platform": "instagram",
+      "username": "bksi.kheu",
+      "url": "https://www.instagram.com/bksi.kheu/",
+      "status": "official-government-source-confirmed",
+      "sourceEvidence": "The official MORA/KHEU Bahagian Kemajuan Syi'ar Islam page explicitly lists Instagram: bksi.kheu. Source: https://www.mora.gov.bn/bahagian-kemajuan-syiar-islam/?lang=ms. Individual Instagram posts remain subject to anonymous-access restrictions; do not mark the account as read unless posts are actually retrieved."
     }
   ]
 }
