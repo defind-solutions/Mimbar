@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-18T21:14:25.421880+00:00",
+  "generatedAt": "2026-12-18T21:43:03.170003+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -237,6 +237,13 @@
       "title": "Known public-profile candidate"
     },
     {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/bksi.kheu/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-page-candidate",
+      "title": "Known public-profile candidate"
+    },
+    {
       "platform": "Facebook",
       "url": "https://www.facebook.com/masjidhbt/",
       "discoveredFrom": "Mosque-name and district social search",
@@ -466,14 +473,14 @@
     "mosquesInDirectory": 119,
     "queries": 33,
     "searchPagesRead": 29,
-    "rssSearches": 0,
-    "searchErrors": 4,
-    "profilesDiscovered": 53,
-    "profilesRead": 23,
+    "rssSearches": 4,
+    "searchErrors": 0,
+    "profilesDiscovered": 54,
+    "profilesRead": 39,
     "postsRead": 0,
     "postPagesRead": 8,
     "eventsFound": 0,
-    "blockedOrUnavailable": 25,
+    "blockedOrUnavailable": 10,
     "whatsappChannelsDiscovered": 2,
     "whatsappChannelProfilesRead": 2,
     "whatsappChannelPostsRead": 0,
