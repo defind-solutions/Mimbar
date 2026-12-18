@@ -292,6 +292,8 @@ SEED_EVENTS = [
             "2027-06-18", "2027-06-25",
             "2027-07-02", "2027-07-09", "2027-07-16",
             "2027-07-23", "2027-07-30", "2027-08-06",
+            # UBD calendar search results explicitly list these later individual occurrences.
+            "2027-08-13", "2027-08-20",
         )
     ],
 
