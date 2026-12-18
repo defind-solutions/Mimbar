@@ -42,8 +42,16 @@ async function ensureUser() {
   return auth.currentUser;
 }
 async function getDeviceToken() {
-  const registration = await navigator.serviceWorker.ready;
-  return getToken(messaging, { vapidKey: config.vapidPublicKey, serviceWorkerRegistration: registration });
+  if (!("serviceWorker" in navigator)) throw new Error("This browser has no service-worker support.");
+  const registration = await Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise((_, reject) => setTimeout(() => reject(new Error("MIMBAR background worker did not become ready. Close and reopen the installed app, then retry.")), 12000))
+  ]);
+  const token = await Promise.race([
+    getToken(messaging, { vapidKey: config.vapidPublicKey, serviceWorkerRegistration: registration }),
+    new Promise((_, reject) => setTimeout(() => reject(new Error("Firebase token request timed out. Check your connection and Android notification settings.")), 15000))
+  ]);
+  return token;
 }
 function platformName() {
   const ua = (navigator.userAgent || "").toLowerCase();
