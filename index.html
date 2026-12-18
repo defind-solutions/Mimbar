@@ -8197,15 +8197,17 @@ body.home-lock #home .home-nearest-launch-copy small {
      let permission=Notification.permission;
      if(permission==="default"){
       status.textContent="MIMBAR is checking browser permission. If Android app notifications are already enabled but no prompt appears, check Chrome site permissions for this website.";
-      // Request permission directly from this trusted tap. Do not race it against
-      // a timer: installed Android PWAs require the browser permission prompt
-      // to remain attached to the original user gesture.
-      status.textContent="Please approve the notification request if your phone displays it.";
-      // Keep the permission request attached to this trusted tap. Do not race it
-      // against a timer: Android may leave the system prompt open while the user
-      // switches to the permission sheet, and a timeout would abort registration.
-      permission=await Notification.requestPermission();
-      status.textContent=permission==="granted"?"Permission approved. Preparing this phone…":permission==="denied"?"Notifications are blocked for this app. Check Android Settings → Apps → MIMBAR/Chrome → Notifications.":"No permission was granted. Tap Try again and approve the phone prompt.";
+      // Keep the native permission request inside this trusted tap, but avoid
+      // leaving the settings panel disabled if Android never resolves the promise.
+      status.textContent="Waiting for Android notification permission…";
+      let permissionTimer;
+      try {
+       permission=await Promise.race([
+        Notification.requestPermission(),
+        new Promise((_,reject)=>{permissionTimer=setTimeout(()=>reject(new Error("Android did not return a permission response. Open Chrome > Site settings > Notifications for this MIMBAR website, allow notifications, then return and tap Try again.")),18000);})
+       ]);
+      } finally { if(permissionTimer)clearTimeout(permissionTimer); }
+      status.textContent=permission==="granted"?"Permission approved. Preparing this phone…":permission==="denied"?"Notifications are blocked for this app. Check Android Settings > Apps > MIMBAR/Chrome > Notifications.":"No permission was granted. Tap Try again and approve the phone prompt.";
      }
      if(permission!=="granted")throw new Error(permission==="denied"?"Notifications are turned off for MIMBAR in your phone settings. Turn them on there, then try again.":"Notification permission was not allowed.");
      const prefs=[...panel.querySelectorAll("[data-fallback-prayer]:checked")].map(x=>x.dataset.fallbackPrayer);
