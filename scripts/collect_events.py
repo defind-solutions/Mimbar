@@ -287,6 +287,11 @@ SEED_EVENTS = [
             "2027-05-07", "2027-05-14", "2027-05-21", "2027-05-28",
             # UBD's official April–June calendar result explicitly lists both June dates.
             "2027-06-04", "2027-06-11",
+            # UBD's current June–August 2027 calendar result explicitly lists
+            # these additional individual Quranic Journey occurrences.
+            "2027-06-18", "2027-06-25",
+            "2027-07-02", "2027-07-09", "2027-07-16",
+            "2027-07-23", "2027-07-30", "2027-08-06",
         )
     ],
 
