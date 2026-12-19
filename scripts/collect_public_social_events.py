@@ -257,31 +257,6 @@ def telegram_ocr_batch_limit(global_remaining, channel_remaining, available):
     """Bound each OCR batch by global and per-channel budgets for fair coverage."""
     return max(0, min(3, int(global_remaining), int(channel_remaining), int(available)))
 
-def telegram_page_is_outside_event_window(messages, today=None):
-    """Stop paging only when every message on a page is older than the event horizon.
-
-    The collector only accepts event dates up to 180 days ahead. A Telegram
-    message older than that horizon cannot announce an event inside the accepted
-    window, so reading deeper channel history only consumes the run-time budget.
-    Missing or malformed publication timestamps keep the page eligible.
-    """
-    if not messages:
-        return False
-    reference_day = today or TODAY
-    cutoff = reference_day - dt.timedelta(days=180)
-    published_days = []
-    for message in messages:
-        raw = (message.get("posted_at") or "").strip()
-        try:
-            published = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
-            if published.tzinfo is None:
-                return False
-            published_days.append(published.astimezone(
-                dt.timezone(dt.timedelta(hours=8))
-            ).date())
-        except (TypeError, ValueError, OverflowError):
-            return False
-    return bool(published_days) and max(published_days) < cutoff
 
 def telegram_message_priority(message):
     """Prioritise likely event announcements before unrelated poster images.
@@ -601,7 +576,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in (social.get("sources",[])+individual_social.get("sources",[])) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramPaginationStopOutsideEventWindow":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramPostsRejectedForeignPlace":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"telegramPosterImagesDiscovered":0,"telegramPosterOcrAttempts":0,"telegramPosterOcrImagesRead":0,"telegramPosterOcrErrors":0,"telegramPosterOcrBudgetExhausted":0,"telegramPostsRejectedUnreadableTitle":0,"telegramPostsRejectedAmbiguousHijriDate":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramPostsRejectedForeignPlace":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"telegramPosterImagesDiscovered":0,"telegramPosterOcrAttempts":0,"telegramPosterOcrImagesRead":0,"telegramPosterOcrErrors":0,"telegramPosterOcrBudgetExhausted":0,"telegramPostsRejectedUnreadableTitle":0,"telegramPostsRejectedAmbiguousHijriDate":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -889,10 +864,6 @@ def main():
                 except Exception as parse_exc:
                     print("Telegram message parser warning:",str(parse_exc)[:120])
                 page_messages=parser.messages
-                if page_messages and telegram_page_is_outside_event_window(page_messages):
-                    stats["telegramPaginationStopOutsideEventWindow"] += 1
-                    print("Telegram pagination stopped: all message timestamps predate the 180-day event window", channel, "page", page_index+1)
-                    break
                 if not page_messages:
                     stats["telegramPaginationStopEmptyPage"]+=1
                     print("Telegram pagination stopped: empty parsed page",channel,"page",page_index+1)
