@@ -840,7 +840,8 @@ def main():
     telegram_urls=[u for u in candidate_urls if (urllib.parse.urlparse(u).hostname or "").lower() in ("t.me","www.t.me","telegram.me")]
     for telegram_url in telegram_urls:
         channel_name=urllib.parse.urlparse(telegram_url).path.split("/")[-1] or "Telegram"
-        social_sources.append({"platform":"Telegram","url":telegram_url,"discoveredFrom":"Public Brunei Telegram discovery","status":"public-preview-candidate","channel":channel_name})
+        telegram_source={"platform":"Telegram","url":telegram_url,"discoveredFrom":"Public Brunei Telegram discovery","status":"checking-public-preview","channel":channel_name}
+        social_sources.append(telegram_source)
         try:
             # Telegram's public preview is paginated. Reading only /s/<channel>
             # sees the newest page and can miss still-upcoming announcements posted
@@ -856,6 +857,8 @@ def main():
                 if page_index==0:
                     final=page_final
                     stats["telegramChannelsRead"]+=1
+                    telegram_source["status"]="public-preview-readable"
+                    telegram_source["checkedUrl"]=page_final
                 stats["telegramPagesRead"]=stats.get("telegramPagesRead",0)+1
                 parser=TelegramParser()
                 try:
@@ -1021,6 +1024,8 @@ def main():
                 stats["telegramPostsAccepted"]+=1
         except Exception as tg_exc:
             stats["blockedOrUnavailable"]+=1
+            telegram_source["status"]="inaccessible-or-rate-limited"
+            telegram_source["reason"]=str(tg_exc)[:180]
             print("Public Telegram preview unavailable:",telegram_url,str(tg_exc)[:140])
     pages=0
     for url,meta in list(candidate_urls.items()):
@@ -1029,13 +1034,23 @@ def main():
         if pages>=MAX_PAGES:break
         # Read profile pages as discovery surfaces so their public post links can be
         # extracted. A profile itself is NEVER eligible to become an event record.
+        # Track the retrieval outcome per exact account/page; discovery is not a successful check.
+        source_record=next((item for item in reversed(social_sources)
+                            if item.get("url")==url and item.get("status")=="public-page-candidate"),None)
         direct_post = is_event_post_url(url)
         pages+=1
         try:
             final,raw=fetch(url,timeout=12)
-            if not host_ok(final):continue
+            if not host_ok(final):
+                if source_record:
+                    source_record["status"]="redirected-outside-allowed-domains"
+                    source_record["checkedUrl"]=final
+                continue
             text,links=page_text(raw)
             stats["profilesRead"]+=1
+            if source_record:
+                source_record["status"]="public-post-page-readable" if direct_post else "public-profile-readable"
+                source_record["checkedUrl"]=final
             fetched_host=(urllib.parse.urlparse(final).hostname or "").lower()
             if fetched_host in ("whatsapp.com","www.whatsapp.com"):
                 stats["whatsappChannelProfilesRead"]+=1
@@ -1062,8 +1077,15 @@ def main():
                         source_url,post_raw=fetch(post_url,timeout=10)
                         post_text,post_links=page_text(post_raw)
                         stats["postPagesRead"]+=1
-                    except Exception:
-                        stats["blockedOrUnavailable"]+=1;continue
+                    except Exception as post_exc:
+                        stats["blockedOrUnavailable"]+=1
+                        social_sources.append({"platform":platform(post_url),"url":post_url,
+                            "discoveredFrom":final,"status":"individual-post-inaccessible-or-rate-limited",
+                            "reason":str(post_exc)[:180]})
+                        continue
+                    else:
+                        social_sources.append({"platform":platform(source_url),"url":source_url,
+                            "discoveredFrom":final,"status":"individual-post-readable"})
                 if not TERMS.search(post_text):continue
                 title_candidate=meta.get("title") or ""
                 dates=extract_dates(post_text,title_candidate)
@@ -1093,6 +1115,9 @@ def main():
                     stats["officialEventsFound"]+=1
         except Exception as exc:
             stats["blockedOrUnavailable"]+=1
+            if source_record:
+                source_record["status"]="inaccessible-or-rate-limited"
+                source_record["reason"]=str(exc)[:180]
             print("Public page unavailable:",url,str(exc)[:160])
         time.sleep(0.2)
     # Final guard also covers blog/profile candidates: no past-dated items in active feed.
