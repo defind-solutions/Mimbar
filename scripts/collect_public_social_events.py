@@ -231,6 +231,26 @@ def platform(url):
     host=(urllib.parse.urlparse(url).hostname or "").lower()
     return next((name for domain,name in PLATFORMS if host==domain or host.endswith("."+domain)),"Public web")
 
+def canonical_candidate_url(url):
+    """Drop tracking parameters but preserve query IDs required for real post permalinks.
+
+    YouTube watch URLs need `v`; Facebook photo/story URLs need `fbid` or
+    `story_fbid`. Stripping every query parameter silently turns those real
+    posts into generic profile-like URLs and prevents their content being read.
+    """
+    parsed = urllib.parse.urlsplit(url)
+    query = urllib.parse.parse_qs(parsed.query, keep_blank_values=False)
+    identity = {
+        key: values[0]
+        for key, values in query.items()
+        if key in ("v", "fbid", "story_fbid") and values and values[0]
+    }
+    return urllib.parse.urlunsplit((
+        parsed.scheme, parsed.netloc, parsed.path,
+        urllib.parse.urlencode(identity), ""
+    ))
+
+
 def is_event_post_url(url):
     """Reject generic profile/link-hub pages as event records; require a post/video URL."""
     parsed=urllib.parse.urlparse(url)
@@ -624,8 +644,7 @@ def main():
             if not re.fullmatch(r"[A-Za-z0-9_]{4,}",channel):return
             url="https://t.me/s/"+channel
             stats["telegramChannelsDiscovered"]+=1
-        parsed=urllib.parse.urlsplit(url)
-        clean=urllib.parse.urlunsplit((parsed.scheme,parsed.netloc,parsed.path,"",""))
+        clean=canonical_candidate_url(url)
         if clean not in candidate_urls:candidate_urls[clean]={"title":item.get("title",""),"snippet":item.get("snippet",""),"mosque":mosque}
     # Seed known public accounts and the official Pusat Da'wah social hub FIRST.
     # Previously, Google/Bing redirect URLs filled MAX_PAGES before these profiles.
