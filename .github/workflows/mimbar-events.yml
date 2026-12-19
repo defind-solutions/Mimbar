@@ -13,7 +13,7 @@ on:
     - cron: "17 * * * *"
 
 concurrency:
-  group: mimbar-feed-collection
+  group: mimbar-official-event-collection
   cancel-in-progress: false
 permissions:
   contents: write
