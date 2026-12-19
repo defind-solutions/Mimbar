@@ -1085,9 +1085,15 @@ def main():
                     source_record["reason"] = "Platform redirected this request to a login page; profile/post content was not readable anonymously."
                 continue
             text,links=page_text(raw)
-            stats["profilesRead"]+=1
+            # Count individual announcement pages separately from profile pages.
+            # A direct post URL is already the post page; it must not be reported
+            # as a profile read or disappear from postPagesRead diagnostics.
+            if direct_post:
+                stats["postPagesRead"] += 1
+            else:
+                stats["profilesRead"] += 1
             if source_record:
-                source_record["status"]="public-post-page-readable" if direct_post else "public-profile-readable"
+                source_record["status"]="individual-post-readable" if direct_post else "public-profile-readable"
                 source_record["checkedUrl"]=final
             fetched_host=(urllib.parse.urlparse(final).hostname or "").lower()
             if fetched_host in ("whatsapp.com","www.whatsapp.com"):
