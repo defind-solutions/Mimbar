@@ -214,6 +214,19 @@ def host_ok(url):
     host=(urllib.parse.urlparse(url).hostname or "").lower()
     return any(host==d or host.endswith("."+d) for d in ALLOWED)
 
+def is_login_gated_redirect(requested_url, final_url):
+    """Return true when a public profile/post fetch lands on a platform login wall."""
+    parsed = urllib.parse.urlparse(final_url or "")
+    host = (parsed.hostname or "").lower()
+    path = (parsed.path or "").lower()
+    if host.endswith("instagram.com") and path.startswith(("/accounts/login", "/login")):
+        return True
+    if host.endswith("facebook.com") and path.startswith(("/login", "/checkpoint")):
+        return True
+    if host.endswith(("x.com", "twitter.com")) and path.startswith("/i/flow/login"):
+        return True
+    return False
+
 def platform(url):
     host=(urllib.parse.urlparse(url).hostname or "").lower()
     return next((name for domain,name in PLATFORMS if host==domain or host.endswith("."+domain)),"Public web")
@@ -1060,6 +1073,13 @@ def main():
                 if source_record:
                     source_record["status"]="redirected-outside-allowed-domains"
                     source_record["checkedUrl"]=final
+                continue
+            if is_login_gated_redirect(discovered_url, final):
+                stats["blockedOrUnavailable"] += 1
+                if source_record:
+                    source_record["status"] = "login-gated-or-auth-required"
+                    source_record["checkedUrl"] = final
+                    source_record["reason"] = "Platform redirected this request to a login page; profile/post content was not readable anonymously."
                 continue
             text,links=page_text(raw)
             stats["profilesRead"]+=1
