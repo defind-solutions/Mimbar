@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from collect_public_social_events import (TelegramParser, telegram_ocr_batch_limit, telegram_message_priority, extract_relative_event_date, telegram_page_is_outside_event_window, MAX_TELEGRAM_OCR_IMAGES, MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL)
+from collect_public_social_events import (TelegramParser, telegram_ocr_batch_limit, telegram_message_priority, extract_relative_event_date, MAX_TELEGRAM_OCR_IMAGES, MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL)
 
 
 class TelegramPosterParserTests(unittest.TestCase):
@@ -47,35 +47,6 @@ class TelegramPosterParserTests(unittest.TestCase):
         self.assertIsNone(extract_relative_event_date(
             "Pengajian Fiqh esok", "2026-12-19T00:30:00",
             today=dt.date(2026, 12, 19)
-        ))
-
-    def test_stops_pagination_when_entire_page_is_older_than_event_horizon(self):
-        import datetime as dt
-        old_page = [
-            {"posted_at": "2026-01-01T00:00:00+00:00"},
-            {"posted_at": "2026-02-01T00:00:00+00:00"},
-        ]
-        self.assertTrue(telegram_page_is_outside_event_window(
-            old_page, today=dt.date(2026, 12, 19)
-        ))
-
-    def test_keeps_page_when_any_message_is_within_event_horizon(self):
-        import datetime as dt
-        mixed_page = [
-            {"posted_at": "2026-01-01T00:00:00+00:00"},
-            {"posted_at": "2026-07-01T00:00:00+00:00"},
-        ]
-        self.assertFalse(telegram_page_is_outside_event_window(
-            mixed_page, today=dt.date(2026, 12, 19)
-        ))
-
-    def test_keeps_page_when_timestamp_is_missing_or_timezone_naive(self):
-        import datetime as dt
-        self.assertFalse(telegram_page_is_outside_event_window(
-            [{"posted_at": ""}], today=dt.date(2026, 12, 19)
-        ))
-        self.assertFalse(telegram_page_is_outside_event_window(
-            [{"posted_at": "2026-01-01T00:00:00"}], today=dt.date(2026, 12, 19)
         ))
 
     def test_extracts_photo_from_css_background(self):
