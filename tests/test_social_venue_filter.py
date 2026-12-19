@@ -5,7 +5,7 @@ from pathlib import Path
 # Make the repository root importable when this file is executed directly by Actions.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.collect_public_social_events import (has_foreign_venue, extract_brunei_venue, has_only_past_explicit_gregorian_dates, extract_dates)
+from scripts.collect_public_social_events import (has_foreign_venue, extract_brunei_venue, has_only_past_explicit_gregorian_dates, extract_dates, is_login_gated_redirect)
 
 
 class ForeignVenueFilterTests(unittest.TestCase):
@@ -82,6 +82,30 @@ class ForeignVenueFilterTests(unittest.TestCase):
             []
         )
         self.assertEqual(venue, "")
+
+    def test_instagram_login_redirect_is_not_readable_profile(self):
+        self.assertTrue(is_login_gated_redirect(
+            "https://www.instagram.com/pdi_kheu/",
+            "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fpdi_kheu%2F"
+        ))
+
+    def test_facebook_checkpoint_redirect_is_login_gated(self):
+        self.assertTrue(is_login_gated_redirect(
+            "https://www.facebook.com/kheu.brunei/",
+            "https://www.facebook.com/checkpoint/"
+        ))
+
+    def test_x_login_flow_redirect_is_login_gated(self):
+        self.assertTrue(is_login_gated_redirect(
+            "https://x.com/pdibrunei",
+            "https://x.com/i/flow/login"
+        ))
+
+    def test_normal_public_profile_is_not_login_gated(self):
+        self.assertFalse(is_login_gated_redirect(
+            "https://www.youtube.com/@JMKBrunei",
+            "https://www.youtube.com/@JMKBrunei"
+        ))
 
 
     def test_telegram_calendar_emoji_cue_recognises_past_event_date(self):
