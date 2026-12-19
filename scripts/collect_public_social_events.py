@@ -944,6 +944,14 @@ def main():
                 # Inspect cue-qualified historical dates too, so old announcements
                 # are not misleadingly counted as messages with no date at all.
                 detected_dates=extract_dates(post_text,include_out_of_window=True)
+                # Telegram captions commonly announce "malam ini" or "esok"
+                # without repeating a Gregorian date. Resolve only when Telegram
+                # supplied a recent, timezone-aware original post timestamp.
+                if not detected_dates:
+                    relative_day=extract_relative_event_date(post_text,message.get("posted_at"))
+                    if relative_day:
+                        detected_dates=[relative_day]
+                        print("Telegram relative event date resolved from recent post timestamp:",channel,relative_day.isoformat())
                 if has_stale_year_without_explicit_future_event_date(post_text):
                     stats["telegramPostsRejectedPastOrOutsideWindow"]+=1
                     if stats["telegramPostsRejectedPastOrOutsideWindow"] <= 20:
