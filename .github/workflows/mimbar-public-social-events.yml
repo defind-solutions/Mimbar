@@ -13,7 +13,7 @@ on:
   schedule:
     - cron: "23 */4 * * *"
 concurrency:
-  group: mimbar-feed-collection
+  group: mimbar-public-social-collection
   cancel-in-progress: false
 permissions:
   contents: write
