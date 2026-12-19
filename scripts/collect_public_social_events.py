@@ -282,6 +282,19 @@ def telegram_message_priority(message):
         return 4
     return 5
 
+def should_ocr_telegram_message(message):
+    """Spend poster OCR on event-like captions and image-only posts, not unrelated photos.
+
+    A caption with no Islamic-event term and no date/time cue is weak evidence that
+    its attached image is an event poster. Skipping those images preserves OCR
+    capacity for likely announcements. Image-only posts remain eligible because
+    the poster itself may contain all event details.
+    """
+    if not message.get("photo_urls"):
+        return False
+    text = re.sub(r"\s+", " ", message.get("text", "")).strip()
+    return not text or bool(TERMS.search(text)) or bool(EVENT_CUE.search(text))
+
 def ocr_telegram_images(urls, stats):
     """OCR a bounded sample of public Telegram posters; text remains untrusted."""
     if not urls or not shutil.which("tesseract"):
@@ -576,7 +589,7 @@ def main():
     handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in (social.get("sources",[])+individual_social.get("sources",[])) if x.get("username")]
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
-           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramPostsRejectedForeignPlace":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"telegramPosterImagesDiscovered":0,"telegramPosterOcrAttempts":0,"telegramPosterOcrImagesRead":0,"telegramPosterOcrErrors":0,"telegramPosterOcrBudgetExhausted":0,"telegramPostsRejectedUnreadableTitle":0,"telegramPostsRejectedAmbiguousHijriDate":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
+           "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramPostsRejectedForeignPlace":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"telegramPosterImagesDiscovered":0,"telegramPosterOcrAttempts":0,"telegramPosterOcrImagesRead":0,"telegramPosterOcrErrors":0,"telegramPosterOcrBudgetExhausted":0,"telegramPosterOcrSkippedIrrelevantCaption":0,"telegramPostsRejectedUnreadableTitle":0,"telegramPostsRejectedAmbiguousHijriDate":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
     candidate_urls={}
     def add_result(item,mosque=""):
         url=item.get("url","")
@@ -914,7 +927,9 @@ def main():
                 channel_remaining = MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL - channel_ocr_attempts
                 global_remaining = MAX_TELEGRAM_OCR_IMAGES - ocr_used
                 batch_limit = telegram_ocr_batch_limit(global_remaining, channel_remaining, len(photo_urls))
-                if photo_urls and batch_limit > 0:
+                if photo_urls and not should_ocr_telegram_message(message):
+                    stats["telegramPosterOcrSkippedIrrelevantCaption"] += len(photo_urls)
+                elif photo_urls and batch_limit > 0:
                     attempts_before = stats["telegramPosterOcrAttempts"]
                     poster_text=ocr_telegram_images(photo_urls[:batch_limit],stats)
                     channel_ocr_attempts += stats["telegramPosterOcrAttempts"] - attempts_before
