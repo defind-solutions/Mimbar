@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-19T09:01:21.375585+00:00",
+  "generatedAt": "2026-12-19T10:47:12.591440+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -93,386 +93,441 @@
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliamasjidsenegara.bn/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/official_moas/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/masjidbengkurong/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliamasjidashshaliheen/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/masjid_rashidah_s.bolkiah/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/pdi_kheu/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Facebook",
       "url": "https://www.facebook.com/pusatdawahislamiah/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 400: Bad Request"
     },
     {
       "platform": "TikTok",
       "url": "https://www.tiktok.com/@pdi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "public-profile-readable",
+      "title": "Known public-profile candidate",
+      "checkedUrl": "https://www.tiktok.com/@pdi_kheu"
     },
     {
       "platform": "X",
       "url": "https://x.com/pdi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 403: Forbidden"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/bikmmgadong/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/syababul_iman/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/khalifah.tech/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliamasjidprihatin_2.0/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/kheu.brunei/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "YouTube",
       "url": "https://www.youtube.com/@pppq.mabims",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "public-profile-readable",
+      "title": "Known public-profile candidate",
+      "checkedUrl": "https://www.youtube.com/@pppq.mabims"
     },
     {
       "platform": "Facebook",
       "url": "https://www.facebook.com/kheu.brunei/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 400: Bad Request"
     },
     {
       "platform": "YouTube",
       "url": "https://www.youtube.com/@JMKBrunei",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "public-profile-readable",
+      "title": "Known public-profile candidate",
+      "checkedUrl": "https://www.youtube.com/@JMKBrunei"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/hepunissa/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliadaie/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/programkeugamaanbelia/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/as.syahadah/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/bksi.kheu/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Facebook",
       "url": "https://www.facebook.com/masjidhbt/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Known public-profile candidate"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 400: Bad Request"
     },
     {
       "platform": "Public web",
       "url": "https://linktr.ee/pdi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Official Pusat Da'wah Islamiah social hub"
+      "status": "public-profile-readable",
+      "title": "Official Pusat Da'wah Islamiah social hub",
+      "checkedUrl": "https://linktr.ee/pdi_kheu"
     },
     {
       "platform": "Facebook",
       "url": "https://www.facebook.com/profile.php",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Linked from official Pusat Da'wah Islamiah social hub",
+      "reason": "HTTP Error 400: Bad Request"
     },
     {
       "platform": "Instagram",
       "url": "https://instagram.com/pdi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Linked from official Pusat Da'wah Islamiah social hub",
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "YouTube",
       "url": "https://www.youtube.com/@pdikheu6477",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Linked from official Pusat Da'wah Islamiah social hub",
+      "reason": "HTTP Error 404: Not Found"
     },
     {
       "platform": "X",
       "url": "https://x.com/pdibrunei",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
+      "status": "inaccessible-or-rate-limited",
+      "title": "Linked from official Pusat Da'wah Islamiah social hub",
+      "reason": "HTTP Error 403: Forbidden"
     },
     {
       "platform": "TikTok",
       "url": "https://tiktok.com/@odi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
+      "status": "public-profile-readable",
+      "title": "Linked from official Pusat Da'wah Islamiah social hub",
+      "checkedUrl": "https://www.tiktok.com/@odi_kheu"
     },
     {
       "platform": "WhatsApp",
       "url": "https://www.whatsapp.com/channel/0029VbAW8DxGzzKKDzszhX0m",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
+      "status": "public-profile-readable",
+      "title": "Linked from official Pusat Da'wah Islamiah social hub",
+      "checkedUrl": "https://www.whatsapp.com/channel/0029VbAW8DxGzzKKDzszhX0m"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/Muat%20Turun%20Library/PDI/TAQWIM%202026%20%C2%A9PDI2025.pdf",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "inaccessible-or-rate-limited",
+      "publisher": "MORA",
+      "reason": "HTTP Error 404: Not Found"
     },
     {
       "platform": "Official website",
       "url": "http://www.mora.gov.bn/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-profile-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/"
     },
     {
       "platform": "WhatsApp",
       "url": "https://whatsapp.com/channel/0029VbAW8DxGzzKKDzszhX0m",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
+      "status": "public-profile-readable",
+      "title": "Linked from official Pusat Da'wah Islamiah social hub",
+      "checkedUrl": "https://www.whatsapp.com/channel/0029VbAW8DxGzzKKDzszhX0m"
     },
     {
       "platform": "Official website",
       "url": "http://www.kheu.gov.bn/SitePages/Bahan%20Terbitan/TPDI_Utama.aspx",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "KHEU"
+      "status": "inaccessible-or-rate-limited",
+      "publisher": "KHEU",
+      "reason": "HTTP Error 404: Not Found"
     },
     {
       "platform": "YouTube",
       "url": "https://www.youtube.com/watch",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-page-candidate",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub"
+      "status": "public-post-page-readable",
+      "title": "Linked from official Pusat Da'wah Islamiah social hub",
+      "checkedUrl": "https://www.youtube.com/"
     },
     {
       "platform": "Official website",
       "url": "http://www.kheu.gov.bn/Muat%20Turun%20Library/BUKU%20PANDUAN/Buku%20Panduan%20Sembahyang%20Sunat%20Tarawih%20dan%20Witir.pdf",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "KHEU"
+      "status": "inaccessible-or-rate-limited",
+      "publisher": "KHEU",
+      "reason": "HTTP Error 404: Not Found"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/majlis-penyerahan-projek-fathul-ilmi-2-0-bagi-daerah-brunei-dan-muara-1448h-2026m/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-post-page-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/majlis-penyerahan-projek-fathul-ilmi-2-0-bagi-daerah-brunei-dan-muara-1448h-2026m/"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/majlis-pengislaman-bagi-lyinna-anak-masing/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-post-page-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/majlis-pengislaman-bagi-lyinna-anak-masing/"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/majlis-perasmian-program-belia-masjid-prihatin-4-0-tahaddu-tahabbu-edisi-khas-2026/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-post-page-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/majlis-perasmian-program-belia-masjid-prihatin-4-0-tahaddu-tahabbu-edisi-khas-2026/"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/malam-munajat-anjuran-kementerian-hal-ehwal-ugama-kali-ke-258/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-post-page-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/malam-munajat-anjuran-kementerian-hal-ehwal-ugama-kali-ke-258/"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/majlis-pengislaman-bagi-satu-keluarga-berbangsa-iban/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-post-page-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/majlis-pengislaman-bagi-satu-keluarga-berbangsa-iban/"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/majlis-khatam-al-quran-sempena-tamat-pengajian-pelajar-pelajar-tahun-ii-sesi-pengajian-2025-2026-skim-tilawah-al-quran-remaja-star-tahun-1448h-2026m/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-post-page-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/majlis-khatam-al-quran-sempena-tamat-pengajian-pelajar-pelajar-tahun-ii-sesi-pengajian-2025-2026-skim-tilawah-al-quran-remaja-star-tahun-1448h-2026m/"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/program-jelajah-muallaf-dan-belia-muallaf-prihatin-1448h-2026m/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-post-page-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/program-jelajah-muallaf-dan-belia-muallaf-prihatin-1448h-2026m/"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/majlis-penerimaan-sumbangan-projek-fathul-ilmi-2-0-1448h-2026m/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-post-page-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/majlis-penerimaan-sumbangan-projek-fathul-ilmi-2-0-1448h-2026m/"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/malam-munajat-anjuran-kementerian-hal-ehwal-ugama-kali-ke-257-khas-untuk-wanita-ke-43/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-post-page-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/malam-munajat-anjuran-kementerian-hal-ehwal-ugama-kali-ke-257-khas-untuk-wanita-ke-43/"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/ceramah-dan-kursus/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-profile-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/ceramah-dan-kursus/"
     },
     {
       "platform": "Official website",
       "url": "https://www.kheu.gov.bn/ceramah-dan-kursus/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "KHEU"
+      "status": "public-profile-readable",
+      "publisher": "KHEU",
+      "checkedUrl": "https://www.kheu.gov.bn/ceramah-dan-kursus/"
     },
     {
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/musabaqah-the-33rd-international-quran-competition-iqc-kaherah-republik-arab-mesir-05-09-disember-2026/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "public-page-candidate",
-      "publisher": "MORA"
+      "status": "public-post-page-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/musabaqah-the-33rd-international-quran-competition-iqc-kaherah-republik-arab-mesir-05-09-disember-2026/"
     },
     {
       "platform": "Telegram",
       "url": "https://t.me/s/pppq_mabims",
       "discoveredFrom": "Public Brunei Telegram discovery",
-      "status": "public-preview-candidate",
-      "channel": "pppq_mabims"
+      "status": "public-preview-readable",
+      "channel": "pppq_mabims",
+      "checkedUrl": "https://t.me/s/pppq_mabims"
     },
     {
       "platform": "Telegram",
       "url": "https://t.me/s/hepunissa",
       "discoveredFrom": "Public Brunei Telegram discovery",
-      "status": "public-preview-candidate",
-      "channel": "hepunissa"
+      "status": "public-preview-readable",
+      "channel": "hepunissa",
+      "checkedUrl": "https://t.me/s/hepunissa"
     },
     {
       "platform": "Telegram",
       "url": "https://t.me/s/TamanMiniReminders",
       "discoveredFrom": "Public Brunei Telegram discovery",
-      "status": "public-preview-candidate",
-      "channel": "TamanMiniReminders"
+      "status": "public-preview-readable",
+      "channel": "TamanMiniReminders",
+      "checkedUrl": "https://t.me/s/TamanMiniReminders"
     },
     {
       "platform": "Telegram",
       "url": "https://t.me/s/InfoMajlisIlmuBrunei",
       "discoveredFrom": "Public Brunei Telegram discovery",
-      "status": "public-preview-candidate",
-      "channel": "InfoMajlisIlmuBrunei"
+      "status": "public-preview-readable",
+      "channel": "InfoMajlisIlmuBrunei",
+      "checkedUrl": "https://t.me/s/InfoMajlisIlmuBrunei"
     },
     {
       "platform": "Telegram",
       "url": "https://t.me/s/bruneinegarazikir",
       "discoveredFrom": "Public Brunei Telegram discovery",
-      "status": "public-preview-candidate",
-      "channel": "bruneinegarazikir"
+      "status": "public-preview-readable",
+      "channel": "bruneinegarazikir",
+      "checkedUrl": "https://t.me/s/bruneinegarazikir"
     },
     {
       "platform": "Telegram",
       "url": "https://t.me/s/govbnofficial",
       "discoveredFrom": "Public Brunei Telegram discovery",
-      "status": "public-preview-candidate",
-      "channel": "govbnofficial"
+      "status": "public-preview-readable",
+      "channel": "govbnofficial",
+      "checkedUrl": "https://t.me/s/govbnofficial"
     },
     {
       "platform": "Telegram",
       "url": "https://t.me/s/infomaulid",
       "discoveredFrom": "Public Brunei Telegram discovery",
-      "status": "public-preview-candidate",
-      "channel": "infomaulid"
+      "status": "public-preview-readable",
+      "channel": "infomaulid",
+      "checkedUrl": "https://t.me/s/infomaulid"
     }
   ],
   "status": "active",
@@ -483,11 +538,11 @@
     "rssSearches": 4,
     "searchErrors": 0,
     "profilesDiscovered": 55,
-    "profilesRead": 40,
+    "profilesRead": 23,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 11,
+    "blockedOrUnavailable": 28,
     "whatsappChannelsDiscovered": 2,
     "whatsappChannelProfilesRead": 2,
     "whatsappChannelPostsRead": 0,
@@ -499,11 +554,10 @@
     "telegramPaginationStopEmptyPage": 3,
     "telegramPaginationStopMissingIds": 0,
     "telegramPaginationStopDuplicatePage": 0,
-    "telegramPaginationStopPageCap": 0,
-    "telegramPaginationStopOutsideEventWindow": 7,
+    "telegramPaginationStopPageCap": 4,
     "telegramEventsFound": 0,
-    "telegramPostsRejectedNonBrunei": 222,
-    "telegramPostsRejectedForeignPlace": 800,
+    "telegramPostsRejectedNonBrunei": 1022,
+    "telegramPostsRejectedForeignPlace": 930,
     "telegramTrustedChannelPosts": 0,
     "telegramPostsWithEventTerms": 2690,
     "telegramPostsWithDates": 9,
@@ -519,7 +573,7 @@
     "telegramPosterOcrErrors": 6,
     "telegramPosterOcrBudgetExhausted": 14513,
     "telegramPostsRejectedUnreadableTitle": 0,
-    "telegramPostsRejectedAmbiguousHijriDate": 1,
+    "telegramPostsRejectedAmbiguousHijriDate": 19,
     "mosqueNameSearchQueries": 17,
     "officialPagesRead": 13,
     "officialEventsFound": 0,
