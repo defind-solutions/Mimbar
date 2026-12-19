@@ -198,6 +198,14 @@
       "url": "https://www.instagram.com/bksi.kheu/",
       "status": "official-government-source-confirmed",
       "sourceEvidence": "The official MORA/KHEU Bahagian Kemajuan Syi'ar Islam page explicitly lists Instagram: bksi.kheu. Source: https://www.mora.gov.bn/bahagian-kemajuan-syiar-islam/?lang=ms. Individual Instagram posts remain subject to anonymous-access restrictions; do not mark the account as read unless posts are actually retrieved."
+    },
+    {
+      "id": "bkishhb-official-instagram",
+      "platform": "instagram",
+      "username": "balaikhazanah.bn",
+      "url": "https://www.instagram.com/balaikhazanah.bn/",
+      "status": "official-institutional-source-confirmed",
+      "sourceEvidence": "BKISHHB's official website article explicitly identifies Instagram @balaikhazanah.bn as its official account for visitor information and booking the Noble Hair of the Prophet chamber sessions. Source: https://www.bkishhb.gov.bn/blog/2026/08/16/pembukaan-bilik-rambut-mulia-rasulullah-%EF%B7%BA-bersempena-memperingati-kelahiran-junjungan-besar-nabi-muhammad-%EF%B7%BA. Anonymous post retrieval remains subject to Instagram access restrictions."
     }
   ]
 }
