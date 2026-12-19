@@ -35,13 +35,13 @@ jobs:
         run: python scripts/collect_events.py
       - name: Publish event feed
         run: |
-          if git diff --quiet -- events.json; then
+          if git diff --quiet -- events.json event-candidates.json; then
             echo "No event feed changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add events.json
+          git add events.json event-candidates.json
           git commit -m "Refresh MIMBAR official events feed"
           git pull --rebase -X theirs origin main
           git push
