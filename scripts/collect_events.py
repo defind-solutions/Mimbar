@@ -17,6 +17,7 @@ from event_status import event_is_expired
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "events.json"
+CANDIDATES_OUT = ROOT / "event-candidates.json"
 QUERIES = [
     'site:mora.gov.bn (ceramah OR tazkirah OR kuliah OR "Malam Munajat" OR masjid OR surau)',
     'site:kheu.gov.bn (ceramah OR tazkirah OR kuliah OR masjid OR surau OR musabaqah OR munajat)',
@@ -573,3 +574,33 @@ payload = {
 }
 OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print("Wrote", len(payload["events"]), "dated official event(s)")
+
+# Keep official announcements that confirm a future programme but do not yet
+# publish its exact Gregorian date or venue in a separate review queue. These
+# records are never merged into events.json or the app's confirmed feed.
+candidate_payload = {
+    "schemaVersion": 1,
+    "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+    "collector": "MIMBAR official-source unverified event candidate collector",
+    "candidates": [
+        {
+            "id": "kheu-musahaf-final-1448-january-2027",
+            "contentType": "event-candidate",
+            "published": False,
+            "title": "Musabaqah Menghafaz Al-Quran Berserta Pemahamannya Peringkat Akhir Kebangsaan Tahun 1448 Hijrah",
+            "dateText": "January 2027 (exact Gregorian date not announced)",
+            "eventDate": None,
+            "time": None,
+            "venue": None,
+            "speaker": None,
+            "organiser": "Kementerian Hal Ehwal Ugama / Pusat Pengajian dan Penyebaran Al-Quran MABIMS",
+            "sourceName": "KHEU — official announcement",
+            "sourceUrl": "https://www.kheu.gov.bn/SitePages/Pengumuman.aspx?itemid=5087",
+            "sourceType": "official-institutional-announcement",
+            "verificationStatus": "unverified-missing-exact-date-and-venue",
+            "reason": "The 26 November 2026 announcement confirms the national final will be held in January 2027 but does not provide an exact date, time or final venue. Do not publish until a later official notice supplies these details."
+        }
+    ]
+}
+CANDIDATES_OUT.write_text(json.dumps(candidate_payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+print("Wrote", len(candidate_payload["candidates"]), "unverified official event candidate(s)")
