@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from collect_public_social_events import (TelegramParser, telegram_ocr_batch_limit, telegram_message_priority, extract_relative_event_date, MAX_TELEGRAM_OCR_IMAGES, MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL)
+from collect_public_social_events import (TelegramParser, telegram_ocr_batch_limit, telegram_message_priority, should_ocr_telegram_message, extract_relative_event_date, MAX_TELEGRAM_OCR_IMAGES, MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL)
 
 
 class TelegramPosterParserTests(unittest.TestCase):
@@ -156,6 +156,20 @@ class TelegramPosterParserTests(unittest.TestCase):
         self.assertEqual(ordered[0]["text"], "Kuliah Maghrib akan berlangsung pada 20 Disember")
         self.assertEqual(ordered[1]["text"], "Kuliah Maghrib")
         self.assertEqual(ordered[2]["text"], "")
+
+    def test_ocr_skips_irrelevant_captioned_photos_but_keeps_event_and_poster_only_posts(self):
+        self.assertFalse(should_ocr_telegram_message({
+            "text": "Photo of a meeting room", "photo_urls": ["unrelated.jpg"]
+        }))
+        self.assertTrue(should_ocr_telegram_message({
+            "text": "Kuliah Maghrib akan berlangsung esok", "photo_urls": ["event.jpg"]
+        }))
+        self.assertTrue(should_ocr_telegram_message({
+            "text": "", "photo_urls": ["poster-only.jpg"]
+        }))
+        self.assertFalse(should_ocr_telegram_message({
+            "text": "Kuliah Maghrib", "photo_urls": []
+        }))
 
     def test_message_priority_normalizes_repeated_whitespace(self):
         normal = {"text": "Majlis ilmu akan berlangsung pada 20 Disember", "photo_urls": ["a"]}
