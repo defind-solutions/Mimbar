@@ -602,5 +602,5 @@ candidate_payload = {
         }
     ]
 }
-CANDIDATES_OUT.write_text(json.dumps(candidate_payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+CANDIDATES_OUT.write_text(json.dumps(candidate_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print("Wrote", len(candidate_payload["candidates"]), "unverified official event candidate(s)")
