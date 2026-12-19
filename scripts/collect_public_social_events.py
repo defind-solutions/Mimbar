@@ -728,10 +728,9 @@ def main():
         "https://www.mora.gov.bn/all-news/",
         "https://www.mora.gov.bn/category/news/",
         "https://www.mora.gov.bn/",
-        # Current KHEU portal has its own public Pengumuman listing. Read it
-        # directly instead of relying only on indexed search results; this is
-        # the institutional route for JHEM and PDI announcements.
-        "https://www.kheu.gov.bn/SitePages/Pengumuman.aspx",
+        # The legacy KHEU SharePoint Pengumuman.aspx endpoint now returns 404.
+        # The current KHEU portal exposes institutional announcements at /all-news/.
+        "https://www.kheu.gov.bn/all-news/",
         "https://www.kheu.gov.bn/",
     ):
         try:
@@ -804,9 +803,9 @@ def main():
         "Tutong Belait masjid surau ceramah tazkirah site:t.me",
         "Temburong masjid surau kuliah agama site:t.me",
         "site:mora.gov.bn/SitePages/Pengumuman.aspx masjid surau ceramah tazkirah",
-        "site:kheu.gov.bn/SitePages/Pengumuman.aspx masjid surau ceramah tazkirah",
+        "site:kheu.gov.bn/all-news masjid surau ceramah tazkirah",
         "site:mora.gov.bn/SitePages/Pengumuman.aspx kuliah munajat program masjid",
-        "site:kheu.gov.bn/SitePages/Pengumuman.aspx kuliah munajat program masjid"
+        "site:kheu.gov.bn/all-news kuliah munajat program masjid"
     ]
     for query in district_queries:
         stats["queries"]+=1
@@ -817,7 +816,7 @@ def main():
     news_template="https://news.google.com/rss/search?q={query}&hl=en-BN&gl=BN&ceid=BN:en"
     for query in (
         "site:mora.gov.bn/SitePages/Pengumuman.aspx (masjid OR surau OR ceramah OR tazkirah OR kuliah OR munajat)",
-        "site:kheu.gov.bn/SitePages/Pengumuman.aspx (masjid OR surau OR ceramah OR tazkirah OR kuliah OR munajat)",
+        "site:kheu.gov.bn/all-news (masjid OR surau OR ceramah OR tazkirah OR kuliah OR munajat)",
         "site:mora.gov.bn Brunei mosque religious programme event",
         "site:kheu.gov.bn Brunei masjid surau upcoming programme"
     ):
