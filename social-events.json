@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T20:49:00.747982+00:00",
+  "generatedAt": "2026-12-19T05:44:51.629396+00:00",
   "collector": "MIMBAR authorised Meta Instagram Business Discovery",
   "events": [],
   "status": "awaiting_meta_credentials",
   "diagnostics": {
-    "instagramSourcesConfigured": 15,
+    "instagramSourcesConfigured": 16,
     "instagramProfilesRead": 0,
     "postsRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 15,
+    "blockedOrUnavailable": 16,
     "missingCredentials": [
       "META_IG_ACCESS_TOKEN",
       "META_IG_USER_ID"
@@ -175,6 +175,17 @@
       "platform": "instagram",
       "username": "as.syahadah",
       "url": "https://www.instagram.com/as.syahadah/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "bksi-kheu-instagram",
+      "platform": "instagram",
+      "username": "bksi.kheu",
+      "url": "https://www.instagram.com/bksi.kheu/",
       "status": "blocked_missing_meta_credentials",
       "missingCredentials": [
         "META_IG_ACCESS_TOKEN",
