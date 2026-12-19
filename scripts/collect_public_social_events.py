@@ -697,6 +697,11 @@ def main():
         "https://www.mora.gov.bn/all-news/",
         "https://www.mora.gov.bn/category/news/",
         "https://www.mora.gov.bn/",
+        # Current KHEU portal has its own public Pengumuman listing. Read it
+        # directly instead of relying only on indexed search results; this is
+        # the institutional route for JHEM and PDI announcements.
+        "https://www.kheu.gov.bn/SitePages/Pengumuman.aspx",
+        "https://www.kheu.gov.bn/",
     ):
         try:
             listing_final, listing_raw = fetch(listing_url, timeout=15)
