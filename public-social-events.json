@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-19T15:02:19.006917+00:00",
+  "generatedAt": "2026-12-19T20:51:27.431170+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -157,9 +157,9 @@
       "platform": "X",
       "url": "https://x.com/pdi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "public-profile-readable",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 403: Forbidden"
+      "checkedUrl": "https://x.com/pdi_kheu"
     },
     {
       "platform": "Instagram",
@@ -266,6 +266,14 @@
       "reason": "HTTP Error 429: Too Many Requests"
     },
     {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/balaikhazanah.bn/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
+    },
+    {
       "platform": "Facebook",
       "url": "https://www.facebook.com/masjidhbt/",
       "discoveredFrom": "Mosque-name and district social search",
@@ -309,9 +317,9 @@
       "platform": "X",
       "url": "https://x.com/pdibrunei",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "public-profile-readable",
       "title": "Linked from official Pusat Da'wah Islamiah social hub",
-      "reason": "HTTP Error 403: Forbidden"
+      "checkedUrl": "https://x.com/pdibrunei"
     },
     {
       "platform": "TikTok",
@@ -363,11 +371,11 @@
     },
     {
       "platform": "YouTube",
-      "url": "https://www.youtube.com/watch",
+      "url": "https://www.youtube.com/watch?v=UaO7o2Tcg34",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "inaccessible-or-rate-limited",
       "title": "Linked from official Pusat Da'wah Islamiah social hub",
-      "checkedUrl": "https://www.youtube.com/"
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Official website",
@@ -517,10 +525,9 @@
       "platform": "Telegram",
       "url": "https://t.me/s/govbnofficial",
       "discoveredFrom": "Public Brunei Telegram discovery",
-      "status": "inaccessible-or-rate-limited",
+      "status": "public-preview-readable",
       "channel": "govbnofficial",
-      "checkedUrl": "https://t.me/s/govbnofficial",
-      "reason": "The read operation timed out"
+      "checkedUrl": "https://t.me/s/govbnofficial"
     },
     {
       "platform": "Telegram",
@@ -538,8 +545,8 @@
     "searchPagesRead": 29,
     "rssSearches": 3,
     "searchErrors": 1,
-    "profilesDiscovered": 55,
-    "profilesRead": 13,
+    "profilesDiscovered": 56,
+    "profilesRead": 14,
     "postsRead": 0,
     "postPagesRead": 10,
     "eventsFound": 0,
@@ -557,22 +564,22 @@
     "telegramPaginationStopDuplicatePage": 0,
     "telegramPaginationStopPageCap": 4,
     "telegramEventsFound": 0,
-    "telegramPostsRejectedNonBrunei": 1022,
+    "telegramPostsRejectedNonBrunei": 1010,
     "telegramPostsRejectedForeignPlace": 930,
     "telegramTrustedChannelPosts": 0,
-    "telegramPostsWithEventTerms": 2690,
+    "telegramPostsWithEventTerms": 2693,
     "telegramPostsWithDates": 9,
-    "telegramPostsRejectedNoEventTerms": 12316,
+    "telegramPostsRejectedNoEventTerms": 12313,
     "telegramPostsRejectedNoDate": 59,
-    "telegramPostsRejectedPastOrOutsideWindow": 660,
+    "telegramPostsRejectedPastOrOutsideWindow": 675,
     "telegramPostsRejectedForeignVenue": 930,
     "telegramPostsRejectedMissingPermalink": 0,
     "telegramPostsAccepted": 0,
     "telegramPosterImagesDiscovered": 28335,
-    "telegramPosterOcrAttempts": 840,
-    "telegramPosterOcrImagesRead": 722,
-    "telegramPosterOcrErrors": 6,
-    "telegramPosterOcrBudgetExhausted": 11689,
+    "telegramPosterOcrAttempts": 1244,
+    "telegramPosterOcrImagesRead": 1066,
+    "telegramPosterOcrErrors": 9,
+    "telegramPosterOcrBudgetExhausted": 11457,
     "telegramPosterOcrSkippedIrrelevantCaption": 5123,
     "telegramPostsRejectedUnreadableTitle": 0,
     "telegramPostsRejectedAmbiguousHijriDate": 19,
