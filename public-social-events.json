@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-19T12:26:11.605173+00:00",
+  "generatedAt": "2026-12-19T13:50:46.363065+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -93,49 +93,55 @@
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliamasjidsenegara.bn/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliamasjidsenegara.bn%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliamasjidsenegara.bn%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/official_moas/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fofficial_moas%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fofficial_moas%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/masjidbengkurong/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmasjidbengkurong%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmasjidbengkurong%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliamasjidashshaliheen/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliamasjidashshaliheen%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliamasjidashshaliheen%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/masjid_rashidah_s.bolkiah/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmasjid_rashidah_s.bolkiah%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmasjid_rashidah_s.bolkiah%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/pdi_kheu/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fpdi_kheu%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fpdi_kheu%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Facebook",
@@ -157,49 +163,54 @@
       "platform": "X",
       "url": "https://x.com/pdi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "inaccessible-or-rate-limited",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://x.com/pdi_kheu"
+      "reason": "HTTP Error 403: Forbidden"
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/bikmmgadong/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbikmmgadong%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbikmmgadong%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/syababul_iman/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fsyababul_iman%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fsyababul_iman%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/khalifah.tech/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fkhalifah.tech%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fkhalifah.tech%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliamasjidprihatin_2.0/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliamasjidprihatin_2.0%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliamasjidprihatin_2.0%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/kheu.brunei/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fkheu.brunei%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fkheu.brunei%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "YouTube",
@@ -229,41 +240,46 @@
       "platform": "Instagram",
       "url": "https://www.instagram.com/hepunissa/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fhepunissa%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fhepunissa%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliadaie/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliadaie%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliadaie%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/programkeugamaanbelia/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fprogramkeugamaanbelia%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fprogramkeugamaanbelia%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/as.syahadah/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fas.syahadah%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fas.syahadah%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/bksi.kheu/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbksi.kheu%2F&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbksi.kheu%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Facebook",
@@ -293,9 +309,10 @@
       "platform": "Instagram",
       "url": "https://instagram.com/pdi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "login-gated-or-auth-required",
       "title": "Linked from official Pusat Da'wah Islamiah social hub",
-      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fpdi_kheu&is_from_rle"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fpdi_kheu&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "YouTube",
@@ -309,9 +326,9 @@
       "platform": "X",
       "url": "https://x.com/pdibrunei",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "inaccessible-or-rate-limited",
       "title": "Linked from official Pusat Da'wah Islamiah social hub",
-      "checkedUrl": "https://x.com/pdibrunei"
+      "reason": "HTTP Error 403: Forbidden"
     },
     {
       "platform": "TikTok",
@@ -485,9 +502,10 @@
       "platform": "Telegram",
       "url": "https://t.me/s/hepunissa",
       "discoveredFrom": "Public Brunei Telegram discovery",
-      "status": "public-preview-readable",
+      "status": "inaccessible-or-rate-limited",
       "channel": "hepunissa",
-      "checkedUrl": "https://t.me/s/hepunissa"
+      "checkedUrl": "https://t.me/s/hepunissa",
+      "reason": "The read operation timed out"
     },
     {
       "platform": "Telegram",
@@ -535,44 +553,44 @@
     "mosquesInDirectory": 119,
     "queries": 33,
     "searchPagesRead": 29,
-    "rssSearches": 3,
-    "searchErrors": 1,
+    "rssSearches": 4,
+    "searchErrors": 0,
     "profilesDiscovered": 55,
-    "profilesRead": 40,
+    "profilesRead": 23,
     "postsRead": 0,
     "postPagesRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 11,
+    "blockedOrUnavailable": 29,
     "whatsappChannelsDiscovered": 2,
     "whatsappChannelProfilesRead": 2,
     "whatsappChannelPostsRead": 0,
     "telegramChannelsDiscovered": 8,
     "telegramChannelsRead": 7,
-    "telegramPagesRead": 912,
-    "telegramPostsRead": 15006,
-    "telegramPageMessageIdCount": 15006,
+    "telegramPagesRead": 790,
+    "telegramPostsRead": 11866,
+    "telegramPageMessageIdCount": 12752,
     "telegramPaginationStopEmptyPage": 3,
     "telegramPaginationStopMissingIds": 0,
     "telegramPaginationStopDuplicatePage": 0,
-    "telegramPaginationStopPageCap": 4,
+    "telegramPaginationStopPageCap": 3,
     "telegramEventsFound": 0,
-    "telegramPostsRejectedNonBrunei": 1022,
+    "telegramPostsRejectedNonBrunei": 835,
     "telegramPostsRejectedForeignPlace": 930,
     "telegramTrustedChannelPosts": 0,
-    "telegramPostsWithEventTerms": 2690,
+    "telegramPostsWithEventTerms": 2392,
     "telegramPostsWithDates": 9,
-    "telegramPostsRejectedNoEventTerms": 12316,
-    "telegramPostsRejectedNoDate": 59,
-    "telegramPostsRejectedPastOrOutsideWindow": 660,
+    "telegramPostsRejectedNoEventTerms": 9474,
+    "telegramPostsRejectedNoDate": 56,
+    "telegramPostsRejectedPastOrOutsideWindow": 552,
     "telegramPostsRejectedForeignVenue": 930,
     "telegramPostsRejectedMissingPermalink": 0,
     "telegramPostsAccepted": 0,
-    "telegramPosterImagesDiscovered": 28335,
-    "telegramPosterOcrAttempts": 840,
-    "telegramPosterOcrImagesRead": 722,
+    "telegramPosterImagesDiscovered": 23072,
+    "telegramPosterOcrAttempts": 720,
+    "telegramPosterOcrImagesRead": 700,
     "telegramPosterOcrErrors": 6,
-    "telegramPosterOcrBudgetExhausted": 11689,
-    "telegramPosterOcrSkippedIrrelevantCaption": 5123,
+    "telegramPosterOcrBudgetExhausted": 9099,
+    "telegramPosterOcrSkippedIrrelevantCaption": 4474,
     "telegramPostsRejectedUnreadableTitle": 0,
     "telegramPostsRejectedAmbiguousHijriDate": 19,
     "mosqueNameSearchQueries": 17,
