@@ -5,7 +5,7 @@ from pathlib import Path
 # Make the repository root importable when this file is executed directly by Actions.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.collect_public_social_events import (has_foreign_venue, extract_brunei_venue, has_only_past_explicit_gregorian_dates, extract_dates, is_login_gated_redirect, is_event_post_url)
+from scripts.collect_public_social_events import (has_foreign_venue, extract_brunei_venue, has_only_past_explicit_gregorian_dates, extract_dates, is_login_gated_redirect, is_event_post_url, canonical_candidate_url)
 
 
 class ForeignVenueFilterTests(unittest.TestCase):
@@ -106,6 +106,27 @@ class ForeignVenueFilterTests(unittest.TestCase):
             "https://www.youtube.com/@JMKBrunei",
             "https://www.youtube.com/@JMKBrunei"
         ))
+
+    def test_candidate_url_preserves_youtube_video_id(self):
+        url = canonical_candidate_url("https://www.youtube.com/watch?v=abc123&list=PLxyz&utm_source=test")
+        self.assertEqual(url, "https://www.youtube.com/watch?v=abc123")
+        self.assertTrue(is_event_post_url(url))
+
+    def test_candidate_url_preserves_facebook_photo_id(self):
+        url = canonical_candidate_url("https://www.facebook.com/photo.php?fbid=12345&set=a.9&utm_source=test")
+        self.assertEqual(url, "https://www.facebook.com/photo.php?fbid=12345")
+        self.assertTrue(is_event_post_url(url))
+
+    def test_candidate_url_preserves_facebook_story_id(self):
+        url = canonical_candidate_url("https://www.facebook.com/story.php?story_fbid=12345&id=678&utm_source=test")
+        self.assertEqual(url, "https://www.facebook.com/story.php?story_fbid=12345")
+        self.assertTrue(is_event_post_url(url))
+
+    def test_candidate_url_removes_tracking_query(self):
+        self.assertEqual(
+            canonical_candidate_url("https://www.youtube.com/@JMKBrunei?si=tracking"),
+            "https://www.youtube.com/@JMKBrunei"
+        )
 
     def test_youtube_watch_without_video_id_is_not_a_post(self):
         self.assertFalse(is_event_post_url("https://www.youtube.com/watch"))
