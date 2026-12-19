@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T10:49:41.066585+00:00",
+  "generatedAt": "2026-12-19T15:54:10.272919+00:00",
   "collector": "MIMBAR official-source event collector",
   "events": [
     {
@@ -19,7 +19,7 @@
       "description": "Event-specific Ministry of Development page confirms 24 December 2026, 8:30 am–10:00 am, at Surau Kementerian Pembangunan.",
       "sourceTier": "official-government-calendar",
       "verificationStatus": "official-event-detail",
-      "collectedAt": "2026-12-19T10:47:35.161820+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665726+00:00"
     },
     {
       "id": "jamaat-halaqah-jumaat-20261225",
@@ -35,7 +35,7 @@
       "description": "Dated Halaqah Jumaat listing on the official JAMA'AT RBAF calendar. Venue and speaker are not specified on the event detail page.",
       "sourceTier": "official-government-calendar",
       "verificationStatus": "unverified-missing-venue",
-      "collectedAt": "2026-12-19T10:47:31.563424+00:00"
+      "collectedAt": "2026-12-19T15:52:40.159215+00:00"
     },
     {
       "id": "ubd-quranic-journey-20261225",
@@ -54,7 +54,7 @@
       "description": "Quranic Journey; weekly event listed by UBD at Masjid Universiti.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161828+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665735+00:00"
     },
     {
       "id": "mod-munajat-20261231",
@@ -73,7 +73,7 @@
       "description": "Official Ministry of Development calendar explicitly lists Majlis Munajat on 31 December 2026, 8:30 am–10:00 am at Surau Kementerian Pembangunan.",
       "sourceTier": "official-government-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161822+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665729+00:00"
     },
     {
       "id": "jamaat-halaqah-jumaat-20270101",
@@ -89,7 +89,7 @@
       "description": "Dated Halaqah Jumaat listing on the official JAMA'AT RBAF calendar. Venue and speaker are not specified on the event detail page.",
       "sourceTier": "official-government-calendar",
       "verificationStatus": "unverified-missing-venue",
-      "collectedAt": "2026-12-19T10:47:35.161743+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665640+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270101",
@@ -108,7 +108,7 @@
       "description": "Quranic Journey; 1 January 2027 occurrence explicitly listed on UBD's official series calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-series-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161830+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665737+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270108",
@@ -127,7 +127,7 @@
       "description": "Quranic Journey; 8 January 2027 occurrence explicitly listed on UBD's official series calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-series-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161831+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665740+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270115",
@@ -146,7 +146,7 @@
       "description": "Quranic Journey; 2027-01-15 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161833+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665742+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270122",
@@ -165,7 +165,7 @@
       "description": "Quranic Journey; 2027-01-22 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161835+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665744+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270129",
@@ -184,7 +184,7 @@
       "description": "Quranic Journey; 2027-01-29 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161836+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665746+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270205",
@@ -203,7 +203,7 @@
       "description": "Quranic Journey; 2027-02-05 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161838+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665748+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270212",
@@ -222,7 +222,7 @@
       "description": "Quranic Journey; 2027-02-12 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161840+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665750+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270219",
@@ -241,7 +241,7 @@
       "description": "Quranic Journey; 2027-02-19 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161842+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665752+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270226",
@@ -260,7 +260,7 @@
       "description": "Quranic Journey; 2027-02-26 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161843+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665754+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270305",
@@ -279,7 +279,7 @@
       "description": "Quranic Journey; 2027-03-05 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161845+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665756+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270312",
@@ -298,7 +298,7 @@
       "description": "Quranic Journey; 2027-03-12 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161846+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665758+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270319",
@@ -317,7 +317,7 @@
       "description": "Quranic Journey; 2027-03-19 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161848+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665760+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270326",
@@ -336,7 +336,7 @@
       "description": "Quranic Journey; 2027-03-26 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161850+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665762+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270402",
@@ -355,7 +355,7 @@
       "description": "Quranic Journey; 2027-04-02 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161851+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665764+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270409",
@@ -374,7 +374,7 @@
       "description": "Quranic Journey; 2027-04-09 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161853+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665766+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270416",
@@ -393,7 +393,7 @@
       "description": "Quranic Journey; 2027-04-16 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161854+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665768+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270423",
@@ -412,7 +412,7 @@
       "description": "Quranic Journey; 2027-04-23 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161856+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665771+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270430",
@@ -431,7 +431,7 @@
       "description": "Quranic Journey; 2027-04-30 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161857+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665772+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270507",
@@ -450,7 +450,7 @@
       "description": "Quranic Journey; 2027-05-07 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161858+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665774+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270514",
@@ -469,7 +469,7 @@
       "description": "Quranic Journey; 2027-05-14 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161860+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665776+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270521",
@@ -488,7 +488,7 @@
       "description": "Quranic Journey; 2027-05-21 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161861+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665778+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270528",
@@ -507,7 +507,7 @@
       "description": "Quranic Journey; 2027-05-28 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161863+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665780+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270604",
@@ -526,7 +526,7 @@
       "description": "Quranic Journey; 2027-06-04 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161864+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665782+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270611",
@@ -545,7 +545,7 @@
       "description": "Quranic Journey; 2027-06-11 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161866+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665784+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270618",
@@ -564,7 +564,7 @@
       "description": "Quranic Journey; 2027-06-18 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161868+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665786+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270625",
@@ -583,7 +583,7 @@
       "description": "Quranic Journey; 2027-06-25 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161869+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665789+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270702",
@@ -602,7 +602,7 @@
       "description": "Quranic Journey; 2027-07-02 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161871+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665791+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270709",
@@ -621,7 +621,7 @@
       "description": "Quranic Journey; 2027-07-09 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161872+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665793+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270716",
@@ -640,7 +640,7 @@
       "description": "Quranic Journey; 2027-07-16 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161874+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665795+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270723",
@@ -659,7 +659,7 @@
       "description": "Quranic Journey; 2027-07-23 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161875+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665796+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270730",
@@ -678,7 +678,7 @@
       "description": "Quranic Journey; 2027-07-30 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161876+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665798+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270806",
@@ -697,7 +697,7 @@
       "description": "Quranic Journey; 2027-08-06 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161878+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665800+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270813",
@@ -716,7 +716,7 @@
       "description": "Quranic Journey; 2027-08-13 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161880+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665802+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270820",
@@ -735,7 +735,7 @@
       "description": "Quranic Journey; 2027-08-20 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161882+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665804+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270910",
@@ -754,7 +754,7 @@
       "description": "Quranic Journey; 2027-09-10 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161883+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665806+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270917",
@@ -773,7 +773,7 @@
       "description": "Quranic Journey; 2027-09-17 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161885+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665808+00:00"
     },
     {
       "id": "ubd-quranic-journey-20270924",
@@ -792,7 +792,7 @@
       "description": "Quranic Journey; 2027-09-24 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161886+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665810+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271001",
@@ -811,7 +811,7 @@
       "description": "Quranic Journey; 2027-10-01 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161887+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665812+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271008",
@@ -830,7 +830,7 @@
       "description": "Quranic Journey; 2027-10-08 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161889+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665814+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271015",
@@ -849,7 +849,7 @@
       "description": "Quranic Journey; 2027-10-15 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161890+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665815+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271022",
@@ -868,7 +868,7 @@
       "description": "Quranic Journey; 2027-10-22 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161891+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665817+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271029",
@@ -887,7 +887,7 @@
       "description": "Quranic Journey; 2027-10-29 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161893+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665819+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271105",
@@ -906,7 +906,7 @@
       "description": "Quranic Journey; 2027-11-05 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161894+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665820+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271112",
@@ -925,7 +925,7 @@
       "description": "Quranic Journey; 2027-11-12 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161896+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665822+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271119",
@@ -944,7 +944,7 @@
       "description": "Quranic Journey; 2027-11-19 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161897+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665824+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271126",
@@ -963,7 +963,7 @@
       "description": "Quranic Journey; 2027-11-26 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161898+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665826+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271203",
@@ -982,7 +982,7 @@
       "description": "Quranic Journey; 2027-12-03 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161900+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665828+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271210",
@@ -1001,7 +1001,7 @@
       "description": "Quranic Journey; 2027-12-10 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161901+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665829+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271217",
@@ -1020,7 +1020,7 @@
       "description": "Quranic Journey; 2027-12-17 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161903+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665831+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271224",
@@ -1039,7 +1039,7 @@
       "description": "Quranic Journey; 2027-12-24 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161904+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665833+00:00"
     },
     {
       "id": "ubd-quranic-journey-20271231",
@@ -1058,7 +1058,7 @@
       "description": "Quranic Journey; 2027-12-31 occurrence explicitly displayed on UBD's official events calendar.",
       "sourceTier": "official-university-calendar",
       "verificationStatus": "official-calendar-listing",
-      "collectedAt": "2026-12-19T10:47:35.161906+00:00"
+      "collectedAt": "2026-12-19T15:52:42.665835+00:00"
     }
   ],
   "note": "Only announcements with an explicit event date from a Brunei government domain are included. Social channels are checked separately; anonymous access varies by platform."
