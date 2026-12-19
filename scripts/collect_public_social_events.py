@@ -285,8 +285,11 @@ def page_text(raw):
     text=html.unescape(" ".join(p.meta+p.parts))
     return re.sub(r"\s+"," ",text).strip(),p.links
 
-MAX_TELEGRAM_OCR_IMAGES = 840
-MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL = 120
+# The last completed collection exhausted the 840-image budget while discovering
+# 28,335 poster images. Raise the bounded budget by 50% so each of the seven
+# readable channels gets a larger fair sample without unbounded OCR runtime.
+MAX_TELEGRAM_OCR_IMAGES = 1260
+MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL = 180
 MAX_TELEGRAM_IMAGE_BYTES = 5 * 1024 * 1024
 
 
