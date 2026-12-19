@@ -249,7 +249,11 @@ def is_event_post_url(url):
     if host.endswith(("x.com","twitter.com")):
         return "/status/" in path
     if host.endswith("youtube.com"):
-        return path=="/watch" or path.startswith("/shorts/")
+        if path == "/watch":
+            return bool(urllib.parse.parse_qs(parsed.query).get("v"))
+        if path.startswith("/shorts/"):
+            return len([part for part in path.split("/") if part]) >= 2
+        return False
     if host.endswith("youtu.be"):
         return bool(path.strip("/"))
     return False
