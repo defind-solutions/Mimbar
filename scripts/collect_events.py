@@ -306,6 +306,32 @@ SEED_EVENTS = [
             "2027-12-24", "2027-12-31",
         )
     ],
+    {
+        "id": "bkishhb-noble-hair-chamber-isra-miraj-20270106",
+        "contentType": "event", "published": True,
+        "title": "Pembukaan Bilik Rambut Mulia Rasulullah ﷺ sempena Isra' & Mi'raj 1448H",
+        "eventDate": "2027-01-06", "endDate": "2027-01-07",
+        "time": "9:00 pagi – 5:00 petang", "startTime": "09:00", "endTime": "17:00",
+        "venue": "Balai Khazanah Islam Sultan Haji Hassanal Bolkiah, Simpang 26, Jalan Pengiran Babu Raja, Bandar Seri Begawan BA2112, Brunei Darussalam",
+        "organiser": "Balai Khazanah Islam Sultan Haji Hassanal Bolkiah, Jabatan Perdana Menteri",
+        "sourceName": "BKISHHB — official 2027 opening schedule poster",
+        "sourceUrl": "https://www.bkishhb.gov.bn/blog/2026/11/25/7329/",
+        "description": "Official BKISHHB 2027 schedule poster lists public opening for Isra' & Mi'raj on Wednesday–Thursday, 6–7 January 2027, 9:00 am–5:00 pm. Ticket counter closes at 4:00 pm. The gallery is closed Friday 8 January.",
+        "sourceTier": "official-government-calendar", "verificationStatus": "official-poster-verified"
+    },
+    {
+        "id": "bkishhb-noble-hair-chamber-isra-miraj-20270109",
+        "contentType": "event", "published": True,
+        "title": "Pembukaan Bilik Rambut Mulia Rasulullah ﷺ sempena Isra' & Mi'raj 1448H",
+        "eventDate": "2027-01-09", "endDate": "2027-01-09",
+        "time": "9:00 pagi – 5:00 petang", "startTime": "09:00", "endTime": "17:00",
+        "venue": "Balai Khazanah Islam Sultan Haji Hassanal Bolkiah, Simpang 26, Jalan Pengiran Babu Raja, Bandar Seri Begawan BA2112, Brunei Darussalam",
+        "organiser": "Balai Khazanah Islam Sultan Haji Hassanal Bolkiah, Jabatan Perdana Menteri",
+        "sourceName": "BKISHHB — official 2027 opening schedule poster",
+        "sourceUrl": "https://www.bkishhb.gov.bn/blog/2026/11/25/7329/",
+        "description": "Official BKISHHB 2027 schedule poster lists public opening on Saturday, 9 January 2027, 9:00 am–5:00 pm. Ticket counter closes at 4:00 pm.",
+        "sourceTier": "official-government-calendar", "verificationStatus": "official-poster-verified"
+    },
 
 ]
 for seed in SEED_EVENTS:
