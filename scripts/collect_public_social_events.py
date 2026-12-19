@@ -145,12 +145,17 @@ class TelegramParser(HTMLParser):
         if tag=="div" and "tgme_widget_message_wrap" in cls:
             if self.current:
                 self._finish_message()
-            self.current={"text_parts":[],"post_url":"","data_post":a.get("data-post",""),"photo_urls":[]}
+            self.current={"text_parts":[],"post_url":"","data_post":a.get("data-post",""),"photo_urls":[],"posted_at":""}
             self.wrapper_depth=1
             self.text_depth=None
             return
         if self.current is None:
             return
+        # Telegram exposes the original message publication timestamp in a nested
+        # <time datetime="..."> element. Retain it only as context for resolving
+        # explicit relative phrases such as "malam ini" or "esok".
+        if tag == "time" and a.get("datetime") and not self.current.get("posted_at"):
+            self.current["posted_at"] = a.get("datetime", "").strip()
         # Public Telegram poster media appears as img src/data-src/srcset or a
         # CSS background on the photo wrapper. Restrict extraction to Telegram CDNs.
         media_values = [a.get("src",""), a.get("data-src",""), a.get("srcset",""), a.get("style","")]
@@ -353,6 +358,37 @@ def date_value(raw):
             return min(future) if future else (max(candidates) if candidates else None)
     except (ValueError,KeyError):pass
     return None
+
+
+def extract_relative_event_date(text, posted_at, today=None):
+    """Resolve an explicit relative event phrase against a recent Telegram post timestamp.
+
+    This is intentionally narrow: only today/tonight/tomorrow phrases on posts
+    published within the last two Brunei-local days are eligible. The result is
+    still only a candidate until the normal Brunei venue and permalink checks pass.
+    """
+    value = html.unescape(text or "")
+    if not re.search(r"\b(?:hari\s+ini|malam\s+ini|malam\s+ni|esok|besok)\b", value, re.I):
+        return None
+    try:
+        published = dt.datetime.fromisoformat((posted_at or "").replace("Z", "+00:00"))
+        if published.tzinfo is None:
+            return None
+        brunei_tz = dt.timezone(dt.timedelta(hours=8))
+        published_local = published.astimezone(brunei_tz)
+        reference_day = today or TODAY
+        if published_local.date() < reference_day - dt.timedelta(days=2) or published_local.date() > reference_day:
+            return None
+        if re.search(r"\b(?:esok|besok)\b", value, re.I):
+            result = published_local.date() + dt.timedelta(days=1)
+        else:
+            result = published_local.date()
+        if result < reference_day or result > reference_day + dt.timedelta(days=2):
+            return None
+        return result
+    except (TypeError, ValueError, OverflowError):
+        return None
+
 
 def has_only_past_explicit_gregorian_dates(text):
     """Reject stale posts, including explicit day ranges such as 16-17 Mac 2024."""
