@@ -5,10 +5,50 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from collect_public_social_events import (TelegramParser, telegram_ocr_batch_limit, telegram_message_priority, MAX_TELEGRAM_OCR_IMAGES, MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL)
+from collect_public_social_events import (TelegramParser, telegram_ocr_batch_limit, telegram_message_priority, extract_relative_event_date, MAX_TELEGRAM_OCR_IMAGES, MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL)
 
 
 class TelegramPosterParserTests(unittest.TestCase):
+    def test_extracts_original_telegram_post_timestamp(self):
+        raw = b"""<div class="tgme_widget_message_wrap">
+          <div class="tgme_widget_message" data-post="sample/126">
+            <a class="tgme_widget_message_date"><time datetime="2026-12-19T00:30:00+00:00">today</time></a>
+            <div class="tgme_widget_message_text">Pengajian Fiqh akan diteruskan malam ini</div>
+          </div></div>"""
+        parser = TelegramParser()
+        parser.feed(raw.decode())
+        parser.close()
+        self.assertEqual(parser.messages[0]["posted_at"], "2026-12-19T00:30:00+00:00")
+
+    def test_resolves_malam_ini_from_recent_brunei_post_timestamp(self):
+        import datetime as dt
+        result = extract_relative_event_date(
+            "Pengajian Fiqh akan diteruskan malam ini",
+            "2026-12-19T00:30:00+00:00",
+            today=dt.date(2026, 12, 19)
+        )
+        self.assertEqual(result, dt.date(2026, 12, 19))
+
+    def test_resolves_esok_from_recent_brunei_post_timestamp(self):
+        import datetime as dt
+        result = extract_relative_event_date(
+            "Pengajian Fiqh akan diteruskan esok",
+            "2026-12-19T00:30:00+00:00",
+            today=dt.date(2026, 12, 19)
+        )
+        self.assertEqual(result, dt.date(2026, 12, 20))
+
+    def test_does_not_resolve_relative_date_from_old_or_timezone_naive_post(self):
+        import datetime as dt
+        self.assertIsNone(extract_relative_event_date(
+            "Pengajian Fiqh malam ini", "2026-12-15T00:30:00+00:00",
+            today=dt.date(2026, 12, 19)
+        ))
+        self.assertIsNone(extract_relative_event_date(
+            "Pengajian Fiqh esok", "2026-12-19T00:30:00",
+            today=dt.date(2026, 12, 19)
+        ))
+
     def test_extracts_photo_from_css_background(self):
         raw = b"""<div class="tgme_widget_message_wrap">
           <div class="tgme_widget_message" data-post="sample/123">
