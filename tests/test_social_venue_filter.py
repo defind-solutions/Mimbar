@@ -5,7 +5,7 @@ from pathlib import Path
 # Make the repository root importable when this file is executed directly by Actions.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.collect_public_social_events import (has_foreign_venue, extract_brunei_venue, has_only_past_explicit_gregorian_dates, extract_dates, is_login_gated_redirect)
+from scripts.collect_public_social_events import (has_foreign_venue, extract_brunei_venue, has_only_past_explicit_gregorian_dates, extract_dates, is_login_gated_redirect, is_event_post_url)
 
 
 class ForeignVenueFilterTests(unittest.TestCase):
@@ -106,6 +106,15 @@ class ForeignVenueFilterTests(unittest.TestCase):
             "https://www.youtube.com/@JMKBrunei",
             "https://www.youtube.com/@JMKBrunei"
         ))
+
+    def test_youtube_watch_without_video_id_is_not_a_post(self):
+        self.assertFalse(is_event_post_url("https://www.youtube.com/watch"))
+
+    def test_youtube_watch_with_video_id_is_a_post(self):
+        self.assertTrue(is_event_post_url("https://www.youtube.com/watch?v=abc123"))
+
+    def test_youtube_shorts_with_video_id_is_a_post(self):
+        self.assertTrue(is_event_post_url("https://www.youtube.com/shorts/abc123"))
 
 
     def test_telegram_calendar_emoji_cue_recognises_past_event_date(self):
