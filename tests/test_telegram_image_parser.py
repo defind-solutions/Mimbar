@@ -50,14 +50,9 @@ class TelegramPosterParserTests(unittest.TestCase):
         ))
 
     def test_telegram_poster_request_sends_public_page_referer_and_image_accept(self):
-        from collect_public_social_events import urllib
+        from collect_public_social_events import build_telegram_image_request
         url = "https://cdn5.telesco.pe/file/poster.jpg?token=example"
-        request = urllib.request.Request(url, headers={
-            "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
-            "Referer":"https://t.me/",
-            "Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
-            "Accept-Language":"ms,en;q=0.9",
-        })
+        request = build_telegram_image_request(url)
         self.assertEqual(request.get_header("Referer"), "https://t.me/")
         self.assertIn("image/", request.get_header("Accept"))
         self.assertIn("Chrome/", request.get_header("User-agent"))
