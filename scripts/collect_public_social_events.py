@@ -335,6 +335,16 @@ def should_ocr_telegram_message(message):
     text = re.sub(r"\s+", " ", message.get("text", "")).strip()
     return not text or bool(TERMS.search(text)) or bool(EVENT_CUE.search(text))
 
+def build_telegram_image_request(url):
+    """Build a browser-like but unauthenticated request for public Telegram CDN media."""
+    return urllib.request.Request(url, headers={
+        "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+        "Referer":"https://t.me/",
+        "Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+        "Accept-Language":"ms,en;q=0.9",
+    })
+
+
 def ocr_telegram_images(urls, stats):
     """OCR a bounded sample of public Telegram posters; text remains untrusted."""
     if not urls or not shutil.which("tesseract"):
@@ -348,14 +358,8 @@ def ocr_telegram_images(urls, stats):
         path = ""
         try:
             # Telegram's media CDN can reject bare urllib requests with HTTP 400.
-            # Send the public-page context a normal browser supplies; do not
-            # alter signed media URLs or bypass access controls.
-            request = urllib.request.Request(url, headers={
-                "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-                "Referer":"https://t.me/",
-                "Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
-                "Accept-Language":"ms,en;q=0.9",
-            })
+            # Keep the original signed URL intact and use public-page request headers.
+            request = build_telegram_image_request(url)
             with urllib.request.urlopen(request, timeout=10) as response:
                 content_type = (response.headers.get("Content-Type") or "").lower()
                 if not content_type.startswith("image/"):
