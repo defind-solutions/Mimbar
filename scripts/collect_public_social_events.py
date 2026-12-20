@@ -347,7 +347,15 @@ def ocr_telegram_images(urls, stats):
             continue
         path = ""
         try:
-            request = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
+            # Telegram's media CDN can reject bare urllib requests with HTTP 400.
+            # Send the public-page context a normal browser supplies; do not
+            # alter signed media URLs or bypass access controls.
+            request = urllib.request.Request(url, headers={
+                "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+                "Referer":"https://t.me/",
+                "Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+                "Accept-Language":"ms,en;q=0.9",
+            })
             with urllib.request.urlopen(request, timeout=10) as response:
                 content_type = (response.headers.get("Content-Type") or "").lower()
                 if not content_type.startswith("image/"):
