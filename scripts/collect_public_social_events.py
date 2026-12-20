@@ -908,7 +908,7 @@ def main():
             channel_messages=[]
             seen_message_ids=set()
             page_url=telegram_url
-            for page_index in range(180):
+            for page_index in range(MAX_PAGES):
                 page_final,raw=fetch(page_url,timeout=15)
                 if not host_ok(page_final):break
                 if page_index==0:
@@ -952,9 +952,9 @@ def main():
                     break
                 oldest=min(ids)
                 page_url="https://t.me/s/"+channel+"?before="+str(oldest)
-                if page_index==179:
+                if page_index==MAX_PAGES-1:
                     stats["telegramPaginationStopPageCap"]+=1
-                    print("Telegram pagination reached 180-page safety cap",channel,"oldest message ID",oldest)
+                    print(f"Telegram pagination reached {MAX_PAGES}-page safety cap",channel,"oldest message ID",oldest)
             # The OCR budget is small relative to channel history. Spend it on
             # event-like captions and poster-only messages first, not arbitrary
             # unrelated photos encountered earlier in the newest-first scan.
