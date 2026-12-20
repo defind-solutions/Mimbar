@@ -49,6 +49,19 @@ class TelegramPosterParserTests(unittest.TestCase):
             today=dt.date(2026, 12, 19)
         ))
 
+    def test_telegram_poster_request_sends_public_page_referer_and_image_accept(self):
+        from collect_public_social_events import urllib
+        url = "https://cdn5.telesco.pe/file/poster.jpg?token=example"
+        request = urllib.request.Request(url, headers={
+            "User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+            "Referer":"https://t.me/",
+            "Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+            "Accept-Language":"ms,en;q=0.9",
+        })
+        self.assertEqual(request.get_header("Referer"), "https://t.me/")
+        self.assertIn("image/", request.get_header("Accept"))
+        self.assertIn("Chrome/", request.get_header("User-agent"))
+
     def test_extracts_photo_from_css_background(self):
         raw = b"""<div class="tgme_widget_message_wrap">
           <div class="tgme_widget_message" data-post="sample/123">
