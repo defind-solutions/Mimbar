@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-20T20:06:16.207992+00:00",
+  "generatedAt": "2026-12-20T20:34:33.703141+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -93,49 +93,55 @@
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliamasjidsenegara.bn/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliamasjidsenegara.bn%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/official_moas/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fofficial_moas%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/masjidbengkurong/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmasjidbengkurong%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliamasjidashshaliheen/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliamasjidashshaliheen%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/masjid_rashidah_s.bolkiah/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fmasjid_rashidah_s.bolkiah%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/pdi_kheu/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fpdi_kheu%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Facebook",
@@ -165,33 +171,37 @@
       "platform": "Instagram",
       "url": "https://www.instagram.com/bikmmgadong/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbikmmgadong%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/syababul_iman/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fsyababul_iman%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/khalifah.tech/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fkhalifah.tech%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliamasjidprihatin_2.0/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliamasjidprihatin_2.0%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
@@ -230,49 +240,55 @@
       "platform": "Instagram",
       "url": "https://www.instagram.com/hepunissa/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fhepunissa%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/beliadaie/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbeliadaie%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/programkeugamaanbelia/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fprogramkeugamaanbelia%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/as.syahadah/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fas.syahadah%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/bksi.kheu/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbksi.kheu%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Instagram",
       "url": "https://www.instagram.com/balaikhazanah.bn/",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fbalaikhazanah.bn%2F&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "Facebook",
@@ -302,9 +318,10 @@
       "platform": "Instagram",
       "url": "https://instagram.com/pdi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "login-gated-or-auth-required",
       "title": "Linked from official Pusat Da'wah Islamiah social hub",
-      "reason": "HTTP Error 429: Too Many Requests"
+      "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fpdi_kheu&is_from_rle",
+      "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
     },
     {
       "platform": "YouTube",
@@ -552,8 +569,8 @@
     "mosquesInDirectory": 119,
     "queries": 33,
     "searchPagesRead": 29,
-    "rssSearches": 4,
-    "searchErrors": 0,
+    "rssSearches": 3,
+    "searchErrors": 1,
     "profilesDiscovered": 57,
     "profilesRead": 12,
     "postsRead": 0,
