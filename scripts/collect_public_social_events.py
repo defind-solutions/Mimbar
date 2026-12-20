@@ -27,7 +27,7 @@ REGISTRY = ROOT / "data" / "mosque-source-registry.json"
 SOCIAL_REGISTRY = ROOT / "data" / "social-source-registry.json"
 INDIVIDUAL_SOCIAL_REGISTRY = ROOT / "data" / "individual-mosque-social-registry.json"
 TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()  # Brunei-local event date
-MAX_PAGES = 180
+MAX_PAGES = 60  # Bound Telegram history scans so scheduled collection completes reliably.
 MAX_PROFILE_PAGES = 80
 TERMS = re.compile(r"ceramah|tazkirah|kuliah|majlis ilmu|munajat|masjid|surau|balai ibadat|forum perdana|pengajian|daurah|kuliah maghrib|kuliah subuh|program belia|belia masjid|kuliah dhuha|kuliah zohor", re.I)
 EVENT_CUE = re.compile(r"📅|📆|🗓️|akan\s+(?:diadakan|berlangsung|dijalankan)|tarikh|masa|tempat|bermula|berlangsung|hingga|sehingga|sampai|pukul|jam|\bpada\b|\b(?:isnin|selasa|rabu|khamis|jumaat|sabtu|ahad)\b|\b(?:pagi|petang|malam|tengah\s+hari|subuh|zohor|asar|maghrib|isyak|am|pm)\b|from|until|between|held|date|time", re.I)
@@ -288,8 +288,8 @@ def page_text(raw):
 # The last completed collection exhausted the 840-image budget while discovering
 # 28,335 poster images. Raise the bounded budget by 50% so each of the seven
 # readable channels gets a larger fair sample without unbounded OCR runtime.
-MAX_TELEGRAM_OCR_IMAGES = 1260
-MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL = 180
+MAX_TELEGRAM_OCR_IMAGES = 600  # Prioritise recent event posters within the workflow time budget.
+MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL = 90  # Keep OCR coverage fair across readable channels.
 MAX_TELEGRAM_IMAGE_BYTES = 5 * 1024 * 1024
 
 
