@@ -285,11 +285,11 @@ def page_text(raw):
     text=html.unescape(" ".join(p.meta+p.parts))
     return re.sub(r"\s+"," ",text).strip(),p.links
 
-# The last completed collection exhausted the 840-image budget while discovering
-# 28,335 poster images. Raise the bounded budget by 50% so each of the seven
-# readable channels gets a larger fair sample without unbounded OCR runtime.
-MAX_TELEGRAM_OCR_IMAGES = 600  # Prioritise recent event posters within the workflow time budget.
-MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL = 90  # Keep OCR coverage fair across readable channels.
+# Latest collection read 518 of 600 OCR attempts successfully but left 5,357
+# images beyond budget. Increase the bounded global budget by 50% and the
+# per-channel allowance proportionally; pagination remains capped at 60 pages.
+MAX_TELEGRAM_OCR_IMAGES = 900  # Expand recent event-poster coverage within a bounded run.
+MAX_TELEGRAM_OCR_IMAGES_PER_CHANNEL = 135  # Preserve fair coverage across channels.
 MAX_TELEGRAM_IMAGE_BYTES = 5 * 1024 * 1024
 
 
