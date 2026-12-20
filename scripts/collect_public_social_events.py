@@ -637,6 +637,7 @@ def main():
         parsed=urllib.parse.urlsplit(url)
         host=(parsed.hostname or "").lower()
         # Normalize public Telegram channel/post URLs to the public preview.
+        telegram_channel = ""
         if host in ("t.me","www.t.me","telegram.me"):
             parts=[p for p in parsed.path.split("/") if p]
             if not parts or parts[0] in ("joinchat","c","addstickers","share","proxy") or parts[0].startswith("+"):return
@@ -646,9 +647,14 @@ def main():
             else:channel=parts[0]
             if not re.fullmatch(r"[A-Za-z0-9_]{4,}",channel):return
             url="https://t.me/s/"+channel
-            stats["telegramChannelsDiscovered"]+=1
+            telegram_channel = channel.lower()
         clean=canonical_candidate_url(url)
-        if clean not in candidate_urls:candidate_urls[clean]={"title":item.get("title",""),"snippet":item.get("snippet",""),"mosque":mosque}
+        if clean not in candidate_urls:
+            candidate_urls[clean]={"title":item.get("title",""),"snippet":item.get("snippet",""),"mosque":mosque}
+            # Count unique normalized channels, not repeated links from the
+            # registry, official Linktree and search results.
+            if telegram_channel:
+                stats["telegramChannelsDiscovered"]+=1
     # Seed known public accounts and the official Pusat Da'wah social hub FIRST.
     # Previously, Google/Bing redirect URLs filled MAX_PAGES before these profiles.
     for username,source_platform in handles:
