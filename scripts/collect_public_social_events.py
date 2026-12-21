@@ -167,15 +167,15 @@ class TelegramParser(HTMLParser):
             parts = entry.strip().split()
             if parts:
                 media_candidates.append(parts[0])
-        for css_url in re.findall(r"url\\(\\s*['\\"]?(https?://[^'\\")]+)", a.get("style", ""), re.I):
+        for css_url in re.findall(r"url\(\s*['\"]?(https?://[^'\")]+)", a.get("style", ""), re.I):
             media_candidates.append(css_url.strip())
         for candidate in media_candidates:
-            candidate = html.unescape((candidate or "").strip().strip("\\\"'(),;"))
+            candidate = html.unescape((candidate or "").strip().strip("\"'(),;"))
             parsed = urllib.parse.urlparse(candidate)
             host = (parsed.hostname or "").lower()
             if parsed.scheme not in ("http", "https"):
                 continue
-            if re.fullmatch(r"cdn\\d+\\.telesco\\.pe", host) or host.endswith(".telegram.org"):
+            if re.fullmatch(r"cdn\d+\.telesco\.pe", host) or host.endswith(".telegram.org"):
                 if candidate not in self.current["photo_urls"]:
                     self.current["photo_urls"].append(candidate)
         if tag=="div":
