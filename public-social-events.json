@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-21T07:33:48.543641+00:00",
+  "generatedAt": "2026-12-21T07:56:31.256507+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -81,13 +81,6 @@
       "url": "https://unitceramah.blogspot.com/",
       "discoveredFrom": "https://linktr.ee/pdi_kheu",
       "status": "public-feed-readable"
-    },
-    {
-      "platform": "Official MORA RSS",
-      "url": "https://www.mora.gov.bn/category/news/feed/",
-      "discoveredFrom": "https://www.mora.gov.bn/all-news/",
-      "status": "public-feed-readable",
-      "itemsRead": 10
     },
     {
       "platform": "Instagram",
@@ -298,6 +291,38 @@
       "reason": "HTTP Error 404: Not Found"
     },
     {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/@BKISHHB",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-profile-readable",
+      "title": "Known public-profile candidate",
+      "checkedUrl": "https://www.youtube.com/@BKISHHB"
+    },
+    {
+      "platform": "TikTok",
+      "url": "https://www.tiktok.com/@bkishhb",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "public-profile-readable",
+      "title": "Known public-profile candidate",
+      "checkedUrl": "https://www.tiktok.com/@bkishhb"
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=61579597415146",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 400: Bad Request"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/jmkbrunei/",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 429: Too Many Requests"
+    },
+    {
       "platform": "Facebook",
       "url": "https://www.facebook.com/masjidhbt",
       "discoveredFrom": "Mosque-name and district social search",
@@ -474,14 +499,6 @@
       "checkedUrl": "https://www.kheu.gov.bn/ceramah-dan-kursus/"
     },
     {
-      "platform": "Official website",
-      "url": "https://www.mora.gov.bn/musabaqah-the-33rd-international-quran-competition-iqc-kaherah-republik-arab-mesir-05-09-disember-2026/",
-      "discoveredFrom": "Official-domain announcement search",
-      "status": "individual-post-readable",
-      "publisher": "MORA",
-      "checkedUrl": "https://www.mora.gov.bn/musabaqah-the-33rd-international-quran-competition-iqc-kaherah-republik-arab-mesir-05-09-disember-2026/"
-    },
-    {
       "platform": "Telegram",
       "url": "https://t.me/s/pppq_mabims",
       "discoveredFrom": "Public Brunei Telegram discovery",
@@ -553,12 +570,12 @@
     "searchPagesRead": 29,
     "rssSearches": 4,
     "searchErrors": 0,
-    "profilesDiscovered": 57,
-    "profilesRead": 12,
+    "profilesDiscovered": 60,
+    "profilesRead": 14,
     "postsRead": 0,
-    "postPagesRead": 11,
+    "postPagesRead": 10,
     "eventsFound": 0,
-    "blockedOrUnavailable": 28,
+    "blockedOrUnavailable": 31,
     "whatsappChannelsDiscovered": 2,
     "whatsappChannelProfilesRead": 2,
     "whatsappChannelPostsRead": 0,
@@ -592,12 +609,12 @@
     "telegramPostsRejectedUnreadableTitle": 0,
     "telegramPostsRejectedAmbiguousHijriDate": 12,
     "mosqueNameSearchQueries": 17,
-    "officialPagesRead": 13,
+    "officialPagesRead": 12,
     "officialEventsFound": 0,
     "officialSearchQueries": 8,
     "officialListingPagesRead": 5,
-    "officialAnnouncementLinksDiscovered": 12,
-    "moraRssItemsRead": 10,
+    "officialAnnouncementLinksDiscovered": 11,
+    "moraRssItemsRead": 0,
     "pastEventsRemoved": 0
   },
   "note": "Reads first-party MORA and KHEU announcement listings and detail pages, searches public social pages by the names of all MORA/JHEM directory mosques and surau across all four districts, and reads public Telegram channel previews without joining. Social account ownership is not inferred; inaccessible pages are reported, not bypassed. Events from official pages are distinguished from social candidates; dates and venue details remain linked to the source. Private groups and login-gated content are excluded."
