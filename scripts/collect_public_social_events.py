@@ -231,6 +231,33 @@ def platform(url):
     host=(urllib.parse.urlparse(url).hostname or "").lower()
     return next((name for domain,name in PLATFORMS if host==domain or host.endswith("."+domain)),"Public web")
 
+
+def social_source_url(source):
+    """Prefer the exact URL verified by an organisation over reconstructing a handle URL."""
+    direct = (source.get("url") or "").strip()
+    if direct and host_ok(direct):
+        return direct
+    username = (source.get("username") or "").strip()
+    source_platform = (source.get("platform") or "").lower()
+    if not username:
+        return ""
+    if source_platform == "instagram":
+        url = f"https://www.instagram.com/{username}/"
+    elif source_platform == "facebook":
+        url = f"https://www.facebook.com/{username}/"
+    elif source_platform == "tiktok":
+        url = f"https://www.tiktok.com/@{username}"
+    elif source_platform in ("x", "twitter"):
+        url = f"https://x.com/{username}"
+    elif source_platform == "telegram":
+        url = f"https://t.me/s/{username}"
+    elif source_platform == "youtube":
+        url = f"https://www.youtube.com/@{username}"
+    else:
+        return ""
+    return url if host_ok(url) else ""
+
+
 def canonical_candidate_url(url):
     """Drop tracking parameters but preserve query IDs required for real post permalinks.
 
@@ -245,6 +272,11 @@ def canonical_candidate_url(url):
         for key, values in query.items()
         if key in ("v", "fbid", "story_fbid") and values and values[0]
     }
+    # Facebook page/profile.php links use a numeric id as the account identity.
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    if host.endswith("facebook.com") and parsed.path.lower().endswith("/profile.php"):
+        if query.get("id") and query["id"][0]:
+            identity["id"] = query["id"][0]
     return urllib.parse.urlunsplit((
         parsed.scheme, parsed.netloc, parsed.path,
         urllib.parse.urlencode(identity), ""
@@ -638,7 +670,7 @@ def main():
     if INDIVIDUAL_SOCIAL_REGISTRY.exists():
         try: individual_social=json.loads(INDIVIDUAL_SOCIAL_REGISTRY.read_text(encoding="utf-8"))
         except Exception as exc: print("Individual mosque social registry unavailable:",str(exc)[:160])
-    handles=[(x.get("username","").strip(),x.get("platform","instagram").lower()) for x in (social.get("sources",[])+individual_social.get("sources",[])) if x.get("username")]
+    social_source_records = social.get("sources",[]) + individual_social.get("sources",[])
     stats={"mosquesInDirectory":len(names),"queries":0,"searchPagesRead":0,"rssSearches":0,"searchErrors":0,
            "profilesDiscovered":0,"profilesRead":0,"postsRead":0,"postPagesRead":0,"eventsFound":0,
            "blockedOrUnavailable":0,"whatsappChannelsDiscovered":0,"whatsappChannelProfilesRead":0,"whatsappChannelPostsRead":0,"telegramChannelsDiscovered":0,"telegramChannelsRead":0,"telegramPagesRead":0,"telegramPostsRead":0,"telegramPageMessageIdCount":0,"telegramPaginationStopEmptyPage":0,"telegramPaginationStopMissingIds":0,"telegramPaginationStopDuplicatePage":0,"telegramPaginationStopPageCap":0,"telegramEventsFound":0,"telegramPostsRejectedNonBrunei":0,"telegramPostsRejectedForeignPlace":0,"telegramTrustedChannelPosts":0,"telegramPostsWithEventTerms":0,"telegramPostsWithDates":0,"telegramPostsRejectedNoEventTerms":0,"telegramPostsRejectedNoDate":0,"telegramPostsRejectedPastOrOutsideWindow":0,"telegramPostsRejectedForeignVenue":0,"telegramPostsRejectedMissingPermalink":0,"telegramPostsAccepted":0,"telegramPosterImagesDiscovered":0,"telegramPosterOcrAttempts":0,"telegramPosterOcrImagesRead":0,"telegramPosterOcrErrors":0,"telegramPosterOcrBudgetExhausted":0,"telegramPosterOcrSkippedIrrelevantCaption":0,"telegramPostsRejectedUnreadableTitle":0,"telegramPostsRejectedAmbiguousHijriDate":0,"mosqueNameSearchQueries":0,"officialPagesRead":0,"officialEventsFound":0,"officialSearchQueries":0}
@@ -669,15 +701,10 @@ def main():
                 stats["telegramChannelsDiscovered"]+=1
     # Seed known public accounts and the official Pusat Da'wah social hub FIRST.
     # Previously, Google/Bing redirect URLs filled MAX_PAGES before these profiles.
-    for username,source_platform in handles:
-        if source_platform=="instagram":url=f"https://www.instagram.com/{username}/"
-        elif source_platform=="facebook":url=f"https://www.facebook.com/{username}/"
-        elif source_platform=="tiktok":url=f"https://www.tiktok.com/@{username}"
-        elif source_platform in ("x","twitter"):url=f"https://x.com/{username}"
-        elif source_platform=="telegram":url=f"https://t.me/s/{username}"
-        elif source_platform=="youtube":url=f"https://www.youtube.com/@{username}"
-        else:continue
-        add_result({"url":url,"title":"Known public-profile candidate"})
+    for source in social_source_records:
+        url = social_source_url(source)
+        if url:
+            add_result({"url":url,"title":"Known public-profile candidate"})
     add_result({"url":"https://linktr.ee/pdi_kheu","title":"Official Pusat Da'wah Islamiah social hub"})
     # Verified public Brunei Telegram channels discovered during source research.
     # Channel previews are publicly readable; posts remain unverified until organiser confirmation.
