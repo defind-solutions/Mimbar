@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-21T02:57:36.625834+00:00",
+  "generatedAt": "2026-12-21T06:22:56.759299+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -163,9 +163,9 @@
       "platform": "X",
       "url": "https://x.com/pdibrunei",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "public-profile-readable",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 403: Forbidden"
+      "checkedUrl": "https://x.com/pdibrunei"
     },
     {
       "platform": "Instagram",
@@ -303,9 +303,9 @@
       "platform": "X",
       "url": "https://x.com/pelitabrunei",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "public-profile-readable",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 403: Forbidden"
+      "checkedUrl": "https://x.com/pelitabrunei"
     },
     {
       "platform": "YouTube",
@@ -392,9 +392,9 @@
       "platform": "YouTube",
       "url": "https://www.youtube.com/watch?v=UaO7o2Tcg34",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "individual-post-readable",
+      "status": "inaccessible-or-rate-limited",
       "title": "Linked from official Pusat Da'wah Islamiah social hub",
-      "checkedUrl": "https://www.youtube.com/watch?v=UaO7o2Tcg34"
+      "reason": "HTTP Error 429: Too Many Requests"
     },
     {
       "platform": "Official website",
@@ -403,6 +403,14 @@
       "status": "inaccessible-or-rate-limited",
       "publisher": "KHEU",
       "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "platform": "Official website",
+      "url": "https://www.mora.gov.bn/majlis-pengislaman-seorang-lelaki-puak-murut/",
+      "discoveredFrom": "Official-domain announcement search",
+      "status": "individual-post-readable",
+      "publisher": "MORA",
+      "checkedUrl": "https://www.mora.gov.bn/majlis-pengislaman-seorang-lelaki-puak-murut/"
     },
     {
       "platform": "Official website",
@@ -448,9 +456,9 @@
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/majlis-khatam-al-quran-sempena-tamat-pengajian-pelajar-pelajar-tahun-ii-sesi-pengajian-2025-2026-skim-tilawah-al-quran-remaja-star-tahun-1448h-2026m/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "individual-post-readable",
+      "status": "inaccessible-or-rate-limited",
       "publisher": "MORA",
-      "checkedUrl": "https://www.mora.gov.bn/majlis-khatam-al-quran-sempena-tamat-pengajian-pelajar-pelajar-tahun-ii-sesi-pengajian-2025-2026-skim-tilawah-al-quran-remaja-star-tahun-1448h-2026m/"
+      "reason": "The read operation timed out"
     },
     {
       "platform": "Official website",
@@ -470,11 +478,11 @@
     },
     {
       "platform": "Official website",
-      "url": "https://www.mora.gov.bn/malam-munajat-anjuran-kementerian-hal-ehwal-ugama-kali-ke-257-khas-untuk-wanita-ke-43/",
+      "url": "https://www.mora.gov.bn/masjidku-makmur-negara-berkat-2/",
       "discoveredFrom": "Official-domain announcement search",
       "status": "individual-post-readable",
       "publisher": "MORA",
-      "checkedUrl": "https://www.mora.gov.bn/malam-munajat-anjuran-kementerian-hal-ehwal-ugama-kali-ke-257-khas-untuk-wanita-ke-43/"
+      "checkedUrl": "https://www.mora.gov.bn/masjidku-makmur-negara-berkat-2/"
     },
     {
       "platform": "Official website",
@@ -572,20 +580,20 @@
     "searchPagesRead": 29,
     "rssSearches": 4,
     "searchErrors": 0,
-    "profilesDiscovered": 57,
-    "profilesRead": 12,
+    "profilesDiscovered": 58,
+    "profilesRead": 14,
     "postsRead": 0,
-    "postPagesRead": 10,
+    "postPagesRead": 8,
     "eventsFound": 0,
-    "blockedOrUnavailable": 29,
+    "blockedOrUnavailable": 30,
     "whatsappChannelsDiscovered": 2,
     "whatsappChannelProfilesRead": 2,
     "whatsappChannelPostsRead": 0,
     "telegramChannelsDiscovered": 8,
     "telegramChannelsRead": 8,
     "telegramPagesRead": 394,
-    "telegramPostsRead": 6625,
-    "telegramPageMessageIdCount": 6625,
+    "telegramPostsRead": 6627,
+    "telegramPageMessageIdCount": 6627,
     "telegramPaginationStopEmptyPage": 2,
     "telegramPaginationStopMissingIds": 0,
     "telegramPaginationStopDuplicatePage": 0,
@@ -596,26 +604,26 @@
     "telegramTrustedChannelPosts": 0,
     "telegramPostsWithEventTerms": 1254,
     "telegramPostsWithDates": 2,
-    "telegramPostsRejectedNoEventTerms": 5371,
+    "telegramPostsRejectedNoEventTerms": 5373,
     "telegramPostsRejectedNoDate": 18,
     "telegramPostsRejectedPastOrOutsideWindow": 262,
     "telegramPostsRejectedForeignVenue": 591,
     "telegramPostsRejectedMissingPermalink": 0,
     "telegramPostsAccepted": 0,
-    "telegramPosterImagesDiscovered": 12487,
+    "telegramPosterImagesDiscovered": 12491,
     "telegramPosterOcrAttempts": 900,
     "telegramPosterOcrImagesRead": 759,
     "telegramPosterOcrErrors": 8,
-    "telegramPosterOcrBudgetExhausted": 5176,
-    "telegramPosterOcrSkippedIrrelevantCaption": 1646,
+    "telegramPosterOcrBudgetExhausted": 5177,
+    "telegramPosterOcrSkippedIrrelevantCaption": 1648,
     "telegramPostsRejectedUnreadableTitle": 0,
     "telegramPostsRejectedAmbiguousHijriDate": 12,
     "mosqueNameSearchQueries": 17,
-    "officialPagesRead": 12,
+    "officialPagesRead": 11,
     "officialEventsFound": 0,
     "officialSearchQueries": 8,
     "officialListingPagesRead": 5,
-    "officialAnnouncementLinksDiscovered": 12,
+    "officialAnnouncementLinksDiscovered": 13,
     "moraRssItemsRead": 10,
     "pastEventsRemoved": 0
   },
