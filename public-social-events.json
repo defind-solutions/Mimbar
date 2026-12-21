@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-21T02:34:59.161755+00:00",
+  "generatedAt": "2026-12-21T02:57:36.625834+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -145,7 +145,7 @@
     },
     {
       "platform": "Facebook",
-      "url": "https://www.facebook.com/pusatdawahislamiah/",
+      "url": "https://www.facebook.com/profile.php?id=100064661200586",
       "discoveredFrom": "Mosque-name and district social search",
       "status": "inaccessible-or-rate-limited",
       "title": "Known public-profile candidate",
@@ -153,15 +153,15 @@
     },
     {
       "platform": "TikTok",
-      "url": "https://www.tiktok.com/@pdi_kheu",
+      "url": "https://www.tiktok.com/@odi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
       "status": "public-profile-readable",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://www.tiktok.com/@pdi_kheu"
+      "checkedUrl": "https://www.tiktok.com/@odi_kheu"
     },
     {
       "platform": "X",
-      "url": "https://x.com/pdi_kheu",
+      "url": "https://x.com/pdibrunei",
       "discoveredFrom": "Mosque-name and district social search",
       "status": "inaccessible-or-rate-limited",
       "title": "Known public-profile candidate",
@@ -308,6 +308,14 @@
       "reason": "HTTP Error 403: Forbidden"
     },
     {
+      "platform": "YouTube",
+      "url": "https://www.youtube.com/@pdikheu6477",
+      "discoveredFrom": "Mosque-name and district social search",
+      "status": "inaccessible-or-rate-limited",
+      "title": "Known public-profile candidate",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
       "platform": "Facebook",
       "url": "https://www.facebook.com/masjidhbt",
       "discoveredFrom": "Mosque-name and district social search",
@@ -324,14 +332,6 @@
       "checkedUrl": "https://linktr.ee/pdi_kheu"
     },
     {
-      "platform": "Facebook",
-      "url": "https://www.facebook.com/profile.php?id=100064661200586",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub",
-      "reason": "HTTP Error 400: Bad Request"
-    },
-    {
       "platform": "Instagram",
       "url": "https://instagram.com/pdi_kheu",
       "discoveredFrom": "Mosque-name and district social search",
@@ -339,22 +339,6 @@
       "title": "Linked from official Pusat Da'wah Islamiah social hub",
       "checkedUrl": "https://www.instagram.com/accounts/login/?next=https%3A%2F%2Fwww.instagram.com%2Fpdi_kheu&is_from_rle",
       "reason": "Platform redirected this request to a login page; profile/post content was not readable anonymously."
-    },
-    {
-      "platform": "YouTube",
-      "url": "https://www.youtube.com/@pdikheu6477",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub",
-      "reason": "HTTP Error 404: Not Found"
-    },
-    {
-      "platform": "X",
-      "url": "https://x.com/pdibrunei",
-      "discoveredFrom": "Mosque-name and district social search",
-      "status": "inaccessible-or-rate-limited",
-      "title": "Linked from official Pusat Da'wah Islamiah social hub",
-      "reason": "HTTP Error 403: Forbidden"
     },
     {
       "platform": "TikTok",
@@ -472,9 +456,9 @@
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/program-jelajah-muallaf-dan-belia-muallaf-prihatin-1448h-2026m/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "individual-post-readable",
+      "status": "inaccessible-or-rate-limited",
       "publisher": "MORA",
-      "checkedUrl": "https://www.mora.gov.bn/program-jelajah-muallaf-dan-belia-muallaf-prihatin-1448h-2026m/"
+      "reason": "The read operation timed out"
     },
     {
       "platform": "Official website",
@@ -588,12 +572,12 @@
     "searchPagesRead": 29,
     "rssSearches": 4,
     "searchErrors": 0,
-    "profilesDiscovered": 59,
+    "profilesDiscovered": 57,
     "profilesRead": 12,
     "postsRead": 0,
     "postPagesRead": 10,
     "eventsFound": 0,
-    "blockedOrUnavailable": 31,
+    "blockedOrUnavailable": 29,
     "whatsappChannelsDiscovered": 2,
     "whatsappChannelProfilesRead": 2,
     "whatsappChannelPostsRead": 0,
