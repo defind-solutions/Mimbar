@@ -214,6 +214,22 @@
       "url": "https://t.me/s/SurauAlSyafiiUnissa",
       "status": "community-affiliated-candidate",
       "sourceEvidence": "The official INFO HEP UNISSA Telegram channel @hepunissa publicly directed students to the Surau Al-Syafi'i UNISSA Telegram channel for ongoing programme updates in its announcement about Program Talaqqi Mingguan. This cross-link supports relevance to an UNISSA surau, but the channel's ownership and current activity have not been independently verified. Keep as a candidate source and verify each dated post and Brunei venue."
+    },
+    {
+      "id": "pelita-brunei-instagram",
+      "platform": "instagram",
+      "username": "pelitabrunei",
+      "url": "https://www.instagram.com/pelitabrunei/",
+      "status": "official-government-media-confirmed",
+      "sourceEvidence": "The Brunei Information Department's official Planner 2025 lists Pelita Brunei Instagram @pelitabrunei under its official media/social accounts: https://www.information.gov.bn/wp-content/uploads/2026/10/Planner-2025.pdf#page=1. Public post access may remain login-gated."
+    },
+    {
+      "id": "pelita-brunei-x",
+      "platform": "x",
+      "username": "pelitabrunei",
+      "url": "https://x.com/pelitabrunei",
+      "status": "official-government-media-confirmed",
+      "sourceEvidence": "The Brunei Information Department's official Planner 2025 lists Pelita Brunei X @pelitabrunei under its official media/social accounts: https://www.information.gov.bn/wp-content/uploads/2026/10/Planner-2025.pdf#page=1. Public post access may remain rate-limited."
     }
   ]
 }
