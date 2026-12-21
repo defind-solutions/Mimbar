@@ -6203,7 +6203,7 @@ console.info("MIMBAR Firebase connected", {
    const result=await transcriber(floatSamples,{language:langMap[inputLang]||'malay',task:'transcribe'});
    const spoken=String(result?.text||'').trim();
    if(spoken)liveAppend(spoken);
-   liveStatus(spoken?'Live caption updated using Malay speech recognition. If wording is unclear, move closer to the speaker and reduce surrounding noise.':'Listening; no clear speech in the latest segment yet.', 'Listening');
+   liveStatus(spoken?'Audio captured · Malay caption updated. Still listening…':'Audio segment processed; no clear speech detected. Still listening…', 'Listening');
  }
  async function liveDrain(finalChunk=false){
    if(liveLocal.processing)return;
@@ -6225,6 +6225,7 @@ console.info("MIMBAR Firebase connected", {
    }finally{
      liveLocal.processing=false;
      if(liveLocal.stopRequested)await liveCleanup();
+     else if(liveLocal.active&&liveLocal.sampleCount>=liveLocal.ctx.sampleRate*5)liveDrain(false);
    }
  }
  async function liveCleanup(){
@@ -6264,14 +6265,15 @@ console.info("MIMBAR Firebase connected", {
        if(!liveLocal.active)return;
        liveLocal.samples.push(new Float32Array(e.inputBuffer.getChannelData(0)));
        liveLocal.sampleCount+=e.inputBuffer.length;
-       // 12-second windows give multilingual speech recognition more sentence context.
-       if(liveLocal.sampleCount>=liveLocal.ctx.sampleRate*12&&!liveLocal.processing){
-         liveLocal.sampleCount=0;liveDrain(false);
+       // Short rolling windows reduce the delay between spoken audio and captions.
+       // Keep collecting while inference runs; liveDrain consumes the queued samples serially.
+       if(liveLocal.sampleCount>=liveLocal.ctx.sampleRate*5&&!liveLocal.processing){
+         liveDrain(false);
        }
      };
      liveLocal.source.connect(liveLocal.processor);liveLocal.processor.connect(liveLocal.silent);liveLocal.silent.connect(liveLocal.ctx.destination);
      liveLocal.active=true;liveLocal.stopRequested=false;liveLocal.lastWords=[];
-     liveStatus((mode==='system'?'Capturing shared tab/device audio.':'Listening to microphone in speaker-playback mode (echo/noise suppression disabled to avoid filtering YouTube audio).')+' Multilingual Whisper Base transcribes locally in 12-second segments. Keep the phone near the speaker, use clear moderate volume, and avoid covering the microphone.','Listening');
+     liveStatus((mode==='system'?'Capturing shared tab/device audio.':'Microphone is open and capturing speaker audio.')+' Captions are generated locally in rolling 5-second chunks, so a short delay is normal. Keep MIMBAR in the foreground, place the phone near the speaker, and use moderate volume.','Listening');
      const systemBtn=$('systemAudioBtn');if(systemBtn)systemBtn.textContent=mode==='system'?'■ Stop device audio capture':'▣ Capture device / tab audio';
    }catch(e){
      console.error('MIMBAR live capture start:',e);
