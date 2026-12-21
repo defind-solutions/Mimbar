@@ -614,10 +614,19 @@ def extract_dates(text,title="",include_out_of_window=False):
                     out.append(d)
     return sorted(set(out))
 
+def should_use_rss_fallback(search_errors):
+    """Use the RSS search fallback for only the first eight failed web searches."""
+    try:
+        count = int(search_errors)
+    except (TypeError, ValueError):
+        return False
+    return 1 <= count <= 8
+
+
 def ddg_search(query,stats):
     url="https://html.duckduckgo.com/html/?q="+urllib.parse.quote(query)
     try:
-        _,raw=fetch(url,timeout=15)
+        _,raw=fetch(url,timeout=8)
         p=SearchParser();p.feed(raw.decode("utf-8",errors="replace"))
         stats["searchPagesRead"]+=1
         results=[]
@@ -642,7 +651,15 @@ def ddg_search(query,stats):
                     results.append({"url":link,"title":html.unescape(item.get("title","")).strip(),"snippet":""})
         return results
     except Exception as exc:
-        stats["searchErrors"]+=1; print("DuckDuckGo search unavailable:",str(exc)[:160]); return []
+        stats["searchErrors"]+=1
+        print("DuckDuckGo search unavailable:",str(exc)[:160])
+        # The latest collector spent all 29 search requests timing out at DuckDuckGo.
+        # Fall back to Google News RSS for the first eight high-value district and
+        # official-source queries, while bounding extra network traffic per run.
+        if should_use_rss_fallback(stats["searchErrors"]):
+            template="https://news.google.com/rss/search?q={query}&hl=ms&gl=BN&ceid=BN:ms"
+            return rss_search(query,template,stats)
+        return []
 
 def rss_search(query,template,stats):
     try:
