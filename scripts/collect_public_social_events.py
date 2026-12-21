@@ -412,8 +412,24 @@ def ocr_telegram_images(urls, stats):
                 stats["telegramPosterOcrImagesRead"] += 1
         except Exception as exc:
             stats["telegramPosterOcrErrors"] += 1
-            if stats["telegramPosterOcrErrors"] <= 5:
-                print("Telegram poster OCR unavailable:", str(exc)[:140])
+            if stats["telegramPosterOcrErrors"] <= 12:
+                # Telegram CDN 400 responses need their response body to distinguish
+                # malformed/expired media URLs from CDN-side request rejection.
+                # Log only the CDN host and a short body excerpt; never log the
+                # signed media URL or its query parameters.
+                status = getattr(exc, "code", None)
+                detail = ""
+                if status:
+                    try:
+                        detail = re.sub(r"\\s+", " ", exc.read(512).decode("utf-8", errors="replace")).strip()
+                    except Exception:
+                        detail = ""
+                host_label = host or "unknown-host"
+                diagnostic = detail[:180] if detail else str(exc)[:100]
+                print(
+                    "Telegram poster OCR unavailable:",
+                    f"host={host_label} status={status or 'network'} detail={diagnostic}"
+                )
         finally:
             if path:
                 try: Path(path).unlink(missing_ok=True)
