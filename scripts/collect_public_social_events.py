@@ -158,14 +158,26 @@ class TelegramParser(HTMLParser):
             self.current["posted_at"] = a.get("datetime", "").strip()
         # Public Telegram poster media appears as img src/data-src/srcset or a
         # CSS background on the photo wrapper. Restrict extraction to Telegram CDNs.
-        media_values = [a.get("src",""), a.get("data-src",""), a.get("srcset",""), a.get("style","")]
-        for value in media_values:
-            for candidate in re.findall(r"https?://\S+", value or ""):
-                candidate = candidate.strip(" \"'(),;")
-                host = (urllib.parse.urlparse(candidate).hostname or "").lower()
-                if re.fullmatch(r"cdn\d+\.telesco\.pe", host) or host.endswith(".telegram.org"):
-                    if candidate not in self.current["photo_urls"]:
-                        self.current["photo_urls"].append(candidate)
+        # Parse each media attribute according to its own syntax. In particular,
+        # srcset entries contain density descriptors ("1x", "2x") after the URL;
+        # treating the whole token as a URL appends that descriptor to signed CDN
+        # URLs and can provoke HTTP 400 responses from Telegram's media host.
+        media_candidates = [a.get("src", ""), a.get("data-src", "")]
+        for entry in (a.get("srcset", "") or "").split(","):
+            parts = entry.strip().split()
+            if parts:
+                media_candidates.append(parts[0])
+        for css_url in re.findall(r"url\\(\\s*['\\"]?(https?://[^'\\")]+)", a.get("style", ""), re.I):
+            media_candidates.append(css_url.strip())
+        for candidate in media_candidates:
+            candidate = html.unescape((candidate or "").strip().strip("\\\"'(),;"))
+            parsed = urllib.parse.urlparse(candidate)
+            host = (parsed.hostname or "").lower()
+            if parsed.scheme not in ("http", "https"):
+                continue
+            if re.fullmatch(r"cdn\\d+\\.telesco\\.pe", host) or host.endswith(".telegram.org"):
+                if candidate not in self.current["photo_urls"]:
+                    self.current["photo_urls"].append(candidate)
         if tag=="div":
             # Telegram puts data-post on the nested .tgme_widget_message div,
             # not consistently on the outer *_wrap container. Capture it here
