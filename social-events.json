@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T23:52:01.166916+00:00",
+  "generatedAt": "2026-12-21T06:22:30.617674+00:00",
   "collector": "MIMBAR authorised Meta Instagram Business Discovery",
   "events": [],
   "status": "awaiting_meta_credentials",
   "diagnostics": {
-    "instagramSourcesConfigured": 17,
+    "instagramSourcesConfigured": 18,
     "instagramProfilesRead": 0,
     "postsRead": 0,
     "eventsFound": 0,
-    "blockedOrUnavailable": 17,
+    "blockedOrUnavailable": 18,
     "missingCredentials": [
       "META_IG_ACCESS_TOKEN",
       "META_IG_USER_ID"
@@ -197,6 +197,17 @@
       "platform": "instagram",
       "username": "balaikhazanah.bn",
       "url": "https://www.instagram.com/balaikhazanah.bn/",
+      "status": "blocked_missing_meta_credentials",
+      "missingCredentials": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ]
+    },
+    {
+      "sourceId": "pelita-brunei-instagram",
+      "platform": "instagram",
+      "username": "pelitabrunei",
+      "url": "https://www.instagram.com/pelitabrunei/",
       "status": "blocked_missing_meta_credentials",
       "missingCredentials": [
         "META_IG_ACCESS_TOKEN",
