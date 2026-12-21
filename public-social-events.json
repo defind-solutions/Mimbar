@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-21T18:38:17.414238+00:00",
+  "generatedAt": "2026-12-21T19:42:08.230834+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -163,9 +163,9 @@
       "platform": "X",
       "url": "https://x.com/pdibrunei",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "inaccessible-or-rate-limited",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://x.com/pdibrunei"
+      "reason": "HTTP Error 403: Forbidden"
     },
     {
       "platform": "Instagram",
@@ -303,9 +303,9 @@
       "platform": "X",
       "url": "https://x.com/pelitabrunei",
       "discoveredFrom": "Mosque-name and district social search",
-      "status": "public-profile-readable",
+      "status": "inaccessible-or-rate-limited",
       "title": "Known public-profile candidate",
-      "checkedUrl": "https://x.com/pelitabrunei"
+      "reason": "HTTP Error 403: Forbidden"
     },
     {
       "platform": "YouTube",
@@ -602,15 +602,15 @@
   "diagnostics": {
     "mosquesInDirectory": 119,
     "queries": 33,
-    "searchPagesRead": 0,
+    "searchPagesRead": 29,
     "rssSearches": 4,
-    "searchErrors": 29,
+    "searchErrors": 0,
     "profilesDiscovered": 61,
-    "profilesRead": 16,
+    "profilesRead": 14,
     "postsRead": 0,
     "postPagesRead": 11,
     "eventsFound": 0,
-    "blockedOrUnavailable": 28,
+    "blockedOrUnavailable": 30,
     "whatsappChannelsDiscovered": 2,
     "whatsappChannelProfilesRead": 2,
     "whatsappChannelPostsRead": 0,
