@@ -87,7 +87,9 @@ class MoraNewsLinkParser(HTMLParser):
 
     def handle_endtag(self,tag):
         if tag=="a" and self.current is not None:
-            if self.current["title"]:
+            # Avoid opening generic navigation/category pages such as /peneraju/.
+            # Only fetch first-party links whose visible anchor text is event-related.
+            if self.current["title"] and TERMS.search(self.current["title"]):
                 self.links.append(self.current)
             self.current=None
 
@@ -439,47 +441,10 @@ except Exception as exc:
 
 print("MORA RSS diagnostics:", json.dumps({"feedRead": mora_rss_read, "articlePagesRead": mora_rss_articles_read}))
 
-# SharePoint's listing page can reject automated requests even when individual
-# public announcements remain readable. Fall back to recent, known item IDs.
-if "seen_mora_urls" not in locals():
-    seen_mora_urls = set()
-for item_id in range(5098, 5103):
-    article_url = "https://www.mora.gov.bn/SitePages/Pengumuman.aspx?itemid=" + str(item_id)
-    if article_url in seen_mora_urls:
-        continue
-    try:
-        article_html = fetch(article_url).decode("utf-8", errors="replace")
-    except Exception as exc:
-        print("MORA item unavailable:", item_id, str(exc)[:100])
-        continue
-    article_text = unescape(re.sub(r"<[^>]+>", " ", article_html))
-    article_text = re.sub(r"\s+", " ", article_text).strip()
-    title_match = re.search(r"<meta[^>]+(?:property|name)=[\"'](?:og:title|title)[\"'][^>]+content=[\"']([^\"']+)", article_html, re.I)
-    if not title_match:
-        title_match = re.search(r"<title[^>]*>(.*?)</title>", article_html, re.I | re.S)
-    title = unescape(re.sub(r"<[^>]+>", " ", title_match.group(1))).strip() if title_match else ""
-    if not title:
-        title = "MORA announcement " + str(item_id)
-    if not TERMS.search(title + " " + article_text[:1200]):
-        continue
-    event_date = parse_event_date(article_text[:9000])
-    if not event_date:
-        continue
-    event_id = "mora-" + str(item_id)
-    if item_id == 5100:
-        event_id = "mora-malam-munajat-258"
-    elif item_id == 5102:
-        event_id = "mora-belia-masjid-prihatin-20261206"
-    events[event_id] = {
-        "id": event_id, "contentType": "event", "published": True,
-        "title": title[:220], "eventDate": event_date,
-        "venue": "", "organiser": "Kementerian Hal Ehwal Ugama / Pusat Da'wah Islamiah",
-        "sourceName": "MORA / KHEU", "sourceUrl": article_url,
-        "description": article_text[:360],
-        "sourceTier": "official-mora-announcement",
-        "verificationStatus": "official-announcement",
-        "collectedAt": dt.datetime.now(dt.timezone.utc).isoformat()
-    }
+# Do not brute-force sequential legacy SharePoint item IDs: recent ranges return
+# repeated 404s and add latency without discovering new announcements. Current
+# first-party article links are read from the homepage parser above; the live
+# MORA RSS feed below remains the independent discovery fallback.
 
 for query in QUERIES:
     rss = "https://news.google.com/rss/search?q=" + urllib.parse.quote(query) + "&hl=ms&gl=BN&ceid=BN:ms"
