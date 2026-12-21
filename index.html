@@ -6247,6 +6247,14 @@ console.info("MIMBAR Firebase connected", {
    if(!navigator.mediaDevices){liveStatus('Media capture requires HTTPS and a supported browser.','Error');return;}
    try{
      liveLocal.mode=mode;
+     const Ctx=window.AudioContext||window.webkitAudioContext;
+     if(!Ctx)throw new Error('Web Audio is not supported in this browser.');
+     // iOS Safari can lose the user-activation window while waiting for microphone
+     // permission or a large model download. Create and resume AudioContext immediately
+     // inside the tap handler, before either asynchronous operation.
+     liveLocal.ctx=new Ctx();
+     await liveLocal.ctx.resume();
+     if(liveLocal.ctx.state!=='running')throw new Error('The phone audio engine is suspended. Tap Begin Live Capture again and allow microphone access.');
      if(mode==='system'){
        if(!navigator.mediaDevices.getDisplayMedia)throw new Error('This browser does not support tab/device audio capture. Use a supported desktop browser, or use microphone capture.');
        liveStatus('Choose the tab or screen playing the khutbah, then enable Share audio in the browser dialog…','Starting');
@@ -6259,25 +6267,32 @@ console.info("MIMBAR Firebase connected", {
      }
      liveStatus('Loading local Whisper model. First use downloads approximately 100–200 MB…','Loading model');
      await loadWhisper();
-     const Ctx=window.AudioContext||window.webkitAudioContext;
-     if(!Ctx)throw new Error('Web Audio is not supported by this browser.');
-     liveLocal.ctx=new Ctx();await liveLocal.ctx.resume();
+     await liveLocal.ctx.resume();
+     if(liveLocal.ctx.state!=='running')throw new Error('The audio engine did not resume after microphone permission. Please tap Begin Live Capture again.');
      liveLocal.source=liveLocal.ctx.createMediaStreamSource(new MediaStream(liveLocal.stream.getAudioTracks()));
      liveLocal.processor=liveLocal.ctx.createScriptProcessor(4096,1,1);
      liveLocal.silent=liveLocal.ctx.createGain();liveLocal.silent.gain.value=0;
+     liveLocal.active=true;liveLocal.stopRequested=false;liveLocal.lastWords=[];
+     liveLocal.audioLevel=0;liveLocal.capturedSeconds=0;liveLocal.lastMeterUpdate=0;
      liveLocal.processor.onaudioprocess=e=>{
        if(!liveLocal.active)return;
-       liveLocal.samples.push(new Float32Array(e.inputBuffer.getChannelData(0)));
-       liveLocal.sampleCount+=e.inputBuffer.length;
-       // Ten-second speech windows provide more complete Malay sentence context for Whisper.
-       // Keep collecting while inference runs; liveDrain consumes the queued samples serially.
-       if(liveLocal.sampleCount>=liveLocal.ctx.sampleRate*10&&!liveLocal.processing){
-         liveDrain(false);
+       const input=e.inputBuffer.getChannelData(0);
+       let sum=0;for(let i=0;i<input.length;i++)sum+=input[i]*input[i];
+       liveLocal.audioLevel=Math.sqrt(sum/Math.max(1,input.length));
+       liveLocal.capturedSeconds+=input.length/liveLocal.ctx.sampleRate;
+       liveLocal.samples.push(new Float32Array(input));
+       liveLocal.sampleCount+=input.length;
+       const now=Date.now();
+       if(now-liveLocal.lastMeterUpdate>2500){
+         liveLocal.lastMeterUpdate=now;
+         const level=liveLocal.audioLevel;
+         liveStatus(level<0.002?'Microphone connected, but almost no sound is reaching it. Check iPhone microphone permission, speaker volume and distance.': 'Microphone audio detected · '+Math.round(level*1000)/10+'% signal · '+Math.floor(liveLocal.capturedSeconds)+'s captured. Preparing live Malay captions…','Listening');
        }
+       // Ten-second speech windows provide more complete Malay sentence context for Whisper.
+       if(liveLocal.sampleCount>=liveLocal.ctx.sampleRate*10&&!liveLocal.processing)liveDrain(false);
      };
      liveLocal.source.connect(liveLocal.processor);liveLocal.processor.connect(liveLocal.silent);liveLocal.silent.connect(liveLocal.ctx.destination);
-     liveLocal.active=true;liveLocal.stopRequested=false;liveLocal.lastWords=[];
-     liveStatus((mode==='system'?'Capturing shared tab/device audio.':'Microphone is open and capturing speaker audio.')+' Captions are generated locally in rolling 10-second chunks, so a short delay is normal. Keep MIMBAR in the foreground, place the phone near the speaker, and use moderate volume.','Listening');
+     liveStatus('Microphone connected · waiting for sound. Keep MIMBAR in the foreground. Live audio level will appear here before transcription.','Listening');
      const systemBtn=$('systemAudioBtn');if(systemBtn)systemBtn.textContent=mode==='system'?'■ Stop device audio capture':'▣ Capture device / tab audio';
    }catch(e){
      console.error('MIMBAR live capture start:',e);
