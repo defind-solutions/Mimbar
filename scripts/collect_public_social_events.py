@@ -421,7 +421,7 @@ def ocr_telegram_images(urls, stats):
                 detail = ""
                 if status:
                     try:
-                        detail = re.sub(r"\\s+", " ", exc.read(512).decode("utf-8", errors="replace")).strip()
+                        detail = re.sub(r"\s+", " ", exc.read(512).decode("utf-8", errors="replace")).strip()
                     except Exception:
                         detail = ""
                 host_label = host or "unknown-host"
