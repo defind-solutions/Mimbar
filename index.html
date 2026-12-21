@@ -3713,7 +3713,7 @@ body.home-lock #home #homeCeramahShortcut .quick-icon,
   <audio id="sermonAudioPreview" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-10000px;top:-10000px"></audio>
   <div class="controlrow" style="margin-top:10px"><button class="btn" id="transcribeFileBtn" onclick="mimbarTranscribeFile()" disabled>Transcribe selected file</button><button class="btn ghost" onclick="mimbarClearMediaFile()">Clear file</button></div>
   <div style="height:8px;background:#e9eee8;border-radius:20px;overflow:hidden;margin-top:14px"><div id="fileTranscribeProgress" style="height:100%;width:0;background:#5d8a6b;transition:width .25s"></div></div>
-  <p id="fileTranscribeStatus" role="status" class="muted" style="font-size:11px;margin:8px 0 0">Choose a file to begin. The first transcription downloads a multilingual Whisper Tiny model (approximately 75–150 MB, depending on browser/model files).</p>
+  <p id="fileTranscribeStatus" role="status" class="muted" style="font-size:11px;margin:8px 0 0">Choose a file to begin. The first transcription downloads a multilingual Whisper Base model (approximately 100–200 MB, depending on browser/model files).</p>
   <p class="muted" style="font-size:10px;margin:10px 0 0">Privacy: the selected media is processed locally in this browser using an open-source speech model. The model itself is downloaded from Hugging Face. Your media is not uploaded to MIMBAR by this feature. Keep this page open until processing finishes. Video files are played from start to finish during extraction. Translation is not included in this transcription step.</p>
  </div>
 </div>
@@ -6125,9 +6125,9 @@ console.info("MIMBAR Firebase connected", {
  async function loadWhisper(){
   if(whisperPipeline)return whisperPipeline;if(modelLoading)return modelLoading;
   modelLoading=(async()=>{
-   status('Loading the local speech engine. Downloading Whisper Tiny model files; the first run may take a few minutes…');progress(5);
+   status('Loading the local speech engine. Downloading the more accurate multilingual Whisper Base model; the first run may take a few minutes…');progress(5);
    const mod=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
-   const pipe=await mod.pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{dtype:'q8'});
+   const pipe=await mod.pipeline('automatic-speech-recognition','onnx-community/whisper-base',{dtype:'q8'});
    whisperPipeline=pipe;progress(15);return pipe;
   })();
   try{return await modelLoading;}finally{modelLoading=null;}
@@ -6193,10 +6193,17 @@ console.info("MIMBAR Firebase connected", {
    const transcriber=await loadWhisper();
    const langMap={'ms-MY':'malay','en-US':'english','id-ID':'indonesian','ur-PK':'urdu','ar-SA':'arabic'};
    const inputLang=$('speechLanguage')?.value||'ms-MY';
+   // Gentle software level normalisation helps quiet phone-speaker recordings without clipping.
+   let energy=0,peak=0;
+   for(let i=0;i<floatSamples.length;i++){const v=floatSamples[i];energy+=v*v;peak=Math.max(peak,Math.abs(v));}
+   const rms=Math.sqrt(energy/Math.max(1,floatSamples.length));
+   if(rms<0.0025||peak<0.008){liveStatus('Audio level is very low. Move the phone closer to the YouTube speaker or raise playback volume.','Listening');return;}
+   const gain=Math.min(8,0.075/Math.max(rms,0.001),0.92/Math.max(peak,0.001));
+   if(gain>1.15){for(let i=0;i<floatSamples.length;i++)floatSamples[i]*=gain;}
    const result=await transcriber(floatSamples,{language:langMap[inputLang]||'malay',task:'transcribe'});
    const spoken=String(result?.text||'').trim();
    if(spoken)liveAppend(spoken);
-   liveStatus(spoken?'Live caption updated. Keep speaking…':'Listening; no clear speech in the latest segment yet.', 'Listening');
+   liveStatus(spoken?'Live caption updated using Malay speech recognition. If wording is unclear, move closer to the speaker and reduce surrounding noise.':'Listening; no clear speech in the latest segment yet.', 'Listening');
  }
  async function liveDrain(finalChunk=false){
    if(liveLocal.processing)return;
@@ -6243,9 +6250,9 @@ console.info("MIMBAR Firebase connected", {
      }else{
        if(!navigator.mediaDevices.getUserMedia)throw new Error('Microphone access is unavailable in this browser.');
        liveStatus('Requesting microphone permission…','Starting');
-       liveLocal.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+       liveLocal.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:{ideal:false},noiseSuppression:{ideal:false},autoGainControl:{ideal:false},channelCount:{ideal:1}}});
      }
-     liveStatus('Loading local Whisper model. First use downloads approximately 75–150 MB…','Loading model');
+     liveStatus('Loading local Whisper model. First use downloads approximately 100–200 MB…','Loading model');
      await loadWhisper();
      const Ctx=window.AudioContext||window.webkitAudioContext;
      if(!Ctx)throw new Error('Web Audio is not supported by this browser.');
@@ -6257,14 +6264,14 @@ console.info("MIMBAR Firebase connected", {
        if(!liveLocal.active)return;
        liveLocal.samples.push(new Float32Array(e.inputBuffer.getChannelData(0)));
        liveLocal.sampleCount+=e.inputBuffer.length;
-       // 8-second windows; inference is serial to avoid overloading mobile devices.
-       if(liveLocal.sampleCount>=liveLocal.ctx.sampleRate*8&&!liveLocal.processing){
+       // 12-second windows give multilingual speech recognition more sentence context.
+       if(liveLocal.sampleCount>=liveLocal.ctx.sampleRate*12&&!liveLocal.processing){
          liveLocal.sampleCount=0;liveDrain(false);
        }
      };
      liveLocal.source.connect(liveLocal.processor);liveLocal.processor.connect(liveLocal.silent);liveLocal.silent.connect(liveLocal.ctx.destination);
      liveLocal.active=true;liveLocal.stopRequested=false;liveLocal.lastWords=[];
-     liveStatus((mode==='system'?'Capturing shared tab/device audio.':'Listening to microphone.')+' Captions are transcribed locally in short segments on this device.','Listening');
+     liveStatus((mode==='system'?'Capturing shared tab/device audio.':'Listening to microphone in speaker-playback mode (echo/noise suppression disabled to avoid filtering YouTube audio).')+' Multilingual Whisper Base transcribes locally in 12-second segments. Keep the phone near the speaker, use clear moderate volume, and avoid covering the microphone.','Listening');
      const systemBtn=$('systemAudioBtn');if(systemBtn)systemBtn.textContent=mode==='system'?'■ Stop device audio capture':'▣ Capture device / tab audio';
    }catch(e){
      console.error('MIMBAR live capture start:',e);
