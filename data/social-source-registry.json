@@ -238,6 +238,30 @@
       "url": "https://www.youtube.com/@pdikheu6477",
       "status": "official-linktree-linked",
       "sourceEvidence": "The current official PDI Linktree links its YouTube destination to https://www.youtube.com/@pdikheu6477 (verified 21 December 2026). Public profile/post readability must be checked separately."
+    },
+    {
+      "id": "bkishhb-official-youtube",
+      "platform": "youtube",
+      "username": "BKISHHB",
+      "url": "https://www.youtube.com/@BKISHHB",
+      "status": "official-linktree-linked",
+      "sourceEvidence": "The BKISHHB Linktree titled 'BALAI KHAZANAH ISLAM SHHB Official' links to https://www.youtube.com/@BKISHHB and also links to the institution's official bkishhb-en.gov.bn website (checked 21 December 2026)."
+    },
+    {
+      "id": "bkishhb-official-tiktok",
+      "platform": "tiktok",
+      "username": "bkishhb",
+      "url": "https://www.tiktok.com/@bkishhb",
+      "status": "official-linktree-linked",
+      "sourceEvidence": "The BKISHHB Linktree titled 'BALAI KHAZANAH ISLAM SHHB Official' links to https://www.tiktok.com/@bkishhb and also links to the institution's official bkishhb-en.gov.bn website (checked 21 December 2026)."
+    },
+    {
+      "id": "bkishhb-official-facebook",
+      "platform": "facebook",
+      "username": "61579597415146",
+      "url": "https://www.facebook.com/profile.php?id=61579597415146",
+      "status": "official-linktree-linked",
+      "sourceEvidence": "The BKISHHB Linktree titled 'BALAI KHAZANAH ISLAM SHHB Official' links to Facebook page ID 61579597415146 and also links to the institution's official bkishhb-en.gov.bn website (checked 21 December 2026)."
     }
   ]
 }
