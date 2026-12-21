@@ -71,6 +71,20 @@ class TelegramPosterParserTests(unittest.TestCase):
         self.assertEqual(parser.messages[0]["photo_urls"],
                          ["https://cdn5.telesco.pe/file/poster.jpg"])
 
+    def test_srcset_density_descriptors_are_not_included_in_media_url(self):
+        raw = b"""<div class="tgme_widget_message_wrap">
+          <div class="tgme_widget_message" data-post="sample/127">
+            <img srcset="https://cdn5.telesco.pe/file/poster-small.jpg?sig=abc 1x,
+                         https://cdn5.telesco.pe/file/poster-large.jpg?sig=def 2x">
+          </div></div>"""
+        parser = TelegramParser()
+        parser.feed(raw.decode())
+        parser.close()
+        self.assertEqual(parser.messages[0]["photo_urls"], [
+            "https://cdn5.telesco.pe/file/poster-small.jpg?sig=abc",
+            "https://cdn5.telesco.pe/file/poster-large.jpg?sig=def",
+        ])
+
     def test_extracts_img_src_and_caption(self):
         raw = b"""<div class="tgme_widget_message_wrap">
           <div class="tgme_widget_message" data-post="sample/124">
