@@ -50,26 +50,26 @@
     {
       "id": "pdi-kheu-facebook",
       "platform": "facebook",
-      "username": "pusatdawahislamiah",
-      "url": "https://www.facebook.com/pusatdawahislamiah/",
-      "status": "official-taqweem-2026-linked",
-      "sourceEvidence": "Pusat Da'wah Islamiah's official 2026 Taqwim identifies its Facebook account as pusatdawahislamiah; official source: https://www.kheu.gov.bn/Muat%20Turun%20Library/PDI/TAQWIM%202026.pdf"
+      "username": "100064661200586",
+      "url": "https://www.facebook.com/profile.php?id=100064661200586",
+      "status": "official-linktree-linked",
+      "sourceEvidence": "The current official PDI Linktree Facebook link resolves to the official Pusat Da'wah Islamiah page ID 100064661200586 (verified 21 December 2026); anonymous Facebook post access is restricted."
     },
     {
       "id": "pdi-kheu-tiktok",
       "platform": "tiktok",
-      "username": "pdi_kheu",
-      "url": "https://www.tiktok.com/@pdi_kheu",
+      "username": "odi_kheu",
+      "url": "https://www.tiktok.com/@odi_kheu",
       "status": "official-linktree-linked",
-      "sourceEvidence": "Official Pusat Da'wah Islamiah Linktree lists @pdi_kheu TikTok."
+      "sourceEvidence": "The current official PDI Linktree links its TikTok destination to https://www.tiktok.com/@odi_kheu (verified 21 December 2026)."
     },
     {
       "id": "pdi-kheu-x",
       "platform": "x",
-      "username": "pdi_kheu",
-      "url": "https://x.com/pdi_kheu",
+      "username": "pdibrunei",
+      "url": "https://x.com/pdibrunei",
       "status": "official-linktree-linked",
-      "sourceEvidence": "Official Pusat Da'wah Islamiah Linktree lists @pdi_kheu X."
+      "sourceEvidence": "The current official PDI Linktree links its X destination to https://x.com/pdibrunei (verified 21 December 2026)."
     },
     {
       "id": "bikmmgadong-historical",
@@ -230,6 +230,14 @@
       "url": "https://x.com/pelitabrunei",
       "status": "official-government-media-confirmed",
       "sourceEvidence": "The Brunei Information Department's official Planner 2025 lists Pelita Brunei X @pelitabrunei under its official media/social accounts: https://www.information.gov.bn/wp-content/uploads/2026/10/Planner-2025.pdf#page=1. Public post access may remain rate-limited."
+    },
+    {
+      "id": "pdi-kheu-youtube",
+      "platform": "youtube",
+      "username": "pdikheu6477",
+      "url": "https://www.youtube.com/@pdikheu6477",
+      "status": "official-linktree-linked",
+      "sourceEvidence": "The current official PDI Linktree links its YouTube destination to https://www.youtube.com/@pdikheu6477 (verified 21 December 2026). Public profile/post readability must be checked separately."
     }
   ]
 }
