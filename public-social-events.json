@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-24T12:08:51.777963+00:00",
+  "generatedAt": "2026-12-24T19:22:40.446638+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -405,7 +405,7 @@
       "discoveredFrom": "Official-domain announcement search",
       "status": "inaccessible-or-rate-limited",
       "publisher": "KHEU",
-      "reason": "The read operation timed out"
+      "reason": "HTTP Error 404: Not Found"
     },
     {
       "platform": "YouTube",
@@ -443,9 +443,9 @@
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/majlis-perasmian-program-belia-masjid-prihatin-4-0-tahaddu-tahabbu-edisi-khas-2026/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "individual-post-readable",
       "publisher": "MORA",
-      "reason": "The read operation timed out"
+      "checkedUrl": "https://www.mora.gov.bn/majlis-perasmian-program-belia-masjid-prihatin-4-0-tahaddu-tahabbu-edisi-khas-2026/"
     },
     {
       "platform": "Official website",
@@ -491,9 +491,9 @@
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/malam-munajat-anjuran-kementerian-hal-ehwal-ugama-kali-ke-257-khas-untuk-wanita-ke-43/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "individual-post-readable",
       "publisher": "MORA",
-      "reason": "The read operation timed out"
+      "checkedUrl": "https://www.mora.gov.bn/malam-munajat-anjuran-kementerian-hal-ehwal-ugama-kali-ke-257-khas-untuk-wanita-ke-43/"
     },
     {
       "platform": "Official website",
@@ -594,9 +594,9 @@
     "profilesDiscovered": 60,
     "profilesRead": 14,
     "postsRead": 0,
-    "postPagesRead": 9,
+    "postPagesRead": 11,
     "eventsFound": 0,
-    "blockedOrUnavailable": 31,
+    "blockedOrUnavailable": 29,
     "whatsappChannelsDiscovered": 2,
     "whatsappChannelProfilesRead": 2,
     "whatsappChannelPostsRead": 0,
@@ -610,27 +610,27 @@
     "telegramPaginationStopDuplicatePage": 0,
     "telegramPaginationStopPageCap": 6,
     "telegramEventsFound": 0,
-    "telegramPostsRejectedNonBrunei": 372,
+    "telegramPostsRejectedNonBrunei": 371,
     "telegramPostsRejectedForeignPlace": 593,
     "telegramTrustedChannelPosts": 0,
-    "telegramPostsWithEventTerms": 1255,
+    "telegramPostsWithEventTerms": 1254,
     "telegramPostsWithDates": 2,
-    "telegramPostsRejectedNoEventTerms": 5379,
+    "telegramPostsRejectedNoEventTerms": 5380,
     "telegramPostsRejectedNoDate": 18,
     "telegramPostsRejectedPastOrOutsideWindow": 260,
     "telegramPostsRejectedForeignVenue": 593,
     "telegramPostsRejectedMissingPermalink": 0,
     "telegramPostsAccepted": 0,
-    "telegramPosterImagesDiscovered": 12510,
+    "telegramPosterImagesDiscovered": 12517,
     "telegramPosterOcrAttempts": 900,
     "telegramPosterOcrImagesRead": 767,
     "telegramPosterOcrErrors": 0,
-    "telegramPosterOcrBudgetExhausted": 5184,
-    "telegramPosterOcrSkippedIrrelevantCaption": 1651,
+    "telegramPosterOcrBudgetExhausted": 5185,
+    "telegramPosterOcrSkippedIrrelevantCaption": 1650,
     "telegramPostsRejectedUnreadableTitle": 0,
     "telegramPostsRejectedAmbiguousHijriDate": 12,
     "mosqueNameSearchQueries": 17,
-    "officialPagesRead": 11,
+    "officialPagesRead": 13,
     "officialEventsFound": 0,
     "officialSearchQueries": 8,
     "officialListingPagesRead": 5,
