@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "locale": "ms",
+  "timezone": "Asia/Brunei",
+  "updatedAt": "2026-12-25T11:57:19.391Z",
+  "date": {
+    "gregorian": null,
+    "hijri": null
+  },
+  "prayer": {
+    "date": null,
+    "district": "Brunei-Muara",
+    "source": null,
+    "sourceUrl": null,
+    "verified": false,
+    "times": {
+      "Subuh": null,
+      "Syuruk": null,
+      "Zohor": null,
+      "Asar": null,
+      "Maghrib": null,
+      "Isyak": null
+    },
+    "next": null,
+    "status": "unavailable"
+  },
+  "shortcuts": [
+    {
+      "id": "qibla",
+      "label": "Kiblat",
+      "deepLink": "https://defind-solutions.github.io/Mimbar/#qibla"
+    },
+    {
+      "id": "radio",
+      "label": "Radio Quran",
+      "deepLink": "https://defind-solutions.github.io/Mimbar/#radio"
+    },
+    {
+      "id": "mosque",
+      "label": "Masjid berhampiran",
+      "deepLink": "https://defind-solutions.github.io/Mimbar/#mosque"
+    },
+    {
+      "id": "live",
+      "label": "Khutbah Langsung",
+      "deepLink": "https://defind-solutions.github.io/Mimbar/#live"
+    },
+    {
+      "id": "checker",
+      "label": "Semak Hadis & Quran",
+      "deepLink": "https://defind-solutions.github.io/Mimbar/#checker"
+    },
+    {
+      "id": "events",
+      "label": "Program masjid",
+      "deepLink": "https://defind-solutions.github.io/Mimbar/#events"
+    },
+    {
+      "id": "library",
+      "label": "Perpustakaan",
+      "deepLink": "https://defind-solutions.github.io/Mimbar/#library"
+    }
+  ]
+}
