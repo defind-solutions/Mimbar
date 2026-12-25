@@ -55,7 +55,7 @@ function isMoraVerified(row) {
     || /(^|\.)mora\.gov\.bn\//i.test(url.replace(/^https?:\/\//i, ""));
 }
 function prayerEpoch(date, time) {
-  if (!/^\\d{1,2}:\\d{2}$/.test(String(time || ""))) return null;
+  if (!/^\d{1,2}:\d{2}$/.test(String(time || ""))) return null;
   const [hour, minute] = String(time).split(":").map(Number);
   if (hour > 23 || minute > 59) return null;
   // Brunei is UTC+08:00; construct an unambiguous instant.
@@ -90,7 +90,7 @@ function makeState(records, now = new Date()) {
     const epoch = prayerEpoch(tomorrow, nextOfficial.prayers.Subuh);
     if (epoch) next = { name: "Subuh", time: nextOfficial.prayers.Subuh, epochSeconds: epoch };
   }
-  const available = Boolean(official && PRAYERS.every((p) => /^\\d{1,2}:\\d{2}$/.test(String(times[p] || ""))));
+  const available = Boolean(official && PRAYERS.every((p) => /^\d{1,2}:\d{2}$/.test(String(times[p] || ""))));
   return {
     schemaVersion: 1,
     locale: "ms",
@@ -121,5 +121,5 @@ function makeState(records, now = new Date()) {
 
 const records = await readPublicContent();
 const state = makeState(records);
-await writeFile(new URL("./data/widget-state.json", import.meta.url), JSON.stringify(state, null, 2) + "\\n");
+await writeFile(new URL("./data/widget-state.json", import.meta.url), JSON.stringify(state, null, 2) + "\n");
 console.log(JSON.stringify({ records: records.length, date: state.prayer.date, status: state.prayer.status, verified: state.prayer.verified }));
