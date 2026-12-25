@@ -4698,8 +4698,15 @@ renderNotes();
    catch(e){mimbarRecognition=null;mimbarSpeechStatus('Could not start browser live captions: '+(e.message||e),'Error');return false;}
  }
  window.toggleMic=async function(){
+   // Android Chrome's streaming recognizer generally gives more usable Malay
+   // captions than repeatedly decoding isolated short Whisper windows.
+   if(mimbarSpeechActive){mimbarStopSpeech();return;}
+   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(SR&&/Android/i.test(navigator.userAgent||'')){
+     if(mimbarStartSpeech())return;
+   }
    const engine=window.MIMBAR_LIVE_LOCAL;
-   if(!engine){mimbarSpeechStatus('Local live transcription engine is still loading. Please retry.','Error');return;}
+   if(!engine){mimbarSpeechStatus('Live transcription is still loading. Please retry.','Error');return;}
    if(engine.active){await engine.stop();return;}
    await engine.start('microphone');
  };
@@ -6168,7 +6175,7 @@ console.info("MIMBAR Firebase connected", {
    const el=$('micStatus');if(el)el.textContent=message;
    const stateEl=$('captureState');if(stateEl)stateEl.textContent=state||'Listening';
    const quick=$('liveCaptureQuickStatus');if(quick)quick.textContent=state==='Listening'?'Listening · local live captions':state||message;
-   const btn=$('micBtn');if(btn){const copy=btn.querySelector('.live-capture-button-copy strong');if(copy)copy.textContent=liveLocal.active?'End Live Capture':'Begin Live Capture';}
+   const btn=$('micBtn');if(btn){const copy=btn.querySelector('.live-capture-button-copy strong');if(copy)copy.textContent=liveLocal.active?'End Live Capture':'Begin Live Capture';const small=btn.querySelector('.live-capture-button-copy small');if(small)small.textContent=liveLocal.active?'Tap to stop live listening':'Tap once to start live listening';}
    const tag=$('transcriptModeTag');if(tag)tag.textContent=liveLocal.active?'LIVE · LOCAL':'READY';
  }
  function liveAppend(text){
