@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-25T21:48:20.708567+00:00",
+  "generatedAt": "2026-12-26T06:38:54.092253+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -307,7 +307,7 @@
       "discoveredFrom": "Mosque-name and district social search",
       "status": "inaccessible-or-rate-limited",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 404: Not Found"
+      "reason": "HTTP Error 500: Internal Server Error"
     },
     {
       "platform": "YouTube",
@@ -603,8 +603,8 @@
     "telegramChannelsDiscovered": 8,
     "telegramChannelsRead": 8,
     "telegramPagesRead": 394,
-    "telegramPostsRead": 6642,
-    "telegramPageMessageIdCount": 6642,
+    "telegramPostsRead": 6644,
+    "telegramPageMessageIdCount": 6644,
     "telegramPaginationStopEmptyPage": 2,
     "telegramPaginationStopMissingIds": 0,
     "telegramPaginationStopDuplicatePage": 0,
@@ -615,17 +615,17 @@
     "telegramTrustedChannelPosts": 0,
     "telegramPostsWithEventTerms": 1255,
     "telegramPostsWithDates": 2,
-    "telegramPostsRejectedNoEventTerms": 5387,
+    "telegramPostsRejectedNoEventTerms": 5389,
     "telegramPostsRejectedNoDate": 18,
     "telegramPostsRejectedPastOrOutsideWindow": 260,
     "telegramPostsRejectedForeignVenue": 594,
     "telegramPostsRejectedMissingPermalink": 0,
     "telegramPostsAccepted": 0,
-    "telegramPosterImagesDiscovered": 12535,
+    "telegramPosterImagesDiscovered": 12539,
     "telegramPosterOcrAttempts": 900,
     "telegramPosterOcrImagesRead": 767,
     "telegramPosterOcrErrors": 0,
-    "telegramPosterOcrBudgetExhausted": 5193,
+    "telegramPosterOcrBudgetExhausted": 5195,
     "telegramPosterOcrSkippedIrrelevantCaption": 1651,
     "telegramPostsRejectedUnreadableTitle": 0,
     "telegramPostsRejectedAmbiguousHijriDate": 12,
