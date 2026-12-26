@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-26T06:38:54.092253+00:00",
+  "generatedAt": "2026-12-26T15:23:40.746303+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -307,7 +307,7 @@
       "discoveredFrom": "Mosque-name and district social search",
       "status": "inaccessible-or-rate-limited",
       "title": "Known public-profile candidate",
-      "reason": "HTTP Error 500: Internal Server Error"
+      "reason": "HTTP Error 404: Not Found"
     },
     {
       "platform": "YouTube",
@@ -405,7 +405,7 @@
       "discoveredFrom": "Official-domain announcement search",
       "status": "inaccessible-or-rate-limited",
       "publisher": "KHEU",
-      "reason": "HTTP Error 404: Not Found"
+      "reason": "The read operation timed out"
     },
     {
       "platform": "YouTube",
@@ -603,29 +603,29 @@
     "telegramChannelsDiscovered": 8,
     "telegramChannelsRead": 8,
     "telegramPagesRead": 394,
-    "telegramPostsRead": 6644,
-    "telegramPageMessageIdCount": 6644,
+    "telegramPostsRead": 6640,
+    "telegramPageMessageIdCount": 6640,
     "telegramPaginationStopEmptyPage": 2,
     "telegramPaginationStopMissingIds": 0,
     "telegramPaginationStopDuplicatePage": 0,
     "telegramPaginationStopPageCap": 6,
     "telegramEventsFound": 0,
     "telegramPostsRejectedNonBrunei": 371,
-    "telegramPostsRejectedForeignPlace": 594,
+    "telegramPostsRejectedForeignPlace": 592,
     "telegramTrustedChannelPosts": 0,
-    "telegramPostsWithEventTerms": 1255,
+    "telegramPostsWithEventTerms": 1253,
     "telegramPostsWithDates": 2,
-    "telegramPostsRejectedNoEventTerms": 5389,
+    "telegramPostsRejectedNoEventTerms": 5387,
     "telegramPostsRejectedNoDate": 18,
     "telegramPostsRejectedPastOrOutsideWindow": 260,
-    "telegramPostsRejectedForeignVenue": 594,
+    "telegramPostsRejectedForeignVenue": 592,
     "telegramPostsRejectedMissingPermalink": 0,
     "telegramPostsAccepted": 0,
-    "telegramPosterImagesDiscovered": 12539,
+    "telegramPosterImagesDiscovered": 12537,
     "telegramPosterOcrAttempts": 900,
     "telegramPosterOcrImagesRead": 767,
     "telegramPosterOcrErrors": 0,
-    "telegramPosterOcrBudgetExhausted": 5195,
+    "telegramPosterOcrBudgetExhausted": 5191,
     "telegramPosterOcrSkippedIrrelevantCaption": 1651,
     "telegramPostsRejectedUnreadableTitle": 0,
     "telegramPostsRejectedAmbiguousHijriDate": 12,
