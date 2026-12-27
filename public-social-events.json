@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-26T20:38:37.995924+00:00",
+  "generatedAt": "2026-12-27T00:11:01.724089+00:00",
   "collector": "MIMBAR public social profile and post reader",
   "events": [],
   "sources": [
@@ -407,9 +407,9 @@
       "platform": "Official website",
       "url": "https://www.mora.gov.bn/majlis-penyerahan-projek-fathul-ilmi-2-0-bagi-daerah-brunei-dan-muara-1448h-2026m/",
       "discoveredFrom": "Official-domain announcement search",
-      "status": "inaccessible-or-rate-limited",
+      "status": "individual-post-readable",
       "publisher": "MORA",
-      "reason": "The read operation timed out"
+      "checkedUrl": "https://www.mora.gov.bn/majlis-penyerahan-projek-fathul-ilmi-2-0-bagi-daerah-brunei-dan-muara-1448h-2026m/"
     },
     {
       "platform": "Official website",
@@ -574,9 +574,9 @@
     "profilesDiscovered": 60,
     "profilesRead": 14,
     "postsRead": 0,
-    "postPagesRead": 10,
+    "postPagesRead": 11,
     "eventsFound": 0,
-    "blockedOrUnavailable": 30,
+    "blockedOrUnavailable": 29,
     "whatsappChannelsDiscovered": 2,
     "whatsappChannelProfilesRead": 2,
     "whatsappChannelPostsRead": 0,
@@ -610,7 +610,7 @@
     "telegramPostsRejectedUnreadableTitle": 0,
     "telegramPostsRejectedAmbiguousHijriDate": 12,
     "mosqueNameSearchQueries": 17,
-    "officialPagesRead": 12,
+    "officialPagesRead": 13,
     "officialEventsFound": 0,
     "officialSearchQueries": 8,
     "officialListingPagesRead": 5,
