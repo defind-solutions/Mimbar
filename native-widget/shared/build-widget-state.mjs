@@ -121,5 +121,5 @@ function makeState(records, now = new Date()) {
 
 const records = await readPublicContent();
 const state = makeState(records);
-await writeFile(new URL("./data/widget-state.json", import.meta.url), JSON.stringify(state, null, 2) + "\n");
+await writeFile(new URL("../data/widget-state.json", import.meta.url), JSON.stringify(state, null, 2) + "\n");
 console.log(JSON.stringify({ records: records.length, date: state.prayer.date, status: state.prayer.status, verified: state.prayer.verified }));
