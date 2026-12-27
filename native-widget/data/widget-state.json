@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "locale": "ms",
   "timezone": "Asia/Brunei",
-  "updatedAt": "2026-12-25T11:57:19.391Z",
+  "updatedAt": "2026-12-27T11:44:27.276Z",
   "date": {
-    "gregorian": null,
+    "gregorian": "2026-12-27",
     "hijri": null
   },
   "prayer": {
-    "date": null,
+    "date": "2026-12-27",
     "district": "Brunei-Muara",
     "source": null,
     "sourceUrl": null,
